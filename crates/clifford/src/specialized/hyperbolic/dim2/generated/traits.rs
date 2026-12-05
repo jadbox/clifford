@@ -2145,24 +2145,19 @@ impl<T: Float> Sandwich<Line<T>> for Line<T> {
     #[inline]
     fn sandwich(&self, operand: &Line<T>) -> Line<T> {
         Line::new_unchecked(
-            -(self.xt() * operand.xt() * self.xy()) + self.xt() * operand.xy() * self.xt()
-                - self.xy() * operand.xt() * self.xt()
+            -(T::TWO * self.xt() * operand.xt() * self.xy())
+                + self.xt() * operand.xy() * self.xt()
                 + self.xy() * operand.xy() * self.xy()
-                - self.xy() * operand.yt() * self.yt()
-                + self.yt() * operand.xy() * self.yt()
-                - self.yt() * operand.yt() * self.xy(),
-            -(self.xt() * operand.xt() * self.xt()) + self.xt() * operand.xy() * self.xy()
-                - self.xt() * operand.yt() * self.yt()
+                - T::TWO * self.xy() * operand.yt() * self.yt()
+                + self.yt() * operand.xy() * self.yt(),
+            -(self.xt() * operand.xt() * self.xt()) + T::TWO * self.xt() * operand.xy() * self.xy()
+                - T::TWO * self.xt() * operand.yt() * self.yt()
                 - self.xy() * operand.xt() * self.xy()
-                + self.xy() * operand.xy() * self.xt()
-                + self.yt() * operand.xt() * self.yt()
-                - self.yt() * operand.yt() * self.xt(),
-            -(self.xt() * operand.xt() * self.yt())
+                + self.yt() * operand.xt() * self.yt(),
+            -(T::TWO * self.xt() * operand.xt() * self.yt())
                 + self.xt() * operand.yt() * self.xt()
-                + self.xy() * operand.xy() * self.yt()
+                + T::TWO * self.xy() * operand.xy() * self.yt()
                 - self.xy() * operand.yt() * self.xy()
-                - self.yt() * operand.xt() * self.xt()
-                + self.yt() * operand.xy() * self.xy()
                 - self.yt() * operand.yt() * self.yt(),
         )
     }
@@ -2173,15 +2168,15 @@ impl<T: Float> Sandwich<Line<T>> for Unit<Line<T>> {
     #[inline]
     fn sandwich(&self, operand: &Line<T>) -> Line<T> {
         Line::new_unchecked(
-            -(operand.xy())
-                + -T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().xy()
+            -T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().xy()
                 + -T::TWO * operand.yt() * self.as_inner().xy() * self.as_inner().yt()
-                + T::TWO * operand.xy() * self.as_inner().xy() * self.as_inner().xy(),
-            -T::TWO * operand.xt() * self.as_inner().xy() * self.as_inner().xy()
+                + T::TWO * operand.xy() * self.as_inner().xt() * self.as_inner().xt()
+                + T::TWO * operand.xy() * self.as_inner().yt() * self.as_inner().yt()
+                + operand.xy(),
+            -(operand.xt())
+                + -T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().xt()
                 + -T::TWO * operand.yt() * self.as_inner().xt() * self.as_inner().yt()
-                + T::TWO * operand.xt() * self.as_inner().yt() * self.as_inner().yt()
-                + T::TWO * operand.xy() * self.as_inner().xt() * self.as_inner().xy()
-                + operand.xt(),
+                + T::TWO * operand.xy() * self.as_inner().xt() * self.as_inner().xy(),
             -(operand.yt())
                 + -T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().yt()
                 + -T::TWO * operand.yt() * self.as_inner().yt() * self.as_inner().yt()
@@ -2219,15 +2214,15 @@ impl<T: Float> Sandwich<Unit<Line<T>>> for Unit<Line<T>> {
     #[inline]
     fn sandwich(&self, operand: &Unit<Line<T>>) -> Line<T> {
         Line::new_unchecked(
-            -(operand.as_inner().xy())
-                + -T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().xy()
+            -T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().xy()
                 + -T::TWO * operand.as_inner().yt() * self.as_inner().xy() * self.as_inner().yt()
-                + T::TWO * operand.as_inner().xy() * self.as_inner().xy() * self.as_inner().xy(),
-            -T::TWO * operand.as_inner().xt() * self.as_inner().xy() * self.as_inner().xy()
+                + T::TWO * operand.as_inner().xy() * self.as_inner().xt() * self.as_inner().xt()
+                + T::TWO * operand.as_inner().xy() * self.as_inner().yt() * self.as_inner().yt()
+                + operand.as_inner().xy(),
+            -(operand.as_inner().xt())
+                + -T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().xt()
                 + -T::TWO * operand.as_inner().yt() * self.as_inner().xt() * self.as_inner().yt()
-                + T::TWO * operand.as_inner().xt() * self.as_inner().yt() * self.as_inner().yt()
-                + T::TWO * operand.as_inner().xy() * self.as_inner().xt() * self.as_inner().xy()
-                + operand.as_inner().xt(),
+                + T::TWO * operand.as_inner().xy() * self.as_inner().xt() * self.as_inner().xy(),
             -(operand.as_inner().yt())
                 + -T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().yt()
                 + -T::TWO * operand.as_inner().yt() * self.as_inner().yt() * self.as_inner().yt()
@@ -2242,24 +2237,19 @@ impl<T: Float> Sandwich<Point<T>> for Line<T> {
     #[inline]
     fn sandwich(&self, operand: &Point<T>) -> Point<T> {
         Point::new_unchecked(
-            self.xt() * operand.x() * self.xt() + self.xt() * operand.y() * self.yt()
-                - self.xy() * operand.t() * self.yt()
+            self.xt() * operand.x() * self.xt() + T::TWO * self.xt() * operand.y() * self.yt()
+                - T::TWO * self.xy() * operand.t() * self.yt()
                 - self.xy() * operand.x() * self.xy()
-                - self.yt() * operand.t() * self.xy()
-                - self.yt() * operand.x() * self.yt()
-                + self.yt() * operand.y() * self.xt(),
-            self.xt() * operand.t() * self.xy() + self.xt() * operand.x() * self.yt()
+                - self.yt() * operand.x() * self.yt(),
+            T::TWO * self.xt() * operand.t() * self.xy()
+                + T::TWO * self.xt() * operand.x() * self.yt()
                 - self.xt() * operand.y() * self.xt()
-                + self.xy() * operand.t() * self.xt()
                 - self.xy() * operand.y() * self.xy()
-                + self.yt() * operand.x() * self.xt()
                 + self.yt() * operand.y() * self.yt(),
-            self.xt() * operand.t() * self.xt() - self.xt() * operand.y() * self.xy()
+            self.xt() * operand.t() * self.xt() - T::TWO * self.xt() * operand.y() * self.xy()
                 + self.xy() * operand.t() * self.xy()
-                + self.xy() * operand.x() * self.yt()
-                - self.xy() * operand.y() * self.xt()
-                + self.yt() * operand.t() * self.yt()
-                + self.yt() * operand.x() * self.xy(),
+                + T::TWO * self.xy() * operand.x() * self.yt()
+                + self.yt() * operand.t() * self.yt(),
         )
     }
 }
@@ -2273,15 +2263,15 @@ impl<T: Float> Sandwich<Point<T>> for Unit<Line<T>> {
                 + -T::TWO * operand.t() * self.as_inner().xy() * self.as_inner().yt()
                 + -T::TWO * operand.x() * self.as_inner().yt() * self.as_inner().yt()
                 + T::TWO * operand.y() * self.as_inner().xt() * self.as_inner().yt(),
-            -T::TWO * operand.y() * self.as_inner().xy() * self.as_inner().xy()
+            -(operand.y())
+                + -T::TWO * operand.y() * self.as_inner().xt() * self.as_inner().xt()
                 + T::TWO * operand.t() * self.as_inner().xt() * self.as_inner().xy()
-                + T::TWO * operand.x() * self.as_inner().xt() * self.as_inner().yt()
-                + T::TWO * operand.y() * self.as_inner().yt() * self.as_inner().yt()
-                + operand.y(),
-            -(operand.t())
-                + -T::TWO * operand.y() * self.as_inner().xt() * self.as_inner().xy()
-                + T::TWO * operand.t() * self.as_inner().xy() * self.as_inner().xy()
-                + T::TWO * operand.x() * self.as_inner().xy() * self.as_inner().yt(),
+                + T::TWO * operand.x() * self.as_inner().xt() * self.as_inner().yt(),
+            -T::TWO * operand.y() * self.as_inner().xt() * self.as_inner().xy()
+                + T::TWO * operand.t() * self.as_inner().xt() * self.as_inner().xt()
+                + T::TWO * operand.t() * self.as_inner().yt() * self.as_inner().yt()
+                + T::TWO * operand.x() * self.as_inner().xy() * self.as_inner().yt()
+                + operand.t(),
         )
     }
 }
@@ -2319,15 +2309,15 @@ impl<T: Float> Sandwich<Unit<Point<T>>> for Unit<Line<T>> {
                 + -T::TWO * operand.as_inner().t() * self.as_inner().xy() * self.as_inner().yt()
                 + -T::TWO * operand.as_inner().x() * self.as_inner().yt() * self.as_inner().yt()
                 + T::TWO * operand.as_inner().y() * self.as_inner().xt() * self.as_inner().yt(),
-            -T::TWO * operand.as_inner().y() * self.as_inner().xy() * self.as_inner().xy()
+            -(operand.as_inner().y())
+                + -T::TWO * operand.as_inner().y() * self.as_inner().xt() * self.as_inner().xt()
                 + T::TWO * operand.as_inner().t() * self.as_inner().xt() * self.as_inner().xy()
-                + T::TWO * operand.as_inner().x() * self.as_inner().xt() * self.as_inner().yt()
-                + T::TWO * operand.as_inner().y() * self.as_inner().yt() * self.as_inner().yt()
-                + operand.as_inner().y(),
-            -(operand.as_inner().t())
-                + -T::TWO * operand.as_inner().y() * self.as_inner().xt() * self.as_inner().xy()
-                + T::TWO * operand.as_inner().t() * self.as_inner().xy() * self.as_inner().xy()
-                + T::TWO * operand.as_inner().x() * self.as_inner().xy() * self.as_inner().yt(),
+                + T::TWO * operand.as_inner().x() * self.as_inner().xt() * self.as_inner().yt(),
+            -T::TWO * operand.as_inner().y() * self.as_inner().xt() * self.as_inner().xy()
+                + T::TWO * operand.as_inner().t() * self.as_inner().xt() * self.as_inner().xt()
+                + T::TWO * operand.as_inner().t() * self.as_inner().yt() * self.as_inner().yt()
+                + T::TWO * operand.as_inner().x() * self.as_inner().xy() * self.as_inner().yt()
+                + operand.as_inner().t(),
         )
     }
 }
@@ -2378,37 +2368,21 @@ impl<T: Float> Sandwich<Rotor<T>> for Line<T> {
     #[inline]
     fn sandwich(&self, operand: &Rotor<T>) -> Rotor<T> {
         Rotor::new_unchecked(
-            -(self.xt() * operand.s() * self.xt()) - self.xt() * operand.xy() * self.yt()
-                + self.xt() * operand.yt() * self.xy()
-                + self.xy() * operand.s() * self.xy()
-                + self.xy() * operand.xt() * self.yt()
-                - self.xy() * operand.yt() * self.xt()
-                - self.yt() * operand.s() * self.yt()
-                - self.yt() * operand.xt() * self.xy()
-                + self.yt() * operand.xy() * self.xt(),
-            -(self.xt() * operand.s() * self.yt()) - self.xt() * operand.xt() * self.xy()
+            -(self.xt() * operand.s() * self.xt()) + self.xy() * operand.s() * self.xy()
+                - self.yt() * operand.s() * self.yt(),
+            -(T::TWO * self.xt() * operand.xt() * self.xy())
                 + self.xt() * operand.xy() * self.xt()
-                - self.xy() * operand.xt() * self.xt()
                 + self.xy() * operand.xy() * self.xy()
-                - self.xy() * operand.yt() * self.yt()
-                + self.yt() * operand.s() * self.xt()
-                + self.yt() * operand.xy() * self.yt()
-                - self.yt() * operand.yt() * self.xy(),
-            -(self.xt() * operand.xt() * self.xt()) + self.xt() * operand.xy() * self.xy()
-                - self.xt() * operand.yt() * self.yt()
-                - self.xy() * operand.s() * self.yt()
+                - T::TWO * self.xy() * operand.yt() * self.yt()
+                + self.yt() * operand.xy() * self.yt(),
+            -(self.xt() * operand.xt() * self.xt()) + T::TWO * self.xt() * operand.xy() * self.xy()
+                - T::TWO * self.xt() * operand.yt() * self.yt()
                 - self.xy() * operand.xt() * self.xy()
-                + self.xy() * operand.xy() * self.xt()
-                + self.yt() * operand.s() * self.xy()
-                + self.yt() * operand.xt() * self.yt()
-                - self.yt() * operand.yt() * self.xt(),
-            -(self.xt() * operand.s() * self.xy()) - self.xt() * operand.xt() * self.yt()
+                + self.yt() * operand.xt() * self.yt(),
+            -(T::TWO * self.xt() * operand.xt() * self.yt())
                 + self.xt() * operand.yt() * self.xt()
-                + self.xy() * operand.s() * self.xt()
-                + self.xy() * operand.xy() * self.yt()
+                + T::TWO * self.xy() * operand.xy() * self.yt()
                 - self.xy() * operand.yt() * self.xy()
-                - self.yt() * operand.xt() * self.xt()
-                + self.yt() * operand.xy() * self.xy()
                 - self.yt() * operand.yt() * self.yt(),
         )
     }
@@ -2420,15 +2394,15 @@ impl<T: Float> Sandwich<Rotor<T>> for Unit<Line<T>> {
     fn sandwich(&self, operand: &Rotor<T>) -> Rotor<T> {
         Rotor::new_unchecked(
             operand.s(),
-            -(operand.xy())
-                + -T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().xy()
+            -T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().xy()
                 + -T::TWO * operand.yt() * self.as_inner().xy() * self.as_inner().yt()
-                + T::TWO * operand.xy() * self.as_inner().xy() * self.as_inner().xy(),
-            -T::TWO * operand.xt() * self.as_inner().xy() * self.as_inner().xy()
+                + T::TWO * operand.xy() * self.as_inner().xt() * self.as_inner().xt()
+                + T::TWO * operand.xy() * self.as_inner().yt() * self.as_inner().yt()
+                + operand.xy(),
+            -(operand.xt())
+                + -T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().xt()
                 + -T::TWO * operand.yt() * self.as_inner().xt() * self.as_inner().yt()
-                + T::TWO * operand.xt() * self.as_inner().yt() * self.as_inner().yt()
-                + T::TWO * operand.xy() * self.as_inner().xt() * self.as_inner().xy()
-                + operand.xt(),
+                + T::TWO * operand.xy() * self.as_inner().xt() * self.as_inner().xy(),
             -(operand.yt())
                 + -T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().yt()
                 + -T::TWO * operand.yt() * self.as_inner().yt() * self.as_inner().yt()
@@ -2470,15 +2444,15 @@ impl<T: Float> Sandwich<Unit<Rotor<T>>> for Unit<Line<T>> {
     fn sandwich(&self, operand: &Unit<Rotor<T>>) -> Rotor<T> {
         Rotor::new_unchecked(
             operand.as_inner().s(),
-            -(operand.as_inner().xy())
-                + -T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().xy()
+            -T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().xy()
                 + -T::TWO * operand.as_inner().yt() * self.as_inner().xy() * self.as_inner().yt()
-                + T::TWO * operand.as_inner().xy() * self.as_inner().xy() * self.as_inner().xy(),
-            -T::TWO * operand.as_inner().xt() * self.as_inner().xy() * self.as_inner().xy()
+                + T::TWO * operand.as_inner().xy() * self.as_inner().xt() * self.as_inner().xt()
+                + T::TWO * operand.as_inner().xy() * self.as_inner().yt() * self.as_inner().yt()
+                + operand.as_inner().xy(),
+            -(operand.as_inner().xt())
+                + -T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().xt()
                 + -T::TWO * operand.as_inner().yt() * self.as_inner().xt() * self.as_inner().yt()
-                + T::TWO * operand.as_inner().xt() * self.as_inner().yt() * self.as_inner().yt()
-                + T::TWO * operand.as_inner().xy() * self.as_inner().xt() * self.as_inner().xy()
-                + operand.as_inner().xt(),
+                + T::TWO * operand.as_inner().xy() * self.as_inner().xt() * self.as_inner().xy(),
             -(operand.as_inner().yt())
                 + -T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().yt()
                 + -T::TWO * operand.as_inner().yt() * self.as_inner().yt() * self.as_inner().yt()
@@ -2533,25 +2507,19 @@ impl<T: Float> Sandwich<Line<T>> for Point<T> {
     #[inline]
     fn sandwich(&self, operand: &Line<T>) -> Line<T> {
         Line::new_unchecked(
-            self.t() * operand.xt() * self.y()
+            T::TWO * self.t() * operand.xt() * self.y()
                 - self.t() * operand.xy() * self.t()
-                - self.t() * operand.yt() * self.x()
+                - T::TWO * self.t() * operand.yt() * self.x()
                 - self.x() * operand.xy() * self.x()
-                - self.x() * operand.yt() * self.t()
-                + self.y() * operand.xt() * self.t()
                 - self.y() * operand.xy() * self.y(),
             self.t() * operand.xt() * self.t()
-                - self.t() * operand.xy() * self.y()
+                - T::TWO * self.t() * operand.xy() * self.y()
                 - self.x() * operand.xt() * self.x()
-                - self.x() * operand.yt() * self.y()
-                + self.y() * operand.xt() * self.y()
-                - self.y() * operand.xy() * self.t()
-                - self.y() * operand.yt() * self.x(),
-            self.t() * operand.xy() * self.x() + self.t() * operand.yt() * self.t()
-                - self.x() * operand.xt() * self.y()
-                + self.x() * operand.xy() * self.t()
+                - T::TWO * self.x() * operand.yt() * self.y()
+                + self.y() * operand.xt() * self.y(),
+            T::TWO * self.t() * operand.xy() * self.x() + self.t() * operand.yt() * self.t()
+                - T::TWO * self.x() * operand.xt() * self.y()
                 + self.x() * operand.yt() * self.x()
-                - self.y() * operand.xt() * self.x()
                 - self.y() * operand.yt() * self.y(),
         )
     }
@@ -2631,26 +2599,21 @@ impl<T: Float> Sandwich<Point<T>> for Point<T> {
     #[inline]
     fn sandwich(&self, operand: &Point<T>) -> Point<T> {
         Point::new_unchecked(
-            -(self.t() * operand.t() * self.x()) + self.t() * operand.x() * self.t()
-                - self.x() * operand.t() * self.t()
+            -(T::TWO * self.t() * operand.t() * self.x())
+                + self.t() * operand.x() * self.t()
                 + self.x() * operand.x() * self.x()
-                + self.x() * operand.y() * self.y()
-                - self.y() * operand.x() * self.y()
-                + self.y() * operand.y() * self.x(),
-            -(self.t() * operand.t() * self.y())
+                + T::TWO * self.x() * operand.y() * self.y()
+                - self.y() * operand.x() * self.y(),
+            -(T::TWO * self.t() * operand.t() * self.y())
                 + self.t() * operand.y() * self.t()
-                + self.x() * operand.x() * self.y()
+                + T::TWO * self.x() * operand.x() * self.y()
                 - self.x() * operand.y() * self.x()
-                - self.y() * operand.t() * self.t()
-                + self.y() * operand.x() * self.x()
                 + self.y() * operand.y() * self.y(),
             -(self.t() * operand.t() * self.t())
-                + self.t() * operand.x() * self.x()
-                + self.t() * operand.y() * self.y()
+                + T::TWO * self.t() * operand.x() * self.x()
+                + T::TWO * self.t() * operand.y() * self.y()
                 - self.x() * operand.t() * self.x()
-                + self.x() * operand.x() * self.t()
-                - self.y() * operand.t() * self.y()
-                + self.y() * operand.y() * self.t(),
+                - self.y() * operand.t() * self.y(),
         )
     }
 }
@@ -2771,39 +2734,21 @@ impl<T: Float> Sandwich<Rotor<T>> for Point<T> {
     fn sandwich(&self, operand: &Rotor<T>) -> Rotor<T> {
         Rotor::new_unchecked(
             -(self.t() * operand.s() * self.t())
-                + self.t() * operand.xt() * self.x()
-                + self.t() * operand.yt() * self.y()
                 + self.x() * operand.s() * self.x()
-                - self.x() * operand.xt() * self.t()
-                + self.x() * operand.xy() * self.y()
-                + self.y() * operand.s() * self.y()
-                - self.y() * operand.xy() * self.x()
-                - self.y() * operand.yt() * self.t(),
-            self.t() * operand.xt() * self.y()
+                + self.y() * operand.s() * self.y(),
+            T::TWO * self.t() * operand.xt() * self.y()
                 - self.t() * operand.xy() * self.t()
-                - self.t() * operand.yt() * self.x()
-                + self.x() * operand.s() * self.y()
+                - T::TWO * self.t() * operand.yt() * self.x()
                 - self.x() * operand.xy() * self.x()
-                - self.x() * operand.yt() * self.t()
-                - self.y() * operand.s() * self.x()
-                + self.y() * operand.xt() * self.t()
                 - self.y() * operand.xy() * self.y(),
-            -(self.t() * operand.s() * self.x()) + self.t() * operand.xt() * self.t()
-                - self.t() * operand.xy() * self.y()
-                + self.x() * operand.s() * self.t()
+            self.t() * operand.xt() * self.t()
+                - T::TWO * self.t() * operand.xy() * self.y()
                 - self.x() * operand.xt() * self.x()
-                - self.x() * operand.yt() * self.y()
-                + self.y() * operand.xt() * self.y()
-                - self.y() * operand.xy() * self.t()
-                - self.y() * operand.yt() * self.x(),
-            -(self.t() * operand.s() * self.y())
-                + self.t() * operand.xy() * self.x()
-                + self.t() * operand.yt() * self.t()
-                - self.x() * operand.xt() * self.y()
-                + self.x() * operand.xy() * self.t()
+                - T::TWO * self.x() * operand.yt() * self.y()
+                + self.y() * operand.xt() * self.y(),
+            T::TWO * self.t() * operand.xy() * self.x() + self.t() * operand.yt() * self.t()
+                - T::TWO * self.x() * operand.xt() * self.y()
                 + self.x() * operand.yt() * self.x()
-                + self.y() * operand.s() * self.t()
-                - self.y() * operand.xt() * self.x()
                 - self.y() * operand.yt() * self.y(),
         )
     }
@@ -3133,40 +3078,28 @@ impl<T: Float> Sandwich<Line<T>> for Rotor<T> {
     #[inline]
     fn sandwich(&self, operand: &Line<T>) -> Line<T> {
         Line::new_unchecked(
-            -(self.s() * operand.xt() * self.yt())
+            -(T::TWO * self.s() * operand.xt() * self.yt())
                 + self.s() * operand.xy() * self.s()
-                + self.s() * operand.yt() * self.xt()
-                - self.xt() * operand.xt() * self.xy()
+                + T::TWO * self.s() * operand.yt() * self.xt()
+                - T::TWO * self.xt() * operand.xt() * self.xy()
                 + self.xt() * operand.xy() * self.xt()
-                + self.xt() * operand.yt() * self.s()
-                - self.xy() * operand.xt() * self.xt()
                 + self.xy() * operand.xy() * self.xy()
-                - self.xy() * operand.yt() * self.yt()
-                - self.yt() * operand.xt() * self.s()
-                + self.yt() * operand.xy() * self.yt()
-                - self.yt() * operand.yt() * self.xy(),
-            self.s() * operand.xt() * self.s() - self.s() * operand.xy() * self.yt()
-                + self.s() * operand.yt() * self.xy()
+                - T::TWO * self.xy() * operand.yt() * self.yt()
+                + self.yt() * operand.xy() * self.yt(),
+            self.s() * operand.xt() * self.s() - T::TWO * self.s() * operand.xy() * self.yt()
+                + T::TWO * self.s() * operand.yt() * self.xy()
                 - self.xt() * operand.xt() * self.xt()
-                + self.xt() * operand.xy() * self.xy()
-                - self.xt() * operand.yt() * self.yt()
+                + T::TWO * self.xt() * operand.xy() * self.xy()
+                - T::TWO * self.xt() * operand.yt() * self.yt()
                 - self.xy() * operand.xt() * self.xy()
-                + self.xy() * operand.xy() * self.xt()
-                + self.xy() * operand.yt() * self.s()
-                + self.yt() * operand.xt() * self.yt()
-                - self.yt() * operand.xy() * self.s()
-                - self.yt() * operand.yt() * self.xt(),
-            -(self.s() * operand.xt() * self.xy())
-                + self.s() * operand.xy() * self.xt()
+                + self.yt() * operand.xt() * self.yt(),
+            -(T::TWO * self.s() * operand.xt() * self.xy())
+                + T::TWO * self.s() * operand.xy() * self.xt()
                 + self.s() * operand.yt() * self.s()
-                - self.xt() * operand.xt() * self.yt()
-                + self.xt() * operand.xy() * self.s()
+                - T::TWO * self.xt() * operand.xt() * self.yt()
                 + self.xt() * operand.yt() * self.xt()
-                - self.xy() * operand.xt() * self.s()
-                + self.xy() * operand.xy() * self.yt()
+                + T::TWO * self.xy() * operand.xy() * self.yt()
                 - self.xy() * operand.yt() * self.xy()
-                - self.yt() * operand.xt() * self.xt()
-                + self.yt() * operand.xy() * self.xy()
                 - self.yt() * operand.yt() * self.yt(),
         )
     }
@@ -3184,20 +3117,20 @@ impl<T: Float> Sandwich<Line<T>> for Unit<Rotor<T>> {
                 + T::TWO * operand.xy() * self.as_inner().yt() * self.as_inner().yt()
                 + T::TWO * operand.yt() * self.as_inner().s() * self.as_inner().xt()
                 + operand.xy(),
-            -T::TWO * operand.xt() * self.as_inner().xy() * self.as_inner().xy()
+            -(operand.xt())
+                + -T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().xt()
                 + -T::TWO * operand.xy() * self.as_inner().s() * self.as_inner().yt()
                 + -T::TWO * operand.yt() * self.as_inner().xt() * self.as_inner().yt()
-                + T::TWO * operand.xt() * self.as_inner().yt() * self.as_inner().yt()
+                + T::TWO * operand.xt() * self.as_inner().s() * self.as_inner().s()
                 + T::TWO * operand.xy() * self.as_inner().xt() * self.as_inner().xy()
-                + T::TWO * operand.yt() * self.as_inner().s() * self.as_inner().xy()
-                + operand.xt(),
-            -T::TWO * operand.xt() * self.as_inner().s() * self.as_inner().xy()
+                + T::TWO * operand.yt() * self.as_inner().s() * self.as_inner().xy(),
+            -(operand.yt())
+                + -T::TWO * operand.xt() * self.as_inner().s() * self.as_inner().xy()
                 + -T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().yt()
-                + -T::TWO * operand.yt() * self.as_inner().xy() * self.as_inner().xy()
+                + -T::TWO * operand.yt() * self.as_inner().yt() * self.as_inner().yt()
                 + T::TWO * operand.xy() * self.as_inner().s() * self.as_inner().xt()
                 + T::TWO * operand.xy() * self.as_inner().xy() * self.as_inner().yt()
-                + T::TWO * operand.yt() * self.as_inner().xt() * self.as_inner().xt()
-                + operand.yt(),
+                + T::TWO * operand.yt() * self.as_inner().s() * self.as_inner().s(),
         )
     }
 }
@@ -3247,20 +3180,20 @@ impl<T: Float> Sandwich<Unit<Line<T>>> for Unit<Rotor<T>> {
                 + T::TWO * operand.as_inner().xy() * self.as_inner().yt() * self.as_inner().yt()
                 + T::TWO * operand.as_inner().yt() * self.as_inner().s() * self.as_inner().xt()
                 + operand.as_inner().xy(),
-            -T::TWO * operand.as_inner().xt() * self.as_inner().xy() * self.as_inner().xy()
+            -(operand.as_inner().xt())
+                + -T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().xt()
                 + -T::TWO * operand.as_inner().xy() * self.as_inner().s() * self.as_inner().yt()
                 + -T::TWO * operand.as_inner().yt() * self.as_inner().xt() * self.as_inner().yt()
-                + T::TWO * operand.as_inner().xt() * self.as_inner().yt() * self.as_inner().yt()
+                + T::TWO * operand.as_inner().xt() * self.as_inner().s() * self.as_inner().s()
                 + T::TWO * operand.as_inner().xy() * self.as_inner().xt() * self.as_inner().xy()
-                + T::TWO * operand.as_inner().yt() * self.as_inner().s() * self.as_inner().xy()
-                + operand.as_inner().xt(),
-            -T::TWO * operand.as_inner().xt() * self.as_inner().s() * self.as_inner().xy()
+                + T::TWO * operand.as_inner().yt() * self.as_inner().s() * self.as_inner().xy(),
+            -(operand.as_inner().yt())
+                + -T::TWO * operand.as_inner().xt() * self.as_inner().s() * self.as_inner().xy()
                 + -T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().yt()
-                + -T::TWO * operand.as_inner().yt() * self.as_inner().xy() * self.as_inner().xy()
+                + -T::TWO * operand.as_inner().yt() * self.as_inner().yt() * self.as_inner().yt()
                 + T::TWO * operand.as_inner().xy() * self.as_inner().s() * self.as_inner().xt()
                 + T::TWO * operand.as_inner().xy() * self.as_inner().xy() * self.as_inner().yt()
-                + T::TWO * operand.as_inner().yt() * self.as_inner().xt() * self.as_inner().xt()
-                + operand.as_inner().yt(),
+                + T::TWO * operand.as_inner().yt() * self.as_inner().s() * self.as_inner().s(),
         )
     }
 }
@@ -3271,41 +3204,30 @@ impl<T: Float> Sandwich<Point<T>> for Rotor<T> {
     #[inline]
     fn sandwich(&self, operand: &Point<T>) -> Point<T> {
         Point::new_unchecked(
-            -(self.s() * operand.t() * self.xt())
+            -(T::TWO * self.s() * operand.t() * self.xt())
                 + self.s() * operand.x() * self.s()
-                + self.s() * operand.y() * self.xy()
-                - self.xt() * operand.t() * self.s()
+                + T::TWO * self.s() * operand.y() * self.xy()
                 + self.xt() * operand.x() * self.xt()
-                + self.xt() * operand.y() * self.yt()
-                - self.xy() * operand.t() * self.yt()
+                + T::TWO * self.xt() * operand.y() * self.yt()
+                - T::TWO * self.xy() * operand.t() * self.yt()
                 - self.xy() * operand.x() * self.xy()
-                + self.xy() * operand.y() * self.s()
-                - self.yt() * operand.t() * self.xy()
-                - self.yt() * operand.x() * self.yt()
-                + self.yt() * operand.y() * self.xt(),
-            -(self.s() * operand.t() * self.yt()) - self.s() * operand.x() * self.xy()
+                - self.yt() * operand.x() * self.yt(),
+            -(T::TWO * self.s() * operand.t() * self.yt())
+                - T::TWO * self.s() * operand.x() * self.xy()
                 + self.s() * operand.y() * self.s()
-                + self.xt() * operand.t() * self.xy()
-                + self.xt() * operand.x() * self.yt()
+                + T::TWO * self.xt() * operand.t() * self.xy()
+                + T::TWO * self.xt() * operand.x() * self.yt()
                 - self.xt() * operand.y() * self.xt()
-                + self.xy() * operand.t() * self.xt()
-                - self.xy() * operand.x() * self.s()
                 - self.xy() * operand.y() * self.xy()
-                - self.yt() * operand.t() * self.s()
-                + self.yt() * operand.x() * self.xt()
                 + self.yt() * operand.y() * self.yt(),
             self.s() * operand.t() * self.s()
-                - self.s() * operand.x() * self.xt()
-                - self.s() * operand.y() * self.yt()
+                - T::TWO * self.s() * operand.x() * self.xt()
+                - T::TWO * self.s() * operand.y() * self.yt()
                 + self.xt() * operand.t() * self.xt()
-                - self.xt() * operand.x() * self.s()
-                - self.xt() * operand.y() * self.xy()
+                - T::TWO * self.xt() * operand.y() * self.xy()
                 + self.xy() * operand.t() * self.xy()
-                + self.xy() * operand.x() * self.yt()
-                - self.xy() * operand.y() * self.xt()
-                + self.yt() * operand.t() * self.yt()
-                + self.yt() * operand.x() * self.xy()
-                - self.yt() * operand.y() * self.s(),
+                + T::TWO * self.xy() * operand.x() * self.yt()
+                + self.yt() * operand.t() * self.yt(),
         )
     }
 }
@@ -3315,20 +3237,20 @@ impl<T: Float> Sandwich<Point<T>> for Unit<Rotor<T>> {
     #[inline]
     fn sandwich(&self, operand: &Point<T>) -> Point<T> {
         Point::new_unchecked(
-            -T::TWO * operand.t() * self.as_inner().s() * self.as_inner().xt()
+            -(operand.x())
+                + -T::TWO * operand.t() * self.as_inner().s() * self.as_inner().xt()
                 + -T::TWO * operand.t() * self.as_inner().xy() * self.as_inner().yt()
-                + -T::TWO * operand.x() * self.as_inner().xy() * self.as_inner().xy()
-                + T::TWO * operand.x() * self.as_inner().xt() * self.as_inner().xt()
+                + -T::TWO * operand.x() * self.as_inner().yt() * self.as_inner().yt()
+                + T::TWO * operand.x() * self.as_inner().s() * self.as_inner().s()
                 + T::TWO * operand.y() * self.as_inner().s() * self.as_inner().xy()
-                + T::TWO * operand.y() * self.as_inner().xt() * self.as_inner().yt()
-                + operand.x(),
-            -T::TWO * operand.t() * self.as_inner().s() * self.as_inner().yt()
+                + T::TWO * operand.y() * self.as_inner().xt() * self.as_inner().yt(),
+            -(operand.y())
+                + -T::TWO * operand.t() * self.as_inner().s() * self.as_inner().yt()
                 + -T::TWO * operand.x() * self.as_inner().s() * self.as_inner().xy()
-                + -T::TWO * operand.y() * self.as_inner().xy() * self.as_inner().xy()
+                + -T::TWO * operand.y() * self.as_inner().xt() * self.as_inner().xt()
                 + T::TWO * operand.t() * self.as_inner().xt() * self.as_inner().xy()
                 + T::TWO * operand.x() * self.as_inner().xt() * self.as_inner().yt()
-                + T::TWO * operand.y() * self.as_inner().yt() * self.as_inner().yt()
-                + operand.y(),
+                + T::TWO * operand.y() * self.as_inner().s() * self.as_inner().s(),
             -T::TWO * operand.x() * self.as_inner().s() * self.as_inner().xt()
                 + -T::TWO * operand.y() * self.as_inner().s() * self.as_inner().yt()
                 + -T::TWO * operand.y() * self.as_inner().xt() * self.as_inner().xy()
@@ -3378,20 +3300,20 @@ impl<T: Float> Sandwich<Unit<Point<T>>> for Unit<Rotor<T>> {
     #[inline]
     fn sandwich(&self, operand: &Unit<Point<T>>) -> Point<T> {
         Point::new_unchecked(
-            -T::TWO * operand.as_inner().t() * self.as_inner().s() * self.as_inner().xt()
+            -(operand.as_inner().x())
+                + -T::TWO * operand.as_inner().t() * self.as_inner().s() * self.as_inner().xt()
                 + -T::TWO * operand.as_inner().t() * self.as_inner().xy() * self.as_inner().yt()
-                + -T::TWO * operand.as_inner().x() * self.as_inner().xy() * self.as_inner().xy()
-                + T::TWO * operand.as_inner().x() * self.as_inner().xt() * self.as_inner().xt()
+                + -T::TWO * operand.as_inner().x() * self.as_inner().yt() * self.as_inner().yt()
+                + T::TWO * operand.as_inner().x() * self.as_inner().s() * self.as_inner().s()
                 + T::TWO * operand.as_inner().y() * self.as_inner().s() * self.as_inner().xy()
-                + T::TWO * operand.as_inner().y() * self.as_inner().xt() * self.as_inner().yt()
-                + operand.as_inner().x(),
-            -T::TWO * operand.as_inner().t() * self.as_inner().s() * self.as_inner().yt()
+                + T::TWO * operand.as_inner().y() * self.as_inner().xt() * self.as_inner().yt(),
+            -(operand.as_inner().y())
+                + -T::TWO * operand.as_inner().t() * self.as_inner().s() * self.as_inner().yt()
                 + -T::TWO * operand.as_inner().x() * self.as_inner().s() * self.as_inner().xy()
-                + -T::TWO * operand.as_inner().y() * self.as_inner().xy() * self.as_inner().xy()
+                + -T::TWO * operand.as_inner().y() * self.as_inner().xt() * self.as_inner().xt()
                 + T::TWO * operand.as_inner().t() * self.as_inner().xt() * self.as_inner().xy()
                 + T::TWO * operand.as_inner().x() * self.as_inner().xt() * self.as_inner().yt()
-                + T::TWO * operand.as_inner().y() * self.as_inner().yt() * self.as_inner().yt()
-                + operand.as_inner().y(),
+                + T::TWO * operand.as_inner().y() * self.as_inner().s() * self.as_inner().s(),
             -T::TWO * operand.as_inner().x() * self.as_inner().s() * self.as_inner().xt()
                 + -T::TWO * operand.as_inner().y() * self.as_inner().s() * self.as_inner().yt()
                 + -T::TWO * operand.as_inner().y() * self.as_inner().xt() * self.as_inner().xy()
@@ -3451,65 +3373,31 @@ impl<T: Float> Sandwich<Rotor<T>> for Rotor<T> {
     #[inline]
     fn sandwich(&self, operand: &Rotor<T>) -> Rotor<T> {
         Rotor::new_unchecked(
-            self.s() * operand.s() * self.s() - self.s() * operand.xt() * self.xt()
-                + self.s() * operand.xy() * self.xy()
-                - self.s() * operand.yt() * self.yt()
-                - self.xt() * operand.s() * self.xt()
-                + self.xt() * operand.xt() * self.s()
-                - self.xt() * operand.xy() * self.yt()
-                + self.xt() * operand.yt() * self.xy()
+            self.s() * operand.s() * self.s() - self.xt() * operand.s() * self.xt()
                 + self.xy() * operand.s() * self.xy()
-                + self.xy() * operand.xt() * self.yt()
-                - self.xy() * operand.xy() * self.s()
-                - self.xy() * operand.yt() * self.xt()
-                - self.yt() * operand.s() * self.yt()
-                - self.yt() * operand.xt() * self.xy()
-                + self.yt() * operand.xy() * self.xt()
-                + self.yt() * operand.yt() * self.s(),
-            -(self.s() * operand.s() * self.xy()) - self.s() * operand.xt() * self.yt()
+                - self.yt() * operand.s() * self.yt(),
+            -(T::TWO * self.s() * operand.xt() * self.yt())
                 + self.s() * operand.xy() * self.s()
-                + self.s() * operand.yt() * self.xt()
-                - self.xt() * operand.s() * self.yt()
-                - self.xt() * operand.xt() * self.xy()
+                + T::TWO * self.s() * operand.yt() * self.xt()
+                - T::TWO * self.xt() * operand.xt() * self.xy()
                 + self.xt() * operand.xy() * self.xt()
-                + self.xt() * operand.yt() * self.s()
-                + self.xy() * operand.s() * self.s()
-                - self.xy() * operand.xt() * self.xt()
                 + self.xy() * operand.xy() * self.xy()
-                - self.xy() * operand.yt() * self.yt()
-                + self.yt() * operand.s() * self.xt()
-                - self.yt() * operand.xt() * self.s()
-                + self.yt() * operand.xy() * self.yt()
-                - self.yt() * operand.yt() * self.xy(),
-            -(self.s() * operand.s() * self.xt()) + self.s() * operand.xt() * self.s()
-                - self.s() * operand.xy() * self.yt()
-                + self.s() * operand.yt() * self.xy()
-                + self.xt() * operand.s() * self.s()
+                - T::TWO * self.xy() * operand.yt() * self.yt()
+                + self.yt() * operand.xy() * self.yt(),
+            self.s() * operand.xt() * self.s() - T::TWO * self.s() * operand.xy() * self.yt()
+                + T::TWO * self.s() * operand.yt() * self.xy()
                 - self.xt() * operand.xt() * self.xt()
-                + self.xt() * operand.xy() * self.xy()
-                - self.xt() * operand.yt() * self.yt()
-                - self.xy() * operand.s() * self.yt()
+                + T::TWO * self.xt() * operand.xy() * self.xy()
+                - T::TWO * self.xt() * operand.yt() * self.yt()
                 - self.xy() * operand.xt() * self.xy()
-                + self.xy() * operand.xy() * self.xt()
-                + self.xy() * operand.yt() * self.s()
-                + self.yt() * operand.s() * self.xy()
-                + self.yt() * operand.xt() * self.yt()
-                - self.yt() * operand.xy() * self.s()
-                - self.yt() * operand.yt() * self.xt(),
-            -(self.s() * operand.s() * self.yt()) - self.s() * operand.xt() * self.xy()
-                + self.s() * operand.xy() * self.xt()
+                + self.yt() * operand.xt() * self.yt(),
+            -(T::TWO * self.s() * operand.xt() * self.xy())
+                + T::TWO * self.s() * operand.xy() * self.xt()
                 + self.s() * operand.yt() * self.s()
-                - self.xt() * operand.s() * self.xy()
-                - self.xt() * operand.xt() * self.yt()
-                + self.xt() * operand.xy() * self.s()
+                - T::TWO * self.xt() * operand.xt() * self.yt()
                 + self.xt() * operand.yt() * self.xt()
-                + self.xy() * operand.s() * self.xt()
-                - self.xy() * operand.xt() * self.s()
-                + self.xy() * operand.xy() * self.yt()
+                + T::TWO * self.xy() * operand.xy() * self.yt()
                 - self.xy() * operand.yt() * self.xy()
-                + self.yt() * operand.s() * self.s()
-                - self.yt() * operand.xt() * self.xt()
-                + self.yt() * operand.xy() * self.xy()
                 - self.yt() * operand.yt() * self.yt(),
         )
     }
@@ -3528,20 +3416,20 @@ impl<T: Float> Sandwich<Rotor<T>> for Unit<Rotor<T>> {
                 + T::TWO * operand.xy() * self.as_inner().yt() * self.as_inner().yt()
                 + T::TWO * operand.yt() * self.as_inner().s() * self.as_inner().xt()
                 + operand.xy(),
-            -T::TWO * operand.xt() * self.as_inner().xy() * self.as_inner().xy()
+            -(operand.xt())
+                + -T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().xt()
                 + -T::TWO * operand.xy() * self.as_inner().s() * self.as_inner().yt()
                 + -T::TWO * operand.yt() * self.as_inner().xt() * self.as_inner().yt()
-                + T::TWO * operand.xt() * self.as_inner().yt() * self.as_inner().yt()
+                + T::TWO * operand.xt() * self.as_inner().s() * self.as_inner().s()
                 + T::TWO * operand.xy() * self.as_inner().xt() * self.as_inner().xy()
-                + T::TWO * operand.yt() * self.as_inner().s() * self.as_inner().xy()
-                + operand.xt(),
-            -T::TWO * operand.xt() * self.as_inner().s() * self.as_inner().xy()
+                + T::TWO * operand.yt() * self.as_inner().s() * self.as_inner().xy(),
+            -(operand.yt())
+                + -T::TWO * operand.xt() * self.as_inner().s() * self.as_inner().xy()
                 + -T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().yt()
-                + -T::TWO * operand.yt() * self.as_inner().xy() * self.as_inner().xy()
+                + -T::TWO * operand.yt() * self.as_inner().yt() * self.as_inner().yt()
                 + T::TWO * operand.xy() * self.as_inner().s() * self.as_inner().xt()
                 + T::TWO * operand.xy() * self.as_inner().xy() * self.as_inner().yt()
-                + T::TWO * operand.yt() * self.as_inner().xt() * self.as_inner().xt()
-                + operand.yt(),
+                + T::TWO * operand.yt() * self.as_inner().s() * self.as_inner().s(),
         )
     }
 }
@@ -3596,20 +3484,20 @@ impl<T: Float> Sandwich<Unit<Rotor<T>>> for Unit<Rotor<T>> {
                 + T::TWO * operand.as_inner().xy() * self.as_inner().yt() * self.as_inner().yt()
                 + T::TWO * operand.as_inner().yt() * self.as_inner().s() * self.as_inner().xt()
                 + operand.as_inner().xy(),
-            -T::TWO * operand.as_inner().xt() * self.as_inner().xy() * self.as_inner().xy()
+            -(operand.as_inner().xt())
+                + -T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().xt()
                 + -T::TWO * operand.as_inner().xy() * self.as_inner().s() * self.as_inner().yt()
                 + -T::TWO * operand.as_inner().yt() * self.as_inner().xt() * self.as_inner().yt()
-                + T::TWO * operand.as_inner().xt() * self.as_inner().yt() * self.as_inner().yt()
+                + T::TWO * operand.as_inner().xt() * self.as_inner().s() * self.as_inner().s()
                 + T::TWO * operand.as_inner().xy() * self.as_inner().xt() * self.as_inner().xy()
-                + T::TWO * operand.as_inner().yt() * self.as_inner().s() * self.as_inner().xy()
-                + operand.as_inner().xt(),
-            -T::TWO * operand.as_inner().xt() * self.as_inner().s() * self.as_inner().xy()
+                + T::TWO * operand.as_inner().yt() * self.as_inner().s() * self.as_inner().xy(),
+            -(operand.as_inner().yt())
+                + -T::TWO * operand.as_inner().xt() * self.as_inner().s() * self.as_inner().xy()
                 + -T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().yt()
-                + -T::TWO * operand.as_inner().yt() * self.as_inner().xy() * self.as_inner().xy()
+                + -T::TWO * operand.as_inner().yt() * self.as_inner().yt() * self.as_inner().yt()
                 + T::TWO * operand.as_inner().xy() * self.as_inner().s() * self.as_inner().xt()
                 + T::TWO * operand.as_inner().xy() * self.as_inner().xy() * self.as_inner().yt()
-                + T::TWO * operand.as_inner().yt() * self.as_inner().xt() * self.as_inner().xt()
-                + operand.as_inner().yt(),
+                + T::TWO * operand.as_inner().yt() * self.as_inner().s() * self.as_inner().s(),
         )
     }
 }
@@ -3866,24 +3754,19 @@ impl<T: Float> Antisandwich<Line<T>> for Line<T> {
     #[inline]
     fn antisandwich(&self, operand: &Line<T>) -> Line<T> {
         Line::new_unchecked(
-            self.xt() * operand.xt() * self.xy() - self.xt() * operand.xy() * self.xt()
-                + self.xy() * operand.xt() * self.xt()
+            T::TWO * self.xt() * operand.xt() * self.xy()
+                - self.xt() * operand.xy() * self.xt()
                 - self.xy() * operand.xy() * self.xy()
-                + self.xy() * operand.yt() * self.yt()
-                - self.yt() * operand.xy() * self.yt()
-                + self.yt() * operand.yt() * self.xy(),
-            self.xt() * operand.xt() * self.xt() - self.xt() * operand.xy() * self.xy()
-                + self.xt() * operand.yt() * self.yt()
+                + T::TWO * self.xy() * operand.yt() * self.yt()
+                - self.yt() * operand.xy() * self.yt(),
+            self.xt() * operand.xt() * self.xt() - T::TWO * self.xt() * operand.xy() * self.xy()
+                + T::TWO * self.xt() * operand.yt() * self.yt()
                 + self.xy() * operand.xt() * self.xy()
-                - self.xy() * operand.xy() * self.xt()
-                - self.yt() * operand.xt() * self.yt()
-                + self.yt() * operand.yt() * self.xt(),
-            self.xt() * operand.xt() * self.yt()
+                - self.yt() * operand.xt() * self.yt(),
+            T::TWO * self.xt() * operand.xt() * self.yt()
                 - self.xt() * operand.yt() * self.xt()
-                - self.xy() * operand.xy() * self.yt()
+                - T::TWO * self.xy() * operand.xy() * self.yt()
                 + self.xy() * operand.yt() * self.xy()
-                + self.yt() * operand.xt() * self.xt()
-                - self.yt() * operand.xy() * self.xy()
                 + self.yt() * operand.yt() * self.yt(),
         )
     }
@@ -3894,15 +3777,15 @@ impl<T: Float> Antisandwich<Line<T>> for Unit<Line<T>> {
     #[inline]
     fn antisandwich(&self, operand: &Line<T>) -> Line<T> {
         Line::new_unchecked(
-            -T::TWO * operand.xy() * self.as_inner().xy() * self.as_inner().xy()
+            -(operand.xy())
+                + -T::TWO * operand.xy() * self.as_inner().xt() * self.as_inner().xt()
+                + -T::TWO * operand.xy() * self.as_inner().yt() * self.as_inner().yt()
                 + T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().xy()
-                + T::TWO * operand.yt() * self.as_inner().xy() * self.as_inner().yt()
-                + operand.xy(),
-            -(operand.xt())
-                + -T::TWO * operand.xt() * self.as_inner().yt() * self.as_inner().yt()
-                + -T::TWO * operand.xy() * self.as_inner().xt() * self.as_inner().xy()
-                + T::TWO * operand.xt() * self.as_inner().xy() * self.as_inner().xy()
-                + T::TWO * operand.yt() * self.as_inner().xt() * self.as_inner().yt(),
+                + T::TWO * operand.yt() * self.as_inner().xy() * self.as_inner().yt(),
+            -T::TWO * operand.xy() * self.as_inner().xt() * self.as_inner().xy()
+                + T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().xt()
+                + T::TWO * operand.yt() * self.as_inner().xt() * self.as_inner().yt()
+                + operand.xt(),
             -T::TWO * operand.xy() * self.as_inner().xy() * self.as_inner().yt()
                 + T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().yt()
                 + T::TWO * operand.yt() * self.as_inner().yt() * self.as_inner().yt()
@@ -3940,15 +3823,15 @@ impl<T: Float> Antisandwich<Unit<Line<T>>> for Unit<Line<T>> {
     #[inline]
     fn antisandwich(&self, operand: &Unit<Line<T>>) -> Line<T> {
         Line::new_unchecked(
-            -T::TWO * operand.as_inner().xy() * self.as_inner().xy() * self.as_inner().xy()
+            -(operand.as_inner().xy())
+                + -T::TWO * operand.as_inner().xy() * self.as_inner().xt() * self.as_inner().xt()
+                + -T::TWO * operand.as_inner().xy() * self.as_inner().yt() * self.as_inner().yt()
                 + T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().xy()
-                + T::TWO * operand.as_inner().yt() * self.as_inner().xy() * self.as_inner().yt()
-                + operand.as_inner().xy(),
-            -(operand.as_inner().xt())
-                + -T::TWO * operand.as_inner().xt() * self.as_inner().yt() * self.as_inner().yt()
-                + -T::TWO * operand.as_inner().xy() * self.as_inner().xt() * self.as_inner().xy()
-                + T::TWO * operand.as_inner().xt() * self.as_inner().xy() * self.as_inner().xy()
-                + T::TWO * operand.as_inner().yt() * self.as_inner().xt() * self.as_inner().yt(),
+                + T::TWO * operand.as_inner().yt() * self.as_inner().xy() * self.as_inner().yt(),
+            -T::TWO * operand.as_inner().xy() * self.as_inner().xt() * self.as_inner().xy()
+                + T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().xt()
+                + T::TWO * operand.as_inner().yt() * self.as_inner().xt() * self.as_inner().yt()
+                + operand.as_inner().xt(),
             -T::TWO * operand.as_inner().xy() * self.as_inner().xy() * self.as_inner().yt()
                 + T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().yt()
                 + T::TWO * operand.as_inner().yt() * self.as_inner().yt() * self.as_inner().yt()
@@ -3963,24 +3846,19 @@ impl<T: Float> Antisandwich<Point<T>> for Line<T> {
     #[inline]
     fn antisandwich(&self, operand: &Point<T>) -> Point<T> {
         Point::new_unchecked(
-            -(self.xt() * operand.x() * self.xt()) - self.xt() * operand.y() * self.yt()
-                + self.xy() * operand.t() * self.yt()
+            -(self.xt() * operand.x() * self.xt()) - T::TWO * self.xt() * operand.y() * self.yt()
+                + T::TWO * self.xy() * operand.t() * self.yt()
                 + self.xy() * operand.x() * self.xy()
-                + self.yt() * operand.t() * self.xy()
-                + self.yt() * operand.x() * self.yt()
-                - self.yt() * operand.y() * self.xt(),
-            -(self.xt() * operand.t() * self.xy()) - self.xt() * operand.x() * self.yt()
+                + self.yt() * operand.x() * self.yt(),
+            -(T::TWO * self.xt() * operand.t() * self.xy())
+                - T::TWO * self.xt() * operand.x() * self.yt()
                 + self.xt() * operand.y() * self.xt()
-                - self.xy() * operand.t() * self.xt()
                 + self.xy() * operand.y() * self.xy()
-                - self.yt() * operand.x() * self.xt()
                 - self.yt() * operand.y() * self.yt(),
-            -(self.xt() * operand.t() * self.xt()) + self.xt() * operand.y() * self.xy()
+            -(self.xt() * operand.t() * self.xt()) + T::TWO * self.xt() * operand.y() * self.xy()
                 - self.xy() * operand.t() * self.xy()
-                - self.xy() * operand.x() * self.yt()
-                + self.xy() * operand.y() * self.xt()
-                - self.yt() * operand.t() * self.yt()
-                - self.yt() * operand.x() * self.xy(),
+                - T::TWO * self.xy() * operand.x() * self.yt()
+                - self.yt() * operand.t() * self.yt(),
         )
     }
 }
@@ -3994,15 +3872,15 @@ impl<T: Float> Antisandwich<Point<T>> for Unit<Line<T>> {
                 + T::TWO * operand.t() * self.as_inner().xy() * self.as_inner().yt()
                 + T::TWO * operand.x() * self.as_inner().yt() * self.as_inner().yt()
                 + operand.x(),
-            -(operand.y())
-                + -T::TWO * operand.t() * self.as_inner().xt() * self.as_inner().xy()
+            -T::TWO * operand.t() * self.as_inner().xt() * self.as_inner().xy()
                 + -T::TWO * operand.x() * self.as_inner().xt() * self.as_inner().yt()
-                + -T::TWO * operand.y() * self.as_inner().yt() * self.as_inner().yt()
-                + T::TWO * operand.y() * self.as_inner().xy() * self.as_inner().xy(),
-            -T::TWO * operand.t() * self.as_inner().xy() * self.as_inner().xy()
+                + T::TWO * operand.y() * self.as_inner().xt() * self.as_inner().xt()
+                + operand.y(),
+            -(operand.t())
+                + -T::TWO * operand.t() * self.as_inner().xt() * self.as_inner().xt()
+                + -T::TWO * operand.t() * self.as_inner().yt() * self.as_inner().yt()
                 + -T::TWO * operand.x() * self.as_inner().xy() * self.as_inner().yt()
-                + T::TWO * operand.y() * self.as_inner().xt() * self.as_inner().xy()
-                + operand.t(),
+                + T::TWO * operand.y() * self.as_inner().xt() * self.as_inner().xy(),
         )
     }
 }
@@ -4040,15 +3918,15 @@ impl<T: Float> Antisandwich<Unit<Point<T>>> for Unit<Line<T>> {
                 + T::TWO * operand.as_inner().t() * self.as_inner().xy() * self.as_inner().yt()
                 + T::TWO * operand.as_inner().x() * self.as_inner().yt() * self.as_inner().yt()
                 + operand.as_inner().x(),
-            -(operand.as_inner().y())
-                + -T::TWO * operand.as_inner().t() * self.as_inner().xt() * self.as_inner().xy()
+            -T::TWO * operand.as_inner().t() * self.as_inner().xt() * self.as_inner().xy()
                 + -T::TWO * operand.as_inner().x() * self.as_inner().xt() * self.as_inner().yt()
-                + -T::TWO * operand.as_inner().y() * self.as_inner().yt() * self.as_inner().yt()
-                + T::TWO * operand.as_inner().y() * self.as_inner().xy() * self.as_inner().xy(),
-            -T::TWO * operand.as_inner().t() * self.as_inner().xy() * self.as_inner().xy()
+                + T::TWO * operand.as_inner().y() * self.as_inner().xt() * self.as_inner().xt()
+                + operand.as_inner().y(),
+            -(operand.as_inner().t())
+                + -T::TWO * operand.as_inner().t() * self.as_inner().xt() * self.as_inner().xt()
+                + -T::TWO * operand.as_inner().t() * self.as_inner().yt() * self.as_inner().yt()
                 + -T::TWO * operand.as_inner().x() * self.as_inner().xy() * self.as_inner().yt()
-                + T::TWO * operand.as_inner().y() * self.as_inner().xt() * self.as_inner().xy()
-                + operand.as_inner().t(),
+                + T::TWO * operand.as_inner().y() * self.as_inner().xt() * self.as_inner().xy(),
         )
     }
 }
@@ -4099,37 +3977,21 @@ impl<T: Float> Antisandwich<Rotor<T>> for Line<T> {
     #[inline]
     fn antisandwich(&self, operand: &Rotor<T>) -> Rotor<T> {
         Rotor::new_unchecked(
-            self.xt() * operand.s() * self.xt() - self.xt() * operand.xy() * self.yt()
-                + self.xt() * operand.yt() * self.xy()
-                - self.xy() * operand.s() * self.xy()
-                + self.xy() * operand.xt() * self.yt()
-                - self.xy() * operand.yt() * self.xt()
-                + self.yt() * operand.s() * self.yt()
-                - self.yt() * operand.xt() * self.xy()
-                + self.yt() * operand.xy() * self.xt(),
-            -(self.xt() * operand.s() * self.yt()) + self.xt() * operand.xt() * self.xy()
+            self.xt() * operand.s() * self.xt() - self.xy() * operand.s() * self.xy()
+                + self.yt() * operand.s() * self.yt(),
+            T::TWO * self.xt() * operand.xt() * self.xy()
                 - self.xt() * operand.xy() * self.xt()
-                + self.xy() * operand.xt() * self.xt()
                 - self.xy() * operand.xy() * self.xy()
-                + self.xy() * operand.yt() * self.yt()
-                + self.yt() * operand.s() * self.xt()
-                - self.yt() * operand.xy() * self.yt()
-                + self.yt() * operand.yt() * self.xy(),
-            self.xt() * operand.xt() * self.xt() - self.xt() * operand.xy() * self.xy()
-                + self.xt() * operand.yt() * self.yt()
-                - self.xy() * operand.s() * self.yt()
+                + T::TWO * self.xy() * operand.yt() * self.yt()
+                - self.yt() * operand.xy() * self.yt(),
+            self.xt() * operand.xt() * self.xt() - T::TWO * self.xt() * operand.xy() * self.xy()
+                + T::TWO * self.xt() * operand.yt() * self.yt()
                 + self.xy() * operand.xt() * self.xy()
-                - self.xy() * operand.xy() * self.xt()
-                + self.yt() * operand.s() * self.xy()
-                - self.yt() * operand.xt() * self.yt()
-                + self.yt() * operand.yt() * self.xt(),
-            -(self.xt() * operand.s() * self.xy()) + self.xt() * operand.xt() * self.yt()
+                - self.yt() * operand.xt() * self.yt(),
+            T::TWO * self.xt() * operand.xt() * self.yt()
                 - self.xt() * operand.yt() * self.xt()
-                + self.xy() * operand.s() * self.xt()
-                - self.xy() * operand.xy() * self.yt()
+                - T::TWO * self.xy() * operand.xy() * self.yt()
                 + self.xy() * operand.yt() * self.xy()
-                + self.yt() * operand.xt() * self.xt()
-                - self.yt() * operand.xy() * self.xy()
                 + self.yt() * operand.yt() * self.yt(),
         )
     }
@@ -4141,15 +4003,15 @@ impl<T: Float> Antisandwich<Rotor<T>> for Unit<Line<T>> {
     fn antisandwich(&self, operand: &Rotor<T>) -> Rotor<T> {
         Rotor::new_unchecked(
             -(operand.s()),
-            -T::TWO * operand.xy() * self.as_inner().xy() * self.as_inner().xy()
+            -(operand.xy())
+                + -T::TWO * operand.xy() * self.as_inner().xt() * self.as_inner().xt()
+                + -T::TWO * operand.xy() * self.as_inner().yt() * self.as_inner().yt()
                 + T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().xy()
-                + T::TWO * operand.yt() * self.as_inner().xy() * self.as_inner().yt()
-                + operand.xy(),
-            -(operand.xt())
-                + -T::TWO * operand.xt() * self.as_inner().yt() * self.as_inner().yt()
-                + -T::TWO * operand.xy() * self.as_inner().xt() * self.as_inner().xy()
-                + T::TWO * operand.xt() * self.as_inner().xy() * self.as_inner().xy()
-                + T::TWO * operand.yt() * self.as_inner().xt() * self.as_inner().yt(),
+                + T::TWO * operand.yt() * self.as_inner().xy() * self.as_inner().yt(),
+            -T::TWO * operand.xy() * self.as_inner().xt() * self.as_inner().xy()
+                + T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().xt()
+                + T::TWO * operand.yt() * self.as_inner().xt() * self.as_inner().yt()
+                + operand.xt(),
             -T::TWO * operand.xy() * self.as_inner().xy() * self.as_inner().yt()
                 + T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().yt()
                 + T::TWO * operand.yt() * self.as_inner().yt() * self.as_inner().yt()
@@ -4191,15 +4053,15 @@ impl<T: Float> Antisandwich<Unit<Rotor<T>>> for Unit<Line<T>> {
     fn antisandwich(&self, operand: &Unit<Rotor<T>>) -> Rotor<T> {
         Rotor::new_unchecked(
             -(operand.as_inner().s()),
-            -T::TWO * operand.as_inner().xy() * self.as_inner().xy() * self.as_inner().xy()
+            -(operand.as_inner().xy())
+                + -T::TWO * operand.as_inner().xy() * self.as_inner().xt() * self.as_inner().xt()
+                + -T::TWO * operand.as_inner().xy() * self.as_inner().yt() * self.as_inner().yt()
                 + T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().xy()
-                + T::TWO * operand.as_inner().yt() * self.as_inner().xy() * self.as_inner().yt()
-                + operand.as_inner().xy(),
-            -(operand.as_inner().xt())
-                + -T::TWO * operand.as_inner().xt() * self.as_inner().yt() * self.as_inner().yt()
-                + -T::TWO * operand.as_inner().xy() * self.as_inner().xt() * self.as_inner().xy()
-                + T::TWO * operand.as_inner().xt() * self.as_inner().xy() * self.as_inner().xy()
-                + T::TWO * operand.as_inner().yt() * self.as_inner().xt() * self.as_inner().yt(),
+                + T::TWO * operand.as_inner().yt() * self.as_inner().xy() * self.as_inner().yt(),
+            -T::TWO * operand.as_inner().xy() * self.as_inner().xt() * self.as_inner().xy()
+                + T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().xt()
+                + T::TWO * operand.as_inner().yt() * self.as_inner().xt() * self.as_inner().yt()
+                + operand.as_inner().xt(),
             -T::TWO * operand.as_inner().xy() * self.as_inner().xy() * self.as_inner().yt()
                 + T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().yt()
                 + T::TWO * operand.as_inner().yt() * self.as_inner().yt() * self.as_inner().yt()
@@ -4254,25 +4116,19 @@ impl<T: Float> Antisandwich<Line<T>> for Point<T> {
     #[inline]
     fn antisandwich(&self, operand: &Line<T>) -> Line<T> {
         Line::new_unchecked(
-            -(self.t() * operand.xt() * self.y())
+            -(T::TWO * self.t() * operand.xt() * self.y())
                 + self.t() * operand.xy() * self.t()
-                + self.t() * operand.yt() * self.x()
+                + T::TWO * self.t() * operand.yt() * self.x()
                 + self.x() * operand.xy() * self.x()
-                + self.x() * operand.yt() * self.t()
-                - self.y() * operand.xt() * self.t()
                 + self.y() * operand.xy() * self.y(),
             -(self.t() * operand.xt() * self.t())
-                + self.t() * operand.xy() * self.y()
+                + T::TWO * self.t() * operand.xy() * self.y()
                 + self.x() * operand.xt() * self.x()
-                + self.x() * operand.yt() * self.y()
-                - self.y() * operand.xt() * self.y()
-                + self.y() * operand.xy() * self.t()
-                + self.y() * operand.yt() * self.x(),
-            -(self.t() * operand.xy() * self.x()) - self.t() * operand.yt() * self.t()
-                + self.x() * operand.xt() * self.y()
-                - self.x() * operand.xy() * self.t()
+                + T::TWO * self.x() * operand.yt() * self.y()
+                - self.y() * operand.xt() * self.y(),
+            -(T::TWO * self.t() * operand.xy() * self.x()) - self.t() * operand.yt() * self.t()
+                + T::TWO * self.x() * operand.xt() * self.y()
                 - self.x() * operand.yt() * self.x()
-                + self.y() * operand.xt() * self.x()
                 + self.y() * operand.yt() * self.y(),
         )
     }
@@ -4352,26 +4208,21 @@ impl<T: Float> Antisandwich<Point<T>> for Point<T> {
     #[inline]
     fn antisandwich(&self, operand: &Point<T>) -> Point<T> {
         Point::new_unchecked(
-            self.t() * operand.t() * self.x() - self.t() * operand.x() * self.t()
-                + self.x() * operand.t() * self.t()
+            T::TWO * self.t() * operand.t() * self.x()
+                - self.t() * operand.x() * self.t()
                 - self.x() * operand.x() * self.x()
-                - self.x() * operand.y() * self.y()
-                + self.y() * operand.x() * self.y()
-                - self.y() * operand.y() * self.x(),
-            self.t() * operand.t() * self.y()
+                - T::TWO * self.x() * operand.y() * self.y()
+                + self.y() * operand.x() * self.y(),
+            T::TWO * self.t() * operand.t() * self.y()
                 - self.t() * operand.y() * self.t()
-                - self.x() * operand.x() * self.y()
+                - T::TWO * self.x() * operand.x() * self.y()
                 + self.x() * operand.y() * self.x()
-                + self.y() * operand.t() * self.t()
-                - self.y() * operand.x() * self.x()
                 - self.y() * operand.y() * self.y(),
             self.t() * operand.t() * self.t()
-                - self.t() * operand.x() * self.x()
-                - self.t() * operand.y() * self.y()
+                - T::TWO * self.t() * operand.x() * self.x()
+                - T::TWO * self.t() * operand.y() * self.y()
                 + self.x() * operand.t() * self.x()
-                - self.x() * operand.x() * self.t()
-                + self.y() * operand.t() * self.y()
-                - self.y() * operand.y() * self.t(),
+                + self.y() * operand.t() * self.y(),
         )
     }
 }
@@ -4492,39 +4343,21 @@ impl<T: Float> Antisandwich<Rotor<T>> for Point<T> {
     fn antisandwich(&self, operand: &Rotor<T>) -> Rotor<T> {
         Rotor::new_unchecked(
             self.t() * operand.s() * self.t()
-                + self.t() * operand.xt() * self.x()
-                + self.t() * operand.yt() * self.y()
                 - self.x() * operand.s() * self.x()
-                - self.x() * operand.xt() * self.t()
-                + self.x() * operand.xy() * self.y()
-                - self.y() * operand.s() * self.y()
-                - self.y() * operand.xy() * self.x()
-                - self.y() * operand.yt() * self.t(),
-            -(self.t() * operand.xt() * self.y())
+                - self.y() * operand.s() * self.y(),
+            -(T::TWO * self.t() * operand.xt() * self.y())
                 + self.t() * operand.xy() * self.t()
-                + self.t() * operand.yt() * self.x()
-                + self.x() * operand.s() * self.y()
+                + T::TWO * self.t() * operand.yt() * self.x()
                 + self.x() * operand.xy() * self.x()
-                + self.x() * operand.yt() * self.t()
-                - self.y() * operand.s() * self.x()
-                - self.y() * operand.xt() * self.t()
                 + self.y() * operand.xy() * self.y(),
-            -(self.t() * operand.s() * self.x()) - self.t() * operand.xt() * self.t()
-                + self.t() * operand.xy() * self.y()
-                + self.x() * operand.s() * self.t()
+            -(self.t() * operand.xt() * self.t())
+                + T::TWO * self.t() * operand.xy() * self.y()
                 + self.x() * operand.xt() * self.x()
-                + self.x() * operand.yt() * self.y()
-                - self.y() * operand.xt() * self.y()
-                + self.y() * operand.xy() * self.t()
-                + self.y() * operand.yt() * self.x(),
-            -(self.t() * operand.s() * self.y())
-                - self.t() * operand.xy() * self.x()
-                - self.t() * operand.yt() * self.t()
-                + self.x() * operand.xt() * self.y()
-                - self.x() * operand.xy() * self.t()
+                + T::TWO * self.x() * operand.yt() * self.y()
+                - self.y() * operand.xt() * self.y(),
+            -(T::TWO * self.t() * operand.xy() * self.x()) - self.t() * operand.yt() * self.t()
+                + T::TWO * self.x() * operand.xt() * self.y()
                 - self.x() * operand.yt() * self.x()
-                + self.y() * operand.s() * self.t()
-                + self.y() * operand.xt() * self.x()
                 + self.y() * operand.yt() * self.y(),
         )
     }
@@ -4859,38 +4692,27 @@ impl<T: Float> Antisandwich<Line<T>> for Rotor<T> {
     #[inline]
     fn antisandwich(&self, operand: &Line<T>) -> Line<T> {
         Line::new_unchecked(
-            -(self.s() * operand.xt() * self.yt()) - self.s() * operand.xy() * self.s()
-                + self.s() * operand.yt() * self.xt()
-                + self.xt() * operand.xt() * self.xy()
+            -(T::TWO * self.s() * operand.xt() * self.yt()) - self.s() * operand.xy() * self.s()
+                + T::TWO * self.s() * operand.yt() * self.xt()
+                + T::TWO * self.xt() * operand.xt() * self.xy()
                 - self.xt() * operand.xy() * self.xt()
-                + self.xt() * operand.yt() * self.s()
-                + self.xy() * operand.xt() * self.xt()
                 - self.xy() * operand.xy() * self.xy()
-                + self.xy() * operand.yt() * self.yt()
-                - self.yt() * operand.xt() * self.s()
-                - self.yt() * operand.xy() * self.yt()
-                + self.yt() * operand.yt() * self.xy(),
-            -(self.s() * operand.xt() * self.s()) - self.s() * operand.xy() * self.yt()
-                + self.s() * operand.yt() * self.xy()
+                + T::TWO * self.xy() * operand.yt() * self.yt()
+                - self.yt() * operand.xy() * self.yt(),
+            -(self.s() * operand.xt() * self.s()) - T::TWO * self.s() * operand.xy() * self.yt()
+                + T::TWO * self.s() * operand.yt() * self.xy()
                 + self.xt() * operand.xt() * self.xt()
-                - self.xt() * operand.xy() * self.xy()
-                + self.xt() * operand.yt() * self.yt()
+                - T::TWO * self.xt() * operand.xy() * self.xy()
+                + T::TWO * self.xt() * operand.yt() * self.yt()
                 + self.xy() * operand.xt() * self.xy()
-                - self.xy() * operand.xy() * self.xt()
-                + self.xy() * operand.yt() * self.s()
-                - self.yt() * operand.xt() * self.yt()
-                - self.yt() * operand.xy() * self.s()
-                + self.yt() * operand.yt() * self.xt(),
-            -(self.s() * operand.xt() * self.xy()) + self.s() * operand.xy() * self.xt()
+                - self.yt() * operand.xt() * self.yt(),
+            -(T::TWO * self.s() * operand.xt() * self.xy())
+                + T::TWO * self.s() * operand.xy() * self.xt()
                 - self.s() * operand.yt() * self.s()
-                + self.xt() * operand.xt() * self.yt()
-                + self.xt() * operand.xy() * self.s()
+                + T::TWO * self.xt() * operand.xt() * self.yt()
                 - self.xt() * operand.yt() * self.xt()
-                - self.xy() * operand.xt() * self.s()
-                - self.xy() * operand.xy() * self.yt()
+                - T::TWO * self.xy() * operand.xy() * self.yt()
                 + self.xy() * operand.yt() * self.xy()
-                + self.yt() * operand.xt() * self.xt()
-                - self.yt() * operand.xy() * self.xy()
                 + self.yt() * operand.yt() * self.yt(),
         )
     }
@@ -4908,20 +4730,20 @@ impl<T: Float> Antisandwich<Line<T>> for Unit<Rotor<T>> {
                 + T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().xy()
                 + T::TWO * operand.yt() * self.as_inner().s() * self.as_inner().xt()
                 + T::TWO * operand.yt() * self.as_inner().xy() * self.as_inner().yt(),
-            -(operand.xt())
-                + -T::TWO * operand.xt() * self.as_inner().yt() * self.as_inner().yt()
+            -T::TWO * operand.xt() * self.as_inner().s() * self.as_inner().s()
                 + -T::TWO * operand.xy() * self.as_inner().s() * self.as_inner().yt()
                 + -T::TWO * operand.xy() * self.as_inner().xt() * self.as_inner().xy()
-                + T::TWO * operand.xt() * self.as_inner().xy() * self.as_inner().xy()
+                + T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().xt()
                 + T::TWO * operand.yt() * self.as_inner().s() * self.as_inner().xy()
-                + T::TWO * operand.yt() * self.as_inner().xt() * self.as_inner().yt(),
-            -(operand.yt())
-                + -T::TWO * operand.xt() * self.as_inner().s() * self.as_inner().xy()
+                + T::TWO * operand.yt() * self.as_inner().xt() * self.as_inner().yt()
+                + operand.xt(),
+            -T::TWO * operand.xt() * self.as_inner().s() * self.as_inner().xy()
                 + -T::TWO * operand.xy() * self.as_inner().xy() * self.as_inner().yt()
-                + -T::TWO * operand.yt() * self.as_inner().xt() * self.as_inner().xt()
+                + -T::TWO * operand.yt() * self.as_inner().s() * self.as_inner().s()
                 + T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().yt()
                 + T::TWO * operand.xy() * self.as_inner().s() * self.as_inner().xt()
-                + T::TWO * operand.yt() * self.as_inner().xy() * self.as_inner().xy(),
+                + T::TWO * operand.yt() * self.as_inner().yt() * self.as_inner().yt()
+                + operand.yt(),
         )
     }
 }
@@ -4971,20 +4793,20 @@ impl<T: Float> Antisandwich<Unit<Line<T>>> for Unit<Rotor<T>> {
                 + T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().xy()
                 + T::TWO * operand.as_inner().yt() * self.as_inner().s() * self.as_inner().xt()
                 + T::TWO * operand.as_inner().yt() * self.as_inner().xy() * self.as_inner().yt(),
-            -(operand.as_inner().xt())
-                + -T::TWO * operand.as_inner().xt() * self.as_inner().yt() * self.as_inner().yt()
+            -T::TWO * operand.as_inner().xt() * self.as_inner().s() * self.as_inner().s()
                 + -T::TWO * operand.as_inner().xy() * self.as_inner().s() * self.as_inner().yt()
                 + -T::TWO * operand.as_inner().xy() * self.as_inner().xt() * self.as_inner().xy()
-                + T::TWO * operand.as_inner().xt() * self.as_inner().xy() * self.as_inner().xy()
+                + T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().xt()
                 + T::TWO * operand.as_inner().yt() * self.as_inner().s() * self.as_inner().xy()
-                + T::TWO * operand.as_inner().yt() * self.as_inner().xt() * self.as_inner().yt(),
-            -(operand.as_inner().yt())
-                + -T::TWO * operand.as_inner().xt() * self.as_inner().s() * self.as_inner().xy()
+                + T::TWO * operand.as_inner().yt() * self.as_inner().xt() * self.as_inner().yt()
+                + operand.as_inner().xt(),
+            -T::TWO * operand.as_inner().xt() * self.as_inner().s() * self.as_inner().xy()
                 + -T::TWO * operand.as_inner().xy() * self.as_inner().xy() * self.as_inner().yt()
-                + -T::TWO * operand.as_inner().yt() * self.as_inner().xt() * self.as_inner().xt()
+                + -T::TWO * operand.as_inner().yt() * self.as_inner().s() * self.as_inner().s()
                 + T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().yt()
                 + T::TWO * operand.as_inner().xy() * self.as_inner().s() * self.as_inner().xt()
-                + T::TWO * operand.as_inner().yt() * self.as_inner().xy() * self.as_inner().xy(),
+                + T::TWO * operand.as_inner().yt() * self.as_inner().yt() * self.as_inner().yt()
+                + operand.as_inner().yt(),
         )
     }
 }
@@ -4995,41 +4817,29 @@ impl<T: Float> Antisandwich<Point<T>> for Rotor<T> {
     #[inline]
     fn antisandwich(&self, operand: &Point<T>) -> Point<T> {
         Point::new_unchecked(
-            -(self.s() * operand.t() * self.xt()) - self.s() * operand.x() * self.s()
-                + self.s() * operand.y() * self.xy()
-                - self.xt() * operand.t() * self.s()
+            -(T::TWO * self.s() * operand.t() * self.xt()) - self.s() * operand.x() * self.s()
+                + T::TWO * self.s() * operand.y() * self.xy()
                 - self.xt() * operand.x() * self.xt()
-                - self.xt() * operand.y() * self.yt()
-                + self.xy() * operand.t() * self.yt()
+                - T::TWO * self.xt() * operand.y() * self.yt()
+                + T::TWO * self.xy() * operand.t() * self.yt()
                 + self.xy() * operand.x() * self.xy()
-                + self.xy() * operand.y() * self.s()
-                + self.yt() * operand.t() * self.xy()
-                + self.yt() * operand.x() * self.yt()
-                - self.yt() * operand.y() * self.xt(),
-            -(self.s() * operand.t() * self.yt())
-                - self.s() * operand.x() * self.xy()
+                + self.yt() * operand.x() * self.yt(),
+            -(T::TWO * self.s() * operand.t() * self.yt())
+                - T::TWO * self.s() * operand.x() * self.xy()
                 - self.s() * operand.y() * self.s()
-                - self.xt() * operand.t() * self.xy()
-                - self.xt() * operand.x() * self.yt()
+                - T::TWO * self.xt() * operand.t() * self.xy()
+                - T::TWO * self.xt() * operand.x() * self.yt()
                 + self.xt() * operand.y() * self.xt()
-                - self.xy() * operand.t() * self.xt()
-                - self.xy() * operand.x() * self.s()
                 + self.xy() * operand.y() * self.xy()
-                - self.yt() * operand.t() * self.s()
-                - self.yt() * operand.x() * self.xt()
                 - self.yt() * operand.y() * self.yt(),
             -(self.s() * operand.t() * self.s())
-                - self.s() * operand.x() * self.xt()
-                - self.s() * operand.y() * self.yt()
+                - T::TWO * self.s() * operand.x() * self.xt()
+                - T::TWO * self.s() * operand.y() * self.yt()
                 - self.xt() * operand.t() * self.xt()
-                - self.xt() * operand.x() * self.s()
-                + self.xt() * operand.y() * self.xy()
+                + T::TWO * self.xt() * operand.y() * self.xy()
                 - self.xy() * operand.t() * self.xy()
-                - self.xy() * operand.x() * self.yt()
-                + self.xy() * operand.y() * self.xt()
-                - self.yt() * operand.t() * self.yt()
-                - self.yt() * operand.x() * self.xy()
-                - self.yt() * operand.y() * self.s(),
+                - T::TWO * self.xy() * operand.x() * self.yt()
+                - self.yt() * operand.t() * self.yt(),
         )
     }
 }
@@ -5039,20 +4849,20 @@ impl<T: Float> Antisandwich<Point<T>> for Unit<Rotor<T>> {
     #[inline]
     fn antisandwich(&self, operand: &Point<T>) -> Point<T> {
         Point::new_unchecked(
-            -(operand.x())
-                + -T::TWO * operand.t() * self.as_inner().s() * self.as_inner().xt()
-                + -T::TWO * operand.x() * self.as_inner().xt() * self.as_inner().xt()
+            -T::TWO * operand.t() * self.as_inner().s() * self.as_inner().xt()
+                + -T::TWO * operand.x() * self.as_inner().s() * self.as_inner().s()
                 + -T::TWO * operand.y() * self.as_inner().xt() * self.as_inner().yt()
                 + T::TWO * operand.t() * self.as_inner().xy() * self.as_inner().yt()
-                + T::TWO * operand.x() * self.as_inner().xy() * self.as_inner().xy()
-                + T::TWO * operand.y() * self.as_inner().s() * self.as_inner().xy(),
-            -(operand.y())
-                + -T::TWO * operand.t() * self.as_inner().s() * self.as_inner().yt()
+                + T::TWO * operand.x() * self.as_inner().yt() * self.as_inner().yt()
+                + T::TWO * operand.y() * self.as_inner().s() * self.as_inner().xy()
+                + operand.x(),
+            -T::TWO * operand.t() * self.as_inner().s() * self.as_inner().yt()
                 + -T::TWO * operand.t() * self.as_inner().xt() * self.as_inner().xy()
                 + -T::TWO * operand.x() * self.as_inner().s() * self.as_inner().xy()
                 + -T::TWO * operand.x() * self.as_inner().xt() * self.as_inner().yt()
-                + -T::TWO * operand.y() * self.as_inner().yt() * self.as_inner().yt()
-                + T::TWO * operand.y() * self.as_inner().xy() * self.as_inner().xy(),
+                + -T::TWO * operand.y() * self.as_inner().s() * self.as_inner().s()
+                + T::TWO * operand.y() * self.as_inner().xt() * self.as_inner().xt()
+                + operand.y(),
             -(operand.t())
                 + -T::TWO * operand.t() * self.as_inner().xt() * self.as_inner().xt()
                 + -T::TWO * operand.t() * self.as_inner().yt() * self.as_inner().yt()
@@ -5102,20 +4912,20 @@ impl<T: Float> Antisandwich<Unit<Point<T>>> for Unit<Rotor<T>> {
     #[inline]
     fn antisandwich(&self, operand: &Unit<Point<T>>) -> Point<T> {
         Point::new_unchecked(
-            -(operand.as_inner().x())
-                + -T::TWO * operand.as_inner().t() * self.as_inner().s() * self.as_inner().xt()
-                + -T::TWO * operand.as_inner().x() * self.as_inner().xt() * self.as_inner().xt()
+            -T::TWO * operand.as_inner().t() * self.as_inner().s() * self.as_inner().xt()
+                + -T::TWO * operand.as_inner().x() * self.as_inner().s() * self.as_inner().s()
                 + -T::TWO * operand.as_inner().y() * self.as_inner().xt() * self.as_inner().yt()
                 + T::TWO * operand.as_inner().t() * self.as_inner().xy() * self.as_inner().yt()
-                + T::TWO * operand.as_inner().x() * self.as_inner().xy() * self.as_inner().xy()
-                + T::TWO * operand.as_inner().y() * self.as_inner().s() * self.as_inner().xy(),
-            -(operand.as_inner().y())
-                + -T::TWO * operand.as_inner().t() * self.as_inner().s() * self.as_inner().yt()
+                + T::TWO * operand.as_inner().x() * self.as_inner().yt() * self.as_inner().yt()
+                + T::TWO * operand.as_inner().y() * self.as_inner().s() * self.as_inner().xy()
+                + operand.as_inner().x(),
+            -T::TWO * operand.as_inner().t() * self.as_inner().s() * self.as_inner().yt()
                 + -T::TWO * operand.as_inner().t() * self.as_inner().xt() * self.as_inner().xy()
                 + -T::TWO * operand.as_inner().x() * self.as_inner().s() * self.as_inner().xy()
                 + -T::TWO * operand.as_inner().x() * self.as_inner().xt() * self.as_inner().yt()
-                + -T::TWO * operand.as_inner().y() * self.as_inner().yt() * self.as_inner().yt()
-                + T::TWO * operand.as_inner().y() * self.as_inner().xy() * self.as_inner().xy(),
+                + -T::TWO * operand.as_inner().y() * self.as_inner().s() * self.as_inner().s()
+                + T::TWO * operand.as_inner().y() * self.as_inner().xt() * self.as_inner().xt()
+                + operand.as_inner().y(),
             -(operand.as_inner().t())
                 + -T::TWO * operand.as_inner().t() * self.as_inner().xt() * self.as_inner().xt()
                 + -T::TWO * operand.as_inner().t() * self.as_inner().yt() * self.as_inner().yt()
@@ -5175,67 +4985,30 @@ impl<T: Float> Antisandwich<Rotor<T>> for Rotor<T> {
     #[inline]
     fn antisandwich(&self, operand: &Rotor<T>) -> Rotor<T> {
         Rotor::new_unchecked(
-            -(self.s() * operand.s() * self.s()) + self.s() * operand.xt() * self.xt()
-                - self.s() * operand.xy() * self.xy()
-                + self.s() * operand.yt() * self.yt()
-                + self.xt() * operand.s() * self.xt()
-                - self.xt() * operand.xt() * self.s()
-                - self.xt() * operand.xy() * self.yt()
-                + self.xt() * operand.yt() * self.xy()
+            -(self.s() * operand.s() * self.s()) + self.xt() * operand.s() * self.xt()
                 - self.xy() * operand.s() * self.xy()
-                + self.xy() * operand.xt() * self.yt()
-                + self.xy() * operand.xy() * self.s()
-                - self.xy() * operand.yt() * self.xt()
-                + self.yt() * operand.s() * self.yt()
-                - self.yt() * operand.xt() * self.xy()
-                + self.yt() * operand.xy() * self.xt()
-                - self.yt() * operand.yt() * self.s(),
-            self.s() * operand.s() * self.xy()
-                - self.s() * operand.xt() * self.yt()
-                - self.s() * operand.xy() * self.s()
-                + self.s() * operand.yt() * self.xt()
-                - self.xt() * operand.s() * self.yt()
-                + self.xt() * operand.xt() * self.xy()
+                + self.yt() * operand.s() * self.yt(),
+            -(T::TWO * self.s() * operand.xt() * self.yt()) - self.s() * operand.xy() * self.s()
+                + T::TWO * self.s() * operand.yt() * self.xt()
+                + T::TWO * self.xt() * operand.xt() * self.xy()
                 - self.xt() * operand.xy() * self.xt()
-                + self.xt() * operand.yt() * self.s()
-                - self.xy() * operand.s() * self.s()
-                + self.xy() * operand.xt() * self.xt()
                 - self.xy() * operand.xy() * self.xy()
-                + self.xy() * operand.yt() * self.yt()
-                + self.yt() * operand.s() * self.xt()
-                - self.yt() * operand.xt() * self.s()
-                - self.yt() * operand.xy() * self.yt()
-                + self.yt() * operand.yt() * self.xy(),
-            self.s() * operand.s() * self.xt()
-                - self.s() * operand.xt() * self.s()
-                - self.s() * operand.xy() * self.yt()
-                + self.s() * operand.yt() * self.xy()
-                - self.xt() * operand.s() * self.s()
+                + T::TWO * self.xy() * operand.yt() * self.yt()
+                - self.yt() * operand.xy() * self.yt(),
+            -(self.s() * operand.xt() * self.s()) - T::TWO * self.s() * operand.xy() * self.yt()
+                + T::TWO * self.s() * operand.yt() * self.xy()
                 + self.xt() * operand.xt() * self.xt()
-                - self.xt() * operand.xy() * self.xy()
-                + self.xt() * operand.yt() * self.yt()
-                - self.xy() * operand.s() * self.yt()
+                - T::TWO * self.xt() * operand.xy() * self.xy()
+                + T::TWO * self.xt() * operand.yt() * self.yt()
                 + self.xy() * operand.xt() * self.xy()
-                - self.xy() * operand.xy() * self.xt()
-                + self.xy() * operand.yt() * self.s()
-                + self.yt() * operand.s() * self.xy()
-                - self.yt() * operand.xt() * self.yt()
-                - self.yt() * operand.xy() * self.s()
-                + self.yt() * operand.yt() * self.xt(),
-            self.s() * operand.s() * self.yt() - self.s() * operand.xt() * self.xy()
-                + self.s() * operand.xy() * self.xt()
+                - self.yt() * operand.xt() * self.yt(),
+            -(T::TWO * self.s() * operand.xt() * self.xy())
+                + T::TWO * self.s() * operand.xy() * self.xt()
                 - self.s() * operand.yt() * self.s()
-                - self.xt() * operand.s() * self.xy()
-                + self.xt() * operand.xt() * self.yt()
-                + self.xt() * operand.xy() * self.s()
+                + T::TWO * self.xt() * operand.xt() * self.yt()
                 - self.xt() * operand.yt() * self.xt()
-                + self.xy() * operand.s() * self.xt()
-                - self.xy() * operand.xt() * self.s()
-                - self.xy() * operand.xy() * self.yt()
+                - T::TWO * self.xy() * operand.xy() * self.yt()
                 + self.xy() * operand.yt() * self.xy()
-                - self.yt() * operand.s() * self.s()
-                + self.yt() * operand.xt() * self.xt()
-                - self.yt() * operand.xy() * self.xy()
                 + self.yt() * operand.yt() * self.yt(),
         )
     }
@@ -5254,20 +5027,20 @@ impl<T: Float> Antisandwich<Rotor<T>> for Unit<Rotor<T>> {
                 + T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().xy()
                 + T::TWO * operand.yt() * self.as_inner().s() * self.as_inner().xt()
                 + T::TWO * operand.yt() * self.as_inner().xy() * self.as_inner().yt(),
-            -(operand.xt())
-                + -T::TWO * operand.xt() * self.as_inner().yt() * self.as_inner().yt()
+            -T::TWO * operand.xt() * self.as_inner().s() * self.as_inner().s()
                 + -T::TWO * operand.xy() * self.as_inner().s() * self.as_inner().yt()
                 + -T::TWO * operand.xy() * self.as_inner().xt() * self.as_inner().xy()
-                + T::TWO * operand.xt() * self.as_inner().xy() * self.as_inner().xy()
+                + T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().xt()
                 + T::TWO * operand.yt() * self.as_inner().s() * self.as_inner().xy()
-                + T::TWO * operand.yt() * self.as_inner().xt() * self.as_inner().yt(),
-            -(operand.yt())
-                + -T::TWO * operand.xt() * self.as_inner().s() * self.as_inner().xy()
+                + T::TWO * operand.yt() * self.as_inner().xt() * self.as_inner().yt()
+                + operand.xt(),
+            -T::TWO * operand.xt() * self.as_inner().s() * self.as_inner().xy()
                 + -T::TWO * operand.xy() * self.as_inner().xy() * self.as_inner().yt()
-                + -T::TWO * operand.yt() * self.as_inner().xt() * self.as_inner().xt()
+                + -T::TWO * operand.yt() * self.as_inner().s() * self.as_inner().s()
                 + T::TWO * operand.xt() * self.as_inner().xt() * self.as_inner().yt()
                 + T::TWO * operand.xy() * self.as_inner().s() * self.as_inner().xt()
-                + T::TWO * operand.yt() * self.as_inner().xy() * self.as_inner().xy(),
+                + T::TWO * operand.yt() * self.as_inner().yt() * self.as_inner().yt()
+                + operand.yt(),
         )
     }
 }
@@ -5322,20 +5095,20 @@ impl<T: Float> Antisandwich<Unit<Rotor<T>>> for Unit<Rotor<T>> {
                 + T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().xy()
                 + T::TWO * operand.as_inner().yt() * self.as_inner().s() * self.as_inner().xt()
                 + T::TWO * operand.as_inner().yt() * self.as_inner().xy() * self.as_inner().yt(),
-            -(operand.as_inner().xt())
-                + -T::TWO * operand.as_inner().xt() * self.as_inner().yt() * self.as_inner().yt()
+            -T::TWO * operand.as_inner().xt() * self.as_inner().s() * self.as_inner().s()
                 + -T::TWO * operand.as_inner().xy() * self.as_inner().s() * self.as_inner().yt()
                 + -T::TWO * operand.as_inner().xy() * self.as_inner().xt() * self.as_inner().xy()
-                + T::TWO * operand.as_inner().xt() * self.as_inner().xy() * self.as_inner().xy()
+                + T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().xt()
                 + T::TWO * operand.as_inner().yt() * self.as_inner().s() * self.as_inner().xy()
-                + T::TWO * operand.as_inner().yt() * self.as_inner().xt() * self.as_inner().yt(),
-            -(operand.as_inner().yt())
-                + -T::TWO * operand.as_inner().xt() * self.as_inner().s() * self.as_inner().xy()
+                + T::TWO * operand.as_inner().yt() * self.as_inner().xt() * self.as_inner().yt()
+                + operand.as_inner().xt(),
+            -T::TWO * operand.as_inner().xt() * self.as_inner().s() * self.as_inner().xy()
                 + -T::TWO * operand.as_inner().xy() * self.as_inner().xy() * self.as_inner().yt()
-                + -T::TWO * operand.as_inner().yt() * self.as_inner().xt() * self.as_inner().xt()
+                + -T::TWO * operand.as_inner().yt() * self.as_inner().s() * self.as_inner().s()
                 + T::TWO * operand.as_inner().xt() * self.as_inner().xt() * self.as_inner().yt()
                 + T::TWO * operand.as_inner().xy() * self.as_inner().s() * self.as_inner().xt()
-                + T::TWO * operand.as_inner().yt() * self.as_inner().xy() * self.as_inner().xy(),
+                + T::TWO * operand.as_inner().yt() * self.as_inner().yt() * self.as_inner().yt()
+                + operand.as_inner().yt(),
         )
     }
 }
@@ -6326,26 +6099,22 @@ impl<T: Float> InverseSandwich<Line<T>> for Line<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Line::new_unchecked(
-            (-(self.xt() * operand.xt() * self.xy()) + self.xt() * operand.xy() * self.xt()
-                - self.xy() * operand.xt() * self.xt()
+            (-(T::TWO * self.xt() * operand.xt() * self.xy())
+                + self.xt() * operand.xy() * self.xt()
                 + self.xy() * operand.xy() * self.xy()
-                - self.xy() * operand.yt() * self.yt()
-                + self.yt() * operand.xy() * self.yt()
-                - self.yt() * operand.yt() * self.xy())
+                - T::TWO * self.xy() * operand.yt() * self.yt()
+                + self.yt() * operand.xy() * self.yt())
                 * inv_norm_sq,
-            (-(self.xt() * operand.xt() * self.xt()) + self.xt() * operand.xy() * self.xy()
-                - self.xt() * operand.yt() * self.yt()
+            (-(self.xt() * operand.xt() * self.xt())
+                + T::TWO * self.xt() * operand.xy() * self.xy()
+                - T::TWO * self.xt() * operand.yt() * self.yt()
                 - self.xy() * operand.xt() * self.xy()
-                + self.xy() * operand.xy() * self.xt()
-                + self.yt() * operand.xt() * self.yt()
-                - self.yt() * operand.yt() * self.xt())
+                + self.yt() * operand.xt() * self.yt())
                 * inv_norm_sq,
-            (-(self.xt() * operand.xt() * self.yt())
+            (-(T::TWO * self.xt() * operand.xt() * self.yt())
                 + self.xt() * operand.yt() * self.xt()
-                + self.xy() * operand.xy() * self.yt()
+                + T::TWO * self.xy() * operand.xy() * self.yt()
                 - self.xy() * operand.yt() * self.xy()
-                - self.yt() * operand.xt() * self.xt()
-                + self.yt() * operand.xy() * self.xy()
                 - self.yt() * operand.yt() * self.yt())
                 * inv_norm_sq,
         ))
@@ -6362,26 +6131,21 @@ impl<T: Float> InverseSandwich<Point<T>> for Line<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Point::new_unchecked(
-            (self.xt() * operand.x() * self.xt() + self.xt() * operand.y() * self.yt()
-                - self.xy() * operand.t() * self.yt()
+            (self.xt() * operand.x() * self.xt() + T::TWO * self.xt() * operand.y() * self.yt()
+                - T::TWO * self.xy() * operand.t() * self.yt()
                 - self.xy() * operand.x() * self.xy()
-                - self.yt() * operand.t() * self.xy()
-                - self.yt() * operand.x() * self.yt()
-                + self.yt() * operand.y() * self.xt())
+                - self.yt() * operand.x() * self.yt())
                 * inv_norm_sq,
-            (self.xt() * operand.t() * self.xy() + self.xt() * operand.x() * self.yt()
+            (T::TWO * self.xt() * operand.t() * self.xy()
+                + T::TWO * self.xt() * operand.x() * self.yt()
                 - self.xt() * operand.y() * self.xt()
-                + self.xy() * operand.t() * self.xt()
                 - self.xy() * operand.y() * self.xy()
-                + self.yt() * operand.x() * self.xt()
                 + self.yt() * operand.y() * self.yt())
                 * inv_norm_sq,
-            (self.xt() * operand.t() * self.xt() - self.xt() * operand.y() * self.xy()
+            (self.xt() * operand.t() * self.xt() - T::TWO * self.xt() * operand.y() * self.xy()
                 + self.xy() * operand.t() * self.xy()
-                + self.xy() * operand.x() * self.yt()
-                - self.xy() * operand.y() * self.xt()
-                + self.yt() * operand.t() * self.yt()
-                + self.yt() * operand.x() * self.xy())
+                + T::TWO * self.xy() * operand.x() * self.yt()
+                + self.yt() * operand.t() * self.yt())
                 * inv_norm_sq,
         ))
     }
@@ -6414,40 +6178,25 @@ impl<T: Float> InverseSandwich<Rotor<T>> for Line<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Rotor::new_unchecked(
-            (-(self.xt() * operand.s() * self.xt()) - self.xt() * operand.xy() * self.yt()
-                + self.xt() * operand.yt() * self.xy()
-                + self.xy() * operand.s() * self.xy()
-                + self.xy() * operand.xt() * self.yt()
-                - self.xy() * operand.yt() * self.xt()
-                - self.yt() * operand.s() * self.yt()
-                - self.yt() * operand.xt() * self.xy()
-                + self.yt() * operand.xy() * self.xt())
+            (-(self.xt() * operand.s() * self.xt()) + self.xy() * operand.s() * self.xy()
+                - self.yt() * operand.s() * self.yt())
                 * inv_norm_sq,
-            (-(self.xt() * operand.s() * self.yt()) - self.xt() * operand.xt() * self.xy()
+            (-(T::TWO * self.xt() * operand.xt() * self.xy())
                 + self.xt() * operand.xy() * self.xt()
-                - self.xy() * operand.xt() * self.xt()
                 + self.xy() * operand.xy() * self.xy()
-                - self.xy() * operand.yt() * self.yt()
-                + self.yt() * operand.s() * self.xt()
-                + self.yt() * operand.xy() * self.yt()
-                - self.yt() * operand.yt() * self.xy())
+                - T::TWO * self.xy() * operand.yt() * self.yt()
+                + self.yt() * operand.xy() * self.yt())
                 * inv_norm_sq,
-            (-(self.xt() * operand.xt() * self.xt()) + self.xt() * operand.xy() * self.xy()
-                - self.xt() * operand.yt() * self.yt()
-                - self.xy() * operand.s() * self.yt()
+            (-(self.xt() * operand.xt() * self.xt())
+                + T::TWO * self.xt() * operand.xy() * self.xy()
+                - T::TWO * self.xt() * operand.yt() * self.yt()
                 - self.xy() * operand.xt() * self.xy()
-                + self.xy() * operand.xy() * self.xt()
-                + self.yt() * operand.s() * self.xy()
-                + self.yt() * operand.xt() * self.yt()
-                - self.yt() * operand.yt() * self.xt())
+                + self.yt() * operand.xt() * self.yt())
                 * inv_norm_sq,
-            (-(self.xt() * operand.s() * self.xy()) - self.xt() * operand.xt() * self.yt()
+            (-(T::TWO * self.xt() * operand.xt() * self.yt())
                 + self.xt() * operand.yt() * self.xt()
-                + self.xy() * operand.s() * self.xt()
-                + self.xy() * operand.xy() * self.yt()
+                + T::TWO * self.xy() * operand.xy() * self.yt()
                 - self.xy() * operand.yt() * self.xy()
-                - self.yt() * operand.xt() * self.xt()
-                + self.yt() * operand.xy() * self.xy()
                 - self.yt() * operand.yt() * self.yt())
                 * inv_norm_sq,
         ))
@@ -6481,27 +6230,21 @@ impl<T: Float> InverseSandwich<Line<T>> for Point<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Line::new_unchecked(
-            (self.t() * operand.xt() * self.y()
+            (T::TWO * self.t() * operand.xt() * self.y()
                 - self.t() * operand.xy() * self.t()
-                - self.t() * operand.yt() * self.x()
+                - T::TWO * self.t() * operand.yt() * self.x()
                 - self.x() * operand.xy() * self.x()
-                - self.x() * operand.yt() * self.t()
-                + self.y() * operand.xt() * self.t()
                 - self.y() * operand.xy() * self.y())
                 * inv_norm_sq,
             (self.t() * operand.xt() * self.t()
-                - self.t() * operand.xy() * self.y()
+                - T::TWO * self.t() * operand.xy() * self.y()
                 - self.x() * operand.xt() * self.x()
-                - self.x() * operand.yt() * self.y()
-                + self.y() * operand.xt() * self.y()
-                - self.y() * operand.xy() * self.t()
-                - self.y() * operand.yt() * self.x())
+                - T::TWO * self.x() * operand.yt() * self.y()
+                + self.y() * operand.xt() * self.y())
                 * inv_norm_sq,
-            (self.t() * operand.xy() * self.x() + self.t() * operand.yt() * self.t()
-                - self.x() * operand.xt() * self.y()
-                + self.x() * operand.xy() * self.t()
+            (T::TWO * self.t() * operand.xy() * self.x() + self.t() * operand.yt() * self.t()
+                - T::TWO * self.x() * operand.xt() * self.y()
                 + self.x() * operand.yt() * self.x()
-                - self.y() * operand.xt() * self.x()
                 - self.y() * operand.yt() * self.y())
                 * inv_norm_sq,
         ))
@@ -6518,28 +6261,23 @@ impl<T: Float> InverseSandwich<Point<T>> for Point<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Point::new_unchecked(
-            (-(self.t() * operand.t() * self.x()) + self.t() * operand.x() * self.t()
-                - self.x() * operand.t() * self.t()
+            (-(T::TWO * self.t() * operand.t() * self.x())
+                + self.t() * operand.x() * self.t()
                 + self.x() * operand.x() * self.x()
-                + self.x() * operand.y() * self.y()
-                - self.y() * operand.x() * self.y()
-                + self.y() * operand.y() * self.x())
+                + T::TWO * self.x() * operand.y() * self.y()
+                - self.y() * operand.x() * self.y())
                 * inv_norm_sq,
-            (-(self.t() * operand.t() * self.y())
+            (-(T::TWO * self.t() * operand.t() * self.y())
                 + self.t() * operand.y() * self.t()
-                + self.x() * operand.x() * self.y()
+                + T::TWO * self.x() * operand.x() * self.y()
                 - self.x() * operand.y() * self.x()
-                - self.y() * operand.t() * self.t()
-                + self.y() * operand.x() * self.x()
                 + self.y() * operand.y() * self.y())
                 * inv_norm_sq,
             (-(self.t() * operand.t() * self.t())
-                + self.t() * operand.x() * self.x()
-                + self.t() * operand.y() * self.y()
+                + T::TWO * self.t() * operand.x() * self.x()
+                + T::TWO * self.t() * operand.y() * self.y()
                 - self.x() * operand.t() * self.x()
-                + self.x() * operand.x() * self.t()
-                - self.y() * operand.t() * self.y()
-                + self.y() * operand.y() * self.t())
+                - self.y() * operand.t() * self.y())
                 * inv_norm_sq,
         ))
     }
@@ -6574,42 +6312,24 @@ impl<T: Float> InverseSandwich<Rotor<T>> for Point<T> {
         let inv_norm_sq = T::one() / norm_sq;
         Some(Rotor::new_unchecked(
             (-(self.t() * operand.s() * self.t())
-                + self.t() * operand.xt() * self.x()
-                + self.t() * operand.yt() * self.y()
                 + self.x() * operand.s() * self.x()
-                - self.x() * operand.xt() * self.t()
-                + self.x() * operand.xy() * self.y()
-                + self.y() * operand.s() * self.y()
-                - self.y() * operand.xy() * self.x()
-                - self.y() * operand.yt() * self.t())
+                + self.y() * operand.s() * self.y())
                 * inv_norm_sq,
-            (self.t() * operand.xt() * self.y()
+            (T::TWO * self.t() * operand.xt() * self.y()
                 - self.t() * operand.xy() * self.t()
-                - self.t() * operand.yt() * self.x()
-                + self.x() * operand.s() * self.y()
+                - T::TWO * self.t() * operand.yt() * self.x()
                 - self.x() * operand.xy() * self.x()
-                - self.x() * operand.yt() * self.t()
-                - self.y() * operand.s() * self.x()
-                + self.y() * operand.xt() * self.t()
                 - self.y() * operand.xy() * self.y())
                 * inv_norm_sq,
-            (-(self.t() * operand.s() * self.x()) + self.t() * operand.xt() * self.t()
-                - self.t() * operand.xy() * self.y()
-                + self.x() * operand.s() * self.t()
+            (self.t() * operand.xt() * self.t()
+                - T::TWO * self.t() * operand.xy() * self.y()
                 - self.x() * operand.xt() * self.x()
-                - self.x() * operand.yt() * self.y()
-                + self.y() * operand.xt() * self.y()
-                - self.y() * operand.xy() * self.t()
-                - self.y() * operand.yt() * self.x())
+                - T::TWO * self.x() * operand.yt() * self.y()
+                + self.y() * operand.xt() * self.y())
                 * inv_norm_sq,
-            (-(self.t() * operand.s() * self.y())
-                + self.t() * operand.xy() * self.x()
-                + self.t() * operand.yt() * self.t()
-                - self.x() * operand.xt() * self.y()
-                + self.x() * operand.xy() * self.t()
+            (T::TWO * self.t() * operand.xy() * self.x() + self.t() * operand.yt() * self.t()
+                - T::TWO * self.x() * operand.xt() * self.y()
                 + self.x() * operand.yt() * self.x()
-                + self.y() * operand.s() * self.t()
-                - self.y() * operand.xt() * self.x()
                 - self.y() * operand.yt() * self.y())
                 * inv_norm_sq,
         ))
@@ -6726,42 +6446,30 @@ impl<T: Float> InverseSandwich<Line<T>> for Rotor<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Line::new_unchecked(
-            (-(self.s() * operand.xt() * self.yt())
+            (-(T::TWO * self.s() * operand.xt() * self.yt())
                 + self.s() * operand.xy() * self.s()
-                + self.s() * operand.yt() * self.xt()
-                - self.xt() * operand.xt() * self.xy()
+                + T::TWO * self.s() * operand.yt() * self.xt()
+                - T::TWO * self.xt() * operand.xt() * self.xy()
                 + self.xt() * operand.xy() * self.xt()
-                + self.xt() * operand.yt() * self.s()
-                - self.xy() * operand.xt() * self.xt()
                 + self.xy() * operand.xy() * self.xy()
-                - self.xy() * operand.yt() * self.yt()
-                - self.yt() * operand.xt() * self.s()
-                + self.yt() * operand.xy() * self.yt()
-                - self.yt() * operand.yt() * self.xy())
+                - T::TWO * self.xy() * operand.yt() * self.yt()
+                + self.yt() * operand.xy() * self.yt())
                 * inv_norm_sq,
-            (self.s() * operand.xt() * self.s() - self.s() * operand.xy() * self.yt()
-                + self.s() * operand.yt() * self.xy()
+            (self.s() * operand.xt() * self.s() - T::TWO * self.s() * operand.xy() * self.yt()
+                + T::TWO * self.s() * operand.yt() * self.xy()
                 - self.xt() * operand.xt() * self.xt()
-                + self.xt() * operand.xy() * self.xy()
-                - self.xt() * operand.yt() * self.yt()
+                + T::TWO * self.xt() * operand.xy() * self.xy()
+                - T::TWO * self.xt() * operand.yt() * self.yt()
                 - self.xy() * operand.xt() * self.xy()
-                + self.xy() * operand.xy() * self.xt()
-                + self.xy() * operand.yt() * self.s()
-                + self.yt() * operand.xt() * self.yt()
-                - self.yt() * operand.xy() * self.s()
-                - self.yt() * operand.yt() * self.xt())
+                + self.yt() * operand.xt() * self.yt())
                 * inv_norm_sq,
-            (-(self.s() * operand.xt() * self.xy())
-                + self.s() * operand.xy() * self.xt()
+            (-(T::TWO * self.s() * operand.xt() * self.xy())
+                + T::TWO * self.s() * operand.xy() * self.xt()
                 + self.s() * operand.yt() * self.s()
-                - self.xt() * operand.xt() * self.yt()
-                + self.xt() * operand.xy() * self.s()
+                - T::TWO * self.xt() * operand.xt() * self.yt()
                 + self.xt() * operand.yt() * self.xt()
-                - self.xy() * operand.xt() * self.s()
-                + self.xy() * operand.xy() * self.yt()
+                + T::TWO * self.xy() * operand.xy() * self.yt()
                 - self.xy() * operand.yt() * self.xy()
-                - self.yt() * operand.xt() * self.xt()
-                + self.yt() * operand.xy() * self.xy()
                 - self.yt() * operand.yt() * self.yt())
                 * inv_norm_sq,
         ))
@@ -6778,43 +6486,32 @@ impl<T: Float> InverseSandwich<Point<T>> for Rotor<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Point::new_unchecked(
-            (-(self.s() * operand.t() * self.xt())
+            (-(T::TWO * self.s() * operand.t() * self.xt())
                 + self.s() * operand.x() * self.s()
-                + self.s() * operand.y() * self.xy()
-                - self.xt() * operand.t() * self.s()
+                + T::TWO * self.s() * operand.y() * self.xy()
                 + self.xt() * operand.x() * self.xt()
-                + self.xt() * operand.y() * self.yt()
-                - self.xy() * operand.t() * self.yt()
+                + T::TWO * self.xt() * operand.y() * self.yt()
+                - T::TWO * self.xy() * operand.t() * self.yt()
                 - self.xy() * operand.x() * self.xy()
-                + self.xy() * operand.y() * self.s()
-                - self.yt() * operand.t() * self.xy()
-                - self.yt() * operand.x() * self.yt()
-                + self.yt() * operand.y() * self.xt())
+                - self.yt() * operand.x() * self.yt())
                 * inv_norm_sq,
-            (-(self.s() * operand.t() * self.yt()) - self.s() * operand.x() * self.xy()
+            (-(T::TWO * self.s() * operand.t() * self.yt())
+                - T::TWO * self.s() * operand.x() * self.xy()
                 + self.s() * operand.y() * self.s()
-                + self.xt() * operand.t() * self.xy()
-                + self.xt() * operand.x() * self.yt()
+                + T::TWO * self.xt() * operand.t() * self.xy()
+                + T::TWO * self.xt() * operand.x() * self.yt()
                 - self.xt() * operand.y() * self.xt()
-                + self.xy() * operand.t() * self.xt()
-                - self.xy() * operand.x() * self.s()
                 - self.xy() * operand.y() * self.xy()
-                - self.yt() * operand.t() * self.s()
-                + self.yt() * operand.x() * self.xt()
                 + self.yt() * operand.y() * self.yt())
                 * inv_norm_sq,
             (self.s() * operand.t() * self.s()
-                - self.s() * operand.x() * self.xt()
-                - self.s() * operand.y() * self.yt()
+                - T::TWO * self.s() * operand.x() * self.xt()
+                - T::TWO * self.s() * operand.y() * self.yt()
                 + self.xt() * operand.t() * self.xt()
-                - self.xt() * operand.x() * self.s()
-                - self.xt() * operand.y() * self.xy()
+                - T::TWO * self.xt() * operand.y() * self.xy()
                 + self.xy() * operand.t() * self.xy()
-                + self.xy() * operand.x() * self.yt()
-                - self.xy() * operand.y() * self.xt()
-                + self.yt() * operand.t() * self.yt()
-                + self.yt() * operand.x() * self.xy()
-                - self.yt() * operand.y() * self.s())
+                + T::TWO * self.xy() * operand.x() * self.yt()
+                + self.yt() * operand.t() * self.yt())
                 * inv_norm_sq,
         ))
     }
@@ -6848,68 +6545,34 @@ impl<T: Float> InverseSandwich<Rotor<T>> for Rotor<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Rotor::new_unchecked(
-            (self.s() * operand.s() * self.s() - self.s() * operand.xt() * self.xt()
-                + self.s() * operand.xy() * self.xy()
-                - self.s() * operand.yt() * self.yt()
-                - self.xt() * operand.s() * self.xt()
-                + self.xt() * operand.xt() * self.s()
-                - self.xt() * operand.xy() * self.yt()
-                + self.xt() * operand.yt() * self.xy()
+            (self.s() * operand.s() * self.s() - self.xt() * operand.s() * self.xt()
                 + self.xy() * operand.s() * self.xy()
-                + self.xy() * operand.xt() * self.yt()
-                - self.xy() * operand.xy() * self.s()
-                - self.xy() * operand.yt() * self.xt()
-                - self.yt() * operand.s() * self.yt()
-                - self.yt() * operand.xt() * self.xy()
-                + self.yt() * operand.xy() * self.xt()
-                + self.yt() * operand.yt() * self.s())
+                - self.yt() * operand.s() * self.yt())
                 * inv_norm_sq,
-            (-(self.s() * operand.s() * self.xy()) - self.s() * operand.xt() * self.yt()
+            (-(T::TWO * self.s() * operand.xt() * self.yt())
                 + self.s() * operand.xy() * self.s()
-                + self.s() * operand.yt() * self.xt()
-                - self.xt() * operand.s() * self.yt()
-                - self.xt() * operand.xt() * self.xy()
+                + T::TWO * self.s() * operand.yt() * self.xt()
+                - T::TWO * self.xt() * operand.xt() * self.xy()
                 + self.xt() * operand.xy() * self.xt()
-                + self.xt() * operand.yt() * self.s()
-                + self.xy() * operand.s() * self.s()
-                - self.xy() * operand.xt() * self.xt()
                 + self.xy() * operand.xy() * self.xy()
-                - self.xy() * operand.yt() * self.yt()
-                + self.yt() * operand.s() * self.xt()
-                - self.yt() * operand.xt() * self.s()
-                + self.yt() * operand.xy() * self.yt()
-                - self.yt() * operand.yt() * self.xy())
+                - T::TWO * self.xy() * operand.yt() * self.yt()
+                + self.yt() * operand.xy() * self.yt())
                 * inv_norm_sq,
-            (-(self.s() * operand.s() * self.xt()) + self.s() * operand.xt() * self.s()
-                - self.s() * operand.xy() * self.yt()
-                + self.s() * operand.yt() * self.xy()
-                + self.xt() * operand.s() * self.s()
+            (self.s() * operand.xt() * self.s() - T::TWO * self.s() * operand.xy() * self.yt()
+                + T::TWO * self.s() * operand.yt() * self.xy()
                 - self.xt() * operand.xt() * self.xt()
-                + self.xt() * operand.xy() * self.xy()
-                - self.xt() * operand.yt() * self.yt()
-                - self.xy() * operand.s() * self.yt()
+                + T::TWO * self.xt() * operand.xy() * self.xy()
+                - T::TWO * self.xt() * operand.yt() * self.yt()
                 - self.xy() * operand.xt() * self.xy()
-                + self.xy() * operand.xy() * self.xt()
-                + self.xy() * operand.yt() * self.s()
-                + self.yt() * operand.s() * self.xy()
-                + self.yt() * operand.xt() * self.yt()
-                - self.yt() * operand.xy() * self.s()
-                - self.yt() * operand.yt() * self.xt())
+                + self.yt() * operand.xt() * self.yt())
                 * inv_norm_sq,
-            (-(self.s() * operand.s() * self.yt()) - self.s() * operand.xt() * self.xy()
-                + self.s() * operand.xy() * self.xt()
+            (-(T::TWO * self.s() * operand.xt() * self.xy())
+                + T::TWO * self.s() * operand.xy() * self.xt()
                 + self.s() * operand.yt() * self.s()
-                - self.xt() * operand.s() * self.xy()
-                - self.xt() * operand.xt() * self.yt()
-                + self.xt() * operand.xy() * self.s()
+                - T::TWO * self.xt() * operand.xt() * self.yt()
                 + self.xt() * operand.yt() * self.xt()
-                + self.xy() * operand.s() * self.xt()
-                - self.xy() * operand.xt() * self.s()
-                + self.xy() * operand.xy() * self.yt()
+                + T::TWO * self.xy() * operand.xy() * self.yt()
                 - self.xy() * operand.yt() * self.xy()
-                + self.yt() * operand.s() * self.s()
-                - self.yt() * operand.xt() * self.xt()
-                + self.yt() * operand.xy() * self.xy()
                 - self.yt() * operand.yt() * self.yt())
                 * inv_norm_sq,
         ))
@@ -7026,26 +6689,21 @@ impl<T: Float> InverseAntisandwich<Line<T>> for Line<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Line::new_unchecked(
-            (self.xt() * operand.xt() * self.xy() - self.xt() * operand.xy() * self.xt()
-                + self.xy() * operand.xt() * self.xt()
+            (T::TWO * self.xt() * operand.xt() * self.xy()
+                - self.xt() * operand.xy() * self.xt()
                 - self.xy() * operand.xy() * self.xy()
-                + self.xy() * operand.yt() * self.yt()
-                - self.yt() * operand.xy() * self.yt()
-                + self.yt() * operand.yt() * self.xy())
+                + T::TWO * self.xy() * operand.yt() * self.yt()
+                - self.yt() * operand.xy() * self.yt())
                 * inv_norm_sq,
-            (self.xt() * operand.xt() * self.xt() - self.xt() * operand.xy() * self.xy()
-                + self.xt() * operand.yt() * self.yt()
+            (self.xt() * operand.xt() * self.xt() - T::TWO * self.xt() * operand.xy() * self.xy()
+                + T::TWO * self.xt() * operand.yt() * self.yt()
                 + self.xy() * operand.xt() * self.xy()
-                - self.xy() * operand.xy() * self.xt()
-                - self.yt() * operand.xt() * self.yt()
-                + self.yt() * operand.yt() * self.xt())
+                - self.yt() * operand.xt() * self.yt())
                 * inv_norm_sq,
-            (self.xt() * operand.xt() * self.yt()
+            (T::TWO * self.xt() * operand.xt() * self.yt()
                 - self.xt() * operand.yt() * self.xt()
-                - self.xy() * operand.xy() * self.yt()
+                - T::TWO * self.xy() * operand.xy() * self.yt()
                 + self.xy() * operand.yt() * self.xy()
-                + self.yt() * operand.xt() * self.xt()
-                - self.yt() * operand.xy() * self.xy()
                 + self.yt() * operand.yt() * self.yt())
                 * inv_norm_sq,
         ))
@@ -7062,26 +6720,21 @@ impl<T: Float> InverseAntisandwich<Point<T>> for Line<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Point::new_unchecked(
-            (-(self.xt() * operand.x() * self.xt()) - self.xt() * operand.y() * self.yt()
-                + self.xy() * operand.t() * self.yt()
+            (-(self.xt() * operand.x() * self.xt()) - T::TWO * self.xt() * operand.y() * self.yt()
+                + T::TWO * self.xy() * operand.t() * self.yt()
                 + self.xy() * operand.x() * self.xy()
-                + self.yt() * operand.t() * self.xy()
-                + self.yt() * operand.x() * self.yt()
-                - self.yt() * operand.y() * self.xt())
+                + self.yt() * operand.x() * self.yt())
                 * inv_norm_sq,
-            (-(self.xt() * operand.t() * self.xy()) - self.xt() * operand.x() * self.yt()
+            (-(T::TWO * self.xt() * operand.t() * self.xy())
+                - T::TWO * self.xt() * operand.x() * self.yt()
                 + self.xt() * operand.y() * self.xt()
-                - self.xy() * operand.t() * self.xt()
                 + self.xy() * operand.y() * self.xy()
-                - self.yt() * operand.x() * self.xt()
                 - self.yt() * operand.y() * self.yt())
                 * inv_norm_sq,
-            (-(self.xt() * operand.t() * self.xt()) + self.xt() * operand.y() * self.xy()
+            (-(self.xt() * operand.t() * self.xt()) + T::TWO * self.xt() * operand.y() * self.xy()
                 - self.xy() * operand.t() * self.xy()
-                - self.xy() * operand.x() * self.yt()
-                + self.xy() * operand.y() * self.xt()
-                - self.yt() * operand.t() * self.yt()
-                - self.yt() * operand.x() * self.xy())
+                - T::TWO * self.xy() * operand.x() * self.yt()
+                - self.yt() * operand.t() * self.yt())
                 * inv_norm_sq,
         ))
     }
@@ -7114,40 +6767,24 @@ impl<T: Float> InverseAntisandwich<Rotor<T>> for Line<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Rotor::new_unchecked(
-            (self.xt() * operand.s() * self.xt() - self.xt() * operand.xy() * self.yt()
-                + self.xt() * operand.yt() * self.xy()
-                - self.xy() * operand.s() * self.xy()
-                + self.xy() * operand.xt() * self.yt()
-                - self.xy() * operand.yt() * self.xt()
-                + self.yt() * operand.s() * self.yt()
-                - self.yt() * operand.xt() * self.xy()
-                + self.yt() * operand.xy() * self.xt())
+            (self.xt() * operand.s() * self.xt() - self.xy() * operand.s() * self.xy()
+                + self.yt() * operand.s() * self.yt())
                 * inv_norm_sq,
-            (-(self.xt() * operand.s() * self.yt()) + self.xt() * operand.xt() * self.xy()
+            (T::TWO * self.xt() * operand.xt() * self.xy()
                 - self.xt() * operand.xy() * self.xt()
-                + self.xy() * operand.xt() * self.xt()
                 - self.xy() * operand.xy() * self.xy()
-                + self.xy() * operand.yt() * self.yt()
-                + self.yt() * operand.s() * self.xt()
-                - self.yt() * operand.xy() * self.yt()
-                + self.yt() * operand.yt() * self.xy())
+                + T::TWO * self.xy() * operand.yt() * self.yt()
+                - self.yt() * operand.xy() * self.yt())
                 * inv_norm_sq,
-            (self.xt() * operand.xt() * self.xt() - self.xt() * operand.xy() * self.xy()
-                + self.xt() * operand.yt() * self.yt()
-                - self.xy() * operand.s() * self.yt()
+            (self.xt() * operand.xt() * self.xt() - T::TWO * self.xt() * operand.xy() * self.xy()
+                + T::TWO * self.xt() * operand.yt() * self.yt()
                 + self.xy() * operand.xt() * self.xy()
-                - self.xy() * operand.xy() * self.xt()
-                + self.yt() * operand.s() * self.xy()
-                - self.yt() * operand.xt() * self.yt()
-                + self.yt() * operand.yt() * self.xt())
+                - self.yt() * operand.xt() * self.yt())
                 * inv_norm_sq,
-            (-(self.xt() * operand.s() * self.xy()) + self.xt() * operand.xt() * self.yt()
+            (T::TWO * self.xt() * operand.xt() * self.yt()
                 - self.xt() * operand.yt() * self.xt()
-                + self.xy() * operand.s() * self.xt()
-                - self.xy() * operand.xy() * self.yt()
+                - T::TWO * self.xy() * operand.xy() * self.yt()
                 + self.xy() * operand.yt() * self.xy()
-                + self.yt() * operand.xt() * self.xt()
-                - self.yt() * operand.xy() * self.xy()
                 + self.yt() * operand.yt() * self.yt())
                 * inv_norm_sq,
         ))
@@ -7181,27 +6818,21 @@ impl<T: Float> InverseAntisandwich<Line<T>> for Point<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Line::new_unchecked(
-            (-(self.t() * operand.xt() * self.y())
+            (-(T::TWO * self.t() * operand.xt() * self.y())
                 + self.t() * operand.xy() * self.t()
-                + self.t() * operand.yt() * self.x()
+                + T::TWO * self.t() * operand.yt() * self.x()
                 + self.x() * operand.xy() * self.x()
-                + self.x() * operand.yt() * self.t()
-                - self.y() * operand.xt() * self.t()
                 + self.y() * operand.xy() * self.y())
                 * inv_norm_sq,
             (-(self.t() * operand.xt() * self.t())
-                + self.t() * operand.xy() * self.y()
+                + T::TWO * self.t() * operand.xy() * self.y()
                 + self.x() * operand.xt() * self.x()
-                + self.x() * operand.yt() * self.y()
-                - self.y() * operand.xt() * self.y()
-                + self.y() * operand.xy() * self.t()
-                + self.y() * operand.yt() * self.x())
+                + T::TWO * self.x() * operand.yt() * self.y()
+                - self.y() * operand.xt() * self.y())
                 * inv_norm_sq,
-            (-(self.t() * operand.xy() * self.x()) - self.t() * operand.yt() * self.t()
-                + self.x() * operand.xt() * self.y()
-                - self.x() * operand.xy() * self.t()
+            (-(T::TWO * self.t() * operand.xy() * self.x()) - self.t() * operand.yt() * self.t()
+                + T::TWO * self.x() * operand.xt() * self.y()
                 - self.x() * operand.yt() * self.x()
-                + self.y() * operand.xt() * self.x()
                 + self.y() * operand.yt() * self.y())
                 * inv_norm_sq,
         ))
@@ -7218,28 +6849,23 @@ impl<T: Float> InverseAntisandwich<Point<T>> for Point<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Point::new_unchecked(
-            (self.t() * operand.t() * self.x() - self.t() * operand.x() * self.t()
-                + self.x() * operand.t() * self.t()
+            (T::TWO * self.t() * operand.t() * self.x()
+                - self.t() * operand.x() * self.t()
                 - self.x() * operand.x() * self.x()
-                - self.x() * operand.y() * self.y()
-                + self.y() * operand.x() * self.y()
-                - self.y() * operand.y() * self.x())
+                - T::TWO * self.x() * operand.y() * self.y()
+                + self.y() * operand.x() * self.y())
                 * inv_norm_sq,
-            (self.t() * operand.t() * self.y()
+            (T::TWO * self.t() * operand.t() * self.y()
                 - self.t() * operand.y() * self.t()
-                - self.x() * operand.x() * self.y()
+                - T::TWO * self.x() * operand.x() * self.y()
                 + self.x() * operand.y() * self.x()
-                + self.y() * operand.t() * self.t()
-                - self.y() * operand.x() * self.x()
                 - self.y() * operand.y() * self.y())
                 * inv_norm_sq,
             (self.t() * operand.t() * self.t()
-                - self.t() * operand.x() * self.x()
-                - self.t() * operand.y() * self.y()
+                - T::TWO * self.t() * operand.x() * self.x()
+                - T::TWO * self.t() * operand.y() * self.y()
                 + self.x() * operand.t() * self.x()
-                - self.x() * operand.x() * self.t()
-                + self.y() * operand.t() * self.y()
-                - self.y() * operand.y() * self.t())
+                + self.y() * operand.t() * self.y())
                 * inv_norm_sq,
         ))
     }
@@ -7274,42 +6900,24 @@ impl<T: Float> InverseAntisandwich<Rotor<T>> for Point<T> {
         let inv_norm_sq = T::one() / norm_sq;
         Some(Rotor::new_unchecked(
             (self.t() * operand.s() * self.t()
-                + self.t() * operand.xt() * self.x()
-                + self.t() * operand.yt() * self.y()
                 - self.x() * operand.s() * self.x()
-                - self.x() * operand.xt() * self.t()
-                + self.x() * operand.xy() * self.y()
-                - self.y() * operand.s() * self.y()
-                - self.y() * operand.xy() * self.x()
-                - self.y() * operand.yt() * self.t())
+                - self.y() * operand.s() * self.y())
                 * inv_norm_sq,
-            (-(self.t() * operand.xt() * self.y())
+            (-(T::TWO * self.t() * operand.xt() * self.y())
                 + self.t() * operand.xy() * self.t()
-                + self.t() * operand.yt() * self.x()
-                + self.x() * operand.s() * self.y()
+                + T::TWO * self.t() * operand.yt() * self.x()
                 + self.x() * operand.xy() * self.x()
-                + self.x() * operand.yt() * self.t()
-                - self.y() * operand.s() * self.x()
-                - self.y() * operand.xt() * self.t()
                 + self.y() * operand.xy() * self.y())
                 * inv_norm_sq,
-            (-(self.t() * operand.s() * self.x()) - self.t() * operand.xt() * self.t()
-                + self.t() * operand.xy() * self.y()
-                + self.x() * operand.s() * self.t()
+            (-(self.t() * operand.xt() * self.t())
+                + T::TWO * self.t() * operand.xy() * self.y()
                 + self.x() * operand.xt() * self.x()
-                + self.x() * operand.yt() * self.y()
-                - self.y() * operand.xt() * self.y()
-                + self.y() * operand.xy() * self.t()
-                + self.y() * operand.yt() * self.x())
+                + T::TWO * self.x() * operand.yt() * self.y()
+                - self.y() * operand.xt() * self.y())
                 * inv_norm_sq,
-            (-(self.t() * operand.s() * self.y())
-                - self.t() * operand.xy() * self.x()
-                - self.t() * operand.yt() * self.t()
-                + self.x() * operand.xt() * self.y()
-                - self.x() * operand.xy() * self.t()
+            (-(T::TWO * self.t() * operand.xy() * self.x()) - self.t() * operand.yt() * self.t()
+                + T::TWO * self.x() * operand.xt() * self.y()
                 - self.x() * operand.yt() * self.x()
-                + self.y() * operand.s() * self.t()
-                + self.y() * operand.xt() * self.x()
                 + self.y() * operand.yt() * self.y())
                 * inv_norm_sq,
         ))
@@ -7426,40 +7034,29 @@ impl<T: Float> InverseAntisandwich<Line<T>> for Rotor<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Line::new_unchecked(
-            (-(self.s() * operand.xt() * self.yt()) - self.s() * operand.xy() * self.s()
-                + self.s() * operand.yt() * self.xt()
-                + self.xt() * operand.xt() * self.xy()
+            (-(T::TWO * self.s() * operand.xt() * self.yt()) - self.s() * operand.xy() * self.s()
+                + T::TWO * self.s() * operand.yt() * self.xt()
+                + T::TWO * self.xt() * operand.xt() * self.xy()
                 - self.xt() * operand.xy() * self.xt()
-                + self.xt() * operand.yt() * self.s()
-                + self.xy() * operand.xt() * self.xt()
                 - self.xy() * operand.xy() * self.xy()
-                + self.xy() * operand.yt() * self.yt()
-                - self.yt() * operand.xt() * self.s()
-                - self.yt() * operand.xy() * self.yt()
-                + self.yt() * operand.yt() * self.xy())
+                + T::TWO * self.xy() * operand.yt() * self.yt()
+                - self.yt() * operand.xy() * self.yt())
                 * inv_norm_sq,
-            (-(self.s() * operand.xt() * self.s()) - self.s() * operand.xy() * self.yt()
-                + self.s() * operand.yt() * self.xy()
+            (-(self.s() * operand.xt() * self.s()) - T::TWO * self.s() * operand.xy() * self.yt()
+                + T::TWO * self.s() * operand.yt() * self.xy()
                 + self.xt() * operand.xt() * self.xt()
-                - self.xt() * operand.xy() * self.xy()
-                + self.xt() * operand.yt() * self.yt()
+                - T::TWO * self.xt() * operand.xy() * self.xy()
+                + T::TWO * self.xt() * operand.yt() * self.yt()
                 + self.xy() * operand.xt() * self.xy()
-                - self.xy() * operand.xy() * self.xt()
-                + self.xy() * operand.yt() * self.s()
-                - self.yt() * operand.xt() * self.yt()
-                - self.yt() * operand.xy() * self.s()
-                + self.yt() * operand.yt() * self.xt())
+                - self.yt() * operand.xt() * self.yt())
                 * inv_norm_sq,
-            (-(self.s() * operand.xt() * self.xy()) + self.s() * operand.xy() * self.xt()
+            (-(T::TWO * self.s() * operand.xt() * self.xy())
+                + T::TWO * self.s() * operand.xy() * self.xt()
                 - self.s() * operand.yt() * self.s()
-                + self.xt() * operand.xt() * self.yt()
-                + self.xt() * operand.xy() * self.s()
+                + T::TWO * self.xt() * operand.xt() * self.yt()
                 - self.xt() * operand.yt() * self.xt()
-                - self.xy() * operand.xt() * self.s()
-                - self.xy() * operand.xy() * self.yt()
+                - T::TWO * self.xy() * operand.xy() * self.yt()
                 + self.xy() * operand.yt() * self.xy()
-                + self.yt() * operand.xt() * self.xt()
-                - self.yt() * operand.xy() * self.xy()
                 + self.yt() * operand.yt() * self.yt())
                 * inv_norm_sq,
         ))
@@ -7476,43 +7073,31 @@ impl<T: Float> InverseAntisandwich<Point<T>> for Rotor<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Point::new_unchecked(
-            (-(self.s() * operand.t() * self.xt()) - self.s() * operand.x() * self.s()
-                + self.s() * operand.y() * self.xy()
-                - self.xt() * operand.t() * self.s()
+            (-(T::TWO * self.s() * operand.t() * self.xt()) - self.s() * operand.x() * self.s()
+                + T::TWO * self.s() * operand.y() * self.xy()
                 - self.xt() * operand.x() * self.xt()
-                - self.xt() * operand.y() * self.yt()
-                + self.xy() * operand.t() * self.yt()
+                - T::TWO * self.xt() * operand.y() * self.yt()
+                + T::TWO * self.xy() * operand.t() * self.yt()
                 + self.xy() * operand.x() * self.xy()
-                + self.xy() * operand.y() * self.s()
-                + self.yt() * operand.t() * self.xy()
-                + self.yt() * operand.x() * self.yt()
-                - self.yt() * operand.y() * self.xt())
+                + self.yt() * operand.x() * self.yt())
                 * inv_norm_sq,
-            (-(self.s() * operand.t() * self.yt())
-                - self.s() * operand.x() * self.xy()
+            (-(T::TWO * self.s() * operand.t() * self.yt())
+                - T::TWO * self.s() * operand.x() * self.xy()
                 - self.s() * operand.y() * self.s()
-                - self.xt() * operand.t() * self.xy()
-                - self.xt() * operand.x() * self.yt()
+                - T::TWO * self.xt() * operand.t() * self.xy()
+                - T::TWO * self.xt() * operand.x() * self.yt()
                 + self.xt() * operand.y() * self.xt()
-                - self.xy() * operand.t() * self.xt()
-                - self.xy() * operand.x() * self.s()
                 + self.xy() * operand.y() * self.xy()
-                - self.yt() * operand.t() * self.s()
-                - self.yt() * operand.x() * self.xt()
                 - self.yt() * operand.y() * self.yt())
                 * inv_norm_sq,
             (-(self.s() * operand.t() * self.s())
-                - self.s() * operand.x() * self.xt()
-                - self.s() * operand.y() * self.yt()
+                - T::TWO * self.s() * operand.x() * self.xt()
+                - T::TWO * self.s() * operand.y() * self.yt()
                 - self.xt() * operand.t() * self.xt()
-                - self.xt() * operand.x() * self.s()
-                + self.xt() * operand.y() * self.xy()
+                + T::TWO * self.xt() * operand.y() * self.xy()
                 - self.xy() * operand.t() * self.xy()
-                - self.xy() * operand.x() * self.yt()
-                + self.xy() * operand.y() * self.xt()
-                - self.yt() * operand.t() * self.yt()
-                - self.yt() * operand.x() * self.xy()
-                - self.yt() * operand.y() * self.s())
+                - T::TWO * self.xy() * operand.x() * self.yt()
+                - self.yt() * operand.t() * self.yt())
                 * inv_norm_sq,
         ))
     }
@@ -7546,70 +7131,33 @@ impl<T: Float> InverseAntisandwich<Rotor<T>> for Rotor<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Rotor::new_unchecked(
-            (-(self.s() * operand.s() * self.s()) + self.s() * operand.xt() * self.xt()
-                - self.s() * operand.xy() * self.xy()
-                + self.s() * operand.yt() * self.yt()
-                + self.xt() * operand.s() * self.xt()
-                - self.xt() * operand.xt() * self.s()
-                - self.xt() * operand.xy() * self.yt()
-                + self.xt() * operand.yt() * self.xy()
+            (-(self.s() * operand.s() * self.s()) + self.xt() * operand.s() * self.xt()
                 - self.xy() * operand.s() * self.xy()
-                + self.xy() * operand.xt() * self.yt()
-                + self.xy() * operand.xy() * self.s()
-                - self.xy() * operand.yt() * self.xt()
-                + self.yt() * operand.s() * self.yt()
-                - self.yt() * operand.xt() * self.xy()
-                + self.yt() * operand.xy() * self.xt()
-                - self.yt() * operand.yt() * self.s())
+                + self.yt() * operand.s() * self.yt())
                 * inv_norm_sq,
-            (self.s() * operand.s() * self.xy()
-                - self.s() * operand.xt() * self.yt()
-                - self.s() * operand.xy() * self.s()
-                + self.s() * operand.yt() * self.xt()
-                - self.xt() * operand.s() * self.yt()
-                + self.xt() * operand.xt() * self.xy()
+            (-(T::TWO * self.s() * operand.xt() * self.yt()) - self.s() * operand.xy() * self.s()
+                + T::TWO * self.s() * operand.yt() * self.xt()
+                + T::TWO * self.xt() * operand.xt() * self.xy()
                 - self.xt() * operand.xy() * self.xt()
-                + self.xt() * operand.yt() * self.s()
-                - self.xy() * operand.s() * self.s()
-                + self.xy() * operand.xt() * self.xt()
                 - self.xy() * operand.xy() * self.xy()
-                + self.xy() * operand.yt() * self.yt()
-                + self.yt() * operand.s() * self.xt()
-                - self.yt() * operand.xt() * self.s()
-                - self.yt() * operand.xy() * self.yt()
-                + self.yt() * operand.yt() * self.xy())
+                + T::TWO * self.xy() * operand.yt() * self.yt()
+                - self.yt() * operand.xy() * self.yt())
                 * inv_norm_sq,
-            (self.s() * operand.s() * self.xt()
-                - self.s() * operand.xt() * self.s()
-                - self.s() * operand.xy() * self.yt()
-                + self.s() * operand.yt() * self.xy()
-                - self.xt() * operand.s() * self.s()
+            (-(self.s() * operand.xt() * self.s()) - T::TWO * self.s() * operand.xy() * self.yt()
+                + T::TWO * self.s() * operand.yt() * self.xy()
                 + self.xt() * operand.xt() * self.xt()
-                - self.xt() * operand.xy() * self.xy()
-                + self.xt() * operand.yt() * self.yt()
-                - self.xy() * operand.s() * self.yt()
+                - T::TWO * self.xt() * operand.xy() * self.xy()
+                + T::TWO * self.xt() * operand.yt() * self.yt()
                 + self.xy() * operand.xt() * self.xy()
-                - self.xy() * operand.xy() * self.xt()
-                + self.xy() * operand.yt() * self.s()
-                + self.yt() * operand.s() * self.xy()
-                - self.yt() * operand.xt() * self.yt()
-                - self.yt() * operand.xy() * self.s()
-                + self.yt() * operand.yt() * self.xt())
+                - self.yt() * operand.xt() * self.yt())
                 * inv_norm_sq,
-            (self.s() * operand.s() * self.yt() - self.s() * operand.xt() * self.xy()
-                + self.s() * operand.xy() * self.xt()
+            (-(T::TWO * self.s() * operand.xt() * self.xy())
+                + T::TWO * self.s() * operand.xy() * self.xt()
                 - self.s() * operand.yt() * self.s()
-                - self.xt() * operand.s() * self.xy()
-                + self.xt() * operand.xt() * self.yt()
-                + self.xt() * operand.xy() * self.s()
+                + T::TWO * self.xt() * operand.xt() * self.yt()
                 - self.xt() * operand.yt() * self.xt()
-                + self.xy() * operand.s() * self.xt()
-                - self.xy() * operand.xt() * self.s()
-                - self.xy() * operand.xy() * self.yt()
+                - T::TWO * self.xy() * operand.xy() * self.yt()
                 + self.xy() * operand.yt() * self.xy()
-                - self.yt() * operand.s() * self.s()
-                + self.yt() * operand.xt() * self.xt()
-                - self.yt() * operand.xy() * self.xy()
                 + self.yt() * operand.yt() * self.yt())
                 * inv_norm_sq,
         ))

@@ -200,7 +200,7 @@ impl<T: Float> DualQuaternion<T> {
         dk: T,
         tolerance: T,
     ) -> Result<Self, &'static str> {
-        let expected = (d * k + i * dj - j * di) / (s);
+        let expected = (k * d - di * j + dj * i) / (s);
         let actual = dk;
         if (actual - expected).abs() > tolerance {
             return Err("DualQuaternion constraint");
@@ -221,7 +221,7 @@ impl<T: Float> DualQuaternion<T> {
             k,
             di,
             dj,
-            (d * k + i * dj - j * di) / (s),
+            (k * d - di * j + dj * i) / (s),
         ))
     }
     #[doc = "Returns the `s` coefficient."]

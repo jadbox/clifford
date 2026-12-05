@@ -64,7 +64,7 @@ impl<T: Float> Flector<T> {
         nx: T,
         tolerance: T,
     ) -> Result<Self, &'static str> {
-        let expected = (ny * py - pz * nz + pw * dist) / (px);
+        let expected = (py * ny - pz * nz + pw * dist) / (px);
         let actual = nx;
         if (actual - expected).abs() > tolerance {
             return Err("Flector constraint");
@@ -85,7 +85,7 @@ impl<T: Float> Flector<T> {
             dist,
             nz,
             ny,
-            (ny * py - pz * nz + pw * dist) / (px),
+            (py * ny - pz * nz + pw * dist) / (px),
         ))
     }
     #[doc = "Returns the `px` coefficient."]
@@ -581,7 +581,7 @@ impl<T: Float> Motor<T> {
         ps: T,
         tolerance: T,
     ) -> Result<Self, &'static str> {
-        let expected = (rz * tz - ry * ty + rx * tx) / (s);
+        let expected = (tz * rz - ty * ry + tx * rx) / (s);
         let actual = ps;
         if (actual - expected).abs() > tolerance {
             return Err("Motor constraint");
@@ -602,7 +602,7 @@ impl<T: Float> Motor<T> {
             rx,
             ry,
             rz,
-            (rz * tz - ry * ty + rx * tx) / (s),
+            (tz * rz - ty * ry + tx * rx) / (s),
         ))
     }
     #[doc = "Returns the `s` coefficient."]

@@ -531,13 +531,13 @@ impl<T: Float> Dipole<T> {
         pw: T,
         tolerance: T,
     ) -> Result<Self, &'static str> {
-        let expected = (-px * mz - px * vy - px * vz + py * my + py * vx - py * vz - pz * mx
-            + pz * vx
-            + pz * vy
-            - mz * vx
-            + my * vy
-            - mx * vz)
-            / (mz);
+        let expected =
+            (-mz * vx - mz * px + my * vy + my * py - mx * vz - mx * pz + vx * py + vx * pz
+                - vy * px
+                + vy * pz
+                - vz * px
+                - vz * py)
+                / (mz);
         let actual = pw;
         if (actual - expected).abs() > tolerance {
             return Err("Dipole constraint");
@@ -570,12 +570,11 @@ impl<T: Float> Dipole<T> {
             px,
             py,
             pz,
-            (-px * mz - px * vy - px * vz + py * my + py * vx - py * vz - pz * mx
-                + pz * vx
-                + pz * vy
-                - mz * vx
-                + my * vy
-                - mx * vz)
+            (-mz * vx - mz * px + my * vy + my * py - mx * vz - mx * pz + vx * py + vx * pz
+                - vy * px
+                + vy * pz
+                - vz * px
+                - vz * py)
                 / (mz),
         ))
     }
@@ -1428,36 +1427,36 @@ impl<T: Float> Motor<T> {
         sw: T,
         tolerance: T,
     ) -> Result<Self, &'static str> {
-        let expected = (-s * u - s * sx - s * sy - s * sz + px * mz + px * vy + px * vz
-            - px * u
-            - py * my
-            - py * vx
-            + py * vz
-            + py * u
-            + py * sz
-            + pz * mx
-            - pz * vx
-            - pz * vy
-            - pz * u
-            - pz * sy
-            + pw * mz
-            + pw * my
-            + pw * mx
-            + pw * u
-            + pw * sx
-            + mz * vx
-            + mz * sy
-            - mz * sz
-            - my * vy
-            - my * sy
-            + mx * vz
-            + mx * sz
-            + vx * sx
-            - vy * sx
-            + vy * sz
-            + vz * sx
-            - vz * sy)
-            / (s);
+        let expected = (-mz * vx - mz * px - mz * pw - mz * sy + mz * sz + my * vy + my * py
+            - my * pw
+            + my * sy
+            - mx * vz
+            - mx * pz
+            - mx * pw
+            - mx * sz
+            + vx * py
+            + vx * pz
+            - vx * sx
+            - vy * px
+            + vy * pz
+            + vy * sx
+            - vy * sz
+            - vz * px
+            - vz * py
+            - vz * sx
+            + vz * sy
+            + px * u
+            - py * u
+            - py * sz
+            + pz * u
+            + pz * sy
+            - pw * u
+            - pw * sx
+            + s * u
+            + s * sx
+            + s * sy
+            + s * sz)
+            / (my);
         let actual = sw;
         if (actual - expected).abs() > tolerance {
             return Err("Motor constraint");
@@ -1485,7 +1484,7 @@ impl<T: Float> Motor<T> {
         sy: T,
         sz: T,
     ) -> Option<Self> {
-        if (s).abs() < T::epsilon() {
+        if (my).abs() < T::epsilon() {
             return None;
         }
         Some(Self::new_unchecked(
@@ -1504,36 +1503,35 @@ impl<T: Float> Motor<T> {
             sx,
             sy,
             sz,
-            (-s * u - s * sx - s * sy - s * sz + px * mz + px * vy + px * vz
-                - px * u
-                - py * my
-                - py * vx
-                + py * vz
-                + py * u
-                + py * sz
-                + pz * mx
-                - pz * vx
-                - pz * vy
-                - pz * u
-                - pz * sy
-                + pw * mz
-                + pw * my
-                + pw * mx
-                + pw * u
-                + pw * sx
-                + mz * vx
-                + mz * sy
-                - mz * sz
-                - my * vy
-                - my * sy
-                + mx * vz
-                + mx * sz
-                + vx * sx
-                - vy * sx
-                + vy * sz
-                + vz * sx
-                - vz * sy)
-                / (s),
+            (-mz * vx - mz * px - mz * pw - mz * sy + mz * sz + my * vy + my * py - my * pw
+                + my * sy
+                - mx * vz
+                - mx * pz
+                - mx * pw
+                - mx * sz
+                + vx * py
+                + vx * pz
+                - vx * sx
+                - vy * px
+                + vy * pz
+                + vy * sx
+                - vy * sz
+                - vz * px
+                - vz * py
+                - vz * sx
+                + vz * sy
+                + px * u
+                - py * u
+                - py * sz
+                + pz * u
+                + pz * sy
+                - pw * u
+                - pw * sx
+                + s * u
+                + s * sx
+                + s * sy
+                + s * sz)
+                / (my),
         ))
     }
     #[doc = "Returns the `s` coefficient."]

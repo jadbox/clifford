@@ -56,7 +56,7 @@ impl<T: Float> Bivector<T> {
         zt: T,
         tolerance: T,
     ) -> Result<Self, &'static str> {
-        let expected = (-xt * yz + xz * yt) / (xy);
+        let expected = (xz * yt - xt * yz) / (xy);
         let actual = zt;
         if (actual - expected).abs() > tolerance {
             return Err("Bivector constraint");
@@ -75,7 +75,7 @@ impl<T: Float> Bivector<T> {
             xt,
             yz,
             yt,
-            (-xt * yz + xz * yt) / (xy),
+            (xz * yt - xt * yz) / (xy),
         ))
     }
     #[doc = "Returns the `xy` coefficient."]
@@ -334,7 +334,7 @@ impl<T: Float> Eventor<T> {
         xyzt: T,
         tolerance: T,
     ) -> Result<Self, &'static str> {
-        let expected = (xt * yz + xy * zt - xz * yt) / (s);
+        let expected = (xy * zt - xz * yt + xt * yz) / (s);
         let actual = xyzt;
         if (actual - expected).abs() > tolerance {
             return Err("Eventor constraint");
@@ -355,7 +355,7 @@ impl<T: Float> Eventor<T> {
             yz,
             yt,
             zt,
-            (xt * yz + xy * zt - xz * yt) / (s),
+            (xy * zt - xz * yt + xt * yz) / (s),
         ))
     }
     #[doc = "Returns the `s` coefficient."]

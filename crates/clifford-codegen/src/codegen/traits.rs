@@ -815,11 +815,22 @@ impl<'a> TraitsGenerator<'a> {
                         // v1 and v2 are both from versor_type, x is from operand_type.
                         let input_sign = field_v1.sign * field_x.sign * field_v2.sign;
                         let final_sign = sign_vx * sign_vxr * rev_sign * input_sign;
-                        let key = (
-                            field_v1.name.clone(),
-                            field_x.name.clone(),
-                            field_v2.name.clone(),
-                        );
+                        // The scalar factors commute: v_i * x_j * v_k and
+                        // v_k * x_j * v_i are one monomial. Keying by the
+                        // ordered pair emits both and nearly doubles the body.
+                        let key = if field_v1.name <= field_v2.name {
+                            (
+                                field_v1.name.clone(),
+                                field_x.name.clone(),
+                                field_v2.name.clone(),
+                            )
+                        } else {
+                            (
+                                field_v2.name.clone(),
+                                field_x.name.clone(),
+                                field_v1.name.clone(),
+                            )
+                        };
                         *term_map.entry(key).or_insert(0) += final_sign;
                     }
                 }
@@ -5489,6 +5500,98 @@ mod tests {
         let code = tokens.to_string();
 
         assert!(code.contains("impl < T : Float > Add for Vector"));
+    }
+
+    fn sandwich_monomials(expr: &str) -> Vec<(String, String, String)> {
+        let compact = expr.replace(' ', "").replace("()", "");
+        let mut out = Vec::new();
+        let mut term = String::new();
+        let mut depth = 0i32;
+        let flush = |term: &mut String, out: &mut Vec<(String, String, String)>| {
+            let factors: Vec<&str> = term.split('*').collect();
+            let selfs: Vec<&str> = factors
+                .iter()
+                .filter_map(|factor| factor.strip_prefix("self."))
+                .collect();
+            let operands: Vec<&str> = factors
+                .iter()
+                .filter_map(|factor| factor.strip_prefix("operand."))
+                .collect();
+            if selfs.len() == 2 && operands.len() == 1 {
+                let mut versor = [selfs[0].to_string(), selfs[1].to_string()];
+                versor.sort();
+                out.push((
+                    versor[0].clone(),
+                    operands[0].to_string(),
+                    versor[1].clone(),
+                ));
+            }
+            term.clear();
+        };
+        for ch in compact.chars() {
+            match ch {
+                '(' => {
+                    depth += 1;
+                    term.push(ch);
+                }
+                ')' => {
+                    depth -= 1;
+                    term.push(ch);
+                }
+                '+' | '-' if depth == 0 => flush(&mut term, &mut out),
+                _ => term.push(ch),
+            }
+        }
+        flush(&mut term, &mut out);
+        out
+    }
+
+    /// The scalar factors commute: `v_i * x_j * v_k` and `v_k * x_j * v_i`
+    /// are one monomial. Keying by the ordered pair doubled the sandwich body;
+    /// this gate refuses a repeated commuted monomial.
+    #[test]
+    fn no_sandwich_field_repeats_a_commuted_monomial() {
+        let spec = parse_spec(include_str!("../../algebras/euclidean3.toml")).unwrap();
+        let algebra = Algebra::euclidean(3);
+        let table = ProductTable::new(&algebra);
+        let generator = TraitsGenerator::new(&spec, &algebra, table);
+        let (tokens, _tests) = generator.generate_traits_file();
+        let code = tokens.to_string();
+        let mut at = 0usize;
+        let mut checked = 0usize;
+        while let Some(found) = code[at..].find("fn sandwich") {
+            let start = at + found;
+            let Some(nu) = code[start..].find("new_unchecked") else {
+                at = start + 1;
+                continue;
+            };
+            let Some(open) = code[start + nu..].find('(') else {
+                at = start + 1;
+                continue;
+            };
+            let expr_start = start + nu + open + 1;
+            let mut depth = 1i32;
+            let mut i = expr_start;
+            while i < code.len() && depth > 0 {
+                match code.as_bytes()[i] {
+                    b'(' => depth += 1,
+                    b')' => depth -= 1,
+                    _ => {}
+                }
+                i += 1;
+            }
+            let expr = &code[expr_start..i - 1];
+            let mut seen = std::collections::HashSet::new();
+            for monomial in sandwich_monomials(expr) {
+                assert!(
+                    seen.insert(monomial.clone()),
+                    "a sandwich field repeats {monomial:?}: {expr}"
+                );
+            }
+            checked += 1;
+            at = i;
+        }
+        assert!(checked > 0, "no sandwich field was generated");
     }
 
     #[test]
