@@ -823,6 +823,24 @@ impl<T: Float, S: Signature> Multivector<T, S> {
     /// assert!(relative_eq!(e21, -&e12, epsilon = 1e-10, max_relative = 1e-10));
     /// ```
     pub fn exterior(&self, other: &Self) -> Self {
+        // Keep only if result grade equals the sum of the input grades.
+        self.product_filtered(
+            other,
+            |_, _| true,
+            |a, b, result| result.grade() == a.grade() + b.grade(),
+        )
+    }
+
+    /// The geometric product restricted by a blade law: `pre` is a cheap
+    /// skip-check before the blade product, and `keep` selects the result
+    /// blade. Every product variant is this one pair enumeration with a
+    /// different law, so the loop exists once.
+    fn product_filtered(
+        &self,
+        other: &Self,
+        pre: impl Fn(Blade, Blade) -> bool,
+        keep: impl Fn(Blade, Blade, Blade) -> bool,
+    ) -> Self {
         let mut result = Self::zero();
 
         for i in 0..S::NumBlades::USIZE {
@@ -830,19 +848,18 @@ impl<T: Float, S: Signature> Multivector<T, S> {
                 continue;
             }
             let blade_i = Blade::from_index(i);
-            let grade_i = blade_i.grade();
 
             for j in 0..S::NumBlades::USIZE {
                 if other.coeffs[j] == T::zero() {
                     continue;
                 }
                 let blade_j = Blade::from_index(j);
-                let grade_j = blade_j.grade();
+                if !pre(blade_i, blade_j) {
+                    continue;
+                }
 
                 let (sign, result_blade) = blade_i.product(&blade_j, S::metric);
-
-                // Keep only if result grade equals sum of input grades
-                if sign != 0 && result_blade.grade() == grade_i + grade_j {
+                if sign != 0 && keep(blade_i, blade_j, result_blade) {
                     let coeff = T::from_i8(sign) * self.coeffs[i] * other.coeffs[j];
                     result.coeffs[result_blade.index()] += coeff;
                 }
@@ -887,37 +904,13 @@ impl<T: Float, S: Signature> Multivector<T, S> {
     /// assert_eq!(result.grade(1e-10), Some(1));
     /// ```
     pub fn left_contract(&self, other: &Self) -> Self {
-        let mut result = Self::zero();
-
-        for i in 0..S::NumBlades::USIZE {
-            if self.coeffs[i] == T::zero() {
-                continue;
-            }
-            let blade_i = Blade::from_index(i);
-            let grade_i = blade_i.grade();
-
-            for j in 0..S::NumBlades::USIZE {
-                if other.coeffs[j] == T::zero() {
-                    continue;
-                }
-                let blade_j = Blade::from_index(j);
-                let grade_j = blade_j.grade();
-
-                // Left contraction requires grade_i ≤ grade_j
-                if grade_i > grade_j {
-                    continue;
-                }
-
-                let (sign, result_blade) = blade_i.product(&blade_j, S::metric);
-
-                // Keep only if result grade equals grade_j - grade_i
-                if sign != 0 && result_blade.grade() == grade_j - grade_i {
-                    let coeff = T::from_i8(sign) * self.coeffs[i] * other.coeffs[j];
-                    result.coeffs[result_blade.index()] += coeff;
-                }
-            }
-        }
-        result
+        // Left contraction requires grade_i <= grade_j and a result grade of
+        // grade_j - grade_i.
+        self.product_filtered(
+            other,
+            |a, b| a.grade() <= b.grade(),
+            |a, b, result| result.grade() == b.grade() - a.grade(),
+        )
     }
 
     /// Computes the right contraction: `A ⌊ B`.
@@ -946,37 +939,13 @@ impl<T: Float, S: Signature> Multivector<T, S> {
     /// assert_eq!(result.grade(1e-10), Some(1));
     /// ```
     pub fn right_contract(&self, other: &Self) -> Self {
-        let mut result = Self::zero();
-
-        for i in 0..S::NumBlades::USIZE {
-            if self.coeffs[i] == T::zero() {
-                continue;
-            }
-            let blade_i = Blade::from_index(i);
-            let grade_i = blade_i.grade();
-
-            for j in 0..S::NumBlades::USIZE {
-                if other.coeffs[j] == T::zero() {
-                    continue;
-                }
-                let blade_j = Blade::from_index(j);
-                let grade_j = blade_j.grade();
-
-                // Right contraction requires grade_j ≤ grade_i
-                if grade_j > grade_i {
-                    continue;
-                }
-
-                let (sign, result_blade) = blade_i.product(&blade_j, S::metric);
-
-                // Keep only if result grade equals grade_i - grade_j
-                if sign != 0 && result_blade.grade() == grade_i - grade_j {
-                    let coeff = T::from_i8(sign) * self.coeffs[i] * other.coeffs[j];
-                    result.coeffs[result_blade.index()] += coeff;
-                }
-            }
-        }
-        result
+        // Right contraction requires grade_j <= grade_i and a result grade of
+        // grade_i - grade_j.
+        self.product_filtered(
+            other,
+            |a, b| b.grade() <= a.grade(),
+            |a, b, result| result.grade() == a.grade() - b.grade(),
+        )
     }
 
     /// Computes the inner product: `a · b`.
@@ -1524,29 +1493,7 @@ impl<T: Float, S: Signature> Mul for &Multivector<T, S> {
     ///
     /// O(4^n) where n is the dimension of the algebra.
     fn mul(self, rhs: Self) -> Self::Output {
-        let mut result = Multivector::zero();
-
-        for i in 0..S::NumBlades::USIZE {
-            if self.coeffs[i] == T::zero() {
-                continue;
-            }
-            for j in 0..S::NumBlades::USIZE {
-                if rhs.coeffs[j] == T::zero() {
-                    continue;
-                }
-
-                let blade_i = Blade::from_index(i);
-                let blade_j = Blade::from_index(j);
-                let (sign, result_blade) = blade_i.product(&blade_j, S::metric);
-
-                if sign != 0 {
-                    let coeff = T::from_i8(sign) * self.coeffs[i] * rhs.coeffs[j];
-                    result.coeffs[result_blade.index()] += coeff;
-                }
-            }
-        }
-
-        result
+        self.product_filtered(rhs, |_, _| true, |_, _, _| true)
     }
 }
 
