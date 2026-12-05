@@ -223,6 +223,14 @@ impl Algebra {
         self.metrics.len()
     }
 
+    /// Whether every basis vector has a nonzero square. The grade-level
+    /// cancellation formula holds only for a nondegenerate metric; a null
+    /// basis vector can zero a shared block, so the degenerate case keeps the
+    /// product table.
+    pub fn is_nondegenerate(&self) -> bool {
+        self.metrics.iter().all(|&metric| metric != 0)
+    }
+
     /// Returns the signature (p, q, r) by counting metric values.
     ///
     /// Note: This counts the actual metrics, so it works correctly even

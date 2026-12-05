@@ -60,7 +60,8 @@ pub use products::{
 pub use template::generate_toml_template;
 
 use crate::algebra::{
-    Algebra, ProductTable, blades_of_grades, grade, reverse_sign, satisfies_all_constraints,
+    Algebra, ProductTable, binomial, blades_of_grades, grade, reverse_sign,
+    satisfies_all_constraints,
 };
 
 /// Represents a conflict between two grades in the geometric constraint.
@@ -105,6 +106,38 @@ pub struct GradeConflict {
 /// assert!(!conflicts.is_empty());
 /// ```
 pub fn analyze_constraints(grades: &[usize], algebra: &Algebra) -> Vec<GradeConflict> {
+    // A nondegenerate signature has a grade-level classification: the
+    // cancellation of a grade pair depends on the achievable overlap parity,
+    // not on the blades. A null basis vector can zero a shared block, so a
+    // degenerate algebra keeps the product table.
+    if algebra.is_nondegenerate() {
+        let dim = algebra.dim();
+        let mut conflicts = Vec::new();
+        for (i, &ga) in grades.iter().enumerate() {
+            for &gb in &grades[i..] {
+                let cancel = if ga == gb {
+                    formula_same(ga, dim)
+                } else {
+                    formula_cross(ga, gb, dim)
+                };
+                if !cancel {
+                    conflicts.push(GradeConflict {
+                        grade_a: ga,
+                        grade_b: gb,
+                        reason: if ga == gb {
+                            format!("Grade {} blades produce non-scalar self-products", ga)
+                        } else {
+                            format!(
+                                "Grades {} and {} produce non-canceling cross-terms",
+                                ga, gb
+                            )
+                        },
+                    });
+                }
+            }
+        }
+        return conflicts;
+    }
     let table = ProductTable::new(algebra);
     let mut conflicts = Vec::new();
 
@@ -137,6 +170,50 @@ pub fn analyze_constraints(grades: &[usize], algebra: &Algebra) -> Vec<GradeConf
     }
 
     conflicts
+}
+
+/// The self-product classification for a nondegenerate signature: two
+/// distinct grade-g blades have an achievable overlap in
+/// `max(0, 2g-n)..=g-1`. The pair cancels iff the overlap parity matches the
+/// reverse-sign parity; a range with both parities contains a conflict.
+fn formula_same(g: usize, n: usize) -> bool {
+    if binomial(n, g) <= 1 {
+        return true;
+    }
+    let lo = (2 * g).saturating_sub(n);
+    let hi = g.saturating_sub(1);
+    if hi < lo {
+        return true;
+    }
+    let zero_if_odd = g % 2 == 0;
+    if hi > lo {
+        return false;
+    }
+    (lo % 2 == 1) == zero_if_odd
+}
+
+/// The cross-grade classification for a nondegenerate signature. The
+/// achievable overlap is `max(0, ga+gb-n)..=min(ga,gb)`; the pair cancels iff
+/// the overlap parity matches the reverse/koszul parity. A range with both
+/// parities contains a conflict.
+fn formula_cross(ga: usize, gb: usize, n: usize) -> bool {
+    let lo = (ga + gb).saturating_sub(n);
+    let hi = ga.min(gb);
+    if hi < lo {
+        return true;
+    }
+    let rev = |g: usize| {
+        if (g * g.saturating_sub(1) / 2) % 2 == 0 {
+            1i32
+        } else {
+            -1
+        }
+    };
+    let zero_parity = ((ga * gb) % 2) ^ if rev(ga) == rev(gb) { 1 } else { 0 };
+    if hi > lo {
+        return false;
+    }
+    (lo % 2) == zero_parity
 }
 
 /// Checks if blades of the same grade produce only scalar self-products.
@@ -501,6 +578,125 @@ mod tests {
         assert_eq!(conflicts.len(), 1);
         assert_eq!(conflicts[0].grade_a, 0);
         assert_eq!(conflicts[0].grade_b, 1);
+    }
+
+    /// The table is the authority; the grade-level formula must agree with it
+    /// on every grade pair of every nondegenerate signature.
+    #[test]
+    fn the_formula_agrees_with_the_table_on_nondegenerate_algebras() {
+        for algebra in [
+            Algebra::euclidean(2),
+            Algebra::euclidean(3),
+            Algebra::euclidean(4),
+            Algebra::euclidean(5),
+            Algebra::euclidean(6),
+            Algebra::minkowski(2),
+            Algebra::minkowski(3),
+            Algebra::minkowski(4),
+            Algebra::minkowski(6),
+        ] {
+            let n = algebra.dim();
+            let table = ProductTable::new(&algebra);
+            for ga in 0..=n {
+                for gb in ga..=n {
+                    if ga == gb {
+                        let want = same_grade_satisfies(ga, &algebra, &table);
+                        assert_eq!(
+                            formula_same(ga, n),
+                            want,
+                            "same grade {ga}, dim {n}"
+                        );
+                    } else {
+                        let want = cross_grades_cancel(ga, gb, &algebra, &table);
+                        assert_eq!(
+                            formula_cross(ga, gb, n),
+                            want,
+                            "cross grades {ga},{gb}, dim {n}"
+                        );
+                    }
+                }
+            }
+        }
+    }
+
+    /// The per-pair table path, used as the differential reference.
+    fn reference(grades: &[usize], algebra: &Algebra) -> Vec<GradeConflict> {
+        let table = ProductTable::new(algebra);
+        let mut conflicts = Vec::new();
+        for (i, &ga) in grades.iter().enumerate() {
+            for &gb in &grades[i..] {
+                if ga == gb {
+                    if !same_grade_satisfies(ga, algebra, &table) {
+                        conflicts.push(GradeConflict {
+                            grade_a: ga,
+                            grade_b: gb,
+                            reason: format!("Grade {} blades produce non-scalar self-products", ga),
+                        });
+                    }
+                } else if !cross_grades_cancel(ga, gb, algebra, &table) {
+                    conflicts.push(GradeConflict {
+                        grade_a: ga,
+                        grade_b: gb,
+                        reason: format!(
+                            "Grades {} and {} produce non-canceling cross-terms",
+                            ga, gb
+                        ),
+                    });
+                }
+            }
+        }
+        conflicts
+    }
+
+    #[test]
+    fn analyze_constraints_formula_matches_the_per_pair_reference() {
+        for algebra in [
+            Algebra::euclidean(2),
+            Algebra::euclidean(3),
+            Algebra::minkowski(3),
+            Algebra::pga(3),
+            Algebra::cga(3),
+        ] {
+            let dim = algebra.dim();
+            for mask in 0..(1u32 << (dim + 1)) {
+                let grades: Vec<usize> = (0..=dim).filter(|g| mask & (1 << g) != 0).collect();
+                assert_eq!(
+                    analyze_constraints(&grades, &algebra),
+                    reference(&grades, &algebra),
+                    "dim={dim} mask={mask}"
+                );
+            }
+        }
+    }
+
+    /// The measurement: the grade-level formula versus the table path on a
+    /// large nondegenerate algebra. Ignored by default; run with
+    /// `--ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn analyze_constraints_formula_timing() {
+        // The table is only correct up to MAX_DIM (6); compare there.
+        for dim in [5usize, 6] {
+            let algebra = Algebra::euclidean(dim);
+            let grades: Vec<usize> = (0..=dim).collect();
+            let start = std::time::Instant::now();
+            let got = analyze_constraints(&grades, &algebra);
+            let formula = start.elapsed();
+            let start = std::time::Instant::now();
+            let want = reference(&grades, &algebra);
+            let table = start.elapsed();
+            assert_eq!(got, want);
+            println!("dim={dim}: formula={formula:?} table={table:?}");
+        }
+        // Beyond MAX_DIM the table's sign is wrong; the formula still answers.
+        for dim in [10usize, 12] {
+            let algebra = Algebra::euclidean(dim);
+            let grades: Vec<usize> = (0..=dim).collect();
+            let start = std::time::Instant::now();
+            let conflicts = analyze_constraints(&grades, &algebra);
+            let formula = start.elapsed();
+            println!("dim={dim}: formula={formula:?} conflicts={}", conflicts.len());
+        }
     }
 
     #[test]
