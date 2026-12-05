@@ -127,10 +127,7 @@ pub fn analyze_constraints(grades: &[usize], algebra: &Algebra) -> Vec<GradeConf
                         reason: if ga == gb {
                             format!("Grade {} blades produce non-scalar self-products", ga)
                         } else {
-                            format!(
-                                "Grades {} and {} produce non-canceling cross-terms",
-                                ga, gb
-                            )
+                            format!("Grades {} and {} produce non-canceling cross-terms", ga, gb)
                         },
                     });
                 }
@@ -601,11 +598,7 @@ mod tests {
                 for gb in ga..=n {
                     if ga == gb {
                         let want = same_grade_satisfies(ga, &algebra, &table);
-                        assert_eq!(
-                            formula_same(ga, n),
-                            want,
-                            "same grade {ga}, dim {n}"
-                        );
+                        assert_eq!(formula_same(ga, n), want, "same grade {ga}, dim {n}");
                     } else {
                         let want = cross_grades_cancel(ga, gb, &algebra, &table);
                         assert_eq!(
@@ -695,7 +688,10 @@ mod tests {
             let start = std::time::Instant::now();
             let conflicts = analyze_constraints(&grades, &algebra);
             let formula = start.elapsed();
-            println!("dim={dim}: formula={formula:?} conflicts={}", conflicts.len());
+            println!(
+                "dim={dim}: formula={formula:?} conflicts={}",
+                conflicts.len()
+            );
         }
     }
 
