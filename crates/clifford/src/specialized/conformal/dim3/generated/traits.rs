@@ -2409,18 +2409,7 @@ impl<T: Float> Wedge<Dipole<T>> for Unit<Circle<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Dipole<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.my() * self.as_inner().vy())
-                + -(rhs.px() * self.as_inner().gx())
-                + -(rhs.pz() * self.as_inner().gz())
-                + -(rhs.vy() * self.as_inner().my())
-                + rhs.mx() * self.as_inner().vz()
-                + rhs.mz() * self.as_inner().vx()
-                + rhs.pw() * self.as_inner().gw()
-                + rhs.py() * self.as_inner().gy()
-                + rhs.vx() * self.as_inner().mx()
-                + rhs.vz() * self.as_inner().mz(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2428,18 +2417,7 @@ impl<T: Float> Wedge<Unit<Dipole<T>>> for Circle<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Dipole<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().my() * self.vy())
-                + -(rhs.as_inner().px() * self.gx())
-                + -(rhs.as_inner().pz() * self.gz())
-                + -(rhs.as_inner().vy() * self.my())
-                + rhs.as_inner().mx() * self.vz()
-                + rhs.as_inner().mz() * self.vx()
-                + rhs.as_inner().pw() * self.gw()
-                + rhs.as_inner().py() * self.gy()
-                + rhs.as_inner().vx() * self.mx()
-                + rhs.as_inner().vz() * self.mz(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2447,18 +2425,7 @@ impl<T: Float> Wedge<Unit<Dipole<T>>> for Unit<Circle<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Dipole<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().my() * self.as_inner().vy())
-                + -(rhs.as_inner().px() * self.as_inner().gx())
-                + -(rhs.as_inner().pz() * self.as_inner().gz())
-                + -(rhs.as_inner().vy() * self.as_inner().my())
-                + rhs.as_inner().mx() * self.as_inner().vz()
-                + rhs.as_inner().mz() * self.as_inner().vx()
-                + rhs.as_inner().pw() * self.as_inner().gw()
-                + rhs.as_inner().py() * self.as_inner().gy()
-                + rhs.as_inner().vx() * self.as_inner().mx()
-                + rhs.as_inner().vz() * self.as_inner().mz(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Circle`] and [`FlatPoint`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -2479,12 +2446,7 @@ impl<T: Float> Wedge<FlatPoint<T>> for Unit<Circle<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &FlatPoint<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.px() * self.as_inner().gx())
-                + -(rhs.pz() * self.as_inner().gz())
-                + rhs.pw() * self.as_inner().gw()
-                + rhs.py() * self.as_inner().gy(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2492,12 +2454,7 @@ impl<T: Float> Wedge<Unit<FlatPoint<T>>> for Circle<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<FlatPoint<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().px() * self.gx())
-                + -(rhs.as_inner().pz() * self.gz())
-                + rhs.as_inner().pw() * self.gw()
-                + rhs.as_inner().py() * self.gy(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2505,12 +2462,7 @@ impl<T: Float> Wedge<Unit<FlatPoint<T>>> for Unit<Circle<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<FlatPoint<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().px() * self.as_inner().gx())
-                + -(rhs.as_inner().pz() * self.as_inner().gz())
-                + rhs.as_inner().pw() * self.as_inner().gw()
-                + rhs.as_inner().py() * self.as_inner().gy(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Circle`] and [`RoundPoint`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -2547,28 +2499,7 @@ impl<T: Float> Wedge<RoundPoint<T>> for Unit<Circle<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn wedge(&self, rhs: &RoundPoint<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.x() * self.as_inner().gx())
-                + -(rhs.z() * self.as_inner().gz())
-                + rhs.w() * self.as_inner().gw()
-                + rhs.y() * self.as_inner().gy(),
-            -(rhs.x() * self.as_inner().mx())
-                + -(rhs.z() * self.as_inner().mz())
-                + rhs.u() * self.as_inner().gw()
-                + rhs.y() * self.as_inner().my(),
-            -(rhs.w() * self.as_inner().mz())
-                + -(rhs.x() * self.as_inner().vy())
-                + rhs.u() * self.as_inner().gz()
-                + rhs.y() * self.as_inner().vx(),
-            -(rhs.w() * self.as_inner().my())
-                + -(rhs.x() * self.as_inner().vz())
-                + rhs.u() * self.as_inner().gy()
-                + rhs.z() * self.as_inner().vx(),
-            -(rhs.w() * self.as_inner().mx())
-                + -(rhs.y() * self.as_inner().vz())
-                + rhs.u() * self.as_inner().gx()
-                + rhs.z() * self.as_inner().vy(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2576,28 +2507,7 @@ impl<T: Float> Wedge<Unit<RoundPoint<T>>> for Circle<T> {
     type Output = Sphere<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<RoundPoint<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().x() * self.gx())
-                + -(rhs.as_inner().z() * self.gz())
-                + rhs.as_inner().w() * self.gw()
-                + rhs.as_inner().y() * self.gy(),
-            -(rhs.as_inner().x() * self.mx())
-                + -(rhs.as_inner().z() * self.mz())
-                + rhs.as_inner().u() * self.gw()
-                + rhs.as_inner().y() * self.my(),
-            -(rhs.as_inner().w() * self.mz())
-                + -(rhs.as_inner().x() * self.vy())
-                + rhs.as_inner().u() * self.gz()
-                + rhs.as_inner().y() * self.vx(),
-            -(rhs.as_inner().w() * self.my())
-                + -(rhs.as_inner().x() * self.vz())
-                + rhs.as_inner().u() * self.gy()
-                + rhs.as_inner().z() * self.vx(),
-            -(rhs.as_inner().w() * self.mx())
-                + -(rhs.as_inner().y() * self.vz())
-                + rhs.as_inner().u() * self.gx()
-                + rhs.as_inner().z() * self.vy(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2605,28 +2515,7 @@ impl<T: Float> Wedge<Unit<RoundPoint<T>>> for Unit<Circle<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<RoundPoint<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().x() * self.as_inner().gx())
-                + -(rhs.as_inner().z() * self.as_inner().gz())
-                + rhs.as_inner().w() * self.as_inner().gw()
-                + rhs.as_inner().y() * self.as_inner().gy(),
-            -(rhs.as_inner().x() * self.as_inner().mx())
-                + -(rhs.as_inner().z() * self.as_inner().mz())
-                + rhs.as_inner().u() * self.as_inner().gw()
-                + rhs.as_inner().y() * self.as_inner().my(),
-            -(rhs.as_inner().w() * self.as_inner().mz())
-                + -(rhs.as_inner().x() * self.as_inner().vy())
-                + rhs.as_inner().u() * self.as_inner().gz()
-                + rhs.as_inner().y() * self.as_inner().vx(),
-            -(rhs.as_inner().w() * self.as_inner().my())
-                + -(rhs.as_inner().x() * self.as_inner().vz())
-                + rhs.as_inner().u() * self.as_inner().gy()
-                + rhs.as_inner().z() * self.as_inner().vx(),
-            -(rhs.as_inner().w() * self.as_inner().mx())
-                + -(rhs.as_inner().y() * self.as_inner().vz())
-                + rhs.as_inner().u() * self.as_inner().gx()
-                + rhs.as_inner().z() * self.as_inner().vy(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Circle`] and [`Scalar`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -2653,18 +2542,7 @@ impl<T: Float> Wedge<Scalar<T>> for Unit<Circle<T>> {
     type Output = Circle<T>;
     #[inline]
     fn wedge(&self, rhs: &Scalar<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.s() * self.as_inner().gw(),
-            rhs.s() * self.as_inner().gz(),
-            rhs.s() * self.as_inner().gy(),
-            rhs.s() * self.as_inner().gx(),
-            rhs.s() * self.as_inner().mz(),
-            rhs.s() * self.as_inner().my(),
-            rhs.s() * self.as_inner().mx(),
-            rhs.s() * self.as_inner().vx(),
-            rhs.s() * self.as_inner().vy(),
-            rhs.s() * self.as_inner().vz(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2672,18 +2550,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Circle<T> {
     type Output = Circle<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().s() * self.gw(),
-            rhs.as_inner().s() * self.gz(),
-            rhs.as_inner().s() * self.gy(),
-            rhs.as_inner().s() * self.gx(),
-            rhs.as_inner().s() * self.mz(),
-            rhs.as_inner().s() * self.my(),
-            rhs.as_inner().s() * self.mx(),
-            rhs.as_inner().s() * self.vx(),
-            rhs.as_inner().s() * self.vy(),
-            rhs.as_inner().s() * self.vz(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2691,18 +2558,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Unit<Circle<T>> {
     type Output = Circle<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().gw(),
-            rhs.as_inner().s() * self.as_inner().gz(),
-            rhs.as_inner().s() * self.as_inner().gy(),
-            rhs.as_inner().s() * self.as_inner().gx(),
-            rhs.as_inner().s() * self.as_inner().mz(),
-            rhs.as_inner().s() * self.as_inner().my(),
-            rhs.as_inner().s() * self.as_inner().mx(),
-            rhs.as_inner().s() * self.as_inner().vx(),
-            rhs.as_inner().s() * self.as_inner().vy(),
-            rhs.as_inner().s() * self.as_inner().vz(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Dipole`] and [`Circle`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -2729,18 +2585,7 @@ impl<T: Float> Wedge<Circle<T>> for Unit<Dipole<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Circle<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.gx() * self.as_inner().px())
-                + -(rhs.gz() * self.as_inner().pz())
-                + -(rhs.my() * self.as_inner().vy())
-                + -(rhs.vy() * self.as_inner().my())
-                + rhs.gw() * self.as_inner().pw()
-                + rhs.gy() * self.as_inner().py()
-                + rhs.mx() * self.as_inner().vx()
-                + rhs.mz() * self.as_inner().vz()
-                + rhs.vx() * self.as_inner().mz()
-                + rhs.vz() * self.as_inner().mx(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2748,18 +2593,7 @@ impl<T: Float> Wedge<Unit<Circle<T>>> for Dipole<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Circle<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().gx() * self.px())
-                + -(rhs.as_inner().gz() * self.pz())
-                + -(rhs.as_inner().my() * self.vy())
-                + -(rhs.as_inner().vy() * self.my())
-                + rhs.as_inner().gw() * self.pw()
-                + rhs.as_inner().gy() * self.py()
-                + rhs.as_inner().mx() * self.vx()
-                + rhs.as_inner().mz() * self.vz()
-                + rhs.as_inner().vx() * self.mz()
-                + rhs.as_inner().vz() * self.mx(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2767,18 +2601,7 @@ impl<T: Float> Wedge<Unit<Circle<T>>> for Unit<Dipole<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Circle<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().gx() * self.as_inner().px())
-                + -(rhs.as_inner().gz() * self.as_inner().pz())
-                + -(rhs.as_inner().my() * self.as_inner().vy())
-                + -(rhs.as_inner().vy() * self.as_inner().my())
-                + rhs.as_inner().gw() * self.as_inner().pw()
-                + rhs.as_inner().gy() * self.as_inner().py()
-                + rhs.as_inner().mx() * self.as_inner().vx()
-                + rhs.as_inner().mz() * self.as_inner().vz()
-                + rhs.as_inner().vx() * self.as_inner().mz()
-                + rhs.as_inner().vz() * self.as_inner().mx(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Dipole`] and [`Dipole`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -2825,38 +2648,7 @@ impl<T: Float> Wedge<Dipole<T>> for Unit<Dipole<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn wedge(&self, rhs: &Dipole<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.my() * self.as_inner().vy())
-                + -(rhs.vy() * self.as_inner().my())
-                + rhs.mx() * self.as_inner().vz()
-                + rhs.mz() * self.as_inner().vx()
-                + rhs.vx() * self.as_inner().mz()
-                + rhs.vz() * self.as_inner().mx(),
-            -(rhs.my() * self.as_inner().py())
-                + -(rhs.py() * self.as_inner().my())
-                + rhs.mx() * self.as_inner().pz()
-                + rhs.mz() * self.as_inner().px()
-                + rhs.px() * self.as_inner().mz()
-                + rhs.pz() * self.as_inner().mx(),
-            -(rhs.py() * self.as_inner().vx())
-                + -(rhs.vx() * self.as_inner().py())
-                + rhs.mx() * self.as_inner().pw()
-                + rhs.pw() * self.as_inner().mx()
-                + rhs.px() * self.as_inner().vy()
-                + rhs.vy() * self.as_inner().px(),
-            -(rhs.pz() * self.as_inner().vx())
-                + -(rhs.vx() * self.as_inner().pz())
-                + rhs.my() * self.as_inner().pw()
-                + rhs.pw() * self.as_inner().my()
-                + rhs.px() * self.as_inner().vz()
-                + rhs.vz() * self.as_inner().px(),
-            -(rhs.pz() * self.as_inner().vy())
-                + -(rhs.vy() * self.as_inner().pz())
-                + rhs.mz() * self.as_inner().pw()
-                + rhs.pw() * self.as_inner().mz()
-                + rhs.py() * self.as_inner().vz()
-                + rhs.vz() * self.as_inner().py(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2864,38 +2656,7 @@ impl<T: Float> Wedge<Unit<Dipole<T>>> for Dipole<T> {
     type Output = Sphere<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Dipole<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().my() * self.vy())
-                + -(rhs.as_inner().vy() * self.my())
-                + rhs.as_inner().mx() * self.vz()
-                + rhs.as_inner().mz() * self.vx()
-                + rhs.as_inner().vx() * self.mz()
-                + rhs.as_inner().vz() * self.mx(),
-            -(rhs.as_inner().my() * self.py())
-                + -(rhs.as_inner().py() * self.my())
-                + rhs.as_inner().mx() * self.pz()
-                + rhs.as_inner().mz() * self.px()
-                + rhs.as_inner().px() * self.mz()
-                + rhs.as_inner().pz() * self.mx(),
-            -(rhs.as_inner().py() * self.vx())
-                + -(rhs.as_inner().vx() * self.py())
-                + rhs.as_inner().mx() * self.pw()
-                + rhs.as_inner().pw() * self.mx()
-                + rhs.as_inner().px() * self.vy()
-                + rhs.as_inner().vy() * self.px(),
-            -(rhs.as_inner().pz() * self.vx())
-                + -(rhs.as_inner().vx() * self.pz())
-                + rhs.as_inner().my() * self.pw()
-                + rhs.as_inner().pw() * self.my()
-                + rhs.as_inner().px() * self.vz()
-                + rhs.as_inner().vz() * self.px(),
-            -(rhs.as_inner().pz() * self.vy())
-                + -(rhs.as_inner().vy() * self.pz())
-                + rhs.as_inner().mz() * self.pw()
-                + rhs.as_inner().pw() * self.mz()
-                + rhs.as_inner().py() * self.vz()
-                + rhs.as_inner().vz() * self.py(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2903,38 +2664,7 @@ impl<T: Float> Wedge<Unit<Dipole<T>>> for Unit<Dipole<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Dipole<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().my() * self.as_inner().vy())
-                + -(rhs.as_inner().vy() * self.as_inner().my())
-                + rhs.as_inner().mx() * self.as_inner().vz()
-                + rhs.as_inner().mz() * self.as_inner().vx()
-                + rhs.as_inner().vx() * self.as_inner().mz()
-                + rhs.as_inner().vz() * self.as_inner().mx(),
-            -(rhs.as_inner().my() * self.as_inner().py())
-                + -(rhs.as_inner().py() * self.as_inner().my())
-                + rhs.as_inner().mx() * self.as_inner().pz()
-                + rhs.as_inner().mz() * self.as_inner().px()
-                + rhs.as_inner().px() * self.as_inner().mz()
-                + rhs.as_inner().pz() * self.as_inner().mx(),
-            -(rhs.as_inner().py() * self.as_inner().vx())
-                + -(rhs.as_inner().vx() * self.as_inner().py())
-                + rhs.as_inner().mx() * self.as_inner().pw()
-                + rhs.as_inner().pw() * self.as_inner().mx()
-                + rhs.as_inner().px() * self.as_inner().vy()
-                + rhs.as_inner().vy() * self.as_inner().px(),
-            -(rhs.as_inner().pz() * self.as_inner().vx())
-                + -(rhs.as_inner().vx() * self.as_inner().pz())
-                + rhs.as_inner().my() * self.as_inner().pw()
-                + rhs.as_inner().pw() * self.as_inner().my()
-                + rhs.as_inner().px() * self.as_inner().vz()
-                + rhs.as_inner().vz() * self.as_inner().px(),
-            -(rhs.as_inner().pz() * self.as_inner().vy())
-                + -(rhs.as_inner().vy() * self.as_inner().pz())
-                + rhs.as_inner().mz() * self.as_inner().pw()
-                + rhs.as_inner().pw() * self.as_inner().mz()
-                + rhs.as_inner().py() * self.as_inner().vz()
-                + rhs.as_inner().vz() * self.as_inner().py(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Dipole`] and [`FlatPoint`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -2955,20 +2685,7 @@ impl<T: Float> Wedge<FlatPoint<T>> for Unit<Dipole<T>> {
     type Output = Plane<T>;
     #[inline]
     fn wedge(&self, rhs: &FlatPoint<T>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.pz() * self.as_inner().vy())
-                + rhs.pw() * self.as_inner().mz()
-                + rhs.py() * self.as_inner().vz(),
-            -(rhs.pz() * self.as_inner().vx())
-                + rhs.pw() * self.as_inner().my()
-                + rhs.px() * self.as_inner().vz(),
-            -(rhs.py() * self.as_inner().vx())
-                + rhs.pw() * self.as_inner().mx()
-                + rhs.px() * self.as_inner().vy(),
-            -(rhs.py() * self.as_inner().my())
-                + rhs.px() * self.as_inner().mz()
-                + rhs.pz() * self.as_inner().mx(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2976,20 +2693,7 @@ impl<T: Float> Wedge<Unit<FlatPoint<T>>> for Dipole<T> {
     type Output = Plane<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<FlatPoint<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.as_inner().pz() * self.vy())
-                + rhs.as_inner().pw() * self.mz()
-                + rhs.as_inner().py() * self.vz(),
-            -(rhs.as_inner().pz() * self.vx())
-                + rhs.as_inner().pw() * self.my()
-                + rhs.as_inner().px() * self.vz(),
-            -(rhs.as_inner().py() * self.vx())
-                + rhs.as_inner().pw() * self.mx()
-                + rhs.as_inner().px() * self.vy(),
-            -(rhs.as_inner().py() * self.my())
-                + rhs.as_inner().px() * self.mz()
-                + rhs.as_inner().pz() * self.mx(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2997,20 +2701,7 @@ impl<T: Float> Wedge<Unit<FlatPoint<T>>> for Unit<Dipole<T>> {
     type Output = Plane<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<FlatPoint<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.as_inner().pz() * self.as_inner().vy())
-                + rhs.as_inner().pw() * self.as_inner().mz()
-                + rhs.as_inner().py() * self.as_inner().vz(),
-            -(rhs.as_inner().pz() * self.as_inner().vx())
-                + rhs.as_inner().pw() * self.as_inner().my()
-                + rhs.as_inner().px() * self.as_inner().vz(),
-            -(rhs.as_inner().py() * self.as_inner().vx())
-                + rhs.as_inner().pw() * self.as_inner().mx()
-                + rhs.as_inner().px() * self.as_inner().vy(),
-            -(rhs.as_inner().py() * self.as_inner().my())
-                + rhs.as_inner().px() * self.as_inner().mz()
-                + rhs.as_inner().pz() * self.as_inner().mx(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Dipole`] and [`Line`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -3033,14 +2724,7 @@ impl<T: Float> Wedge<Line<T>> for Unit<Dipole<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Line<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.my() * self.as_inner().vy())
-                + -(rhs.vy() * self.as_inner().my())
-                + rhs.mx() * self.as_inner().vx()
-                + rhs.mz() * self.as_inner().vz()
-                + rhs.vx() * self.as_inner().mz()
-                + rhs.vz() * self.as_inner().mx(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3048,14 +2732,7 @@ impl<T: Float> Wedge<Unit<Line<T>>> for Dipole<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Line<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().my() * self.vy())
-                + -(rhs.as_inner().vy() * self.my())
-                + rhs.as_inner().mx() * self.vx()
-                + rhs.as_inner().mz() * self.vz()
-                + rhs.as_inner().vx() * self.mz()
-                + rhs.as_inner().vz() * self.mx(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3063,14 +2740,7 @@ impl<T: Float> Wedge<Unit<Line<T>>> for Unit<Dipole<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Line<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().my() * self.as_inner().vy())
-                + -(rhs.as_inner().vy() * self.as_inner().my())
-                + rhs.as_inner().mx() * self.as_inner().vx()
-                + rhs.as_inner().mz() * self.as_inner().vz()
-                + rhs.as_inner().vx() * self.as_inner().mz()
-                + rhs.as_inner().vz() * self.as_inner().mx(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Dipole`] and [`RoundPoint`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -3097,38 +2767,7 @@ impl<T: Float> Wedge<RoundPoint<T>> for Unit<Dipole<T>> {
     type Output = Circle<T>;
     #[inline]
     fn wedge(&self, rhs: &RoundPoint<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.y() * self.as_inner().my())
-                + rhs.x() * self.as_inner().mz()
-                + rhs.z() * self.as_inner().mx(),
-            -(rhs.y() * self.as_inner().vx())
-                + rhs.w() * self.as_inner().mx()
-                + rhs.x() * self.as_inner().vy(),
-            -(rhs.z() * self.as_inner().vx())
-                + rhs.w() * self.as_inner().my()
-                + rhs.x() * self.as_inner().vz(),
-            -(rhs.z() * self.as_inner().vy())
-                + rhs.w() * self.as_inner().mz()
-                + rhs.y() * self.as_inner().vz(),
-            -(rhs.y() * self.as_inner().px())
-                + rhs.u() * self.as_inner().mx()
-                + rhs.x() * self.as_inner().py(),
-            -(rhs.z() * self.as_inner().px())
-                + rhs.u() * self.as_inner().my()
-                + rhs.x() * self.as_inner().pz(),
-            -(rhs.z() * self.as_inner().py())
-                + rhs.u() * self.as_inner().mz()
-                + rhs.y() * self.as_inner().pz(),
-            -(rhs.w() * self.as_inner().px())
-                + rhs.u() * self.as_inner().vx()
-                + rhs.x() * self.as_inner().pw(),
-            -(rhs.w() * self.as_inner().py())
-                + rhs.u() * self.as_inner().vy()
-                + rhs.y() * self.as_inner().pw(),
-            -(rhs.w() * self.as_inner().pz())
-                + rhs.u() * self.as_inner().vz()
-                + rhs.z() * self.as_inner().pw(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3136,38 +2775,7 @@ impl<T: Float> Wedge<Unit<RoundPoint<T>>> for Dipole<T> {
     type Output = Circle<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<RoundPoint<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().y() * self.my())
-                + rhs.as_inner().x() * self.mz()
-                + rhs.as_inner().z() * self.mx(),
-            -(rhs.as_inner().y() * self.vx())
-                + rhs.as_inner().w() * self.mx()
-                + rhs.as_inner().x() * self.vy(),
-            -(rhs.as_inner().z() * self.vx())
-                + rhs.as_inner().w() * self.my()
-                + rhs.as_inner().x() * self.vz(),
-            -(rhs.as_inner().z() * self.vy())
-                + rhs.as_inner().w() * self.mz()
-                + rhs.as_inner().y() * self.vz(),
-            -(rhs.as_inner().y() * self.px())
-                + rhs.as_inner().u() * self.mx()
-                + rhs.as_inner().x() * self.py(),
-            -(rhs.as_inner().z() * self.px())
-                + rhs.as_inner().u() * self.my()
-                + rhs.as_inner().x() * self.pz(),
-            -(rhs.as_inner().z() * self.py())
-                + rhs.as_inner().u() * self.mz()
-                + rhs.as_inner().y() * self.pz(),
-            -(rhs.as_inner().w() * self.px())
-                + rhs.as_inner().u() * self.vx()
-                + rhs.as_inner().x() * self.pw(),
-            -(rhs.as_inner().w() * self.py())
-                + rhs.as_inner().u() * self.vy()
-                + rhs.as_inner().y() * self.pw(),
-            -(rhs.as_inner().w() * self.pz())
-                + rhs.as_inner().u() * self.vz()
-                + rhs.as_inner().z() * self.pw(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3175,38 +2783,7 @@ impl<T: Float> Wedge<Unit<RoundPoint<T>>> for Unit<Dipole<T>> {
     type Output = Circle<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<RoundPoint<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().y() * self.as_inner().my())
-                + rhs.as_inner().x() * self.as_inner().mz()
-                + rhs.as_inner().z() * self.as_inner().mx(),
-            -(rhs.as_inner().y() * self.as_inner().vx())
-                + rhs.as_inner().w() * self.as_inner().mx()
-                + rhs.as_inner().x() * self.as_inner().vy(),
-            -(rhs.as_inner().z() * self.as_inner().vx())
-                + rhs.as_inner().w() * self.as_inner().my()
-                + rhs.as_inner().x() * self.as_inner().vz(),
-            -(rhs.as_inner().z() * self.as_inner().vy())
-                + rhs.as_inner().w() * self.as_inner().mz()
-                + rhs.as_inner().y() * self.as_inner().vz(),
-            -(rhs.as_inner().y() * self.as_inner().px())
-                + rhs.as_inner().u() * self.as_inner().mx()
-                + rhs.as_inner().x() * self.as_inner().py(),
-            -(rhs.as_inner().z() * self.as_inner().px())
-                + rhs.as_inner().u() * self.as_inner().my()
-                + rhs.as_inner().x() * self.as_inner().pz(),
-            -(rhs.as_inner().z() * self.as_inner().py())
-                + rhs.as_inner().u() * self.as_inner().mz()
-                + rhs.as_inner().y() * self.as_inner().pz(),
-            -(rhs.as_inner().w() * self.as_inner().px())
-                + rhs.as_inner().u() * self.as_inner().vx()
-                + rhs.as_inner().x() * self.as_inner().pw(),
-            -(rhs.as_inner().w() * self.as_inner().py())
-                + rhs.as_inner().u() * self.as_inner().vy()
-                + rhs.as_inner().y() * self.as_inner().pw(),
-            -(rhs.as_inner().w() * self.as_inner().pz())
-                + rhs.as_inner().u() * self.as_inner().vz()
-                + rhs.as_inner().z() * self.as_inner().pw(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Dipole`] and [`Scalar`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -3233,18 +2810,7 @@ impl<T: Float> Wedge<Scalar<T>> for Unit<Dipole<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn wedge(&self, rhs: &Scalar<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.s() * self.as_inner().mx(),
-            rhs.s() * self.as_inner().my(),
-            rhs.s() * self.as_inner().mz(),
-            rhs.s() * self.as_inner().vx(),
-            rhs.s() * self.as_inner().vy(),
-            rhs.s() * self.as_inner().vz(),
-            rhs.s() * self.as_inner().px(),
-            rhs.s() * self.as_inner().py(),
-            rhs.s() * self.as_inner().pz(),
-            rhs.s() * self.as_inner().pw(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3252,18 +2818,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Dipole<T> {
     type Output = Dipole<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().s() * self.mx(),
-            rhs.as_inner().s() * self.my(),
-            rhs.as_inner().s() * self.mz(),
-            rhs.as_inner().s() * self.vx(),
-            rhs.as_inner().s() * self.vy(),
-            rhs.as_inner().s() * self.vz(),
-            rhs.as_inner().s() * self.px(),
-            rhs.as_inner().s() * self.py(),
-            rhs.as_inner().s() * self.pz(),
-            rhs.as_inner().s() * self.pw(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3271,18 +2826,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Unit<Dipole<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().mx(),
-            rhs.as_inner().s() * self.as_inner().my(),
-            rhs.as_inner().s() * self.as_inner().mz(),
-            rhs.as_inner().s() * self.as_inner().vx(),
-            rhs.as_inner().s() * self.as_inner().vy(),
-            rhs.as_inner().s() * self.as_inner().vz(),
-            rhs.as_inner().s() * self.as_inner().px(),
-            rhs.as_inner().s() * self.as_inner().py(),
-            rhs.as_inner().s() * self.as_inner().pz(),
-            rhs.as_inner().s() * self.as_inner().pw(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`FlatPoint`] and [`Circle`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -3303,12 +2847,7 @@ impl<T: Float> Wedge<Circle<T>> for Unit<FlatPoint<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Circle<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.gx() * self.as_inner().px())
-                + -(rhs.gz() * self.as_inner().pz())
-                + rhs.gw() * self.as_inner().pw()
-                + rhs.gy() * self.as_inner().py(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3316,12 +2855,7 @@ impl<T: Float> Wedge<Unit<Circle<T>>> for FlatPoint<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Circle<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().gx() * self.px())
-                + -(rhs.as_inner().gz() * self.pz())
-                + rhs.as_inner().gw() * self.pw()
-                + rhs.as_inner().gy() * self.py(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3329,12 +2863,7 @@ impl<T: Float> Wedge<Unit<Circle<T>>> for Unit<FlatPoint<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Circle<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().gx() * self.as_inner().px())
-                + -(rhs.as_inner().gz() * self.as_inner().pz())
-                + rhs.as_inner().gw() * self.as_inner().pw()
-                + rhs.as_inner().gy() * self.as_inner().py(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`FlatPoint`] and [`Dipole`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -3355,20 +2884,7 @@ impl<T: Float> Wedge<Dipole<T>> for Unit<FlatPoint<T>> {
     type Output = Plane<T>;
     #[inline]
     fn wedge(&self, rhs: &Dipole<T>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.vy() * self.as_inner().pz())
-                + rhs.mz() * self.as_inner().pw()
-                + rhs.vz() * self.as_inner().py(),
-            -(rhs.vx() * self.as_inner().pz())
-                + rhs.my() * self.as_inner().pw()
-                + rhs.vz() * self.as_inner().px(),
-            -(rhs.vx() * self.as_inner().py())
-                + rhs.mx() * self.as_inner().pw()
-                + rhs.vy() * self.as_inner().px(),
-            -(rhs.my() * self.as_inner().py())
-                + rhs.mx() * self.as_inner().pz()
-                + rhs.mz() * self.as_inner().px(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3376,20 +2892,7 @@ impl<T: Float> Wedge<Unit<Dipole<T>>> for FlatPoint<T> {
     type Output = Plane<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Dipole<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.as_inner().vy() * self.pz())
-                + rhs.as_inner().mz() * self.pw()
-                + rhs.as_inner().vz() * self.py(),
-            -(rhs.as_inner().vx() * self.pz())
-                + rhs.as_inner().my() * self.pw()
-                + rhs.as_inner().vz() * self.px(),
-            -(rhs.as_inner().vx() * self.py())
-                + rhs.as_inner().mx() * self.pw()
-                + rhs.as_inner().vy() * self.px(),
-            -(rhs.as_inner().my() * self.py())
-                + rhs.as_inner().mx() * self.pz()
-                + rhs.as_inner().mz() * self.px(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3397,20 +2900,7 @@ impl<T: Float> Wedge<Unit<Dipole<T>>> for Unit<FlatPoint<T>> {
     type Output = Plane<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Dipole<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.as_inner().vy() * self.as_inner().pz())
-                + rhs.as_inner().mz() * self.as_inner().pw()
-                + rhs.as_inner().vz() * self.as_inner().py(),
-            -(rhs.as_inner().vx() * self.as_inner().pz())
-                + rhs.as_inner().my() * self.as_inner().pw()
-                + rhs.as_inner().vz() * self.as_inner().px(),
-            -(rhs.as_inner().vx() * self.as_inner().py())
-                + rhs.as_inner().mx() * self.as_inner().pw()
-                + rhs.as_inner().vy() * self.as_inner().px(),
-            -(rhs.as_inner().my() * self.as_inner().py())
-                + rhs.as_inner().mx() * self.as_inner().pz()
-                + rhs.as_inner().mz() * self.as_inner().px(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`FlatPoint`] and [`RoundPoint`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -3433,14 +2923,7 @@ impl<T: Float> Wedge<RoundPoint<T>> for Unit<FlatPoint<T>> {
     type Output = Line<T>;
     #[inline]
     fn wedge(&self, rhs: &RoundPoint<T>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.w() * self.as_inner().px()) + rhs.x() * self.as_inner().pw(),
-            -(rhs.w() * self.as_inner().py()) + rhs.y() * self.as_inner().pw(),
-            -(rhs.w() * self.as_inner().pz()) + rhs.z() * self.as_inner().pw(),
-            -(rhs.z() * self.as_inner().py()) + rhs.y() * self.as_inner().pz(),
-            -(rhs.z() * self.as_inner().px()) + rhs.x() * self.as_inner().pz(),
-            -(rhs.y() * self.as_inner().px()) + rhs.x() * self.as_inner().py(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3448,14 +2931,7 @@ impl<T: Float> Wedge<Unit<RoundPoint<T>>> for FlatPoint<T> {
     type Output = Line<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<RoundPoint<T>>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.as_inner().w() * self.px()) + rhs.as_inner().x() * self.pw(),
-            -(rhs.as_inner().w() * self.py()) + rhs.as_inner().y() * self.pw(),
-            -(rhs.as_inner().w() * self.pz()) + rhs.as_inner().z() * self.pw(),
-            -(rhs.as_inner().z() * self.py()) + rhs.as_inner().y() * self.pz(),
-            -(rhs.as_inner().z() * self.px()) + rhs.as_inner().x() * self.pz(),
-            -(rhs.as_inner().y() * self.px()) + rhs.as_inner().x() * self.py(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3463,20 +2939,7 @@ impl<T: Float> Wedge<Unit<RoundPoint<T>>> for Unit<FlatPoint<T>> {
     type Output = Line<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<RoundPoint<T>>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().px())
-                + rhs.as_inner().x() * self.as_inner().pw(),
-            -(rhs.as_inner().w() * self.as_inner().py())
-                + rhs.as_inner().y() * self.as_inner().pw(),
-            -(rhs.as_inner().w() * self.as_inner().pz())
-                + rhs.as_inner().z() * self.as_inner().pw(),
-            -(rhs.as_inner().z() * self.as_inner().py())
-                + rhs.as_inner().y() * self.as_inner().pz(),
-            -(rhs.as_inner().z() * self.as_inner().px())
-                + rhs.as_inner().x() * self.as_inner().pz(),
-            -(rhs.as_inner().y() * self.as_inner().px())
-                + rhs.as_inner().x() * self.as_inner().py(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`FlatPoint`] and [`Scalar`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -3497,12 +2960,7 @@ impl<T: Float> Wedge<Scalar<T>> for Unit<FlatPoint<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn wedge(&self, rhs: &Scalar<T>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.s() * self.as_inner().px(),
-            rhs.s() * self.as_inner().py(),
-            rhs.s() * self.as_inner().pz(),
-            rhs.s() * self.as_inner().pw(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3510,12 +2968,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for FlatPoint<T> {
     type Output = FlatPoint<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.as_inner().s() * self.px(),
-            rhs.as_inner().s() * self.py(),
-            rhs.as_inner().s() * self.pz(),
-            rhs.as_inner().s() * self.pw(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3523,12 +2976,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Unit<FlatPoint<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().px(),
-            rhs.as_inner().s() * self.as_inner().py(),
-            rhs.as_inner().s() * self.as_inner().pz(),
-            rhs.as_inner().s() * self.as_inner().pw(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Line`] and [`Dipole`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -3551,14 +2999,7 @@ impl<T: Float> Wedge<Dipole<T>> for Unit<Line<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Dipole<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.my() * self.as_inner().vy())
-                + -(rhs.vy() * self.as_inner().my())
-                + rhs.mx() * self.as_inner().vz()
-                + rhs.mz() * self.as_inner().vx()
-                + rhs.vx() * self.as_inner().mx()
-                + rhs.vz() * self.as_inner().mz(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3566,14 +3007,7 @@ impl<T: Float> Wedge<Unit<Dipole<T>>> for Line<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Dipole<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().my() * self.vy())
-                + -(rhs.as_inner().vy() * self.my())
-                + rhs.as_inner().mx() * self.vz()
-                + rhs.as_inner().mz() * self.vx()
-                + rhs.as_inner().vx() * self.mx()
-                + rhs.as_inner().vz() * self.mz(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3581,14 +3015,7 @@ impl<T: Float> Wedge<Unit<Dipole<T>>> for Unit<Line<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Dipole<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().my() * self.as_inner().vy())
-                + -(rhs.as_inner().vy() * self.as_inner().my())
-                + rhs.as_inner().mx() * self.as_inner().vz()
-                + rhs.as_inner().mz() * self.as_inner().vx()
-                + rhs.as_inner().vx() * self.as_inner().mx()
-                + rhs.as_inner().vz() * self.as_inner().mz(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Line`] and [`RoundPoint`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -3609,20 +3036,7 @@ impl<T: Float> Wedge<RoundPoint<T>> for Unit<Line<T>> {
     type Output = Plane<T>;
     #[inline]
     fn wedge(&self, rhs: &RoundPoint<T>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.w() * self.as_inner().mx())
-                + -(rhs.y() * self.as_inner().vz())
-                + rhs.z() * self.as_inner().vy(),
-            -(rhs.w() * self.as_inner().my())
-                + -(rhs.x() * self.as_inner().vz())
-                + rhs.z() * self.as_inner().vx(),
-            -(rhs.w() * self.as_inner().mz())
-                + -(rhs.x() * self.as_inner().vy())
-                + rhs.y() * self.as_inner().vx(),
-            -(rhs.x() * self.as_inner().mx())
-                + -(rhs.z() * self.as_inner().mz())
-                + rhs.y() * self.as_inner().my(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3630,20 +3044,7 @@ impl<T: Float> Wedge<Unit<RoundPoint<T>>> for Line<T> {
     type Output = Plane<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<RoundPoint<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.as_inner().w() * self.mx())
-                + -(rhs.as_inner().y() * self.vz())
-                + rhs.as_inner().z() * self.vy(),
-            -(rhs.as_inner().w() * self.my())
-                + -(rhs.as_inner().x() * self.vz())
-                + rhs.as_inner().z() * self.vx(),
-            -(rhs.as_inner().w() * self.mz())
-                + -(rhs.as_inner().x() * self.vy())
-                + rhs.as_inner().y() * self.vx(),
-            -(rhs.as_inner().x() * self.mx())
-                + -(rhs.as_inner().z() * self.mz())
-                + rhs.as_inner().y() * self.my(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3651,20 +3052,7 @@ impl<T: Float> Wedge<Unit<RoundPoint<T>>> for Unit<Line<T>> {
     type Output = Plane<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<RoundPoint<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().mx())
-                + -(rhs.as_inner().y() * self.as_inner().vz())
-                + rhs.as_inner().z() * self.as_inner().vy(),
-            -(rhs.as_inner().w() * self.as_inner().my())
-                + -(rhs.as_inner().x() * self.as_inner().vz())
-                + rhs.as_inner().z() * self.as_inner().vx(),
-            -(rhs.as_inner().w() * self.as_inner().mz())
-                + -(rhs.as_inner().x() * self.as_inner().vy())
-                + rhs.as_inner().y() * self.as_inner().vx(),
-            -(rhs.as_inner().x() * self.as_inner().mx())
-                + -(rhs.as_inner().z() * self.as_inner().mz())
-                + rhs.as_inner().y() * self.as_inner().my(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Line`] and [`Scalar`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -3687,14 +3075,7 @@ impl<T: Float> Wedge<Scalar<T>> for Unit<Line<T>> {
     type Output = Line<T>;
     #[inline]
     fn wedge(&self, rhs: &Scalar<T>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.s() * self.as_inner().vx(),
-            rhs.s() * self.as_inner().vy(),
-            rhs.s() * self.as_inner().vz(),
-            rhs.s() * self.as_inner().mx(),
-            rhs.s() * self.as_inner().my(),
-            rhs.s() * self.as_inner().mz(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3702,14 +3083,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Line<T> {
     type Output = Line<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().s() * self.vx(),
-            rhs.as_inner().s() * self.vy(),
-            rhs.as_inner().s() * self.vz(),
-            rhs.as_inner().s() * self.mx(),
-            rhs.as_inner().s() * self.my(),
-            rhs.as_inner().s() * self.mz(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3717,14 +3091,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Unit<Line<T>> {
     type Output = Line<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().vx(),
-            rhs.as_inner().s() * self.as_inner().vy(),
-            rhs.as_inner().s() * self.as_inner().vz(),
-            rhs.as_inner().s() * self.as_inner().mx(),
-            rhs.as_inner().s() * self.as_inner().my(),
-            rhs.as_inner().s() * self.as_inner().mz(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Plane`] and [`RoundPoint`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -3742,12 +3109,7 @@ impl<T: Float> Wedge<RoundPoint<T>> for Unit<Plane<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &RoundPoint<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.w() * self.as_inner().w())
-                + -(rhs.y() * self.as_inner().y())
-                + rhs.x() * self.as_inner().x()
-                + rhs.z() * self.as_inner().z(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3755,12 +3117,7 @@ impl<T: Float> Wedge<Unit<RoundPoint<T>>> for Plane<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<RoundPoint<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().w() * self.w())
-                + -(rhs.as_inner().y() * self.y())
-                + rhs.as_inner().x() * self.x()
-                + rhs.as_inner().z() * self.z(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3768,12 +3125,7 @@ impl<T: Float> Wedge<Unit<RoundPoint<T>>> for Unit<Plane<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<RoundPoint<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().w())
-                + -(rhs.as_inner().y() * self.as_inner().y())
-                + rhs.as_inner().x() * self.as_inner().x()
-                + rhs.as_inner().z() * self.as_inner().z(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Plane`] and [`Scalar`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -3794,12 +3146,7 @@ impl<T: Float> Wedge<Scalar<T>> for Unit<Plane<T>> {
     type Output = Plane<T>;
     #[inline]
     fn wedge(&self, rhs: &Scalar<T>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.s() * self.as_inner().x(),
-            rhs.s() * self.as_inner().y(),
-            rhs.s() * self.as_inner().z(),
-            rhs.s() * self.as_inner().w(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3807,12 +3154,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Plane<T> {
     type Output = Plane<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().s() * self.x(),
-            rhs.as_inner().s() * self.y(),
-            rhs.as_inner().s() * self.z(),
-            rhs.as_inner().s() * self.w(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3820,12 +3162,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Unit<Plane<T>> {
     type Output = Plane<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().x(),
-            rhs.as_inner().s() * self.as_inner().y(),
-            rhs.as_inner().s() * self.as_inner().z(),
-            rhs.as_inner().s() * self.as_inner().w(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Pseudoscalar`] and [`Scalar`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -3841,7 +3178,7 @@ impl<T: Float> Wedge<Scalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Scalar<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.s() * self.as_inner().xyzwu())
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3849,7 +3186,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Pseudoscalar<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().s() * self.xyzwu())
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3857,7 +3194,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().s() * self.as_inner().xyzwu())
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`RoundPoint`] and [`Circle`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -3894,28 +3231,7 @@ impl<T: Float> Wedge<Circle<T>> for Unit<RoundPoint<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn wedge(&self, rhs: &Circle<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.gw() * self.as_inner().w())
-                + -(rhs.gy() * self.as_inner().y())
-                + rhs.gx() * self.as_inner().x()
-                + rhs.gz() * self.as_inner().z(),
-            -(rhs.gw() * self.as_inner().u())
-                + -(rhs.my() * self.as_inner().y())
-                + rhs.mx() * self.as_inner().x()
-                + rhs.mz() * self.as_inner().z(),
-            -(rhs.gz() * self.as_inner().u())
-                + -(rhs.vx() * self.as_inner().y())
-                + rhs.mz() * self.as_inner().w()
-                + rhs.vy() * self.as_inner().x(),
-            -(rhs.gy() * self.as_inner().u())
-                + -(rhs.vx() * self.as_inner().z())
-                + rhs.my() * self.as_inner().w()
-                + rhs.vz() * self.as_inner().x(),
-            -(rhs.gx() * self.as_inner().u())
-                + -(rhs.vy() * self.as_inner().z())
-                + rhs.mx() * self.as_inner().w()
-                + rhs.vz() * self.as_inner().y(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3923,28 +3239,7 @@ impl<T: Float> Wedge<Unit<Circle<T>>> for RoundPoint<T> {
     type Output = Sphere<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Circle<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().gw() * self.w())
-                + -(rhs.as_inner().gy() * self.y())
-                + rhs.as_inner().gx() * self.x()
-                + rhs.as_inner().gz() * self.z(),
-            -(rhs.as_inner().gw() * self.u())
-                + -(rhs.as_inner().my() * self.y())
-                + rhs.as_inner().mx() * self.x()
-                + rhs.as_inner().mz() * self.z(),
-            -(rhs.as_inner().gz() * self.u())
-                + -(rhs.as_inner().vx() * self.y())
-                + rhs.as_inner().mz() * self.w()
-                + rhs.as_inner().vy() * self.x(),
-            -(rhs.as_inner().gy() * self.u())
-                + -(rhs.as_inner().vx() * self.z())
-                + rhs.as_inner().my() * self.w()
-                + rhs.as_inner().vz() * self.x(),
-            -(rhs.as_inner().gx() * self.u())
-                + -(rhs.as_inner().vy() * self.z())
-                + rhs.as_inner().mx() * self.w()
-                + rhs.as_inner().vz() * self.y(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3952,28 +3247,7 @@ impl<T: Float> Wedge<Unit<Circle<T>>> for Unit<RoundPoint<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Circle<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().gw() * self.as_inner().w())
-                + -(rhs.as_inner().gy() * self.as_inner().y())
-                + rhs.as_inner().gx() * self.as_inner().x()
-                + rhs.as_inner().gz() * self.as_inner().z(),
-            -(rhs.as_inner().gw() * self.as_inner().u())
-                + -(rhs.as_inner().my() * self.as_inner().y())
-                + rhs.as_inner().mx() * self.as_inner().x()
-                + rhs.as_inner().mz() * self.as_inner().z(),
-            -(rhs.as_inner().gz() * self.as_inner().u())
-                + -(rhs.as_inner().vx() * self.as_inner().y())
-                + rhs.as_inner().mz() * self.as_inner().w()
-                + rhs.as_inner().vy() * self.as_inner().x(),
-            -(rhs.as_inner().gy() * self.as_inner().u())
-                + -(rhs.as_inner().vx() * self.as_inner().z())
-                + rhs.as_inner().my() * self.as_inner().w()
-                + rhs.as_inner().vz() * self.as_inner().x(),
-            -(rhs.as_inner().gx() * self.as_inner().u())
-                + -(rhs.as_inner().vy() * self.as_inner().z())
-                + rhs.as_inner().mx() * self.as_inner().w()
-                + rhs.as_inner().vz() * self.as_inner().y(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`RoundPoint`] and [`Dipole`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -4000,38 +3274,7 @@ impl<T: Float> Wedge<Dipole<T>> for Unit<RoundPoint<T>> {
     type Output = Circle<T>;
     #[inline]
     fn wedge(&self, rhs: &Dipole<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.my() * self.as_inner().y())
-                + rhs.mx() * self.as_inner().z()
-                + rhs.mz() * self.as_inner().x(),
-            -(rhs.vx() * self.as_inner().y())
-                + rhs.mx() * self.as_inner().w()
-                + rhs.vy() * self.as_inner().x(),
-            -(rhs.vx() * self.as_inner().z())
-                + rhs.my() * self.as_inner().w()
-                + rhs.vz() * self.as_inner().x(),
-            -(rhs.vy() * self.as_inner().z())
-                + rhs.mz() * self.as_inner().w()
-                + rhs.vz() * self.as_inner().y(),
-            -(rhs.px() * self.as_inner().y())
-                + rhs.mx() * self.as_inner().u()
-                + rhs.py() * self.as_inner().x(),
-            -(rhs.px() * self.as_inner().z())
-                + rhs.my() * self.as_inner().u()
-                + rhs.pz() * self.as_inner().x(),
-            -(rhs.py() * self.as_inner().z())
-                + rhs.mz() * self.as_inner().u()
-                + rhs.pz() * self.as_inner().y(),
-            -(rhs.px() * self.as_inner().w())
-                + rhs.pw() * self.as_inner().x()
-                + rhs.vx() * self.as_inner().u(),
-            -(rhs.py() * self.as_inner().w())
-                + rhs.pw() * self.as_inner().y()
-                + rhs.vy() * self.as_inner().u(),
-            -(rhs.pz() * self.as_inner().w())
-                + rhs.pw() * self.as_inner().z()
-                + rhs.vz() * self.as_inner().u(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -4039,38 +3282,7 @@ impl<T: Float> Wedge<Unit<Dipole<T>>> for RoundPoint<T> {
     type Output = Circle<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Dipole<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().my() * self.y())
-                + rhs.as_inner().mx() * self.z()
-                + rhs.as_inner().mz() * self.x(),
-            -(rhs.as_inner().vx() * self.y())
-                + rhs.as_inner().mx() * self.w()
-                + rhs.as_inner().vy() * self.x(),
-            -(rhs.as_inner().vx() * self.z())
-                + rhs.as_inner().my() * self.w()
-                + rhs.as_inner().vz() * self.x(),
-            -(rhs.as_inner().vy() * self.z())
-                + rhs.as_inner().mz() * self.w()
-                + rhs.as_inner().vz() * self.y(),
-            -(rhs.as_inner().px() * self.y())
-                + rhs.as_inner().mx() * self.u()
-                + rhs.as_inner().py() * self.x(),
-            -(rhs.as_inner().px() * self.z())
-                + rhs.as_inner().my() * self.u()
-                + rhs.as_inner().pz() * self.x(),
-            -(rhs.as_inner().py() * self.z())
-                + rhs.as_inner().mz() * self.u()
-                + rhs.as_inner().pz() * self.y(),
-            -(rhs.as_inner().px() * self.w())
-                + rhs.as_inner().pw() * self.x()
-                + rhs.as_inner().vx() * self.u(),
-            -(rhs.as_inner().py() * self.w())
-                + rhs.as_inner().pw() * self.y()
-                + rhs.as_inner().vy() * self.u(),
-            -(rhs.as_inner().pz() * self.w())
-                + rhs.as_inner().pw() * self.z()
-                + rhs.as_inner().vz() * self.u(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -4078,38 +3290,7 @@ impl<T: Float> Wedge<Unit<Dipole<T>>> for Unit<RoundPoint<T>> {
     type Output = Circle<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Dipole<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().my() * self.as_inner().y())
-                + rhs.as_inner().mx() * self.as_inner().z()
-                + rhs.as_inner().mz() * self.as_inner().x(),
-            -(rhs.as_inner().vx() * self.as_inner().y())
-                + rhs.as_inner().mx() * self.as_inner().w()
-                + rhs.as_inner().vy() * self.as_inner().x(),
-            -(rhs.as_inner().vx() * self.as_inner().z())
-                + rhs.as_inner().my() * self.as_inner().w()
-                + rhs.as_inner().vz() * self.as_inner().x(),
-            -(rhs.as_inner().vy() * self.as_inner().z())
-                + rhs.as_inner().mz() * self.as_inner().w()
-                + rhs.as_inner().vz() * self.as_inner().y(),
-            -(rhs.as_inner().px() * self.as_inner().y())
-                + rhs.as_inner().mx() * self.as_inner().u()
-                + rhs.as_inner().py() * self.as_inner().x(),
-            -(rhs.as_inner().px() * self.as_inner().z())
-                + rhs.as_inner().my() * self.as_inner().u()
-                + rhs.as_inner().pz() * self.as_inner().x(),
-            -(rhs.as_inner().py() * self.as_inner().z())
-                + rhs.as_inner().mz() * self.as_inner().u()
-                + rhs.as_inner().pz() * self.as_inner().y(),
-            -(rhs.as_inner().px() * self.as_inner().w())
-                + rhs.as_inner().pw() * self.as_inner().x()
-                + rhs.as_inner().vx() * self.as_inner().u(),
-            -(rhs.as_inner().py() * self.as_inner().w())
-                + rhs.as_inner().pw() * self.as_inner().y()
-                + rhs.as_inner().vy() * self.as_inner().u(),
-            -(rhs.as_inner().pz() * self.as_inner().w())
-                + rhs.as_inner().pw() * self.as_inner().z()
-                + rhs.as_inner().vz() * self.as_inner().u(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`RoundPoint`] and [`FlatPoint`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -4132,14 +3313,7 @@ impl<T: Float> Wedge<FlatPoint<T>> for Unit<RoundPoint<T>> {
     type Output = Line<T>;
     #[inline]
     fn wedge(&self, rhs: &FlatPoint<T>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.px() * self.as_inner().w()) + rhs.pw() * self.as_inner().x(),
-            -(rhs.py() * self.as_inner().w()) + rhs.pw() * self.as_inner().y(),
-            -(rhs.pz() * self.as_inner().w()) + rhs.pw() * self.as_inner().z(),
-            -(rhs.py() * self.as_inner().z()) + rhs.pz() * self.as_inner().y(),
-            -(rhs.px() * self.as_inner().z()) + rhs.pz() * self.as_inner().x(),
-            -(rhs.px() * self.as_inner().y()) + rhs.py() * self.as_inner().x(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -4147,14 +3321,7 @@ impl<T: Float> Wedge<Unit<FlatPoint<T>>> for RoundPoint<T> {
     type Output = Line<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<FlatPoint<T>>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.as_inner().px() * self.w()) + rhs.as_inner().pw() * self.x(),
-            -(rhs.as_inner().py() * self.w()) + rhs.as_inner().pw() * self.y(),
-            -(rhs.as_inner().pz() * self.w()) + rhs.as_inner().pw() * self.z(),
-            -(rhs.as_inner().py() * self.z()) + rhs.as_inner().pz() * self.y(),
-            -(rhs.as_inner().px() * self.z()) + rhs.as_inner().pz() * self.x(),
-            -(rhs.as_inner().px() * self.y()) + rhs.as_inner().py() * self.x(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -4162,20 +3329,7 @@ impl<T: Float> Wedge<Unit<FlatPoint<T>>> for Unit<RoundPoint<T>> {
     type Output = Line<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<FlatPoint<T>>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.as_inner().px() * self.as_inner().w())
-                + rhs.as_inner().pw() * self.as_inner().x(),
-            -(rhs.as_inner().py() * self.as_inner().w())
-                + rhs.as_inner().pw() * self.as_inner().y(),
-            -(rhs.as_inner().pz() * self.as_inner().w())
-                + rhs.as_inner().pw() * self.as_inner().z(),
-            -(rhs.as_inner().py() * self.as_inner().z())
-                + rhs.as_inner().pz() * self.as_inner().y(),
-            -(rhs.as_inner().px() * self.as_inner().z())
-                + rhs.as_inner().pz() * self.as_inner().x(),
-            -(rhs.as_inner().px() * self.as_inner().y())
-                + rhs.as_inner().py() * self.as_inner().x(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`RoundPoint`] and [`Line`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -4196,20 +3350,7 @@ impl<T: Float> Wedge<Line<T>> for Unit<RoundPoint<T>> {
     type Output = Plane<T>;
     #[inline]
     fn wedge(&self, rhs: &Line<T>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.vy() * self.as_inner().z())
-                + rhs.mx() * self.as_inner().w()
-                + rhs.vz() * self.as_inner().y(),
-            -(rhs.vx() * self.as_inner().z())
-                + rhs.my() * self.as_inner().w()
-                + rhs.vz() * self.as_inner().x(),
-            -(rhs.vx() * self.as_inner().y())
-                + rhs.mz() * self.as_inner().w()
-                + rhs.vy() * self.as_inner().x(),
-            -(rhs.my() * self.as_inner().y())
-                + rhs.mx() * self.as_inner().x()
-                + rhs.mz() * self.as_inner().z(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -4217,20 +3358,7 @@ impl<T: Float> Wedge<Unit<Line<T>>> for RoundPoint<T> {
     type Output = Plane<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Line<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.as_inner().vy() * self.z())
-                + rhs.as_inner().mx() * self.w()
-                + rhs.as_inner().vz() * self.y(),
-            -(rhs.as_inner().vx() * self.z())
-                + rhs.as_inner().my() * self.w()
-                + rhs.as_inner().vz() * self.x(),
-            -(rhs.as_inner().vx() * self.y())
-                + rhs.as_inner().mz() * self.w()
-                + rhs.as_inner().vy() * self.x(),
-            -(rhs.as_inner().my() * self.y())
-                + rhs.as_inner().mx() * self.x()
-                + rhs.as_inner().mz() * self.z(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -4238,20 +3366,7 @@ impl<T: Float> Wedge<Unit<Line<T>>> for Unit<RoundPoint<T>> {
     type Output = Plane<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Line<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.as_inner().vy() * self.as_inner().z())
-                + rhs.as_inner().mx() * self.as_inner().w()
-                + rhs.as_inner().vz() * self.as_inner().y(),
-            -(rhs.as_inner().vx() * self.as_inner().z())
-                + rhs.as_inner().my() * self.as_inner().w()
-                + rhs.as_inner().vz() * self.as_inner().x(),
-            -(rhs.as_inner().vx() * self.as_inner().y())
-                + rhs.as_inner().mz() * self.as_inner().w()
-                + rhs.as_inner().vy() * self.as_inner().x(),
-            -(rhs.as_inner().my() * self.as_inner().y())
-                + rhs.as_inner().mx() * self.as_inner().x()
-                + rhs.as_inner().mz() * self.as_inner().z(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`RoundPoint`] and [`Plane`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -4269,12 +3384,7 @@ impl<T: Float> Wedge<Plane<T>> for Unit<RoundPoint<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Plane<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.w() * self.as_inner().w())
-                + -(rhs.y() * self.as_inner().y())
-                + rhs.x() * self.as_inner().x()
-                + rhs.z() * self.as_inner().z(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -4282,12 +3392,7 @@ impl<T: Float> Wedge<Unit<Plane<T>>> for RoundPoint<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Plane<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().w() * self.w())
-                + -(rhs.as_inner().y() * self.y())
-                + rhs.as_inner().x() * self.x()
-                + rhs.as_inner().z() * self.z(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -4295,12 +3400,7 @@ impl<T: Float> Wedge<Unit<Plane<T>>> for Unit<RoundPoint<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Plane<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().w())
-                + -(rhs.as_inner().y() * self.as_inner().y())
-                + rhs.as_inner().x() * self.as_inner().x()
-                + rhs.as_inner().z() * self.as_inner().z(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`RoundPoint`] and [`RoundPoint`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -4327,18 +3427,7 @@ impl<T: Float> Wedge<RoundPoint<T>> for Unit<RoundPoint<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn wedge(&self, rhs: &RoundPoint<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.x() * self.as_inner().y()) + rhs.y() * self.as_inner().x(),
-            -(rhs.x() * self.as_inner().z()) + rhs.z() * self.as_inner().x(),
-            -(rhs.y() * self.as_inner().z()) + rhs.z() * self.as_inner().y(),
-            -(rhs.x() * self.as_inner().w()) + rhs.w() * self.as_inner().x(),
-            -(rhs.y() * self.as_inner().w()) + rhs.w() * self.as_inner().y(),
-            -(rhs.z() * self.as_inner().w()) + rhs.w() * self.as_inner().z(),
-            -(rhs.x() * self.as_inner().u()) + rhs.u() * self.as_inner().x(),
-            -(rhs.y() * self.as_inner().u()) + rhs.u() * self.as_inner().y(),
-            -(rhs.z() * self.as_inner().u()) + rhs.u() * self.as_inner().z(),
-            -(rhs.w() * self.as_inner().u()) + rhs.u() * self.as_inner().w(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -4346,18 +3435,7 @@ impl<T: Float> Wedge<Unit<RoundPoint<T>>> for RoundPoint<T> {
     type Output = Dipole<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<RoundPoint<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().x() * self.y()) + rhs.as_inner().y() * self.x(),
-            -(rhs.as_inner().x() * self.z()) + rhs.as_inner().z() * self.x(),
-            -(rhs.as_inner().y() * self.z()) + rhs.as_inner().z() * self.y(),
-            -(rhs.as_inner().x() * self.w()) + rhs.as_inner().w() * self.x(),
-            -(rhs.as_inner().y() * self.w()) + rhs.as_inner().w() * self.y(),
-            -(rhs.as_inner().z() * self.w()) + rhs.as_inner().w() * self.z(),
-            -(rhs.as_inner().x() * self.u()) + rhs.as_inner().u() * self.x(),
-            -(rhs.as_inner().y() * self.u()) + rhs.as_inner().u() * self.y(),
-            -(rhs.as_inner().z() * self.u()) + rhs.as_inner().u() * self.z(),
-            -(rhs.as_inner().w() * self.u()) + rhs.as_inner().u() * self.w(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -4365,18 +3443,7 @@ impl<T: Float> Wedge<Unit<RoundPoint<T>>> for Unit<RoundPoint<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<RoundPoint<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().x() * self.as_inner().y()) + rhs.as_inner().y() * self.as_inner().x(),
-            -(rhs.as_inner().x() * self.as_inner().z()) + rhs.as_inner().z() * self.as_inner().x(),
-            -(rhs.as_inner().y() * self.as_inner().z()) + rhs.as_inner().z() * self.as_inner().y(),
-            -(rhs.as_inner().x() * self.as_inner().w()) + rhs.as_inner().w() * self.as_inner().x(),
-            -(rhs.as_inner().y() * self.as_inner().w()) + rhs.as_inner().w() * self.as_inner().y(),
-            -(rhs.as_inner().z() * self.as_inner().w()) + rhs.as_inner().w() * self.as_inner().z(),
-            -(rhs.as_inner().x() * self.as_inner().u()) + rhs.as_inner().u() * self.as_inner().x(),
-            -(rhs.as_inner().y() * self.as_inner().u()) + rhs.as_inner().u() * self.as_inner().y(),
-            -(rhs.as_inner().z() * self.as_inner().u()) + rhs.as_inner().u() * self.as_inner().z(),
-            -(rhs.as_inner().w() * self.as_inner().u()) + rhs.as_inner().u() * self.as_inner().w(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`RoundPoint`] and [`Scalar`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -4398,13 +3465,7 @@ impl<T: Float> Wedge<Scalar<T>> for Unit<RoundPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn wedge(&self, rhs: &Scalar<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.s() * self.as_inner().x(),
-            rhs.s() * self.as_inner().y(),
-            rhs.s() * self.as_inner().z(),
-            rhs.s() * self.as_inner().w(),
-            rhs.s() * self.as_inner().u(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -4412,13 +3473,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for RoundPoint<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().s() * self.x(),
-            rhs.as_inner().s() * self.y(),
-            rhs.as_inner().s() * self.z(),
-            rhs.as_inner().s() * self.w(),
-            rhs.as_inner().s() * self.u(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -4426,13 +3481,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Unit<RoundPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().x(),
-            rhs.as_inner().s() * self.as_inner().y(),
-            rhs.as_inner().s() * self.as_inner().z(),
-            rhs.as_inner().s() * self.as_inner().w(),
-            rhs.as_inner().s() * self.as_inner().u(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`RoundPoint`] and [`Sphere`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -4454,13 +3503,7 @@ impl<T: Float> Wedge<Sphere<T>> for Unit<RoundPoint<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Sphere<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.x() * self.as_inner().w())
-                + -(rhs.z() * self.as_inner().y())
-                + rhs.u() * self.as_inner().u()
-                + rhs.w() * self.as_inner().x()
-                + rhs.y() * self.as_inner().z(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -4468,13 +3511,7 @@ impl<T: Float> Wedge<Unit<Sphere<T>>> for RoundPoint<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Sphere<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().x() * self.w())
-                + -(rhs.as_inner().z() * self.y())
-                + rhs.as_inner().u() * self.u()
-                + rhs.as_inner().w() * self.x()
-                + rhs.as_inner().y() * self.z(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -4482,13 +3519,7 @@ impl<T: Float> Wedge<Unit<Sphere<T>>> for Unit<RoundPoint<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Sphere<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().x() * self.as_inner().w())
-                + -(rhs.as_inner().z() * self.as_inner().y())
-                + rhs.as_inner().u() * self.as_inner().u()
-                + rhs.as_inner().w() * self.as_inner().x()
-                + rhs.as_inner().y() * self.as_inner().z(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Scalar`] and [`Circle`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -4515,18 +3546,7 @@ impl<T: Float> Wedge<Circle<T>> for Unit<Scalar<T>> {
     type Output = Circle<T>;
     #[inline]
     fn wedge(&self, rhs: &Circle<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.gw() * self.as_inner().s(),
-            rhs.gz() * self.as_inner().s(),
-            rhs.gy() * self.as_inner().s(),
-            rhs.gx() * self.as_inner().s(),
-            rhs.mz() * self.as_inner().s(),
-            rhs.my() * self.as_inner().s(),
-            rhs.mx() * self.as_inner().s(),
-            rhs.vx() * self.as_inner().s(),
-            rhs.vy() * self.as_inner().s(),
-            rhs.vz() * self.as_inner().s(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -4534,18 +3554,7 @@ impl<T: Float> Wedge<Unit<Circle<T>>> for Scalar<T> {
     type Output = Circle<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Circle<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().gw() * self.s(),
-            rhs.as_inner().gz() * self.s(),
-            rhs.as_inner().gy() * self.s(),
-            rhs.as_inner().gx() * self.s(),
-            rhs.as_inner().mz() * self.s(),
-            rhs.as_inner().my() * self.s(),
-            rhs.as_inner().mx() * self.s(),
-            rhs.as_inner().vx() * self.s(),
-            rhs.as_inner().vy() * self.s(),
-            rhs.as_inner().vz() * self.s(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -4553,18 +3562,7 @@ impl<T: Float> Wedge<Unit<Circle<T>>> for Unit<Scalar<T>> {
     type Output = Circle<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Circle<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().gw() * self.as_inner().s(),
-            rhs.as_inner().gz() * self.as_inner().s(),
-            rhs.as_inner().gy() * self.as_inner().s(),
-            rhs.as_inner().gx() * self.as_inner().s(),
-            rhs.as_inner().mz() * self.as_inner().s(),
-            rhs.as_inner().my() * self.as_inner().s(),
-            rhs.as_inner().mx() * self.as_inner().s(),
-            rhs.as_inner().vx() * self.as_inner().s(),
-            rhs.as_inner().vy() * self.as_inner().s(),
-            rhs.as_inner().vz() * self.as_inner().s(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Scalar`] and [`Dipole`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -4591,18 +3589,7 @@ impl<T: Float> Wedge<Dipole<T>> for Unit<Scalar<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn wedge(&self, rhs: &Dipole<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.mx() * self.as_inner().s(),
-            rhs.my() * self.as_inner().s(),
-            rhs.mz() * self.as_inner().s(),
-            rhs.vx() * self.as_inner().s(),
-            rhs.vy() * self.as_inner().s(),
-            rhs.vz() * self.as_inner().s(),
-            rhs.px() * self.as_inner().s(),
-            rhs.py() * self.as_inner().s(),
-            rhs.pz() * self.as_inner().s(),
-            rhs.pw() * self.as_inner().s(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -4610,18 +3597,7 @@ impl<T: Float> Wedge<Unit<Dipole<T>>> for Scalar<T> {
     type Output = Dipole<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Dipole<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().mx() * self.s(),
-            rhs.as_inner().my() * self.s(),
-            rhs.as_inner().mz() * self.s(),
-            rhs.as_inner().vx() * self.s(),
-            rhs.as_inner().vy() * self.s(),
-            rhs.as_inner().vz() * self.s(),
-            rhs.as_inner().px() * self.s(),
-            rhs.as_inner().py() * self.s(),
-            rhs.as_inner().pz() * self.s(),
-            rhs.as_inner().pw() * self.s(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -4629,18 +3605,7 @@ impl<T: Float> Wedge<Unit<Dipole<T>>> for Unit<Scalar<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Dipole<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().mx() * self.as_inner().s(),
-            rhs.as_inner().my() * self.as_inner().s(),
-            rhs.as_inner().mz() * self.as_inner().s(),
-            rhs.as_inner().vx() * self.as_inner().s(),
-            rhs.as_inner().vy() * self.as_inner().s(),
-            rhs.as_inner().vz() * self.as_inner().s(),
-            rhs.as_inner().px() * self.as_inner().s(),
-            rhs.as_inner().py() * self.as_inner().s(),
-            rhs.as_inner().pz() * self.as_inner().s(),
-            rhs.as_inner().pw() * self.as_inner().s(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Scalar`] and [`FlatPoint`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -4661,12 +3626,7 @@ impl<T: Float> Wedge<FlatPoint<T>> for Unit<Scalar<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn wedge(&self, rhs: &FlatPoint<T>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.px() * self.as_inner().s(),
-            rhs.py() * self.as_inner().s(),
-            rhs.pz() * self.as_inner().s(),
-            rhs.pw() * self.as_inner().s(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -4674,12 +3634,7 @@ impl<T: Float> Wedge<Unit<FlatPoint<T>>> for Scalar<T> {
     type Output = FlatPoint<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<FlatPoint<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.as_inner().px() * self.s(),
-            rhs.as_inner().py() * self.s(),
-            rhs.as_inner().pz() * self.s(),
-            rhs.as_inner().pw() * self.s(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -4687,12 +3642,7 @@ impl<T: Float> Wedge<Unit<FlatPoint<T>>> for Unit<Scalar<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<FlatPoint<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.as_inner().px() * self.as_inner().s(),
-            rhs.as_inner().py() * self.as_inner().s(),
-            rhs.as_inner().pz() * self.as_inner().s(),
-            rhs.as_inner().pw() * self.as_inner().s(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Scalar`] and [`Line`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -4715,14 +3665,7 @@ impl<T: Float> Wedge<Line<T>> for Unit<Scalar<T>> {
     type Output = Line<T>;
     #[inline]
     fn wedge(&self, rhs: &Line<T>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.vx() * self.as_inner().s(),
-            rhs.vy() * self.as_inner().s(),
-            rhs.vz() * self.as_inner().s(),
-            rhs.mx() * self.as_inner().s(),
-            rhs.my() * self.as_inner().s(),
-            rhs.mz() * self.as_inner().s(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -4730,14 +3673,7 @@ impl<T: Float> Wedge<Unit<Line<T>>> for Scalar<T> {
     type Output = Line<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Line<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().vx() * self.s(),
-            rhs.as_inner().vy() * self.s(),
-            rhs.as_inner().vz() * self.s(),
-            rhs.as_inner().mx() * self.s(),
-            rhs.as_inner().my() * self.s(),
-            rhs.as_inner().mz() * self.s(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -4745,14 +3681,7 @@ impl<T: Float> Wedge<Unit<Line<T>>> for Unit<Scalar<T>> {
     type Output = Line<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Line<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().vx() * self.as_inner().s(),
-            rhs.as_inner().vy() * self.as_inner().s(),
-            rhs.as_inner().vz() * self.as_inner().s(),
-            rhs.as_inner().mx() * self.as_inner().s(),
-            rhs.as_inner().my() * self.as_inner().s(),
-            rhs.as_inner().mz() * self.as_inner().s(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Scalar`] and [`Plane`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -4773,12 +3702,7 @@ impl<T: Float> Wedge<Plane<T>> for Unit<Scalar<T>> {
     type Output = Plane<T>;
     #[inline]
     fn wedge(&self, rhs: &Plane<T>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.x() * self.as_inner().s(),
-            rhs.y() * self.as_inner().s(),
-            rhs.z() * self.as_inner().s(),
-            rhs.w() * self.as_inner().s(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -4786,12 +3710,7 @@ impl<T: Float> Wedge<Unit<Plane<T>>> for Scalar<T> {
     type Output = Plane<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Plane<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().x() * self.s(),
-            rhs.as_inner().y() * self.s(),
-            rhs.as_inner().z() * self.s(),
-            rhs.as_inner().w() * self.s(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -4799,12 +3718,7 @@ impl<T: Float> Wedge<Unit<Plane<T>>> for Unit<Scalar<T>> {
     type Output = Plane<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Plane<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().x() * self.as_inner().s(),
-            rhs.as_inner().y() * self.as_inner().s(),
-            rhs.as_inner().z() * self.as_inner().s(),
-            rhs.as_inner().w() * self.as_inner().s(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Scalar`] and [`Pseudoscalar`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -4820,7 +3734,7 @@ impl<T: Float> Wedge<Pseudoscalar<T>> for Unit<Scalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Pseudoscalar<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.xyzwu() * self.as_inner().s())
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -4828,7 +3742,7 @@ impl<T: Float> Wedge<Unit<Pseudoscalar<T>>> for Scalar<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().xyzwu() * self.s())
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -4836,7 +3750,7 @@ impl<T: Float> Wedge<Unit<Pseudoscalar<T>>> for Unit<Scalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().xyzwu() * self.as_inner().s())
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Scalar`] and [`RoundPoint`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -4858,13 +3772,7 @@ impl<T: Float> Wedge<RoundPoint<T>> for Unit<Scalar<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn wedge(&self, rhs: &RoundPoint<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.x() * self.as_inner().s(),
-            rhs.y() * self.as_inner().s(),
-            rhs.z() * self.as_inner().s(),
-            rhs.w() * self.as_inner().s(),
-            rhs.u() * self.as_inner().s(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -4872,13 +3780,7 @@ impl<T: Float> Wedge<Unit<RoundPoint<T>>> for Scalar<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<RoundPoint<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().x() * self.s(),
-            rhs.as_inner().y() * self.s(),
-            rhs.as_inner().z() * self.s(),
-            rhs.as_inner().w() * self.s(),
-            rhs.as_inner().u() * self.s(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -4886,13 +3788,7 @@ impl<T: Float> Wedge<Unit<RoundPoint<T>>> for Unit<Scalar<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<RoundPoint<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().x() * self.as_inner().s(),
-            rhs.as_inner().y() * self.as_inner().s(),
-            rhs.as_inner().z() * self.as_inner().s(),
-            rhs.as_inner().w() * self.as_inner().s(),
-            rhs.as_inner().u() * self.as_inner().s(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Scalar`] and [`Scalar`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -4908,7 +3804,7 @@ impl<T: Float> Wedge<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.s() * self.as_inner().s())
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -4916,7 +3812,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.s())
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -4924,7 +3820,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.as_inner().s())
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Scalar`] and [`Sphere`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -4946,13 +3842,7 @@ impl<T: Float> Wedge<Sphere<T>> for Unit<Scalar<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn wedge(&self, rhs: &Sphere<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.u() * self.as_inner().s(),
-            rhs.x() * self.as_inner().s(),
-            rhs.y() * self.as_inner().s(),
-            rhs.z() * self.as_inner().s(),
-            rhs.w() * self.as_inner().s(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -4960,13 +3850,7 @@ impl<T: Float> Wedge<Unit<Sphere<T>>> for Scalar<T> {
     type Output = Sphere<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Sphere<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().u() * self.s(),
-            rhs.as_inner().x() * self.s(),
-            rhs.as_inner().y() * self.s(),
-            rhs.as_inner().z() * self.s(),
-            rhs.as_inner().w() * self.s(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -4974,13 +3858,7 @@ impl<T: Float> Wedge<Unit<Sphere<T>>> for Unit<Scalar<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Sphere<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().u() * self.as_inner().s(),
-            rhs.as_inner().x() * self.as_inner().s(),
-            rhs.as_inner().y() * self.as_inner().s(),
-            rhs.as_inner().z() * self.as_inner().s(),
-            rhs.as_inner().w() * self.as_inner().s(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Sphere`] and [`RoundPoint`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -5002,13 +3880,7 @@ impl<T: Float> Wedge<RoundPoint<T>> for Unit<Sphere<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &RoundPoint<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.w() * self.as_inner().x())
-                + -(rhs.y() * self.as_inner().z())
-                + rhs.u() * self.as_inner().u()
-                + rhs.x() * self.as_inner().w()
-                + rhs.z() * self.as_inner().y(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -5016,13 +3888,7 @@ impl<T: Float> Wedge<Unit<RoundPoint<T>>> for Sphere<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<RoundPoint<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().w() * self.x())
-                + -(rhs.as_inner().y() * self.z())
-                + rhs.as_inner().u() * self.u()
-                + rhs.as_inner().x() * self.w()
-                + rhs.as_inner().z() * self.y(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -5030,13 +3896,7 @@ impl<T: Float> Wedge<Unit<RoundPoint<T>>> for Unit<Sphere<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<RoundPoint<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().x())
-                + -(rhs.as_inner().y() * self.as_inner().z())
-                + rhs.as_inner().u() * self.as_inner().u()
-                + rhs.as_inner().x() * self.as_inner().w()
-                + rhs.as_inner().z() * self.as_inner().y(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Sphere`] and [`Scalar`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -5058,13 +3918,7 @@ impl<T: Float> Wedge<Scalar<T>> for Unit<Sphere<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn wedge(&self, rhs: &Scalar<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.s() * self.as_inner().u(),
-            rhs.s() * self.as_inner().x(),
-            rhs.s() * self.as_inner().y(),
-            rhs.s() * self.as_inner().z(),
-            rhs.s() * self.as_inner().w(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -5072,13 +3926,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Sphere<T> {
     type Output = Sphere<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().s() * self.u(),
-            rhs.as_inner().s() * self.x(),
-            rhs.as_inner().s() * self.y(),
-            rhs.as_inner().s() * self.z(),
-            rhs.as_inner().s() * self.w(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -5086,13 +3934,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Unit<Sphere<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().u(),
-            rhs.as_inner().s() * self.as_inner().x(),
-            rhs.as_inner().s() * self.as_inner().y(),
-            rhs.as_inner().s() * self.as_inner().z(),
-            rhs.as_inner().s() * self.as_inner().w(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Circle`] and [`Circle`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -5139,38 +3981,7 @@ impl<T: Float> Antiwedge<Circle<T>> for Unit<Circle<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Circle<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.gz() * self.as_inner().my())
-                + -(rhs.my() * self.as_inner().gz())
-                + rhs.gw() * self.as_inner().vx()
-                + rhs.gy() * self.as_inner().mz()
-                + rhs.mz() * self.as_inner().gy()
-                + rhs.vx() * self.as_inner().gw(),
-            -(rhs.gz() * self.as_inner().mx())
-                + -(rhs.mx() * self.as_inner().gz())
-                + rhs.gw() * self.as_inner().vy()
-                + rhs.gx() * self.as_inner().mz()
-                + rhs.mz() * self.as_inner().gx()
-                + rhs.vy() * self.as_inner().gw(),
-            -(rhs.gy() * self.as_inner().mx())
-                + -(rhs.mx() * self.as_inner().gy())
-                + rhs.gw() * self.as_inner().vz()
-                + rhs.gx() * self.as_inner().my()
-                + rhs.my() * self.as_inner().gx()
-                + rhs.vz() * self.as_inner().gw(),
-            -(rhs.gy() * self.as_inner().vy())
-                + -(rhs.vy() * self.as_inner().gy())
-                + rhs.gx() * self.as_inner().vx()
-                + rhs.gz() * self.as_inner().vz()
-                + rhs.vx() * self.as_inner().gx()
-                + rhs.vz() * self.as_inner().gz(),
-            -(rhs.my() * self.as_inner().vy())
-                + -(rhs.vy() * self.as_inner().my())
-                + rhs.mx() * self.as_inner().vx()
-                + rhs.mz() * self.as_inner().vz()
-                + rhs.vx() * self.as_inner().mx()
-                + rhs.vz() * self.as_inner().mz(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -5178,38 +3989,7 @@ impl<T: Float> Antiwedge<Unit<Circle<T>>> for Circle<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Circle<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().gz() * self.my())
-                + -(rhs.as_inner().my() * self.gz())
-                + rhs.as_inner().gw() * self.vx()
-                + rhs.as_inner().gy() * self.mz()
-                + rhs.as_inner().mz() * self.gy()
-                + rhs.as_inner().vx() * self.gw(),
-            -(rhs.as_inner().gz() * self.mx())
-                + -(rhs.as_inner().mx() * self.gz())
-                + rhs.as_inner().gw() * self.vy()
-                + rhs.as_inner().gx() * self.mz()
-                + rhs.as_inner().mz() * self.gx()
-                + rhs.as_inner().vy() * self.gw(),
-            -(rhs.as_inner().gy() * self.mx())
-                + -(rhs.as_inner().mx() * self.gy())
-                + rhs.as_inner().gw() * self.vz()
-                + rhs.as_inner().gx() * self.my()
-                + rhs.as_inner().my() * self.gx()
-                + rhs.as_inner().vz() * self.gw(),
-            -(rhs.as_inner().gy() * self.vy())
-                + -(rhs.as_inner().vy() * self.gy())
-                + rhs.as_inner().gx() * self.vx()
-                + rhs.as_inner().gz() * self.vz()
-                + rhs.as_inner().vx() * self.gx()
-                + rhs.as_inner().vz() * self.gz(),
-            -(rhs.as_inner().my() * self.vy())
-                + -(rhs.as_inner().vy() * self.my())
-                + rhs.as_inner().mx() * self.vx()
-                + rhs.as_inner().mz() * self.vz()
-                + rhs.as_inner().vx() * self.mx()
-                + rhs.as_inner().vz() * self.mz(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -5217,38 +3997,7 @@ impl<T: Float> Antiwedge<Unit<Circle<T>>> for Unit<Circle<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Circle<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().gz() * self.as_inner().my())
-                + -(rhs.as_inner().my() * self.as_inner().gz())
-                + rhs.as_inner().gw() * self.as_inner().vx()
-                + rhs.as_inner().gy() * self.as_inner().mz()
-                + rhs.as_inner().mz() * self.as_inner().gy()
-                + rhs.as_inner().vx() * self.as_inner().gw(),
-            -(rhs.as_inner().gz() * self.as_inner().mx())
-                + -(rhs.as_inner().mx() * self.as_inner().gz())
-                + rhs.as_inner().gw() * self.as_inner().vy()
-                + rhs.as_inner().gx() * self.as_inner().mz()
-                + rhs.as_inner().mz() * self.as_inner().gx()
-                + rhs.as_inner().vy() * self.as_inner().gw(),
-            -(rhs.as_inner().gy() * self.as_inner().mx())
-                + -(rhs.as_inner().mx() * self.as_inner().gy())
-                + rhs.as_inner().gw() * self.as_inner().vz()
-                + rhs.as_inner().gx() * self.as_inner().my()
-                + rhs.as_inner().my() * self.as_inner().gx()
-                + rhs.as_inner().vz() * self.as_inner().gw(),
-            -(rhs.as_inner().gy() * self.as_inner().vy())
-                + -(rhs.as_inner().vy() * self.as_inner().gy())
-                + rhs.as_inner().gx() * self.as_inner().vx()
-                + rhs.as_inner().gz() * self.as_inner().vz()
-                + rhs.as_inner().vx() * self.as_inner().gx()
-                + rhs.as_inner().vz() * self.as_inner().gz(),
-            -(rhs.as_inner().my() * self.as_inner().vy())
-                + -(rhs.as_inner().vy() * self.as_inner().my())
-                + rhs.as_inner().mx() * self.as_inner().vx()
-                + rhs.as_inner().mz() * self.as_inner().vz()
-                + rhs.as_inner().vx() * self.as_inner().mx()
-                + rhs.as_inner().vz() * self.as_inner().mz(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Circle`] and [`Dipole`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -5275,18 +4024,7 @@ impl<T: Float> Antiwedge<Dipole<T>> for Unit<Circle<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Dipole<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.my() * self.as_inner().vy())
-                + -(rhs.px() * self.as_inner().gx())
-                + -(rhs.pz() * self.as_inner().gz())
-                + -(rhs.vy() * self.as_inner().my())
-                + rhs.mx() * self.as_inner().vz()
-                + rhs.mz() * self.as_inner().vx()
-                + rhs.pw() * self.as_inner().gw()
-                + rhs.py() * self.as_inner().gy()
-                + rhs.vx() * self.as_inner().mx()
-                + rhs.vz() * self.as_inner().mz(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -5294,18 +4032,7 @@ impl<T: Float> Antiwedge<Unit<Dipole<T>>> for Circle<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Dipole<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().my() * self.vy())
-                + -(rhs.as_inner().px() * self.gx())
-                + -(rhs.as_inner().pz() * self.gz())
-                + -(rhs.as_inner().vy() * self.my())
-                + rhs.as_inner().mx() * self.vz()
-                + rhs.as_inner().mz() * self.vx()
-                + rhs.as_inner().pw() * self.gw()
-                + rhs.as_inner().py() * self.gy()
-                + rhs.as_inner().vx() * self.mx()
-                + rhs.as_inner().vz() * self.mz(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -5313,18 +4040,7 @@ impl<T: Float> Antiwedge<Unit<Dipole<T>>> for Unit<Circle<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Dipole<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().my() * self.as_inner().vy())
-                + -(rhs.as_inner().px() * self.as_inner().gx())
-                + -(rhs.as_inner().pz() * self.as_inner().gz())
-                + -(rhs.as_inner().vy() * self.as_inner().my())
-                + rhs.as_inner().mx() * self.as_inner().vz()
-                + rhs.as_inner().mz() * self.as_inner().vx()
-                + rhs.as_inner().pw() * self.as_inner().gw()
-                + rhs.as_inner().py() * self.as_inner().gy()
-                + rhs.as_inner().vx() * self.as_inner().mx()
-                + rhs.as_inner().vz() * self.as_inner().mz(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Circle`] and [`FlatPoint`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -5345,12 +4061,7 @@ impl<T: Float> Antiwedge<FlatPoint<T>> for Unit<Circle<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &FlatPoint<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.px() * self.as_inner().gx())
-                + -(rhs.pz() * self.as_inner().gz())
-                + rhs.pw() * self.as_inner().gw()
-                + rhs.py() * self.as_inner().gy(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -5358,12 +4069,7 @@ impl<T: Float> Antiwedge<Unit<FlatPoint<T>>> for Circle<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<FlatPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().px() * self.gx())
-                + -(rhs.as_inner().pz() * self.gz())
-                + rhs.as_inner().pw() * self.gw()
-                + rhs.as_inner().py() * self.gy(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -5371,12 +4077,7 @@ impl<T: Float> Antiwedge<Unit<FlatPoint<T>>> for Unit<Circle<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<FlatPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().px() * self.as_inner().gx())
-                + -(rhs.as_inner().pz() * self.as_inner().gz())
-                + rhs.as_inner().pw() * self.as_inner().gw()
-                + rhs.as_inner().py() * self.as_inner().gy(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Circle`] and [`Line`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -5403,26 +4104,7 @@ impl<T: Float> Antiwedge<Line<T>> for Unit<Circle<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Line<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.my() * self.as_inner().gz())
-                + rhs.mz() * self.as_inner().gy()
-                + rhs.vx() * self.as_inner().gw(),
-            -(rhs.mx() * self.as_inner().gz())
-                + rhs.mz() * self.as_inner().gx()
-                + rhs.vy() * self.as_inner().gw(),
-            -(rhs.mx() * self.as_inner().gy())
-                + rhs.my() * self.as_inner().gx()
-                + rhs.vz() * self.as_inner().gw(),
-            -(rhs.vy() * self.as_inner().gy())
-                + rhs.vx() * self.as_inner().gx()
-                + rhs.vz() * self.as_inner().gz(),
-            -(rhs.my() * self.as_inner().vy())
-                + -(rhs.vy() * self.as_inner().my())
-                + rhs.mx() * self.as_inner().vx()
-                + rhs.mz() * self.as_inner().vz()
-                + rhs.vx() * self.as_inner().mx()
-                + rhs.vz() * self.as_inner().mz(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -5430,26 +4112,7 @@ impl<T: Float> Antiwedge<Unit<Line<T>>> for Circle<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Line<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().my() * self.gz())
-                + rhs.as_inner().mz() * self.gy()
-                + rhs.as_inner().vx() * self.gw(),
-            -(rhs.as_inner().mx() * self.gz())
-                + rhs.as_inner().mz() * self.gx()
-                + rhs.as_inner().vy() * self.gw(),
-            -(rhs.as_inner().mx() * self.gy())
-                + rhs.as_inner().my() * self.gx()
-                + rhs.as_inner().vz() * self.gw(),
-            -(rhs.as_inner().vy() * self.gy())
-                + rhs.as_inner().vx() * self.gx()
-                + rhs.as_inner().vz() * self.gz(),
-            -(rhs.as_inner().my() * self.vy())
-                + -(rhs.as_inner().vy() * self.my())
-                + rhs.as_inner().mx() * self.vx()
-                + rhs.as_inner().mz() * self.vz()
-                + rhs.as_inner().vx() * self.mx()
-                + rhs.as_inner().vz() * self.mz(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -5457,26 +4120,7 @@ impl<T: Float> Antiwedge<Unit<Line<T>>> for Unit<Circle<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Line<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().my() * self.as_inner().gz())
-                + rhs.as_inner().mz() * self.as_inner().gy()
-                + rhs.as_inner().vx() * self.as_inner().gw(),
-            -(rhs.as_inner().mx() * self.as_inner().gz())
-                + rhs.as_inner().mz() * self.as_inner().gx()
-                + rhs.as_inner().vy() * self.as_inner().gw(),
-            -(rhs.as_inner().mx() * self.as_inner().gy())
-                + rhs.as_inner().my() * self.as_inner().gx()
-                + rhs.as_inner().vz() * self.as_inner().gw(),
-            -(rhs.as_inner().vy() * self.as_inner().gy())
-                + rhs.as_inner().vx() * self.as_inner().gx()
-                + rhs.as_inner().vz() * self.as_inner().gz(),
-            -(rhs.as_inner().my() * self.as_inner().vy())
-                + -(rhs.as_inner().vy() * self.as_inner().my())
-                + rhs.as_inner().mx() * self.as_inner().vx()
-                + rhs.as_inner().mz() * self.as_inner().vz()
-                + rhs.as_inner().vx() * self.as_inner().mx()
-                + rhs.as_inner().vz() * self.as_inner().mz(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Circle`] and [`Plane`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -5503,26 +4147,7 @@ impl<T: Float> Antiwedge<Plane<T>> for Unit<Circle<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Plane<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.w() * self.as_inner().gz()) + rhs.z() * self.as_inner().gw(),
-            -(rhs.w() * self.as_inner().gy()) + rhs.y() * self.as_inner().gw(),
-            -(rhs.w() * self.as_inner().gx()) + rhs.x() * self.as_inner().gw(),
-            -(rhs.z() * self.as_inner().gy()) + rhs.y() * self.as_inner().gz(),
-            -(rhs.z() * self.as_inner().gx()) + rhs.x() * self.as_inner().gz(),
-            -(rhs.y() * self.as_inner().gx()) + rhs.x() * self.as_inner().gy(),
-            -(rhs.z() * self.as_inner().my())
-                + rhs.w() * self.as_inner().vx()
-                + rhs.y() * self.as_inner().mz(),
-            -(rhs.z() * self.as_inner().mx())
-                + rhs.w() * self.as_inner().vy()
-                + rhs.x() * self.as_inner().mz(),
-            -(rhs.y() * self.as_inner().mx())
-                + rhs.w() * self.as_inner().vz()
-                + rhs.x() * self.as_inner().my(),
-            -(rhs.y() * self.as_inner().vy())
-                + rhs.x() * self.as_inner().vx()
-                + rhs.z() * self.as_inner().vz(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -5530,26 +4155,7 @@ impl<T: Float> Antiwedge<Unit<Plane<T>>> for Circle<T> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Plane<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().w() * self.gz()) + rhs.as_inner().z() * self.gw(),
-            -(rhs.as_inner().w() * self.gy()) + rhs.as_inner().y() * self.gw(),
-            -(rhs.as_inner().w() * self.gx()) + rhs.as_inner().x() * self.gw(),
-            -(rhs.as_inner().z() * self.gy()) + rhs.as_inner().y() * self.gz(),
-            -(rhs.as_inner().z() * self.gx()) + rhs.as_inner().x() * self.gz(),
-            -(rhs.as_inner().y() * self.gx()) + rhs.as_inner().x() * self.gy(),
-            -(rhs.as_inner().z() * self.my())
-                + rhs.as_inner().w() * self.vx()
-                + rhs.as_inner().y() * self.mz(),
-            -(rhs.as_inner().z() * self.mx())
-                + rhs.as_inner().w() * self.vy()
-                + rhs.as_inner().x() * self.mz(),
-            -(rhs.as_inner().y() * self.mx())
-                + rhs.as_inner().w() * self.vz()
-                + rhs.as_inner().x() * self.my(),
-            -(rhs.as_inner().y() * self.vy())
-                + rhs.as_inner().x() * self.vx()
-                + rhs.as_inner().z() * self.vz(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -5557,32 +4163,7 @@ impl<T: Float> Antiwedge<Unit<Plane<T>>> for Unit<Circle<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Plane<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().gz())
-                + rhs.as_inner().z() * self.as_inner().gw(),
-            -(rhs.as_inner().w() * self.as_inner().gy())
-                + rhs.as_inner().y() * self.as_inner().gw(),
-            -(rhs.as_inner().w() * self.as_inner().gx())
-                + rhs.as_inner().x() * self.as_inner().gw(),
-            -(rhs.as_inner().z() * self.as_inner().gy())
-                + rhs.as_inner().y() * self.as_inner().gz(),
-            -(rhs.as_inner().z() * self.as_inner().gx())
-                + rhs.as_inner().x() * self.as_inner().gz(),
-            -(rhs.as_inner().y() * self.as_inner().gx())
-                + rhs.as_inner().x() * self.as_inner().gy(),
-            -(rhs.as_inner().z() * self.as_inner().my())
-                + rhs.as_inner().w() * self.as_inner().vx()
-                + rhs.as_inner().y() * self.as_inner().mz(),
-            -(rhs.as_inner().z() * self.as_inner().mx())
-                + rhs.as_inner().w() * self.as_inner().vy()
-                + rhs.as_inner().x() * self.as_inner().mz(),
-            -(rhs.as_inner().y() * self.as_inner().mx())
-                + rhs.as_inner().w() * self.as_inner().vz()
-                + rhs.as_inner().x() * self.as_inner().my(),
-            -(rhs.as_inner().y() * self.as_inner().vy())
-                + rhs.as_inner().x() * self.as_inner().vx()
-                + rhs.as_inner().z() * self.as_inner().vz(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Circle`] and [`Pseudoscalar`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -5609,18 +4190,7 @@ impl<T: Float> Antiwedge<Pseudoscalar<T>> for Unit<Circle<T>> {
     type Output = Circle<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Pseudoscalar<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.xyzwu() * self.as_inner().gw(),
-            rhs.xyzwu() * self.as_inner().gz(),
-            rhs.xyzwu() * self.as_inner().gy(),
-            rhs.xyzwu() * self.as_inner().gx(),
-            rhs.xyzwu() * self.as_inner().mz(),
-            rhs.xyzwu() * self.as_inner().my(),
-            rhs.xyzwu() * self.as_inner().mx(),
-            rhs.xyzwu() * self.as_inner().vx(),
-            rhs.xyzwu() * self.as_inner().vy(),
-            rhs.xyzwu() * self.as_inner().vz(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -5628,18 +4198,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Circle<T> {
     type Output = Circle<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().xyzwu() * self.gw(),
-            rhs.as_inner().xyzwu() * self.gz(),
-            rhs.as_inner().xyzwu() * self.gy(),
-            rhs.as_inner().xyzwu() * self.gx(),
-            rhs.as_inner().xyzwu() * self.mz(),
-            rhs.as_inner().xyzwu() * self.my(),
-            rhs.as_inner().xyzwu() * self.mx(),
-            rhs.as_inner().xyzwu() * self.vx(),
-            rhs.as_inner().xyzwu() * self.vy(),
-            rhs.as_inner().xyzwu() * self.vz(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -5647,18 +4206,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Unit<Circle<T>> {
     type Output = Circle<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().xyzwu() * self.as_inner().gw(),
-            rhs.as_inner().xyzwu() * self.as_inner().gz(),
-            rhs.as_inner().xyzwu() * self.as_inner().gy(),
-            rhs.as_inner().xyzwu() * self.as_inner().gx(),
-            rhs.as_inner().xyzwu() * self.as_inner().mz(),
-            rhs.as_inner().xyzwu() * self.as_inner().my(),
-            rhs.as_inner().xyzwu() * self.as_inner().mx(),
-            rhs.as_inner().xyzwu() * self.as_inner().vx(),
-            rhs.as_inner().xyzwu() * self.as_inner().vy(),
-            rhs.as_inner().xyzwu() * self.as_inner().vz(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Circle`] and [`Sphere`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -5685,38 +4233,7 @@ impl<T: Float> Antiwedge<Sphere<T>> for Unit<Circle<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Sphere<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.x() * self.as_inner().gz())
-                + rhs.u() * self.as_inner().mz()
-                + rhs.y() * self.as_inner().gw(),
-            -(rhs.x() * self.as_inner().gy())
-                + rhs.u() * self.as_inner().my()
-                + rhs.z() * self.as_inner().gw(),
-            -(rhs.x() * self.as_inner().gx())
-                + rhs.u() * self.as_inner().mx()
-                + rhs.w() * self.as_inner().gw(),
-            -(rhs.y() * self.as_inner().gy())
-                + rhs.u() * self.as_inner().vx()
-                + rhs.z() * self.as_inner().gz(),
-            -(rhs.y() * self.as_inner().gx())
-                + rhs.u() * self.as_inner().vy()
-                + rhs.w() * self.as_inner().gz(),
-            -(rhs.z() * self.as_inner().gx())
-                + rhs.u() * self.as_inner().vz()
-                + rhs.w() * self.as_inner().gy(),
-            -(rhs.y() * self.as_inner().my())
-                + rhs.x() * self.as_inner().vx()
-                + rhs.z() * self.as_inner().mz(),
-            -(rhs.y() * self.as_inner().mx())
-                + rhs.w() * self.as_inner().mz()
-                + rhs.x() * self.as_inner().vy(),
-            -(rhs.z() * self.as_inner().mx())
-                + rhs.w() * self.as_inner().my()
-                + rhs.x() * self.as_inner().vz(),
-            -(rhs.z() * self.as_inner().vy())
-                + rhs.w() * self.as_inner().vx()
-                + rhs.y() * self.as_inner().vz(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -5724,38 +4241,7 @@ impl<T: Float> Antiwedge<Unit<Sphere<T>>> for Circle<T> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Sphere<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().x() * self.gz())
-                + rhs.as_inner().u() * self.mz()
-                + rhs.as_inner().y() * self.gw(),
-            -(rhs.as_inner().x() * self.gy())
-                + rhs.as_inner().u() * self.my()
-                + rhs.as_inner().z() * self.gw(),
-            -(rhs.as_inner().x() * self.gx())
-                + rhs.as_inner().u() * self.mx()
-                + rhs.as_inner().w() * self.gw(),
-            -(rhs.as_inner().y() * self.gy())
-                + rhs.as_inner().u() * self.vx()
-                + rhs.as_inner().z() * self.gz(),
-            -(rhs.as_inner().y() * self.gx())
-                + rhs.as_inner().u() * self.vy()
-                + rhs.as_inner().w() * self.gz(),
-            -(rhs.as_inner().z() * self.gx())
-                + rhs.as_inner().u() * self.vz()
-                + rhs.as_inner().w() * self.gy(),
-            -(rhs.as_inner().y() * self.my())
-                + rhs.as_inner().x() * self.vx()
-                + rhs.as_inner().z() * self.mz(),
-            -(rhs.as_inner().y() * self.mx())
-                + rhs.as_inner().w() * self.mz()
-                + rhs.as_inner().x() * self.vy(),
-            -(rhs.as_inner().z() * self.mx())
-                + rhs.as_inner().w() * self.my()
-                + rhs.as_inner().x() * self.vz(),
-            -(rhs.as_inner().z() * self.vy())
-                + rhs.as_inner().w() * self.vx()
-                + rhs.as_inner().y() * self.vz(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -5763,38 +4249,7 @@ impl<T: Float> Antiwedge<Unit<Sphere<T>>> for Unit<Circle<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Sphere<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().x() * self.as_inner().gz())
-                + rhs.as_inner().u() * self.as_inner().mz()
-                + rhs.as_inner().y() * self.as_inner().gw(),
-            -(rhs.as_inner().x() * self.as_inner().gy())
-                + rhs.as_inner().u() * self.as_inner().my()
-                + rhs.as_inner().z() * self.as_inner().gw(),
-            -(rhs.as_inner().x() * self.as_inner().gx())
-                + rhs.as_inner().u() * self.as_inner().mx()
-                + rhs.as_inner().w() * self.as_inner().gw(),
-            -(rhs.as_inner().y() * self.as_inner().gy())
-                + rhs.as_inner().u() * self.as_inner().vx()
-                + rhs.as_inner().z() * self.as_inner().gz(),
-            -(rhs.as_inner().y() * self.as_inner().gx())
-                + rhs.as_inner().u() * self.as_inner().vy()
-                + rhs.as_inner().w() * self.as_inner().gz(),
-            -(rhs.as_inner().z() * self.as_inner().gx())
-                + rhs.as_inner().u() * self.as_inner().vz()
-                + rhs.as_inner().w() * self.as_inner().gy(),
-            -(rhs.as_inner().y() * self.as_inner().my())
-                + rhs.as_inner().x() * self.as_inner().vx()
-                + rhs.as_inner().z() * self.as_inner().mz(),
-            -(rhs.as_inner().y() * self.as_inner().mx())
-                + rhs.as_inner().w() * self.as_inner().mz()
-                + rhs.as_inner().x() * self.as_inner().vy(),
-            -(rhs.as_inner().z() * self.as_inner().mx())
-                + rhs.as_inner().w() * self.as_inner().my()
-                + rhs.as_inner().x() * self.as_inner().vz(),
-            -(rhs.as_inner().z() * self.as_inner().vy())
-                + rhs.as_inner().w() * self.as_inner().vx()
-                + rhs.as_inner().y() * self.as_inner().vz(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Dipole`] and [`Circle`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -5821,18 +4276,7 @@ impl<T: Float> Antiwedge<Circle<T>> for Unit<Dipole<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Circle<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.gx() * self.as_inner().px())
-                + -(rhs.gz() * self.as_inner().pz())
-                + -(rhs.my() * self.as_inner().vy())
-                + -(rhs.vy() * self.as_inner().my())
-                + rhs.gw() * self.as_inner().pw()
-                + rhs.gy() * self.as_inner().py()
-                + rhs.mx() * self.as_inner().vx()
-                + rhs.mz() * self.as_inner().vz()
-                + rhs.vx() * self.as_inner().mz()
-                + rhs.vz() * self.as_inner().mx(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -5840,18 +4284,7 @@ impl<T: Float> Antiwedge<Unit<Circle<T>>> for Dipole<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Circle<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().gx() * self.px())
-                + -(rhs.as_inner().gz() * self.pz())
-                + -(rhs.as_inner().my() * self.vy())
-                + -(rhs.as_inner().vy() * self.my())
-                + rhs.as_inner().gw() * self.pw()
-                + rhs.as_inner().gy() * self.py()
-                + rhs.as_inner().mx() * self.vx()
-                + rhs.as_inner().mz() * self.vz()
-                + rhs.as_inner().vx() * self.mz()
-                + rhs.as_inner().vz() * self.mx(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -5859,18 +4292,7 @@ impl<T: Float> Antiwedge<Unit<Circle<T>>> for Unit<Dipole<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Circle<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().gx() * self.as_inner().px())
-                + -(rhs.as_inner().gz() * self.as_inner().pz())
-                + -(rhs.as_inner().my() * self.as_inner().vy())
-                + -(rhs.as_inner().vy() * self.as_inner().my())
-                + rhs.as_inner().gw() * self.as_inner().pw()
-                + rhs.as_inner().gy() * self.as_inner().py()
-                + rhs.as_inner().mx() * self.as_inner().vx()
-                + rhs.as_inner().mz() * self.as_inner().vz()
-                + rhs.as_inner().vx() * self.as_inner().mz()
-                + rhs.as_inner().vz() * self.as_inner().mx(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Dipole`] and [`Line`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -5893,14 +4315,7 @@ impl<T: Float> Antiwedge<Line<T>> for Unit<Dipole<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Line<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.my() * self.as_inner().vy())
-                + -(rhs.vy() * self.as_inner().my())
-                + rhs.mx() * self.as_inner().vx()
-                + rhs.mz() * self.as_inner().vz()
-                + rhs.vx() * self.as_inner().mz()
-                + rhs.vz() * self.as_inner().mx(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -5908,14 +4323,7 @@ impl<T: Float> Antiwedge<Unit<Line<T>>> for Dipole<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().my() * self.vy())
-                + -(rhs.as_inner().vy() * self.my())
-                + rhs.as_inner().mx() * self.vx()
-                + rhs.as_inner().mz() * self.vz()
-                + rhs.as_inner().vx() * self.mz()
-                + rhs.as_inner().vz() * self.mx(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -5923,14 +4331,7 @@ impl<T: Float> Antiwedge<Unit<Line<T>>> for Unit<Dipole<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().my() * self.as_inner().vy())
-                + -(rhs.as_inner().vy() * self.as_inner().my())
-                + rhs.as_inner().mx() * self.as_inner().vx()
-                + rhs.as_inner().mz() * self.as_inner().vz()
-                + rhs.as_inner().vx() * self.as_inner().mz()
-                + rhs.as_inner().vz() * self.as_inner().mx(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Dipole`] and [`Plane`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -5955,24 +4356,7 @@ impl<T: Float> Antiwedge<Plane<T>> for Unit<Dipole<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Plane<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.z() * self.as_inner().my())
-                + rhs.w() * self.as_inner().vx()
-                + rhs.y() * self.as_inner().mx(),
-            -(rhs.z() * self.as_inner().mz())
-                + rhs.w() * self.as_inner().vy()
-                + rhs.x() * self.as_inner().mx(),
-            -(rhs.y() * self.as_inner().mz())
-                + rhs.w() * self.as_inner().vz()
-                + rhs.x() * self.as_inner().my(),
-            -(rhs.y() * self.as_inner().vy())
-                + rhs.x() * self.as_inner().vx()
-                + rhs.z() * self.as_inner().vz(),
-            -(rhs.w() * self.as_inner().pw())
-                + -(rhs.y() * self.as_inner().py())
-                + rhs.x() * self.as_inner().px()
-                + rhs.z() * self.as_inner().pz(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -5980,24 +4364,7 @@ impl<T: Float> Antiwedge<Unit<Plane<T>>> for Dipole<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Plane<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().z() * self.my())
-                + rhs.as_inner().w() * self.vx()
-                + rhs.as_inner().y() * self.mx(),
-            -(rhs.as_inner().z() * self.mz())
-                + rhs.as_inner().w() * self.vy()
-                + rhs.as_inner().x() * self.mx(),
-            -(rhs.as_inner().y() * self.mz())
-                + rhs.as_inner().w() * self.vz()
-                + rhs.as_inner().x() * self.my(),
-            -(rhs.as_inner().y() * self.vy())
-                + rhs.as_inner().x() * self.vx()
-                + rhs.as_inner().z() * self.vz(),
-            -(rhs.as_inner().w() * self.pw())
-                + -(rhs.as_inner().y() * self.py())
-                + rhs.as_inner().x() * self.px()
-                + rhs.as_inner().z() * self.pz(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -6005,24 +4372,7 @@ impl<T: Float> Antiwedge<Unit<Plane<T>>> for Unit<Dipole<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Plane<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().z() * self.as_inner().my())
-                + rhs.as_inner().w() * self.as_inner().vx()
-                + rhs.as_inner().y() * self.as_inner().mx(),
-            -(rhs.as_inner().z() * self.as_inner().mz())
-                + rhs.as_inner().w() * self.as_inner().vy()
-                + rhs.as_inner().x() * self.as_inner().mx(),
-            -(rhs.as_inner().y() * self.as_inner().mz())
-                + rhs.as_inner().w() * self.as_inner().vz()
-                + rhs.as_inner().x() * self.as_inner().my(),
-            -(rhs.as_inner().y() * self.as_inner().vy())
-                + rhs.as_inner().x() * self.as_inner().vx()
-                + rhs.as_inner().z() * self.as_inner().vz(),
-            -(rhs.as_inner().w() * self.as_inner().pw())
-                + -(rhs.as_inner().y() * self.as_inner().py())
-                + rhs.as_inner().x() * self.as_inner().px()
-                + rhs.as_inner().z() * self.as_inner().pz(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Dipole`] and [`Pseudoscalar`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -6049,18 +4399,7 @@ impl<T: Float> Antiwedge<Pseudoscalar<T>> for Unit<Dipole<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Pseudoscalar<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.xyzwu() * self.as_inner().mx(),
-            rhs.xyzwu() * self.as_inner().my(),
-            rhs.xyzwu() * self.as_inner().mz(),
-            rhs.xyzwu() * self.as_inner().vx(),
-            rhs.xyzwu() * self.as_inner().vy(),
-            rhs.xyzwu() * self.as_inner().vz(),
-            rhs.xyzwu() * self.as_inner().px(),
-            rhs.xyzwu() * self.as_inner().py(),
-            rhs.xyzwu() * self.as_inner().pz(),
-            rhs.xyzwu() * self.as_inner().pw(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -6068,18 +4407,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Dipole<T> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().xyzwu() * self.mx(),
-            rhs.as_inner().xyzwu() * self.my(),
-            rhs.as_inner().xyzwu() * self.mz(),
-            rhs.as_inner().xyzwu() * self.vx(),
-            rhs.as_inner().xyzwu() * self.vy(),
-            rhs.as_inner().xyzwu() * self.vz(),
-            rhs.as_inner().xyzwu() * self.px(),
-            rhs.as_inner().xyzwu() * self.py(),
-            rhs.as_inner().xyzwu() * self.pz(),
-            rhs.as_inner().xyzwu() * self.pw(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -6087,18 +4415,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Unit<Dipole<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().xyzwu() * self.as_inner().mx(),
-            rhs.as_inner().xyzwu() * self.as_inner().my(),
-            rhs.as_inner().xyzwu() * self.as_inner().mz(),
-            rhs.as_inner().xyzwu() * self.as_inner().vx(),
-            rhs.as_inner().xyzwu() * self.as_inner().vy(),
-            rhs.as_inner().xyzwu() * self.as_inner().vz(),
-            rhs.as_inner().xyzwu() * self.as_inner().px(),
-            rhs.as_inner().xyzwu() * self.as_inner().py(),
-            rhs.as_inner().xyzwu() * self.as_inner().pz(),
-            rhs.as_inner().xyzwu() * self.as_inner().pw(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Dipole`] and [`Sphere`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -6135,28 +4452,7 @@ impl<T: Float> Antiwedge<Sphere<T>> for Unit<Dipole<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Sphere<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.u() * self.as_inner().px())
-                + -(rhs.y() * self.as_inner().my())
-                + rhs.x() * self.as_inner().vx()
-                + rhs.z() * self.as_inner().mx(),
-            -(rhs.u() * self.as_inner().py())
-                + -(rhs.y() * self.as_inner().mz())
-                + rhs.w() * self.as_inner().mx()
-                + rhs.x() * self.as_inner().vy(),
-            -(rhs.u() * self.as_inner().pz())
-                + -(rhs.z() * self.as_inner().mz())
-                + rhs.w() * self.as_inner().my()
-                + rhs.x() * self.as_inner().vz(),
-            -(rhs.u() * self.as_inner().pw())
-                + -(rhs.z() * self.as_inner().vy())
-                + rhs.w() * self.as_inner().vx()
-                + rhs.y() * self.as_inner().vz(),
-            -(rhs.x() * self.as_inner().pw())
-                + -(rhs.z() * self.as_inner().py())
-                + rhs.w() * self.as_inner().px()
-                + rhs.y() * self.as_inner().pz(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -6164,28 +4460,7 @@ impl<T: Float> Antiwedge<Unit<Sphere<T>>> for Dipole<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Sphere<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().u() * self.px())
-                + -(rhs.as_inner().y() * self.my())
-                + rhs.as_inner().x() * self.vx()
-                + rhs.as_inner().z() * self.mx(),
-            -(rhs.as_inner().u() * self.py())
-                + -(rhs.as_inner().y() * self.mz())
-                + rhs.as_inner().w() * self.mx()
-                + rhs.as_inner().x() * self.vy(),
-            -(rhs.as_inner().u() * self.pz())
-                + -(rhs.as_inner().z() * self.mz())
-                + rhs.as_inner().w() * self.my()
-                + rhs.as_inner().x() * self.vz(),
-            -(rhs.as_inner().u() * self.pw())
-                + -(rhs.as_inner().z() * self.vy())
-                + rhs.as_inner().w() * self.vx()
-                + rhs.as_inner().y() * self.vz(),
-            -(rhs.as_inner().x() * self.pw())
-                + -(rhs.as_inner().z() * self.py())
-                + rhs.as_inner().w() * self.px()
-                + rhs.as_inner().y() * self.pz(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -6193,28 +4468,7 @@ impl<T: Float> Antiwedge<Unit<Sphere<T>>> for Unit<Dipole<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Sphere<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().px())
-                + -(rhs.as_inner().y() * self.as_inner().my())
-                + rhs.as_inner().x() * self.as_inner().vx()
-                + rhs.as_inner().z() * self.as_inner().mx(),
-            -(rhs.as_inner().u() * self.as_inner().py())
-                + -(rhs.as_inner().y() * self.as_inner().mz())
-                + rhs.as_inner().w() * self.as_inner().mx()
-                + rhs.as_inner().x() * self.as_inner().vy(),
-            -(rhs.as_inner().u() * self.as_inner().pz())
-                + -(rhs.as_inner().z() * self.as_inner().mz())
-                + rhs.as_inner().w() * self.as_inner().my()
-                + rhs.as_inner().x() * self.as_inner().vz(),
-            -(rhs.as_inner().u() * self.as_inner().pw())
-                + -(rhs.as_inner().z() * self.as_inner().vy())
-                + rhs.as_inner().w() * self.as_inner().vx()
-                + rhs.as_inner().y() * self.as_inner().vz(),
-            -(rhs.as_inner().x() * self.as_inner().pw())
-                + -(rhs.as_inner().z() * self.as_inner().py())
-                + rhs.as_inner().w() * self.as_inner().px()
-                + rhs.as_inner().y() * self.as_inner().pz(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`FlatPoint`] and [`Circle`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -6235,12 +4489,7 @@ impl<T: Float> Antiwedge<Circle<T>> for Unit<FlatPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Circle<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.gx() * self.as_inner().px())
-                + -(rhs.gz() * self.as_inner().pz())
-                + rhs.gw() * self.as_inner().pw()
-                + rhs.gy() * self.as_inner().py(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -6248,12 +4497,7 @@ impl<T: Float> Antiwedge<Unit<Circle<T>>> for FlatPoint<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Circle<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().gx() * self.px())
-                + -(rhs.as_inner().gz() * self.pz())
-                + rhs.as_inner().gw() * self.pw()
-                + rhs.as_inner().gy() * self.py(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -6261,12 +4505,7 @@ impl<T: Float> Antiwedge<Unit<Circle<T>>> for Unit<FlatPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Circle<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().gx() * self.as_inner().px())
-                + -(rhs.as_inner().gz() * self.as_inner().pz())
-                + rhs.as_inner().gw() * self.as_inner().pw()
-                + rhs.as_inner().gy() * self.as_inner().py(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`FlatPoint`] and [`Pseudoscalar`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -6287,12 +4526,7 @@ impl<T: Float> Antiwedge<Pseudoscalar<T>> for Unit<FlatPoint<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Pseudoscalar<T>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.xyzwu() * self.as_inner().px(),
-            rhs.xyzwu() * self.as_inner().py(),
-            rhs.xyzwu() * self.as_inner().pz(),
-            rhs.xyzwu() * self.as_inner().pw(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -6300,12 +4534,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for FlatPoint<T> {
     type Output = FlatPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.as_inner().xyzwu() * self.px(),
-            rhs.as_inner().xyzwu() * self.py(),
-            rhs.as_inner().xyzwu() * self.pz(),
-            rhs.as_inner().xyzwu() * self.pw(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -6313,12 +4542,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Unit<FlatPoint<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.as_inner().xyzwu() * self.as_inner().px(),
-            rhs.as_inner().xyzwu() * self.as_inner().py(),
-            rhs.as_inner().xyzwu() * self.as_inner().pz(),
-            rhs.as_inner().xyzwu() * self.as_inner().pw(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`FlatPoint`] and [`Sphere`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -6343,16 +4567,7 @@ impl<T: Float> Antiwedge<Sphere<T>> for Unit<FlatPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Sphere<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.u() * self.as_inner().px()),
-            -(rhs.u() * self.as_inner().py()),
-            -(rhs.u() * self.as_inner().pz()),
-            -(rhs.u() * self.as_inner().pw()),
-            -(rhs.x() * self.as_inner().pw())
-                + -(rhs.z() * self.as_inner().py())
-                + rhs.w() * self.as_inner().px()
-                + rhs.y() * self.as_inner().pz(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -6360,16 +4575,7 @@ impl<T: Float> Antiwedge<Unit<Sphere<T>>> for FlatPoint<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Sphere<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().u() * self.px()),
-            -(rhs.as_inner().u() * self.py()),
-            -(rhs.as_inner().u() * self.pz()),
-            -(rhs.as_inner().u() * self.pw()),
-            -(rhs.as_inner().x() * self.pw())
-                + -(rhs.as_inner().z() * self.py())
-                + rhs.as_inner().w() * self.px()
-                + rhs.as_inner().y() * self.pz(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -6377,16 +4583,7 @@ impl<T: Float> Antiwedge<Unit<Sphere<T>>> for Unit<FlatPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Sphere<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().px()),
-            -(rhs.as_inner().u() * self.as_inner().py()),
-            -(rhs.as_inner().u() * self.as_inner().pz()),
-            -(rhs.as_inner().u() * self.as_inner().pw()),
-            -(rhs.as_inner().x() * self.as_inner().pw())
-                + -(rhs.as_inner().z() * self.as_inner().py())
-                + rhs.as_inner().w() * self.as_inner().px()
-                + rhs.as_inner().y() * self.as_inner().pz(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Line`] and [`Circle`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -6413,26 +4610,7 @@ impl<T: Float> Antiwedge<Circle<T>> for Unit<Line<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Circle<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.gz() * self.as_inner().my())
-                + rhs.gw() * self.as_inner().vx()
-                + rhs.gy() * self.as_inner().mz(),
-            -(rhs.gz() * self.as_inner().mx())
-                + rhs.gw() * self.as_inner().vy()
-                + rhs.gx() * self.as_inner().mz(),
-            -(rhs.gy() * self.as_inner().mx())
-                + rhs.gw() * self.as_inner().vz()
-                + rhs.gx() * self.as_inner().my(),
-            -(rhs.gy() * self.as_inner().vy())
-                + rhs.gx() * self.as_inner().vx()
-                + rhs.gz() * self.as_inner().vz(),
-            -(rhs.my() * self.as_inner().vy())
-                + -(rhs.vy() * self.as_inner().my())
-                + rhs.mx() * self.as_inner().vx()
-                + rhs.mz() * self.as_inner().vz()
-                + rhs.vx() * self.as_inner().mx()
-                + rhs.vz() * self.as_inner().mz(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -6440,26 +4618,7 @@ impl<T: Float> Antiwedge<Unit<Circle<T>>> for Line<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Circle<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().gz() * self.my())
-                + rhs.as_inner().gw() * self.vx()
-                + rhs.as_inner().gy() * self.mz(),
-            -(rhs.as_inner().gz() * self.mx())
-                + rhs.as_inner().gw() * self.vy()
-                + rhs.as_inner().gx() * self.mz(),
-            -(rhs.as_inner().gy() * self.mx())
-                + rhs.as_inner().gw() * self.vz()
-                + rhs.as_inner().gx() * self.my(),
-            -(rhs.as_inner().gy() * self.vy())
-                + rhs.as_inner().gx() * self.vx()
-                + rhs.as_inner().gz() * self.vz(),
-            -(rhs.as_inner().my() * self.vy())
-                + -(rhs.as_inner().vy() * self.my())
-                + rhs.as_inner().mx() * self.vx()
-                + rhs.as_inner().mz() * self.vz()
-                + rhs.as_inner().vx() * self.mx()
-                + rhs.as_inner().vz() * self.mz(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -6467,26 +4626,7 @@ impl<T: Float> Antiwedge<Unit<Circle<T>>> for Unit<Line<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Circle<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().gz() * self.as_inner().my())
-                + rhs.as_inner().gw() * self.as_inner().vx()
-                + rhs.as_inner().gy() * self.as_inner().mz(),
-            -(rhs.as_inner().gz() * self.as_inner().mx())
-                + rhs.as_inner().gw() * self.as_inner().vy()
-                + rhs.as_inner().gx() * self.as_inner().mz(),
-            -(rhs.as_inner().gy() * self.as_inner().mx())
-                + rhs.as_inner().gw() * self.as_inner().vz()
-                + rhs.as_inner().gx() * self.as_inner().my(),
-            -(rhs.as_inner().gy() * self.as_inner().vy())
-                + rhs.as_inner().gx() * self.as_inner().vx()
-                + rhs.as_inner().gz() * self.as_inner().vz(),
-            -(rhs.as_inner().my() * self.as_inner().vy())
-                + -(rhs.as_inner().vy() * self.as_inner().my())
-                + rhs.as_inner().mx() * self.as_inner().vx()
-                + rhs.as_inner().mz() * self.as_inner().vz()
-                + rhs.as_inner().vx() * self.as_inner().mx()
-                + rhs.as_inner().vz() * self.as_inner().mz(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Line`] and [`Dipole`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -6509,14 +4649,7 @@ impl<T: Float> Antiwedge<Dipole<T>> for Unit<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Dipole<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.my() * self.as_inner().vy())
-                + -(rhs.vy() * self.as_inner().my())
-                + rhs.mx() * self.as_inner().vz()
-                + rhs.mz() * self.as_inner().vx()
-                + rhs.vx() * self.as_inner().mx()
-                + rhs.vz() * self.as_inner().mz(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -6524,14 +4657,7 @@ impl<T: Float> Antiwedge<Unit<Dipole<T>>> for Line<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Dipole<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().my() * self.vy())
-                + -(rhs.as_inner().vy() * self.my())
-                + rhs.as_inner().mx() * self.vz()
-                + rhs.as_inner().mz() * self.vx()
-                + rhs.as_inner().vx() * self.mx()
-                + rhs.as_inner().vz() * self.mz(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -6539,14 +4665,7 @@ impl<T: Float> Antiwedge<Unit<Dipole<T>>> for Unit<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Dipole<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().my() * self.as_inner().vy())
-                + -(rhs.as_inner().vy() * self.as_inner().my())
-                + rhs.as_inner().mx() * self.as_inner().vz()
-                + rhs.as_inner().mz() * self.as_inner().vx()
-                + rhs.as_inner().vx() * self.as_inner().mx()
-                + rhs.as_inner().vz() * self.as_inner().mz(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Line`] and [`Plane`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -6567,20 +4686,7 @@ impl<T: Float> Antiwedge<Plane<T>> for Unit<Line<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Plane<T>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            -(rhs.z() * self.as_inner().my())
-                + rhs.w() * self.as_inner().vx()
-                + rhs.y() * self.as_inner().mz(),
-            -(rhs.z() * self.as_inner().mx())
-                + rhs.w() * self.as_inner().vy()
-                + rhs.x() * self.as_inner().mz(),
-            -(rhs.y() * self.as_inner().mx())
-                + rhs.w() * self.as_inner().vz()
-                + rhs.x() * self.as_inner().my(),
-            -(rhs.y() * self.as_inner().vy())
-                + rhs.x() * self.as_inner().vx()
-                + rhs.z() * self.as_inner().vz(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -6588,20 +4694,7 @@ impl<T: Float> Antiwedge<Unit<Plane<T>>> for Line<T> {
     type Output = FlatPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Plane<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            -(rhs.as_inner().z() * self.my())
-                + rhs.as_inner().w() * self.vx()
-                + rhs.as_inner().y() * self.mz(),
-            -(rhs.as_inner().z() * self.mx())
-                + rhs.as_inner().w() * self.vy()
-                + rhs.as_inner().x() * self.mz(),
-            -(rhs.as_inner().y() * self.mx())
-                + rhs.as_inner().w() * self.vz()
-                + rhs.as_inner().x() * self.my(),
-            -(rhs.as_inner().y() * self.vy())
-                + rhs.as_inner().x() * self.vx()
-                + rhs.as_inner().z() * self.vz(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -6609,20 +4702,7 @@ impl<T: Float> Antiwedge<Unit<Plane<T>>> for Unit<Line<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Plane<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            -(rhs.as_inner().z() * self.as_inner().my())
-                + rhs.as_inner().w() * self.as_inner().vx()
-                + rhs.as_inner().y() * self.as_inner().mz(),
-            -(rhs.as_inner().z() * self.as_inner().mx())
-                + rhs.as_inner().w() * self.as_inner().vy()
-                + rhs.as_inner().x() * self.as_inner().mz(),
-            -(rhs.as_inner().y() * self.as_inner().mx())
-                + rhs.as_inner().w() * self.as_inner().vz()
-                + rhs.as_inner().x() * self.as_inner().my(),
-            -(rhs.as_inner().y() * self.as_inner().vy())
-                + rhs.as_inner().x() * self.as_inner().vx()
-                + rhs.as_inner().z() * self.as_inner().vz(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Line`] and [`Pseudoscalar`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -6645,14 +4725,7 @@ impl<T: Float> Antiwedge<Pseudoscalar<T>> for Unit<Line<T>> {
     type Output = Line<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Pseudoscalar<T>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.xyzwu() * self.as_inner().vx(),
-            rhs.xyzwu() * self.as_inner().vy(),
-            rhs.xyzwu() * self.as_inner().vz(),
-            rhs.xyzwu() * self.as_inner().mx(),
-            rhs.xyzwu() * self.as_inner().my(),
-            rhs.xyzwu() * self.as_inner().mz(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -6660,14 +4733,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Line<T> {
     type Output = Line<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().xyzwu() * self.vx(),
-            rhs.as_inner().xyzwu() * self.vy(),
-            rhs.as_inner().xyzwu() * self.vz(),
-            rhs.as_inner().xyzwu() * self.mx(),
-            rhs.as_inner().xyzwu() * self.my(),
-            rhs.as_inner().xyzwu() * self.mz(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -6675,14 +4741,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Unit<Line<T>> {
     type Output = Line<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().xyzwu() * self.as_inner().vx(),
-            rhs.as_inner().xyzwu() * self.as_inner().vy(),
-            rhs.as_inner().xyzwu() * self.as_inner().vz(),
-            rhs.as_inner().xyzwu() * self.as_inner().mx(),
-            rhs.as_inner().xyzwu() * self.as_inner().my(),
-            rhs.as_inner().xyzwu() * self.as_inner().mz(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Line`] and [`Sphere`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -6709,26 +4768,7 @@ impl<T: Float> Antiwedge<Sphere<T>> for Unit<Line<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Sphere<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.u() * self.as_inner().mz(),
-            rhs.u() * self.as_inner().my(),
-            rhs.u() * self.as_inner().mx(),
-            rhs.u() * self.as_inner().vx(),
-            rhs.u() * self.as_inner().vy(),
-            rhs.u() * self.as_inner().vz(),
-            -(rhs.y() * self.as_inner().my())
-                + rhs.x() * self.as_inner().vx()
-                + rhs.z() * self.as_inner().mz(),
-            -(rhs.y() * self.as_inner().mx())
-                + rhs.w() * self.as_inner().mz()
-                + rhs.x() * self.as_inner().vy(),
-            -(rhs.z() * self.as_inner().mx())
-                + rhs.w() * self.as_inner().my()
-                + rhs.x() * self.as_inner().vz(),
-            -(rhs.z() * self.as_inner().vy())
-                + rhs.w() * self.as_inner().vx()
-                + rhs.y() * self.as_inner().vz(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -6736,26 +4776,7 @@ impl<T: Float> Antiwedge<Unit<Sphere<T>>> for Line<T> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Sphere<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().u() * self.mz(),
-            rhs.as_inner().u() * self.my(),
-            rhs.as_inner().u() * self.mx(),
-            rhs.as_inner().u() * self.vx(),
-            rhs.as_inner().u() * self.vy(),
-            rhs.as_inner().u() * self.vz(),
-            -(rhs.as_inner().y() * self.my())
-                + rhs.as_inner().x() * self.vx()
-                + rhs.as_inner().z() * self.mz(),
-            -(rhs.as_inner().y() * self.mx())
-                + rhs.as_inner().w() * self.mz()
-                + rhs.as_inner().x() * self.vy(),
-            -(rhs.as_inner().z() * self.mx())
-                + rhs.as_inner().w() * self.my()
-                + rhs.as_inner().x() * self.vz(),
-            -(rhs.as_inner().z() * self.vy())
-                + rhs.as_inner().w() * self.vx()
-                + rhs.as_inner().y() * self.vz(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -6763,26 +4784,7 @@ impl<T: Float> Antiwedge<Unit<Sphere<T>>> for Unit<Line<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Sphere<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().u() * self.as_inner().mz(),
-            rhs.as_inner().u() * self.as_inner().my(),
-            rhs.as_inner().u() * self.as_inner().mx(),
-            rhs.as_inner().u() * self.as_inner().vx(),
-            rhs.as_inner().u() * self.as_inner().vy(),
-            rhs.as_inner().u() * self.as_inner().vz(),
-            -(rhs.as_inner().y() * self.as_inner().my())
-                + rhs.as_inner().x() * self.as_inner().vx()
-                + rhs.as_inner().z() * self.as_inner().mz(),
-            -(rhs.as_inner().y() * self.as_inner().mx())
-                + rhs.as_inner().w() * self.as_inner().mz()
-                + rhs.as_inner().x() * self.as_inner().vy(),
-            -(rhs.as_inner().z() * self.as_inner().mx())
-                + rhs.as_inner().w() * self.as_inner().my()
-                + rhs.as_inner().x() * self.as_inner().vz(),
-            -(rhs.as_inner().z() * self.as_inner().vy())
-                + rhs.as_inner().w() * self.as_inner().vx()
-                + rhs.as_inner().y() * self.as_inner().vz(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Plane`] and [`Circle`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -6809,26 +4811,7 @@ impl<T: Float> Antiwedge<Circle<T>> for Unit<Plane<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Circle<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.gz() * self.as_inner().w()) + rhs.gw() * self.as_inner().z(),
-            -(rhs.gy() * self.as_inner().w()) + rhs.gw() * self.as_inner().y(),
-            -(rhs.gx() * self.as_inner().w()) + rhs.gw() * self.as_inner().x(),
-            -(rhs.gy() * self.as_inner().z()) + rhs.gz() * self.as_inner().y(),
-            -(rhs.gx() * self.as_inner().z()) + rhs.gz() * self.as_inner().x(),
-            -(rhs.gx() * self.as_inner().y()) + rhs.gy() * self.as_inner().x(),
-            -(rhs.my() * self.as_inner().z())
-                + rhs.mz() * self.as_inner().y()
-                + rhs.vx() * self.as_inner().w(),
-            -(rhs.mx() * self.as_inner().z())
-                + rhs.mz() * self.as_inner().x()
-                + rhs.vy() * self.as_inner().w(),
-            -(rhs.mx() * self.as_inner().y())
-                + rhs.my() * self.as_inner().x()
-                + rhs.vz() * self.as_inner().w(),
-            -(rhs.vy() * self.as_inner().y())
-                + rhs.vx() * self.as_inner().x()
-                + rhs.vz() * self.as_inner().z(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -6836,26 +4819,7 @@ impl<T: Float> Antiwedge<Unit<Circle<T>>> for Plane<T> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Circle<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().gz() * self.w()) + rhs.as_inner().gw() * self.z(),
-            -(rhs.as_inner().gy() * self.w()) + rhs.as_inner().gw() * self.y(),
-            -(rhs.as_inner().gx() * self.w()) + rhs.as_inner().gw() * self.x(),
-            -(rhs.as_inner().gy() * self.z()) + rhs.as_inner().gz() * self.y(),
-            -(rhs.as_inner().gx() * self.z()) + rhs.as_inner().gz() * self.x(),
-            -(rhs.as_inner().gx() * self.y()) + rhs.as_inner().gy() * self.x(),
-            -(rhs.as_inner().my() * self.z())
-                + rhs.as_inner().mz() * self.y()
-                + rhs.as_inner().vx() * self.w(),
-            -(rhs.as_inner().mx() * self.z())
-                + rhs.as_inner().mz() * self.x()
-                + rhs.as_inner().vy() * self.w(),
-            -(rhs.as_inner().mx() * self.y())
-                + rhs.as_inner().my() * self.x()
-                + rhs.as_inner().vz() * self.w(),
-            -(rhs.as_inner().vy() * self.y())
-                + rhs.as_inner().vx() * self.x()
-                + rhs.as_inner().vz() * self.z(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -6863,32 +4827,7 @@ impl<T: Float> Antiwedge<Unit<Circle<T>>> for Unit<Plane<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Circle<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().gz() * self.as_inner().w())
-                + rhs.as_inner().gw() * self.as_inner().z(),
-            -(rhs.as_inner().gy() * self.as_inner().w())
-                + rhs.as_inner().gw() * self.as_inner().y(),
-            -(rhs.as_inner().gx() * self.as_inner().w())
-                + rhs.as_inner().gw() * self.as_inner().x(),
-            -(rhs.as_inner().gy() * self.as_inner().z())
-                + rhs.as_inner().gz() * self.as_inner().y(),
-            -(rhs.as_inner().gx() * self.as_inner().z())
-                + rhs.as_inner().gz() * self.as_inner().x(),
-            -(rhs.as_inner().gx() * self.as_inner().y())
-                + rhs.as_inner().gy() * self.as_inner().x(),
-            -(rhs.as_inner().my() * self.as_inner().z())
-                + rhs.as_inner().mz() * self.as_inner().y()
-                + rhs.as_inner().vx() * self.as_inner().w(),
-            -(rhs.as_inner().mx() * self.as_inner().z())
-                + rhs.as_inner().mz() * self.as_inner().x()
-                + rhs.as_inner().vy() * self.as_inner().w(),
-            -(rhs.as_inner().mx() * self.as_inner().y())
-                + rhs.as_inner().my() * self.as_inner().x()
-                + rhs.as_inner().vz() * self.as_inner().w(),
-            -(rhs.as_inner().vy() * self.as_inner().y())
-                + rhs.as_inner().vx() * self.as_inner().x()
-                + rhs.as_inner().vz() * self.as_inner().z(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Plane`] and [`Dipole`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -6913,24 +4852,7 @@ impl<T: Float> Antiwedge<Dipole<T>> for Unit<Plane<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Dipole<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.mx() * self.as_inner().y())
-                + -(rhs.vx() * self.as_inner().w())
-                + rhs.my() * self.as_inner().z(),
-            -(rhs.mx() * self.as_inner().x())
-                + -(rhs.vy() * self.as_inner().w())
-                + rhs.mz() * self.as_inner().z(),
-            -(rhs.my() * self.as_inner().x())
-                + -(rhs.vz() * self.as_inner().w())
-                + rhs.mz() * self.as_inner().y(),
-            -(rhs.vx() * self.as_inner().x())
-                + -(rhs.vz() * self.as_inner().z())
-                + rhs.vy() * self.as_inner().y(),
-            -(rhs.px() * self.as_inner().x())
-                + -(rhs.pz() * self.as_inner().z())
-                + rhs.pw() * self.as_inner().w()
-                + rhs.py() * self.as_inner().y(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -6938,24 +4860,7 @@ impl<T: Float> Antiwedge<Unit<Dipole<T>>> for Plane<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Dipole<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().mx() * self.y())
-                + -(rhs.as_inner().vx() * self.w())
-                + rhs.as_inner().my() * self.z(),
-            -(rhs.as_inner().mx() * self.x())
-                + -(rhs.as_inner().vy() * self.w())
-                + rhs.as_inner().mz() * self.z(),
-            -(rhs.as_inner().my() * self.x())
-                + -(rhs.as_inner().vz() * self.w())
-                + rhs.as_inner().mz() * self.y(),
-            -(rhs.as_inner().vx() * self.x())
-                + -(rhs.as_inner().vz() * self.z())
-                + rhs.as_inner().vy() * self.y(),
-            -(rhs.as_inner().px() * self.x())
-                + -(rhs.as_inner().pz() * self.z())
-                + rhs.as_inner().pw() * self.w()
-                + rhs.as_inner().py() * self.y(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -6963,24 +4868,7 @@ impl<T: Float> Antiwedge<Unit<Dipole<T>>> for Unit<Plane<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Dipole<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().mx() * self.as_inner().y())
-                + -(rhs.as_inner().vx() * self.as_inner().w())
-                + rhs.as_inner().my() * self.as_inner().z(),
-            -(rhs.as_inner().mx() * self.as_inner().x())
-                + -(rhs.as_inner().vy() * self.as_inner().w())
-                + rhs.as_inner().mz() * self.as_inner().z(),
-            -(rhs.as_inner().my() * self.as_inner().x())
-                + -(rhs.as_inner().vz() * self.as_inner().w())
-                + rhs.as_inner().mz() * self.as_inner().y(),
-            -(rhs.as_inner().vx() * self.as_inner().x())
-                + -(rhs.as_inner().vz() * self.as_inner().z())
-                + rhs.as_inner().vy() * self.as_inner().y(),
-            -(rhs.as_inner().px() * self.as_inner().x())
-                + -(rhs.as_inner().pz() * self.as_inner().z())
-                + rhs.as_inner().pw() * self.as_inner().w()
-                + rhs.as_inner().py() * self.as_inner().y(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Plane`] and [`Line`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -7001,20 +4889,7 @@ impl<T: Float> Antiwedge<Line<T>> for Unit<Plane<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Line<T>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            -(rhs.my() * self.as_inner().z())
-                + rhs.mz() * self.as_inner().y()
-                + rhs.vx() * self.as_inner().w(),
-            -(rhs.mx() * self.as_inner().z())
-                + rhs.mz() * self.as_inner().x()
-                + rhs.vy() * self.as_inner().w(),
-            -(rhs.mx() * self.as_inner().y())
-                + rhs.my() * self.as_inner().x()
-                + rhs.vz() * self.as_inner().w(),
-            -(rhs.vy() * self.as_inner().y())
-                + rhs.vx() * self.as_inner().x()
-                + rhs.vz() * self.as_inner().z(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -7022,20 +4897,7 @@ impl<T: Float> Antiwedge<Unit<Line<T>>> for Plane<T> {
     type Output = FlatPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Line<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            -(rhs.as_inner().my() * self.z())
-                + rhs.as_inner().mz() * self.y()
-                + rhs.as_inner().vx() * self.w(),
-            -(rhs.as_inner().mx() * self.z())
-                + rhs.as_inner().mz() * self.x()
-                + rhs.as_inner().vy() * self.w(),
-            -(rhs.as_inner().mx() * self.y())
-                + rhs.as_inner().my() * self.x()
-                + rhs.as_inner().vz() * self.w(),
-            -(rhs.as_inner().vy() * self.y())
-                + rhs.as_inner().vx() * self.x()
-                + rhs.as_inner().vz() * self.z(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -7043,20 +4905,7 @@ impl<T: Float> Antiwedge<Unit<Line<T>>> for Unit<Plane<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Line<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            -(rhs.as_inner().my() * self.as_inner().z())
-                + rhs.as_inner().mz() * self.as_inner().y()
-                + rhs.as_inner().vx() * self.as_inner().w(),
-            -(rhs.as_inner().mx() * self.as_inner().z())
-                + rhs.as_inner().mz() * self.as_inner().x()
-                + rhs.as_inner().vy() * self.as_inner().w(),
-            -(rhs.as_inner().mx() * self.as_inner().y())
-                + rhs.as_inner().my() * self.as_inner().x()
-                + rhs.as_inner().vz() * self.as_inner().w(),
-            -(rhs.as_inner().vy() * self.as_inner().y())
-                + rhs.as_inner().vx() * self.as_inner().x()
-                + rhs.as_inner().vz() * self.as_inner().z(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Plane`] and [`Plane`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -7079,14 +4928,7 @@ impl<T: Float> Antiwedge<Plane<T>> for Unit<Plane<T>> {
     type Output = Line<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Plane<T>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.z() * self.as_inner().y()) + rhs.y() * self.as_inner().z(),
-            -(rhs.z() * self.as_inner().x()) + rhs.x() * self.as_inner().z(),
-            -(rhs.y() * self.as_inner().x()) + rhs.x() * self.as_inner().y(),
-            -(rhs.w() * self.as_inner().x()) + rhs.x() * self.as_inner().w(),
-            -(rhs.w() * self.as_inner().y()) + rhs.y() * self.as_inner().w(),
-            -(rhs.w() * self.as_inner().z()) + rhs.z() * self.as_inner().w(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -7094,14 +4936,7 @@ impl<T: Float> Antiwedge<Unit<Plane<T>>> for Plane<T> {
     type Output = Line<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Plane<T>>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.as_inner().z() * self.y()) + rhs.as_inner().y() * self.z(),
-            -(rhs.as_inner().z() * self.x()) + rhs.as_inner().x() * self.z(),
-            -(rhs.as_inner().y() * self.x()) + rhs.as_inner().x() * self.y(),
-            -(rhs.as_inner().w() * self.x()) + rhs.as_inner().x() * self.w(),
-            -(rhs.as_inner().w() * self.y()) + rhs.as_inner().y() * self.w(),
-            -(rhs.as_inner().w() * self.z()) + rhs.as_inner().z() * self.w(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -7109,14 +4944,7 @@ impl<T: Float> Antiwedge<Unit<Plane<T>>> for Unit<Plane<T>> {
     type Output = Line<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Plane<T>>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.as_inner().z() * self.as_inner().y()) + rhs.as_inner().y() * self.as_inner().z(),
-            -(rhs.as_inner().z() * self.as_inner().x()) + rhs.as_inner().x() * self.as_inner().z(),
-            -(rhs.as_inner().y() * self.as_inner().x()) + rhs.as_inner().x() * self.as_inner().y(),
-            -(rhs.as_inner().w() * self.as_inner().x()) + rhs.as_inner().x() * self.as_inner().w(),
-            -(rhs.as_inner().w() * self.as_inner().y()) + rhs.as_inner().y() * self.as_inner().w(),
-            -(rhs.as_inner().w() * self.as_inner().z()) + rhs.as_inner().z() * self.as_inner().w(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Plane`] and [`Pseudoscalar`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -7137,12 +4965,7 @@ impl<T: Float> Antiwedge<Pseudoscalar<T>> for Unit<Plane<T>> {
     type Output = Plane<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Pseudoscalar<T>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.xyzwu() * self.as_inner().x(),
-            rhs.xyzwu() * self.as_inner().y(),
-            rhs.xyzwu() * self.as_inner().z(),
-            rhs.xyzwu() * self.as_inner().w(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -7150,12 +4973,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Plane<T> {
     type Output = Plane<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().xyzwu() * self.x(),
-            rhs.as_inner().xyzwu() * self.y(),
-            rhs.as_inner().xyzwu() * self.z(),
-            rhs.as_inner().xyzwu() * self.w(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -7163,12 +4981,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Unit<Plane<T>> {
     type Output = Plane<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().xyzwu() * self.as_inner().x(),
-            rhs.as_inner().xyzwu() * self.as_inner().y(),
-            rhs.as_inner().xyzwu() * self.as_inner().z(),
-            rhs.as_inner().xyzwu() * self.as_inner().w(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Plane`] and [`RoundPoint`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -7186,12 +4999,7 @@ impl<T: Float> Antiwedge<RoundPoint<T>> for Unit<Plane<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &RoundPoint<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.w() * self.as_inner().w())
-                + -(rhs.y() * self.as_inner().y())
-                + rhs.x() * self.as_inner().x()
-                + rhs.z() * self.as_inner().z(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -7199,12 +5007,7 @@ impl<T: Float> Antiwedge<Unit<RoundPoint<T>>> for Plane<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<RoundPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.w())
-                + -(rhs.as_inner().y() * self.y())
-                + rhs.as_inner().x() * self.x()
-                + rhs.as_inner().z() * self.z(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -7212,12 +5015,7 @@ impl<T: Float> Antiwedge<Unit<RoundPoint<T>>> for Unit<Plane<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<RoundPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().w())
-                + -(rhs.as_inner().y() * self.as_inner().y())
-                + rhs.as_inner().x() * self.as_inner().x()
-                + rhs.as_inner().z() * self.as_inner().z(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Plane`] and [`Sphere`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -7244,18 +5042,7 @@ impl<T: Float> Antiwedge<Sphere<T>> for Unit<Plane<T>> {
     type Output = Circle<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Sphere<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.u() * self.as_inner().w()),
-            -(rhs.u() * self.as_inner().z()),
-            -(rhs.u() * self.as_inner().y()),
-            -(rhs.u() * self.as_inner().x()),
-            -(rhs.x() * self.as_inner().z()) + rhs.y() * self.as_inner().w(),
-            -(rhs.x() * self.as_inner().y()) + rhs.z() * self.as_inner().w(),
-            -(rhs.x() * self.as_inner().x()) + rhs.w() * self.as_inner().w(),
-            -(rhs.y() * self.as_inner().y()) + rhs.z() * self.as_inner().z(),
-            -(rhs.y() * self.as_inner().x()) + rhs.w() * self.as_inner().z(),
-            -(rhs.z() * self.as_inner().x()) + rhs.w() * self.as_inner().y(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -7263,18 +5050,7 @@ impl<T: Float> Antiwedge<Unit<Sphere<T>>> for Plane<T> {
     type Output = Circle<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Sphere<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().u() * self.w()),
-            -(rhs.as_inner().u() * self.z()),
-            -(rhs.as_inner().u() * self.y()),
-            -(rhs.as_inner().u() * self.x()),
-            -(rhs.as_inner().x() * self.z()) + rhs.as_inner().y() * self.w(),
-            -(rhs.as_inner().x() * self.y()) + rhs.as_inner().z() * self.w(),
-            -(rhs.as_inner().x() * self.x()) + rhs.as_inner().w() * self.w(),
-            -(rhs.as_inner().y() * self.y()) + rhs.as_inner().z() * self.z(),
-            -(rhs.as_inner().y() * self.x()) + rhs.as_inner().w() * self.z(),
-            -(rhs.as_inner().z() * self.x()) + rhs.as_inner().w() * self.y(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -7282,18 +5058,7 @@ impl<T: Float> Antiwedge<Unit<Sphere<T>>> for Unit<Plane<T>> {
     type Output = Circle<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Sphere<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().w()),
-            -(rhs.as_inner().u() * self.as_inner().z()),
-            -(rhs.as_inner().u() * self.as_inner().y()),
-            -(rhs.as_inner().u() * self.as_inner().x()),
-            -(rhs.as_inner().x() * self.as_inner().z()) + rhs.as_inner().y() * self.as_inner().w(),
-            -(rhs.as_inner().x() * self.as_inner().y()) + rhs.as_inner().z() * self.as_inner().w(),
-            -(rhs.as_inner().x() * self.as_inner().x()) + rhs.as_inner().w() * self.as_inner().w(),
-            -(rhs.as_inner().y() * self.as_inner().y()) + rhs.as_inner().z() * self.as_inner().z(),
-            -(rhs.as_inner().y() * self.as_inner().x()) + rhs.as_inner().w() * self.as_inner().z(),
-            -(rhs.as_inner().z() * self.as_inner().x()) + rhs.as_inner().w() * self.as_inner().y(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Pseudoscalar`] and [`Circle`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -7320,18 +5085,7 @@ impl<T: Float> Antiwedge<Circle<T>> for Unit<Pseudoscalar<T>> {
     type Output = Circle<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Circle<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.gw() * self.as_inner().xyzwu(),
-            rhs.gz() * self.as_inner().xyzwu(),
-            rhs.gy() * self.as_inner().xyzwu(),
-            rhs.gx() * self.as_inner().xyzwu(),
-            rhs.mz() * self.as_inner().xyzwu(),
-            rhs.my() * self.as_inner().xyzwu(),
-            rhs.mx() * self.as_inner().xyzwu(),
-            rhs.vx() * self.as_inner().xyzwu(),
-            rhs.vy() * self.as_inner().xyzwu(),
-            rhs.vz() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -7339,18 +5093,7 @@ impl<T: Float> Antiwedge<Unit<Circle<T>>> for Pseudoscalar<T> {
     type Output = Circle<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Circle<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().gw() * self.xyzwu(),
-            rhs.as_inner().gz() * self.xyzwu(),
-            rhs.as_inner().gy() * self.xyzwu(),
-            rhs.as_inner().gx() * self.xyzwu(),
-            rhs.as_inner().mz() * self.xyzwu(),
-            rhs.as_inner().my() * self.xyzwu(),
-            rhs.as_inner().mx() * self.xyzwu(),
-            rhs.as_inner().vx() * self.xyzwu(),
-            rhs.as_inner().vy() * self.xyzwu(),
-            rhs.as_inner().vz() * self.xyzwu(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -7358,18 +5101,7 @@ impl<T: Float> Antiwedge<Unit<Circle<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Circle<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Circle<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().gw() * self.as_inner().xyzwu(),
-            rhs.as_inner().gz() * self.as_inner().xyzwu(),
-            rhs.as_inner().gy() * self.as_inner().xyzwu(),
-            rhs.as_inner().gx() * self.as_inner().xyzwu(),
-            rhs.as_inner().mz() * self.as_inner().xyzwu(),
-            rhs.as_inner().my() * self.as_inner().xyzwu(),
-            rhs.as_inner().mx() * self.as_inner().xyzwu(),
-            rhs.as_inner().vx() * self.as_inner().xyzwu(),
-            rhs.as_inner().vy() * self.as_inner().xyzwu(),
-            rhs.as_inner().vz() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Pseudoscalar`] and [`Dipole`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -7396,18 +5128,7 @@ impl<T: Float> Antiwedge<Dipole<T>> for Unit<Pseudoscalar<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Dipole<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.mx() * self.as_inner().xyzwu(),
-            rhs.my() * self.as_inner().xyzwu(),
-            rhs.mz() * self.as_inner().xyzwu(),
-            rhs.vx() * self.as_inner().xyzwu(),
-            rhs.vy() * self.as_inner().xyzwu(),
-            rhs.vz() * self.as_inner().xyzwu(),
-            rhs.px() * self.as_inner().xyzwu(),
-            rhs.py() * self.as_inner().xyzwu(),
-            rhs.pz() * self.as_inner().xyzwu(),
-            rhs.pw() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -7415,18 +5136,7 @@ impl<T: Float> Antiwedge<Unit<Dipole<T>>> for Pseudoscalar<T> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Dipole<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().mx() * self.xyzwu(),
-            rhs.as_inner().my() * self.xyzwu(),
-            rhs.as_inner().mz() * self.xyzwu(),
-            rhs.as_inner().vx() * self.xyzwu(),
-            rhs.as_inner().vy() * self.xyzwu(),
-            rhs.as_inner().vz() * self.xyzwu(),
-            rhs.as_inner().px() * self.xyzwu(),
-            rhs.as_inner().py() * self.xyzwu(),
-            rhs.as_inner().pz() * self.xyzwu(),
-            rhs.as_inner().pw() * self.xyzwu(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -7434,18 +5144,7 @@ impl<T: Float> Antiwedge<Unit<Dipole<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Dipole<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().mx() * self.as_inner().xyzwu(),
-            rhs.as_inner().my() * self.as_inner().xyzwu(),
-            rhs.as_inner().mz() * self.as_inner().xyzwu(),
-            rhs.as_inner().vx() * self.as_inner().xyzwu(),
-            rhs.as_inner().vy() * self.as_inner().xyzwu(),
-            rhs.as_inner().vz() * self.as_inner().xyzwu(),
-            rhs.as_inner().px() * self.as_inner().xyzwu(),
-            rhs.as_inner().py() * self.as_inner().xyzwu(),
-            rhs.as_inner().pz() * self.as_inner().xyzwu(),
-            rhs.as_inner().pw() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Pseudoscalar`] and [`FlatPoint`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -7466,12 +5165,7 @@ impl<T: Float> Antiwedge<FlatPoint<T>> for Unit<Pseudoscalar<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &FlatPoint<T>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.px() * self.as_inner().xyzwu(),
-            rhs.py() * self.as_inner().xyzwu(),
-            rhs.pz() * self.as_inner().xyzwu(),
-            rhs.pw() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -7479,12 +5173,7 @@ impl<T: Float> Antiwedge<Unit<FlatPoint<T>>> for Pseudoscalar<T> {
     type Output = FlatPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<FlatPoint<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.as_inner().px() * self.xyzwu(),
-            rhs.as_inner().py() * self.xyzwu(),
-            rhs.as_inner().pz() * self.xyzwu(),
-            rhs.as_inner().pw() * self.xyzwu(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -7492,12 +5181,7 @@ impl<T: Float> Antiwedge<Unit<FlatPoint<T>>> for Unit<Pseudoscalar<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<FlatPoint<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.as_inner().px() * self.as_inner().xyzwu(),
-            rhs.as_inner().py() * self.as_inner().xyzwu(),
-            rhs.as_inner().pz() * self.as_inner().xyzwu(),
-            rhs.as_inner().pw() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Pseudoscalar`] and [`Line`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -7520,14 +5204,7 @@ impl<T: Float> Antiwedge<Line<T>> for Unit<Pseudoscalar<T>> {
     type Output = Line<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Line<T>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.vx() * self.as_inner().xyzwu(),
-            rhs.vy() * self.as_inner().xyzwu(),
-            rhs.vz() * self.as_inner().xyzwu(),
-            rhs.mx() * self.as_inner().xyzwu(),
-            rhs.my() * self.as_inner().xyzwu(),
-            rhs.mz() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -7535,14 +5212,7 @@ impl<T: Float> Antiwedge<Unit<Line<T>>> for Pseudoscalar<T> {
     type Output = Line<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Line<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().vx() * self.xyzwu(),
-            rhs.as_inner().vy() * self.xyzwu(),
-            rhs.as_inner().vz() * self.xyzwu(),
-            rhs.as_inner().mx() * self.xyzwu(),
-            rhs.as_inner().my() * self.xyzwu(),
-            rhs.as_inner().mz() * self.xyzwu(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -7550,14 +5220,7 @@ impl<T: Float> Antiwedge<Unit<Line<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Line<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Line<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().vx() * self.as_inner().xyzwu(),
-            rhs.as_inner().vy() * self.as_inner().xyzwu(),
-            rhs.as_inner().vz() * self.as_inner().xyzwu(),
-            rhs.as_inner().mx() * self.as_inner().xyzwu(),
-            rhs.as_inner().my() * self.as_inner().xyzwu(),
-            rhs.as_inner().mz() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Pseudoscalar`] and [`Plane`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -7578,12 +5241,7 @@ impl<T: Float> Antiwedge<Plane<T>> for Unit<Pseudoscalar<T>> {
     type Output = Plane<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Plane<T>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.x() * self.as_inner().xyzwu(),
-            rhs.y() * self.as_inner().xyzwu(),
-            rhs.z() * self.as_inner().xyzwu(),
-            rhs.w() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -7591,12 +5249,7 @@ impl<T: Float> Antiwedge<Unit<Plane<T>>> for Pseudoscalar<T> {
     type Output = Plane<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Plane<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().x() * self.xyzwu(),
-            rhs.as_inner().y() * self.xyzwu(),
-            rhs.as_inner().z() * self.xyzwu(),
-            rhs.as_inner().w() * self.xyzwu(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -7604,12 +5257,7 @@ impl<T: Float> Antiwedge<Unit<Plane<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Plane<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Plane<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().x() * self.as_inner().xyzwu(),
-            rhs.as_inner().y() * self.as_inner().xyzwu(),
-            rhs.as_inner().z() * self.as_inner().xyzwu(),
-            rhs.as_inner().w() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Pseudoscalar`] and [`Pseudoscalar`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -7625,7 +5273,7 @@ impl<T: Float> Antiwedge<Pseudoscalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Pseudoscalar<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.xyzwu() * self.as_inner().xyzwu())
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -7633,7 +5281,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Pseudoscalar<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().xyzwu() * self.xyzwu())
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -7641,7 +5289,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().xyzwu() * self.as_inner().xyzwu())
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Pseudoscalar`] and [`RoundPoint`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -7663,13 +5311,7 @@ impl<T: Float> Antiwedge<RoundPoint<T>> for Unit<Pseudoscalar<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &RoundPoint<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.x() * self.as_inner().xyzwu(),
-            rhs.y() * self.as_inner().xyzwu(),
-            rhs.z() * self.as_inner().xyzwu(),
-            rhs.w() * self.as_inner().xyzwu(),
-            rhs.u() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -7677,13 +5319,7 @@ impl<T: Float> Antiwedge<Unit<RoundPoint<T>>> for Pseudoscalar<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<RoundPoint<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().x() * self.xyzwu(),
-            rhs.as_inner().y() * self.xyzwu(),
-            rhs.as_inner().z() * self.xyzwu(),
-            rhs.as_inner().w() * self.xyzwu(),
-            rhs.as_inner().u() * self.xyzwu(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -7691,13 +5327,7 @@ impl<T: Float> Antiwedge<Unit<RoundPoint<T>>> for Unit<Pseudoscalar<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<RoundPoint<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().x() * self.as_inner().xyzwu(),
-            rhs.as_inner().y() * self.as_inner().xyzwu(),
-            rhs.as_inner().z() * self.as_inner().xyzwu(),
-            rhs.as_inner().w() * self.as_inner().xyzwu(),
-            rhs.as_inner().u() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Pseudoscalar`] and [`Scalar`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -7713,7 +5343,7 @@ impl<T: Float> Antiwedge<Scalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.s() * self.as_inner().xyzwu())
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -7721,7 +5351,7 @@ impl<T: Float> Antiwedge<Unit<Scalar<T>>> for Pseudoscalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.xyzwu())
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -7729,7 +5359,7 @@ impl<T: Float> Antiwedge<Unit<Scalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.as_inner().xyzwu())
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Pseudoscalar`] and [`Sphere`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -7751,13 +5381,7 @@ impl<T: Float> Antiwedge<Sphere<T>> for Unit<Pseudoscalar<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Sphere<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.u() * self.as_inner().xyzwu(),
-            rhs.x() * self.as_inner().xyzwu(),
-            rhs.y() * self.as_inner().xyzwu(),
-            rhs.z() * self.as_inner().xyzwu(),
-            rhs.w() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -7765,13 +5389,7 @@ impl<T: Float> Antiwedge<Unit<Sphere<T>>> for Pseudoscalar<T> {
     type Output = Sphere<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Sphere<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().u() * self.xyzwu(),
-            rhs.as_inner().x() * self.xyzwu(),
-            rhs.as_inner().y() * self.xyzwu(),
-            rhs.as_inner().z() * self.xyzwu(),
-            rhs.as_inner().w() * self.xyzwu(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -7779,13 +5397,7 @@ impl<T: Float> Antiwedge<Unit<Sphere<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Sphere<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().u() * self.as_inner().xyzwu(),
-            rhs.as_inner().x() * self.as_inner().xyzwu(),
-            rhs.as_inner().y() * self.as_inner().xyzwu(),
-            rhs.as_inner().z() * self.as_inner().xyzwu(),
-            rhs.as_inner().w() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`RoundPoint`] and [`Plane`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -7803,12 +5415,7 @@ impl<T: Float> Antiwedge<Plane<T>> for Unit<RoundPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Plane<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.w() * self.as_inner().w())
-                + -(rhs.y() * self.as_inner().y())
-                + rhs.x() * self.as_inner().x()
-                + rhs.z() * self.as_inner().z(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -7816,12 +5423,7 @@ impl<T: Float> Antiwedge<Unit<Plane<T>>> for RoundPoint<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Plane<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.w())
-                + -(rhs.as_inner().y() * self.y())
-                + rhs.as_inner().x() * self.x()
-                + rhs.as_inner().z() * self.z(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -7829,12 +5431,7 @@ impl<T: Float> Antiwedge<Unit<Plane<T>>> for Unit<RoundPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Plane<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().w())
-                + -(rhs.as_inner().y() * self.as_inner().y())
-                + rhs.as_inner().x() * self.as_inner().x()
-                + rhs.as_inner().z() * self.as_inner().z(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`RoundPoint`] and [`Pseudoscalar`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -7856,13 +5453,7 @@ impl<T: Float> Antiwedge<Pseudoscalar<T>> for Unit<RoundPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Pseudoscalar<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.xyzwu() * self.as_inner().x(),
-            rhs.xyzwu() * self.as_inner().y(),
-            rhs.xyzwu() * self.as_inner().z(),
-            rhs.xyzwu() * self.as_inner().w(),
-            rhs.xyzwu() * self.as_inner().u(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -7870,13 +5461,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for RoundPoint<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().xyzwu() * self.x(),
-            rhs.as_inner().xyzwu() * self.y(),
-            rhs.as_inner().xyzwu() * self.z(),
-            rhs.as_inner().xyzwu() * self.w(),
-            rhs.as_inner().xyzwu() * self.u(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -7884,13 +5469,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Unit<RoundPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().xyzwu() * self.as_inner().x(),
-            rhs.as_inner().xyzwu() * self.as_inner().y(),
-            rhs.as_inner().xyzwu() * self.as_inner().z(),
-            rhs.as_inner().xyzwu() * self.as_inner().w(),
-            rhs.as_inner().xyzwu() * self.as_inner().u(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`RoundPoint`] and [`Sphere`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -7912,13 +5491,7 @@ impl<T: Float> Antiwedge<Sphere<T>> for Unit<RoundPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Sphere<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.x() * self.as_inner().w())
-                + -(rhs.z() * self.as_inner().y())
-                + rhs.u() * self.as_inner().u()
-                + rhs.w() * self.as_inner().x()
-                + rhs.y() * self.as_inner().z(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -7926,13 +5499,7 @@ impl<T: Float> Antiwedge<Unit<Sphere<T>>> for RoundPoint<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Sphere<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().x() * self.w())
-                + -(rhs.as_inner().z() * self.y())
-                + rhs.as_inner().u() * self.u()
-                + rhs.as_inner().w() * self.x()
-                + rhs.as_inner().y() * self.z(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -7940,13 +5507,7 @@ impl<T: Float> Antiwedge<Unit<Sphere<T>>> for Unit<RoundPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Sphere<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().x() * self.as_inner().w())
-                + -(rhs.as_inner().z() * self.as_inner().y())
-                + rhs.as_inner().u() * self.as_inner().u()
-                + rhs.as_inner().w() * self.as_inner().x()
-                + rhs.as_inner().y() * self.as_inner().z(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Scalar`] and [`Pseudoscalar`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -7962,7 +5523,7 @@ impl<T: Float> Antiwedge<Pseudoscalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Pseudoscalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.xyzwu() * self.as_inner().s())
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -7970,7 +5531,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().xyzwu() * self.s())
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -7978,7 +5539,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().xyzwu() * self.as_inner().s())
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Sphere`] and [`Circle`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -8005,38 +5566,7 @@ impl<T: Float> Antiwedge<Circle<T>> for Unit<Sphere<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Circle<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.gz() * self.as_inner().x())
-                + rhs.gw() * self.as_inner().y()
-                + rhs.mz() * self.as_inner().u(),
-            -(rhs.gy() * self.as_inner().x())
-                + rhs.gw() * self.as_inner().z()
-                + rhs.my() * self.as_inner().u(),
-            -(rhs.gx() * self.as_inner().x())
-                + rhs.gw() * self.as_inner().w()
-                + rhs.mx() * self.as_inner().u(),
-            -(rhs.gy() * self.as_inner().y())
-                + rhs.gz() * self.as_inner().z()
-                + rhs.vx() * self.as_inner().u(),
-            -(rhs.gx() * self.as_inner().y())
-                + rhs.gz() * self.as_inner().w()
-                + rhs.vy() * self.as_inner().u(),
-            -(rhs.gx() * self.as_inner().z())
-                + rhs.gy() * self.as_inner().w()
-                + rhs.vz() * self.as_inner().u(),
-            -(rhs.my() * self.as_inner().y())
-                + rhs.mz() * self.as_inner().z()
-                + rhs.vx() * self.as_inner().x(),
-            -(rhs.mx() * self.as_inner().y())
-                + rhs.mz() * self.as_inner().w()
-                + rhs.vy() * self.as_inner().x(),
-            -(rhs.mx() * self.as_inner().z())
-                + rhs.my() * self.as_inner().w()
-                + rhs.vz() * self.as_inner().x(),
-            -(rhs.vy() * self.as_inner().z())
-                + rhs.vx() * self.as_inner().w()
-                + rhs.vz() * self.as_inner().y(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -8044,38 +5574,7 @@ impl<T: Float> Antiwedge<Unit<Circle<T>>> for Sphere<T> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Circle<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().gz() * self.x())
-                + rhs.as_inner().gw() * self.y()
-                + rhs.as_inner().mz() * self.u(),
-            -(rhs.as_inner().gy() * self.x())
-                + rhs.as_inner().gw() * self.z()
-                + rhs.as_inner().my() * self.u(),
-            -(rhs.as_inner().gx() * self.x())
-                + rhs.as_inner().gw() * self.w()
-                + rhs.as_inner().mx() * self.u(),
-            -(rhs.as_inner().gy() * self.y())
-                + rhs.as_inner().gz() * self.z()
-                + rhs.as_inner().vx() * self.u(),
-            -(rhs.as_inner().gx() * self.y())
-                + rhs.as_inner().gz() * self.w()
-                + rhs.as_inner().vy() * self.u(),
-            -(rhs.as_inner().gx() * self.z())
-                + rhs.as_inner().gy() * self.w()
-                + rhs.as_inner().vz() * self.u(),
-            -(rhs.as_inner().my() * self.y())
-                + rhs.as_inner().mz() * self.z()
-                + rhs.as_inner().vx() * self.x(),
-            -(rhs.as_inner().mx() * self.y())
-                + rhs.as_inner().mz() * self.w()
-                + rhs.as_inner().vy() * self.x(),
-            -(rhs.as_inner().mx() * self.z())
-                + rhs.as_inner().my() * self.w()
-                + rhs.as_inner().vz() * self.x(),
-            -(rhs.as_inner().vy() * self.z())
-                + rhs.as_inner().vx() * self.w()
-                + rhs.as_inner().vz() * self.y(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -8083,38 +5582,7 @@ impl<T: Float> Antiwedge<Unit<Circle<T>>> for Unit<Sphere<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Circle<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().gz() * self.as_inner().x())
-                + rhs.as_inner().gw() * self.as_inner().y()
-                + rhs.as_inner().mz() * self.as_inner().u(),
-            -(rhs.as_inner().gy() * self.as_inner().x())
-                + rhs.as_inner().gw() * self.as_inner().z()
-                + rhs.as_inner().my() * self.as_inner().u(),
-            -(rhs.as_inner().gx() * self.as_inner().x())
-                + rhs.as_inner().gw() * self.as_inner().w()
-                + rhs.as_inner().mx() * self.as_inner().u(),
-            -(rhs.as_inner().gy() * self.as_inner().y())
-                + rhs.as_inner().gz() * self.as_inner().z()
-                + rhs.as_inner().vx() * self.as_inner().u(),
-            -(rhs.as_inner().gx() * self.as_inner().y())
-                + rhs.as_inner().gz() * self.as_inner().w()
-                + rhs.as_inner().vy() * self.as_inner().u(),
-            -(rhs.as_inner().gx() * self.as_inner().z())
-                + rhs.as_inner().gy() * self.as_inner().w()
-                + rhs.as_inner().vz() * self.as_inner().u(),
-            -(rhs.as_inner().my() * self.as_inner().y())
-                + rhs.as_inner().mz() * self.as_inner().z()
-                + rhs.as_inner().vx() * self.as_inner().x(),
-            -(rhs.as_inner().mx() * self.as_inner().y())
-                + rhs.as_inner().mz() * self.as_inner().w()
-                + rhs.as_inner().vy() * self.as_inner().x(),
-            -(rhs.as_inner().mx() * self.as_inner().z())
-                + rhs.as_inner().my() * self.as_inner().w()
-                + rhs.as_inner().vz() * self.as_inner().x(),
-            -(rhs.as_inner().vy() * self.as_inner().z())
-                + rhs.as_inner().vx() * self.as_inner().w()
-                + rhs.as_inner().vz() * self.as_inner().y(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Sphere`] and [`Dipole`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -8151,28 +5619,7 @@ impl<T: Float> Antiwedge<Dipole<T>> for Unit<Sphere<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Dipole<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.mx() * self.as_inner().z())
-                + -(rhs.vx() * self.as_inner().x())
-                + rhs.my() * self.as_inner().y()
-                + rhs.px() * self.as_inner().u(),
-            -(rhs.mx() * self.as_inner().w())
-                + -(rhs.vy() * self.as_inner().x())
-                + rhs.mz() * self.as_inner().y()
-                + rhs.py() * self.as_inner().u(),
-            -(rhs.my() * self.as_inner().w())
-                + -(rhs.vz() * self.as_inner().x())
-                + rhs.mz() * self.as_inner().z()
-                + rhs.pz() * self.as_inner().u(),
-            -(rhs.vx() * self.as_inner().w())
-                + -(rhs.vz() * self.as_inner().y())
-                + rhs.pw() * self.as_inner().u()
-                + rhs.vy() * self.as_inner().z(),
-            -(rhs.px() * self.as_inner().w())
-                + -(rhs.pz() * self.as_inner().y())
-                + rhs.pw() * self.as_inner().x()
-                + rhs.py() * self.as_inner().z(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -8180,28 +5627,7 @@ impl<T: Float> Antiwedge<Unit<Dipole<T>>> for Sphere<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Dipole<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().mx() * self.z())
-                + -(rhs.as_inner().vx() * self.x())
-                + rhs.as_inner().my() * self.y()
-                + rhs.as_inner().px() * self.u(),
-            -(rhs.as_inner().mx() * self.w())
-                + -(rhs.as_inner().vy() * self.x())
-                + rhs.as_inner().mz() * self.y()
-                + rhs.as_inner().py() * self.u(),
-            -(rhs.as_inner().my() * self.w())
-                + -(rhs.as_inner().vz() * self.x())
-                + rhs.as_inner().mz() * self.z()
-                + rhs.as_inner().pz() * self.u(),
-            -(rhs.as_inner().vx() * self.w())
-                + -(rhs.as_inner().vz() * self.y())
-                + rhs.as_inner().pw() * self.u()
-                + rhs.as_inner().vy() * self.z(),
-            -(rhs.as_inner().px() * self.w())
-                + -(rhs.as_inner().pz() * self.y())
-                + rhs.as_inner().pw() * self.x()
-                + rhs.as_inner().py() * self.z(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -8209,28 +5635,7 @@ impl<T: Float> Antiwedge<Unit<Dipole<T>>> for Unit<Sphere<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Dipole<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().mx() * self.as_inner().z())
-                + -(rhs.as_inner().vx() * self.as_inner().x())
-                + rhs.as_inner().my() * self.as_inner().y()
-                + rhs.as_inner().px() * self.as_inner().u(),
-            -(rhs.as_inner().mx() * self.as_inner().w())
-                + -(rhs.as_inner().vy() * self.as_inner().x())
-                + rhs.as_inner().mz() * self.as_inner().y()
-                + rhs.as_inner().py() * self.as_inner().u(),
-            -(rhs.as_inner().my() * self.as_inner().w())
-                + -(rhs.as_inner().vz() * self.as_inner().x())
-                + rhs.as_inner().mz() * self.as_inner().z()
-                + rhs.as_inner().pz() * self.as_inner().u(),
-            -(rhs.as_inner().vx() * self.as_inner().w())
-                + -(rhs.as_inner().vz() * self.as_inner().y())
-                + rhs.as_inner().pw() * self.as_inner().u()
-                + rhs.as_inner().vy() * self.as_inner().z(),
-            -(rhs.as_inner().px() * self.as_inner().w())
-                + -(rhs.as_inner().pz() * self.as_inner().y())
-                + rhs.as_inner().pw() * self.as_inner().x()
-                + rhs.as_inner().py() * self.as_inner().z(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Sphere`] and [`FlatPoint`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -8255,16 +5660,7 @@ impl<T: Float> Antiwedge<FlatPoint<T>> for Unit<Sphere<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &FlatPoint<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.px() * self.as_inner().u(),
-            rhs.py() * self.as_inner().u(),
-            rhs.pz() * self.as_inner().u(),
-            rhs.pw() * self.as_inner().u(),
-            -(rhs.px() * self.as_inner().w())
-                + -(rhs.pz() * self.as_inner().y())
-                + rhs.pw() * self.as_inner().x()
-                + rhs.py() * self.as_inner().z(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -8272,16 +5668,7 @@ impl<T: Float> Antiwedge<Unit<FlatPoint<T>>> for Sphere<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<FlatPoint<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().px() * self.u(),
-            rhs.as_inner().py() * self.u(),
-            rhs.as_inner().pz() * self.u(),
-            rhs.as_inner().pw() * self.u(),
-            -(rhs.as_inner().px() * self.w())
-                + -(rhs.as_inner().pz() * self.y())
-                + rhs.as_inner().pw() * self.x()
-                + rhs.as_inner().py() * self.z(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -8289,16 +5676,7 @@ impl<T: Float> Antiwedge<Unit<FlatPoint<T>>> for Unit<Sphere<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<FlatPoint<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().px() * self.as_inner().u(),
-            rhs.as_inner().py() * self.as_inner().u(),
-            rhs.as_inner().pz() * self.as_inner().u(),
-            rhs.as_inner().pw() * self.as_inner().u(),
-            -(rhs.as_inner().px() * self.as_inner().w())
-                + -(rhs.as_inner().pz() * self.as_inner().y())
-                + rhs.as_inner().pw() * self.as_inner().x()
-                + rhs.as_inner().py() * self.as_inner().z(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Sphere`] and [`Line`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -8325,26 +5703,7 @@ impl<T: Float> Antiwedge<Line<T>> for Unit<Sphere<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Line<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.mz() * self.as_inner().u(),
-            rhs.my() * self.as_inner().u(),
-            rhs.mx() * self.as_inner().u(),
-            rhs.vx() * self.as_inner().u(),
-            rhs.vy() * self.as_inner().u(),
-            rhs.vz() * self.as_inner().u(),
-            -(rhs.my() * self.as_inner().y())
-                + rhs.mz() * self.as_inner().z()
-                + rhs.vx() * self.as_inner().x(),
-            -(rhs.mx() * self.as_inner().y())
-                + rhs.mz() * self.as_inner().w()
-                + rhs.vy() * self.as_inner().x(),
-            -(rhs.mx() * self.as_inner().z())
-                + rhs.my() * self.as_inner().w()
-                + rhs.vz() * self.as_inner().x(),
-            -(rhs.vy() * self.as_inner().z())
-                + rhs.vx() * self.as_inner().w()
-                + rhs.vz() * self.as_inner().y(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -8352,26 +5711,7 @@ impl<T: Float> Antiwedge<Unit<Line<T>>> for Sphere<T> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Line<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().mz() * self.u(),
-            rhs.as_inner().my() * self.u(),
-            rhs.as_inner().mx() * self.u(),
-            rhs.as_inner().vx() * self.u(),
-            rhs.as_inner().vy() * self.u(),
-            rhs.as_inner().vz() * self.u(),
-            -(rhs.as_inner().my() * self.y())
-                + rhs.as_inner().mz() * self.z()
-                + rhs.as_inner().vx() * self.x(),
-            -(rhs.as_inner().mx() * self.y())
-                + rhs.as_inner().mz() * self.w()
-                + rhs.as_inner().vy() * self.x(),
-            -(rhs.as_inner().mx() * self.z())
-                + rhs.as_inner().my() * self.w()
-                + rhs.as_inner().vz() * self.x(),
-            -(rhs.as_inner().vy() * self.z())
-                + rhs.as_inner().vx() * self.w()
-                + rhs.as_inner().vz() * self.y(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -8379,26 +5719,7 @@ impl<T: Float> Antiwedge<Unit<Line<T>>> for Unit<Sphere<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Line<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().mz() * self.as_inner().u(),
-            rhs.as_inner().my() * self.as_inner().u(),
-            rhs.as_inner().mx() * self.as_inner().u(),
-            rhs.as_inner().vx() * self.as_inner().u(),
-            rhs.as_inner().vy() * self.as_inner().u(),
-            rhs.as_inner().vz() * self.as_inner().u(),
-            -(rhs.as_inner().my() * self.as_inner().y())
-                + rhs.as_inner().mz() * self.as_inner().z()
-                + rhs.as_inner().vx() * self.as_inner().x(),
-            -(rhs.as_inner().mx() * self.as_inner().y())
-                + rhs.as_inner().mz() * self.as_inner().w()
-                + rhs.as_inner().vy() * self.as_inner().x(),
-            -(rhs.as_inner().mx() * self.as_inner().z())
-                + rhs.as_inner().my() * self.as_inner().w()
-                + rhs.as_inner().vz() * self.as_inner().x(),
-            -(rhs.as_inner().vy() * self.as_inner().z())
-                + rhs.as_inner().vx() * self.as_inner().w()
-                + rhs.as_inner().vz() * self.as_inner().y(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Sphere`] and [`Plane`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -8425,18 +5746,7 @@ impl<T: Float> Antiwedge<Plane<T>> for Unit<Sphere<T>> {
     type Output = Circle<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Plane<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.w() * self.as_inner().u(),
-            rhs.z() * self.as_inner().u(),
-            rhs.y() * self.as_inner().u(),
-            rhs.x() * self.as_inner().u(),
-            -(rhs.w() * self.as_inner().y()) + rhs.z() * self.as_inner().x(),
-            -(rhs.w() * self.as_inner().z()) + rhs.y() * self.as_inner().x(),
-            -(rhs.w() * self.as_inner().w()) + rhs.x() * self.as_inner().x(),
-            -(rhs.z() * self.as_inner().z()) + rhs.y() * self.as_inner().y(),
-            -(rhs.z() * self.as_inner().w()) + rhs.x() * self.as_inner().y(),
-            -(rhs.y() * self.as_inner().w()) + rhs.x() * self.as_inner().z(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -8444,18 +5754,7 @@ impl<T: Float> Antiwedge<Unit<Plane<T>>> for Sphere<T> {
     type Output = Circle<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Plane<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().w() * self.u(),
-            rhs.as_inner().z() * self.u(),
-            rhs.as_inner().y() * self.u(),
-            rhs.as_inner().x() * self.u(),
-            -(rhs.as_inner().w() * self.y()) + rhs.as_inner().z() * self.x(),
-            -(rhs.as_inner().w() * self.z()) + rhs.as_inner().y() * self.x(),
-            -(rhs.as_inner().w() * self.w()) + rhs.as_inner().x() * self.x(),
-            -(rhs.as_inner().z() * self.z()) + rhs.as_inner().y() * self.y(),
-            -(rhs.as_inner().z() * self.w()) + rhs.as_inner().x() * self.y(),
-            -(rhs.as_inner().y() * self.w()) + rhs.as_inner().x() * self.z(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -8463,18 +5762,7 @@ impl<T: Float> Antiwedge<Unit<Plane<T>>> for Unit<Sphere<T>> {
     type Output = Circle<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Plane<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().w() * self.as_inner().u(),
-            rhs.as_inner().z() * self.as_inner().u(),
-            rhs.as_inner().y() * self.as_inner().u(),
-            rhs.as_inner().x() * self.as_inner().u(),
-            -(rhs.as_inner().w() * self.as_inner().y()) + rhs.as_inner().z() * self.as_inner().x(),
-            -(rhs.as_inner().w() * self.as_inner().z()) + rhs.as_inner().y() * self.as_inner().x(),
-            -(rhs.as_inner().w() * self.as_inner().w()) + rhs.as_inner().x() * self.as_inner().x(),
-            -(rhs.as_inner().z() * self.as_inner().z()) + rhs.as_inner().y() * self.as_inner().y(),
-            -(rhs.as_inner().z() * self.as_inner().w()) + rhs.as_inner().x() * self.as_inner().y(),
-            -(rhs.as_inner().y() * self.as_inner().w()) + rhs.as_inner().x() * self.as_inner().z(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Sphere`] and [`Pseudoscalar`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -8496,13 +5784,7 @@ impl<T: Float> Antiwedge<Pseudoscalar<T>> for Unit<Sphere<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Pseudoscalar<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.xyzwu() * self.as_inner().u(),
-            rhs.xyzwu() * self.as_inner().x(),
-            rhs.xyzwu() * self.as_inner().y(),
-            rhs.xyzwu() * self.as_inner().z(),
-            rhs.xyzwu() * self.as_inner().w(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -8510,13 +5792,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Sphere<T> {
     type Output = Sphere<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().xyzwu() * self.u(),
-            rhs.as_inner().xyzwu() * self.x(),
-            rhs.as_inner().xyzwu() * self.y(),
-            rhs.as_inner().xyzwu() * self.z(),
-            rhs.as_inner().xyzwu() * self.w(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -8524,13 +5800,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Unit<Sphere<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().xyzwu() * self.as_inner().u(),
-            rhs.as_inner().xyzwu() * self.as_inner().x(),
-            rhs.as_inner().xyzwu() * self.as_inner().y(),
-            rhs.as_inner().xyzwu() * self.as_inner().z(),
-            rhs.as_inner().xyzwu() * self.as_inner().w(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Sphere`] and [`RoundPoint`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -8552,13 +5822,7 @@ impl<T: Float> Antiwedge<RoundPoint<T>> for Unit<Sphere<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &RoundPoint<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.w() * self.as_inner().x())
-                + -(rhs.y() * self.as_inner().z())
-                + rhs.u() * self.as_inner().u()
-                + rhs.x() * self.as_inner().w()
-                + rhs.z() * self.as_inner().y(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -8566,13 +5830,7 @@ impl<T: Float> Antiwedge<Unit<RoundPoint<T>>> for Sphere<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<RoundPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.x())
-                + -(rhs.as_inner().y() * self.z())
-                + rhs.as_inner().u() * self.u()
-                + rhs.as_inner().x() * self.w()
-                + rhs.as_inner().z() * self.y(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -8580,13 +5838,7 @@ impl<T: Float> Antiwedge<Unit<RoundPoint<T>>> for Unit<Sphere<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<RoundPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().x())
-                + -(rhs.as_inner().y() * self.as_inner().z())
-                + rhs.as_inner().u() * self.as_inner().u()
-                + rhs.as_inner().x() * self.as_inner().w()
-                + rhs.as_inner().z() * self.as_inner().y(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Sphere`] and [`Sphere`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -8613,18 +5865,7 @@ impl<T: Float> Antiwedge<Sphere<T>> for Unit<Sphere<T>> {
     type Output = Circle<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Sphere<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.u() * self.as_inner().x()) + rhs.x() * self.as_inner().u(),
-            -(rhs.u() * self.as_inner().y()) + rhs.y() * self.as_inner().u(),
-            -(rhs.u() * self.as_inner().z()) + rhs.z() * self.as_inner().u(),
-            -(rhs.u() * self.as_inner().w()) + rhs.w() * self.as_inner().u(),
-            -(rhs.x() * self.as_inner().y()) + rhs.y() * self.as_inner().x(),
-            -(rhs.x() * self.as_inner().z()) + rhs.z() * self.as_inner().x(),
-            -(rhs.x() * self.as_inner().w()) + rhs.w() * self.as_inner().x(),
-            -(rhs.y() * self.as_inner().z()) + rhs.z() * self.as_inner().y(),
-            -(rhs.y() * self.as_inner().w()) + rhs.w() * self.as_inner().y(),
-            -(rhs.z() * self.as_inner().w()) + rhs.w() * self.as_inner().z(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -8632,18 +5873,7 @@ impl<T: Float> Antiwedge<Unit<Sphere<T>>> for Sphere<T> {
     type Output = Circle<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Sphere<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().u() * self.x()) + rhs.as_inner().x() * self.u(),
-            -(rhs.as_inner().u() * self.y()) + rhs.as_inner().y() * self.u(),
-            -(rhs.as_inner().u() * self.z()) + rhs.as_inner().z() * self.u(),
-            -(rhs.as_inner().u() * self.w()) + rhs.as_inner().w() * self.u(),
-            -(rhs.as_inner().x() * self.y()) + rhs.as_inner().y() * self.x(),
-            -(rhs.as_inner().x() * self.z()) + rhs.as_inner().z() * self.x(),
-            -(rhs.as_inner().x() * self.w()) + rhs.as_inner().w() * self.x(),
-            -(rhs.as_inner().y() * self.z()) + rhs.as_inner().z() * self.y(),
-            -(rhs.as_inner().y() * self.w()) + rhs.as_inner().w() * self.y(),
-            -(rhs.as_inner().z() * self.w()) + rhs.as_inner().w() * self.z(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -8651,18 +5881,7 @@ impl<T: Float> Antiwedge<Unit<Sphere<T>>> for Unit<Sphere<T>> {
     type Output = Circle<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Sphere<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().x()) + rhs.as_inner().x() * self.as_inner().u(),
-            -(rhs.as_inner().u() * self.as_inner().y()) + rhs.as_inner().y() * self.as_inner().u(),
-            -(rhs.as_inner().u() * self.as_inner().z()) + rhs.as_inner().z() * self.as_inner().u(),
-            -(rhs.as_inner().u() * self.as_inner().w()) + rhs.as_inner().w() * self.as_inner().u(),
-            -(rhs.as_inner().x() * self.as_inner().y()) + rhs.as_inner().y() * self.as_inner().x(),
-            -(rhs.as_inner().x() * self.as_inner().z()) + rhs.as_inner().z() * self.as_inner().x(),
-            -(rhs.as_inner().x() * self.as_inner().w()) + rhs.as_inner().w() * self.as_inner().x(),
-            -(rhs.as_inner().y() * self.as_inner().z()) + rhs.as_inner().z() * self.as_inner().y(),
-            -(rhs.as_inner().y() * self.as_inner().w()) + rhs.as_inner().w() * self.as_inner().y(),
-            -(rhs.as_inner().z() * self.as_inner().w()) + rhs.as_inner().w() * self.as_inner().z(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Circle`] into [`Circle`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -8689,18 +5908,7 @@ impl<T: Float> LeftContract<Circle<T>> for Unit<Circle<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Circle<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.gw() * self.as_inner().gw())
-                + -(rhs.gx() * self.as_inner().gx())
-                + -(rhs.gy() * self.as_inner().gy())
-                + -(rhs.gz() * self.as_inner().gz())
-                + rhs.mx() * self.as_inner().mx()
-                + rhs.my() * self.as_inner().my()
-                + rhs.mz() * self.as_inner().mz()
-                + rhs.vx() * self.as_inner().vx()
-                + rhs.vy() * self.as_inner().vy()
-                + rhs.vz() * self.as_inner().vz(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -8708,18 +5916,7 @@ impl<T: Float> LeftContract<Unit<Circle<T>>> for Circle<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Circle<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().gw() * self.gw())
-                + -(rhs.as_inner().gx() * self.gx())
-                + -(rhs.as_inner().gy() * self.gy())
-                + -(rhs.as_inner().gz() * self.gz())
-                + rhs.as_inner().mx() * self.mx()
-                + rhs.as_inner().my() * self.my()
-                + rhs.as_inner().mz() * self.mz()
-                + rhs.as_inner().vx() * self.vx()
-                + rhs.as_inner().vy() * self.vy()
-                + rhs.as_inner().vz() * self.vz(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -8727,18 +5924,7 @@ impl<T: Float> LeftContract<Unit<Circle<T>>> for Unit<Circle<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Circle<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().gw() * self.as_inner().gw())
-                + -(rhs.as_inner().gx() * self.as_inner().gx())
-                + -(rhs.as_inner().gy() * self.as_inner().gy())
-                + -(rhs.as_inner().gz() * self.as_inner().gz())
-                + rhs.as_inner().mx() * self.as_inner().mx()
-                + rhs.as_inner().my() * self.as_inner().my()
-                + rhs.as_inner().mz() * self.as_inner().mz()
-                + rhs.as_inner().vx() * self.as_inner().vx()
-                + rhs.as_inner().vy() * self.as_inner().vy()
-                + rhs.as_inner().vz() * self.as_inner().vz(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Circle`] into [`Line`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -8761,14 +5947,7 @@ impl<T: Float> LeftContract<Line<T>> for Unit<Circle<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Line<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.mx() * self.as_inner().mx()
-                + rhs.my() * self.as_inner().my()
-                + rhs.mz() * self.as_inner().mz()
-                + rhs.vx() * self.as_inner().vx()
-                + rhs.vy() * self.as_inner().vy()
-                + rhs.vz() * self.as_inner().vz(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -8776,14 +5955,7 @@ impl<T: Float> LeftContract<Unit<Line<T>>> for Circle<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().mx() * self.mx()
-                + rhs.as_inner().my() * self.my()
-                + rhs.as_inner().mz() * self.mz()
-                + rhs.as_inner().vx() * self.vx()
-                + rhs.as_inner().vy() * self.vy()
-                + rhs.as_inner().vz() * self.vz(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -8791,14 +5963,7 @@ impl<T: Float> LeftContract<Unit<Line<T>>> for Unit<Circle<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().mx() * self.as_inner().mx()
-                + rhs.as_inner().my() * self.as_inner().my()
-                + rhs.as_inner().mz() * self.as_inner().mz()
-                + rhs.as_inner().vx() * self.as_inner().vx()
-                + rhs.as_inner().vy() * self.as_inner().vy()
-                + rhs.as_inner().vz() * self.as_inner().vz(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Circle`] into [`Plane`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -8823,24 +5988,7 @@ impl<T: Float> LeftContract<Plane<T>> for Unit<Circle<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Plane<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.w() * self.as_inner().mx())
-                + -(rhs.y() * self.as_inner().vz())
-                + -(rhs.z() * self.as_inner().vy()),
-            -(rhs.x() * self.as_inner().vz())
-                + rhs.w() * self.as_inner().my()
-                + rhs.z() * self.as_inner().vx(),
-            -(rhs.w() * self.as_inner().mz())
-                + rhs.x() * self.as_inner().vy()
-                + rhs.y() * self.as_inner().vx(),
-            -(rhs.x() * self.as_inner().mx())
-                + -(rhs.y() * self.as_inner().my())
-                + -(rhs.z() * self.as_inner().mz()),
-            -(rhs.w() * self.as_inner().gw())
-                + -(rhs.x() * self.as_inner().gx())
-                + -(rhs.y() * self.as_inner().gy())
-                + -(rhs.z() * self.as_inner().gz()),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -8848,24 +5996,7 @@ impl<T: Float> LeftContract<Unit<Plane<T>>> for Circle<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Plane<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().w() * self.mx())
-                + -(rhs.as_inner().y() * self.vz())
-                + -(rhs.as_inner().z() * self.vy()),
-            -(rhs.as_inner().x() * self.vz())
-                + rhs.as_inner().w() * self.my()
-                + rhs.as_inner().z() * self.vx(),
-            -(rhs.as_inner().w() * self.mz())
-                + rhs.as_inner().x() * self.vy()
-                + rhs.as_inner().y() * self.vx(),
-            -(rhs.as_inner().x() * self.mx())
-                + -(rhs.as_inner().y() * self.my())
-                + -(rhs.as_inner().z() * self.mz()),
-            -(rhs.as_inner().w() * self.gw())
-                + -(rhs.as_inner().x() * self.gx())
-                + -(rhs.as_inner().y() * self.gy())
-                + -(rhs.as_inner().z() * self.gz()),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -8873,24 +6004,7 @@ impl<T: Float> LeftContract<Unit<Plane<T>>> for Unit<Circle<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Plane<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().mx())
-                + -(rhs.as_inner().y() * self.as_inner().vz())
-                + -(rhs.as_inner().z() * self.as_inner().vy()),
-            -(rhs.as_inner().x() * self.as_inner().vz())
-                + rhs.as_inner().w() * self.as_inner().my()
-                + rhs.as_inner().z() * self.as_inner().vx(),
-            -(rhs.as_inner().w() * self.as_inner().mz())
-                + rhs.as_inner().x() * self.as_inner().vy()
-                + rhs.as_inner().y() * self.as_inner().vx(),
-            -(rhs.as_inner().x() * self.as_inner().mx())
-                + -(rhs.as_inner().y() * self.as_inner().my())
-                + -(rhs.as_inner().z() * self.as_inner().mz()),
-            -(rhs.as_inner().w() * self.as_inner().gw())
-                + -(rhs.as_inner().x() * self.as_inner().gx())
-                + -(rhs.as_inner().y() * self.as_inner().gy())
-                + -(rhs.as_inner().z() * self.as_inner().gz()),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Circle`] into [`Pseudoscalar`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -8917,18 +6031,7 @@ impl<T: Float> LeftContract<Pseudoscalar<T>> for Unit<Circle<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn left_contract(&self, rhs: &Pseudoscalar<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.xyzwu() * self.as_inner().vz(),
-            -(rhs.xyzwu() * self.as_inner().vy()),
-            rhs.xyzwu() * self.as_inner().vx(),
-            rhs.xyzwu() * self.as_inner().mx(),
-            -(rhs.xyzwu() * self.as_inner().my()),
-            rhs.xyzwu() * self.as_inner().mz(),
-            rhs.xyzwu() * self.as_inner().gx(),
-            -(rhs.xyzwu() * self.as_inner().gy()),
-            rhs.xyzwu() * self.as_inner().gz(),
-            -(rhs.xyzwu() * self.as_inner().gw()),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -8936,18 +6039,7 @@ impl<T: Float> LeftContract<Unit<Pseudoscalar<T>>> for Circle<T> {
     type Output = Dipole<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().xyzwu() * self.vz(),
-            -(rhs.as_inner().xyzwu() * self.vy()),
-            rhs.as_inner().xyzwu() * self.vx(),
-            rhs.as_inner().xyzwu() * self.mx(),
-            -(rhs.as_inner().xyzwu() * self.my()),
-            rhs.as_inner().xyzwu() * self.mz(),
-            rhs.as_inner().xyzwu() * self.gx(),
-            -(rhs.as_inner().xyzwu() * self.gy()),
-            rhs.as_inner().xyzwu() * self.gz(),
-            -(rhs.as_inner().xyzwu() * self.gw()),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -8955,18 +6047,7 @@ impl<T: Float> LeftContract<Unit<Pseudoscalar<T>>> for Unit<Circle<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().xyzwu() * self.as_inner().vz(),
-            -(rhs.as_inner().xyzwu() * self.as_inner().vy()),
-            rhs.as_inner().xyzwu() * self.as_inner().vx(),
-            rhs.as_inner().xyzwu() * self.as_inner().mx(),
-            -(rhs.as_inner().xyzwu() * self.as_inner().my()),
-            rhs.as_inner().xyzwu() * self.as_inner().mz(),
-            rhs.as_inner().xyzwu() * self.as_inner().gx(),
-            -(rhs.as_inner().xyzwu() * self.as_inner().gy()),
-            rhs.as_inner().xyzwu() * self.as_inner().gz(),
-            -(rhs.as_inner().xyzwu() * self.as_inner().gw()),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Circle`] into [`Sphere`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -9003,28 +6084,7 @@ impl<T: Float> LeftContract<Sphere<T>> for Unit<Circle<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Sphere<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.x() * self.as_inner().mx())
-                + -(rhs.y() * self.as_inner().vy())
-                + -(rhs.z() * self.as_inner().vz())
-                + rhs.u() * self.as_inner().gx(),
-            -(rhs.u() * self.as_inner().gy())
-                + -(rhs.w() * self.as_inner().vz())
-                + rhs.x() * self.as_inner().my()
-                + rhs.y() * self.as_inner().vx(),
-            -(rhs.x() * self.as_inner().mz())
-                + rhs.u() * self.as_inner().gz()
-                + rhs.w() * self.as_inner().vy()
-                + rhs.z() * self.as_inner().vx(),
-            -(rhs.u() * self.as_inner().gw())
-                + -(rhs.w() * self.as_inner().mx())
-                + -(rhs.y() * self.as_inner().mz())
-                + -(rhs.z() * self.as_inner().my()),
-            -(rhs.w() * self.as_inner().gx())
-                + -(rhs.x() * self.as_inner().gw())
-                + -(rhs.y() * self.as_inner().gz())
-                + -(rhs.z() * self.as_inner().gy()),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9032,28 +6092,7 @@ impl<T: Float> LeftContract<Unit<Sphere<T>>> for Circle<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Sphere<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().x() * self.mx())
-                + -(rhs.as_inner().y() * self.vy())
-                + -(rhs.as_inner().z() * self.vz())
-                + rhs.as_inner().u() * self.gx(),
-            -(rhs.as_inner().u() * self.gy())
-                + -(rhs.as_inner().w() * self.vz())
-                + rhs.as_inner().x() * self.my()
-                + rhs.as_inner().y() * self.vx(),
-            -(rhs.as_inner().x() * self.mz())
-                + rhs.as_inner().u() * self.gz()
-                + rhs.as_inner().w() * self.vy()
-                + rhs.as_inner().z() * self.vx(),
-            -(rhs.as_inner().u() * self.gw())
-                + -(rhs.as_inner().w() * self.mx())
-                + -(rhs.as_inner().y() * self.mz())
-                + -(rhs.as_inner().z() * self.my()),
-            -(rhs.as_inner().w() * self.gx())
-                + -(rhs.as_inner().x() * self.gw())
-                + -(rhs.as_inner().y() * self.gz())
-                + -(rhs.as_inner().z() * self.gy()),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9061,28 +6100,7 @@ impl<T: Float> LeftContract<Unit<Sphere<T>>> for Unit<Circle<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Sphere<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().x() * self.as_inner().mx())
-                + -(rhs.as_inner().y() * self.as_inner().vy())
-                + -(rhs.as_inner().z() * self.as_inner().vz())
-                + rhs.as_inner().u() * self.as_inner().gx(),
-            -(rhs.as_inner().u() * self.as_inner().gy())
-                + -(rhs.as_inner().w() * self.as_inner().vz())
-                + rhs.as_inner().x() * self.as_inner().my()
-                + rhs.as_inner().y() * self.as_inner().vx(),
-            -(rhs.as_inner().x() * self.as_inner().mz())
-                + rhs.as_inner().u() * self.as_inner().gz()
-                + rhs.as_inner().w() * self.as_inner().vy()
-                + rhs.as_inner().z() * self.as_inner().vx(),
-            -(rhs.as_inner().u() * self.as_inner().gw())
-                + -(rhs.as_inner().w() * self.as_inner().mx())
-                + -(rhs.as_inner().y() * self.as_inner().mz())
-                + -(rhs.as_inner().z() * self.as_inner().my()),
-            -(rhs.as_inner().w() * self.as_inner().gx())
-                + -(rhs.as_inner().x() * self.as_inner().gw())
-                + -(rhs.as_inner().y() * self.as_inner().gz())
-                + -(rhs.as_inner().z() * self.as_inner().gy()),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Dipole`] into [`Circle`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -9129,38 +6147,7 @@ impl<T: Float> LeftContract<Circle<T>> for Unit<Dipole<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Circle<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.gw() * self.as_inner().mz())
-                + -(rhs.gy() * self.as_inner().vz())
-                + -(rhs.gz() * self.as_inner().vy())
-                + rhs.my() * self.as_inner().pz()
-                + rhs.mz() * self.as_inner().py()
-                + rhs.vx() * self.as_inner().pw(),
-            -(rhs.gx() * self.as_inner().vz())
-                + -(rhs.mz() * self.as_inner().px())
-                + rhs.gw() * self.as_inner().my()
-                + rhs.gz() * self.as_inner().vx()
-                + rhs.mx() * self.as_inner().pz()
-                + rhs.vy() * self.as_inner().pw(),
-            -(rhs.gw() * self.as_inner().mx())
-                + -(rhs.mx() * self.as_inner().py())
-                + -(rhs.my() * self.as_inner().px())
-                + rhs.gx() * self.as_inner().vy()
-                + rhs.gy() * self.as_inner().vx()
-                + rhs.vz() * self.as_inner().pw(),
-            -(rhs.gx() * self.as_inner().mz())
-                + -(rhs.gy() * self.as_inner().my())
-                + -(rhs.gz() * self.as_inner().mx())
-                + -(rhs.vx() * self.as_inner().px())
-                + -(rhs.vy() * self.as_inner().py())
-                + -(rhs.vz() * self.as_inner().pz()),
-            -(rhs.mx() * self.as_inner().mz())
-                + -(rhs.my() * self.as_inner().my())
-                + -(rhs.mz() * self.as_inner().mx())
-                + -(rhs.vx() * self.as_inner().vx())
-                + -(rhs.vy() * self.as_inner().vy())
-                + -(rhs.vz() * self.as_inner().vz()),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9168,38 +6155,7 @@ impl<T: Float> LeftContract<Unit<Circle<T>>> for Dipole<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Circle<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().gw() * self.mz())
-                + -(rhs.as_inner().gy() * self.vz())
-                + -(rhs.as_inner().gz() * self.vy())
-                + rhs.as_inner().my() * self.pz()
-                + rhs.as_inner().mz() * self.py()
-                + rhs.as_inner().vx() * self.pw(),
-            -(rhs.as_inner().gx() * self.vz())
-                + -(rhs.as_inner().mz() * self.px())
-                + rhs.as_inner().gw() * self.my()
-                + rhs.as_inner().gz() * self.vx()
-                + rhs.as_inner().mx() * self.pz()
-                + rhs.as_inner().vy() * self.pw(),
-            -(rhs.as_inner().gw() * self.mx())
-                + -(rhs.as_inner().mx() * self.py())
-                + -(rhs.as_inner().my() * self.px())
-                + rhs.as_inner().gx() * self.vy()
-                + rhs.as_inner().gy() * self.vx()
-                + rhs.as_inner().vz() * self.pw(),
-            -(rhs.as_inner().gx() * self.mz())
-                + -(rhs.as_inner().gy() * self.my())
-                + -(rhs.as_inner().gz() * self.mx())
-                + -(rhs.as_inner().vx() * self.px())
-                + -(rhs.as_inner().vy() * self.py())
-                + -(rhs.as_inner().vz() * self.pz()),
-            -(rhs.as_inner().mx() * self.mz())
-                + -(rhs.as_inner().my() * self.my())
-                + -(rhs.as_inner().mz() * self.mx())
-                + -(rhs.as_inner().vx() * self.vx())
-                + -(rhs.as_inner().vy() * self.vy())
-                + -(rhs.as_inner().vz() * self.vz()),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9207,38 +6163,7 @@ impl<T: Float> LeftContract<Unit<Circle<T>>> for Unit<Dipole<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Circle<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().gw() * self.as_inner().mz())
-                + -(rhs.as_inner().gy() * self.as_inner().vz())
-                + -(rhs.as_inner().gz() * self.as_inner().vy())
-                + rhs.as_inner().my() * self.as_inner().pz()
-                + rhs.as_inner().mz() * self.as_inner().py()
-                + rhs.as_inner().vx() * self.as_inner().pw(),
-            -(rhs.as_inner().gx() * self.as_inner().vz())
-                + -(rhs.as_inner().mz() * self.as_inner().px())
-                + rhs.as_inner().gw() * self.as_inner().my()
-                + rhs.as_inner().gz() * self.as_inner().vx()
-                + rhs.as_inner().mx() * self.as_inner().pz()
-                + rhs.as_inner().vy() * self.as_inner().pw(),
-            -(rhs.as_inner().gw() * self.as_inner().mx())
-                + -(rhs.as_inner().mx() * self.as_inner().py())
-                + -(rhs.as_inner().my() * self.as_inner().px())
-                + rhs.as_inner().gx() * self.as_inner().vy()
-                + rhs.as_inner().gy() * self.as_inner().vx()
-                + rhs.as_inner().vz() * self.as_inner().pw(),
-            -(rhs.as_inner().gx() * self.as_inner().mz())
-                + -(rhs.as_inner().gy() * self.as_inner().my())
-                + -(rhs.as_inner().gz() * self.as_inner().mx())
-                + -(rhs.as_inner().vx() * self.as_inner().px())
-                + -(rhs.as_inner().vy() * self.as_inner().py())
-                + -(rhs.as_inner().vz() * self.as_inner().pz()),
-            -(rhs.as_inner().mx() * self.as_inner().mz())
-                + -(rhs.as_inner().my() * self.as_inner().my())
-                + -(rhs.as_inner().mz() * self.as_inner().mx())
-                + -(rhs.as_inner().vx() * self.as_inner().vx())
-                + -(rhs.as_inner().vy() * self.as_inner().vy())
-                + -(rhs.as_inner().vz() * self.as_inner().vz()),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Dipole`] into [`Dipole`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -9265,18 +6190,7 @@ impl<T: Float> LeftContract<Dipole<T>> for Unit<Dipole<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Dipole<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.mx() * self.as_inner().mx())
-                + -(rhs.my() * self.as_inner().my())
-                + -(rhs.mz() * self.as_inner().mz())
-                + -(rhs.vx() * self.as_inner().vx())
-                + -(rhs.vy() * self.as_inner().vy())
-                + -(rhs.vz() * self.as_inner().vz())
-                + rhs.pw() * self.as_inner().pw()
-                + rhs.px() * self.as_inner().px()
-                + rhs.py() * self.as_inner().py()
-                + rhs.pz() * self.as_inner().pz(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9284,18 +6198,7 @@ impl<T: Float> LeftContract<Unit<Dipole<T>>> for Dipole<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Dipole<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.mx())
-                + -(rhs.as_inner().my() * self.my())
-                + -(rhs.as_inner().mz() * self.mz())
-                + -(rhs.as_inner().vx() * self.vx())
-                + -(rhs.as_inner().vy() * self.vy())
-                + -(rhs.as_inner().vz() * self.vz())
-                + rhs.as_inner().pw() * self.pw()
-                + rhs.as_inner().px() * self.px()
-                + rhs.as_inner().py() * self.py()
-                + rhs.as_inner().pz() * self.pz(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9303,18 +6206,7 @@ impl<T: Float> LeftContract<Unit<Dipole<T>>> for Unit<Dipole<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Dipole<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.as_inner().mx())
-                + -(rhs.as_inner().my() * self.as_inner().my())
-                + -(rhs.as_inner().mz() * self.as_inner().mz())
-                + -(rhs.as_inner().vx() * self.as_inner().vx())
-                + -(rhs.as_inner().vy() * self.as_inner().vy())
-                + -(rhs.as_inner().vz() * self.as_inner().vz())
-                + rhs.as_inner().pw() * self.as_inner().pw()
-                + rhs.as_inner().px() * self.as_inner().px()
-                + rhs.as_inner().py() * self.as_inner().py()
-                + rhs.as_inner().pz() * self.as_inner().pz(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Dipole`] into [`FlatPoint`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -9335,12 +6227,7 @@ impl<T: Float> LeftContract<FlatPoint<T>> for Unit<Dipole<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &FlatPoint<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.pw() * self.as_inner().pw()
-                + rhs.px() * self.as_inner().px()
-                + rhs.py() * self.as_inner().py()
-                + rhs.pz() * self.as_inner().pz(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9348,12 +6235,7 @@ impl<T: Float> LeftContract<Unit<FlatPoint<T>>> for Dipole<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<FlatPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().pw() * self.pw()
-                + rhs.as_inner().px() * self.px()
-                + rhs.as_inner().py() * self.py()
-                + rhs.as_inner().pz() * self.pz(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9361,12 +6243,7 @@ impl<T: Float> LeftContract<Unit<FlatPoint<T>>> for Unit<Dipole<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<FlatPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().pw() * self.as_inner().pw()
-                + rhs.as_inner().px() * self.as_inner().px()
-                + rhs.as_inner().py() * self.as_inner().py()
-                + rhs.as_inner().pz() * self.as_inner().pz(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Dipole`] into [`Line`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -9393,26 +6270,7 @@ impl<T: Float> LeftContract<Line<T>> for Unit<Dipole<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Line<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.my() * self.as_inner().pz()
-                + rhs.mz() * self.as_inner().py()
-                + rhs.vx() * self.as_inner().pw(),
-            -(rhs.mz() * self.as_inner().px())
-                + rhs.mx() * self.as_inner().pz()
-                + rhs.vy() * self.as_inner().pw(),
-            -(rhs.mx() * self.as_inner().py())
-                + -(rhs.my() * self.as_inner().px())
-                + rhs.vz() * self.as_inner().pw(),
-            -(rhs.vx() * self.as_inner().px())
-                + -(rhs.vy() * self.as_inner().py())
-                + -(rhs.vz() * self.as_inner().pz()),
-            -(rhs.mx() * self.as_inner().mz())
-                + -(rhs.my() * self.as_inner().my())
-                + -(rhs.mz() * self.as_inner().mx())
-                + -(rhs.vx() * self.as_inner().vx())
-                + -(rhs.vy() * self.as_inner().vy())
-                + -(rhs.vz() * self.as_inner().vz()),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9420,26 +6278,7 @@ impl<T: Float> LeftContract<Unit<Line<T>>> for Dipole<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Line<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().my() * self.pz()
-                + rhs.as_inner().mz() * self.py()
-                + rhs.as_inner().vx() * self.pw(),
-            -(rhs.as_inner().mz() * self.px())
-                + rhs.as_inner().mx() * self.pz()
-                + rhs.as_inner().vy() * self.pw(),
-            -(rhs.as_inner().mx() * self.py())
-                + -(rhs.as_inner().my() * self.px())
-                + rhs.as_inner().vz() * self.pw(),
-            -(rhs.as_inner().vx() * self.px())
-                + -(rhs.as_inner().vy() * self.py())
-                + -(rhs.as_inner().vz() * self.pz()),
-            -(rhs.as_inner().mx() * self.mz())
-                + -(rhs.as_inner().my() * self.my())
-                + -(rhs.as_inner().mz() * self.mx())
-                + -(rhs.as_inner().vx() * self.vx())
-                + -(rhs.as_inner().vy() * self.vy())
-                + -(rhs.as_inner().vz() * self.vz()),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9447,26 +6286,7 @@ impl<T: Float> LeftContract<Unit<Line<T>>> for Unit<Dipole<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Line<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().my() * self.as_inner().pz()
-                + rhs.as_inner().mz() * self.as_inner().py()
-                + rhs.as_inner().vx() * self.as_inner().pw(),
-            -(rhs.as_inner().mz() * self.as_inner().px())
-                + rhs.as_inner().mx() * self.as_inner().pz()
-                + rhs.as_inner().vy() * self.as_inner().pw(),
-            -(rhs.as_inner().mx() * self.as_inner().py())
-                + -(rhs.as_inner().my() * self.as_inner().px())
-                + rhs.as_inner().vz() * self.as_inner().pw(),
-            -(rhs.as_inner().vx() * self.as_inner().px())
-                + -(rhs.as_inner().vy() * self.as_inner().py())
-                + -(rhs.as_inner().vz() * self.as_inner().pz()),
-            -(rhs.as_inner().mx() * self.as_inner().mz())
-                + -(rhs.as_inner().my() * self.as_inner().my())
-                + -(rhs.as_inner().mz() * self.as_inner().mx())
-                + -(rhs.as_inner().vx() * self.as_inner().vx())
-                + -(rhs.as_inner().vy() * self.as_inner().vy())
-                + -(rhs.as_inner().vz() * self.as_inner().vz()),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Dipole`] into [`Plane`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -9493,26 +6313,7 @@ impl<T: Float> LeftContract<Plane<T>> for Unit<Dipole<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn left_contract(&self, rhs: &Plane<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.w() * self.as_inner().pz() + rhs.z() * self.as_inner().pw(),
-            -(rhs.w() * self.as_inner().py()) + rhs.y() * self.as_inner().pw(),
-            rhs.w() * self.as_inner().px() + rhs.x() * self.as_inner().pw(),
-            -(rhs.y() * self.as_inner().pz()) + -(rhs.z() * self.as_inner().py()),
-            -(rhs.x() * self.as_inner().pz()) + rhs.z() * self.as_inner().px(),
-            rhs.x() * self.as_inner().py() + rhs.y() * self.as_inner().px(),
-            -(rhs.w() * self.as_inner().mz())
-                + -(rhs.y() * self.as_inner().vz())
-                + -(rhs.z() * self.as_inner().vy()),
-            -(rhs.x() * self.as_inner().vz())
-                + rhs.w() * self.as_inner().my()
-                + rhs.z() * self.as_inner().vx(),
-            -(rhs.w() * self.as_inner().mx())
-                + rhs.x() * self.as_inner().vy()
-                + rhs.y() * self.as_inner().vx(),
-            -(rhs.x() * self.as_inner().mz())
-                + -(rhs.y() * self.as_inner().my())
-                + -(rhs.z() * self.as_inner().mx()),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9520,26 +6321,7 @@ impl<T: Float> LeftContract<Unit<Plane<T>>> for Dipole<T> {
     type Output = Dipole<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Plane<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().w() * self.pz() + rhs.as_inner().z() * self.pw(),
-            -(rhs.as_inner().w() * self.py()) + rhs.as_inner().y() * self.pw(),
-            rhs.as_inner().w() * self.px() + rhs.as_inner().x() * self.pw(),
-            -(rhs.as_inner().y() * self.pz()) + -(rhs.as_inner().z() * self.py()),
-            -(rhs.as_inner().x() * self.pz()) + rhs.as_inner().z() * self.px(),
-            rhs.as_inner().x() * self.py() + rhs.as_inner().y() * self.px(),
-            -(rhs.as_inner().w() * self.mz())
-                + -(rhs.as_inner().y() * self.vz())
-                + -(rhs.as_inner().z() * self.vy()),
-            -(rhs.as_inner().x() * self.vz())
-                + rhs.as_inner().w() * self.my()
-                + rhs.as_inner().z() * self.vx(),
-            -(rhs.as_inner().w() * self.mx())
-                + rhs.as_inner().x() * self.vy()
-                + rhs.as_inner().y() * self.vx(),
-            -(rhs.as_inner().x() * self.mz())
-                + -(rhs.as_inner().y() * self.my())
-                + -(rhs.as_inner().z() * self.mx()),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9547,29 +6329,7 @@ impl<T: Float> LeftContract<Unit<Plane<T>>> for Unit<Dipole<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Plane<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().w() * self.as_inner().pz() + rhs.as_inner().z() * self.as_inner().pw(),
-            -(rhs.as_inner().w() * self.as_inner().py())
-                + rhs.as_inner().y() * self.as_inner().pw(),
-            rhs.as_inner().w() * self.as_inner().px() + rhs.as_inner().x() * self.as_inner().pw(),
-            -(rhs.as_inner().y() * self.as_inner().pz())
-                + -(rhs.as_inner().z() * self.as_inner().py()),
-            -(rhs.as_inner().x() * self.as_inner().pz())
-                + rhs.as_inner().z() * self.as_inner().px(),
-            rhs.as_inner().x() * self.as_inner().py() + rhs.as_inner().y() * self.as_inner().px(),
-            -(rhs.as_inner().w() * self.as_inner().mz())
-                + -(rhs.as_inner().y() * self.as_inner().vz())
-                + -(rhs.as_inner().z() * self.as_inner().vy()),
-            -(rhs.as_inner().x() * self.as_inner().vz())
-                + rhs.as_inner().w() * self.as_inner().my()
-                + rhs.as_inner().z() * self.as_inner().vx(),
-            -(rhs.as_inner().w() * self.as_inner().mx())
-                + rhs.as_inner().x() * self.as_inner().vy()
-                + rhs.as_inner().y() * self.as_inner().vx(),
-            -(rhs.as_inner().x() * self.as_inner().mz())
-                + -(rhs.as_inner().y() * self.as_inner().my())
-                + -(rhs.as_inner().z() * self.as_inner().mx()),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Dipole`] into [`Pseudoscalar`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -9596,18 +6356,7 @@ impl<T: Float> LeftContract<Pseudoscalar<T>> for Unit<Dipole<T>> {
     type Output = Circle<T>;
     #[inline]
     fn left_contract(&self, rhs: &Pseudoscalar<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.xyzwu() * self.as_inner().pw(),
-            -(rhs.xyzwu() * self.as_inner().pz()),
-            rhs.xyzwu() * self.as_inner().py(),
-            -(rhs.xyzwu() * self.as_inner().px()),
-            -(rhs.xyzwu() * self.as_inner().vz()),
-            rhs.xyzwu() * self.as_inner().vy(),
-            -(rhs.xyzwu() * self.as_inner().vx()),
-            -(rhs.xyzwu() * self.as_inner().mz()),
-            rhs.xyzwu() * self.as_inner().my(),
-            -(rhs.xyzwu() * self.as_inner().mx()),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9615,18 +6364,7 @@ impl<T: Float> LeftContract<Unit<Pseudoscalar<T>>> for Dipole<T> {
     type Output = Circle<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().xyzwu() * self.pw(),
-            -(rhs.as_inner().xyzwu() * self.pz()),
-            rhs.as_inner().xyzwu() * self.py(),
-            -(rhs.as_inner().xyzwu() * self.px()),
-            -(rhs.as_inner().xyzwu() * self.vz()),
-            rhs.as_inner().xyzwu() * self.vy(),
-            -(rhs.as_inner().xyzwu() * self.vx()),
-            -(rhs.as_inner().xyzwu() * self.mz()),
-            rhs.as_inner().xyzwu() * self.my(),
-            -(rhs.as_inner().xyzwu() * self.mx()),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9634,18 +6372,7 @@ impl<T: Float> LeftContract<Unit<Pseudoscalar<T>>> for Unit<Dipole<T>> {
     type Output = Circle<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().xyzwu() * self.as_inner().pw(),
-            -(rhs.as_inner().xyzwu() * self.as_inner().pz()),
-            rhs.as_inner().xyzwu() * self.as_inner().py(),
-            -(rhs.as_inner().xyzwu() * self.as_inner().px()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().vz()),
-            rhs.as_inner().xyzwu() * self.as_inner().vy(),
-            -(rhs.as_inner().xyzwu() * self.as_inner().vx()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().mz()),
-            rhs.as_inner().xyzwu() * self.as_inner().my(),
-            -(rhs.as_inner().xyzwu() * self.as_inner().mx()),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Dipole`] into [`Sphere`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -9672,38 +6399,7 @@ impl<T: Float> LeftContract<Sphere<T>> for Unit<Dipole<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn left_contract(&self, rhs: &Sphere<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.u() * self.as_inner().vz())
-                + rhs.x() * self.as_inner().pz()
-                + rhs.y() * self.as_inner().pw(),
-            -(rhs.x() * self.as_inner().py())
-                + rhs.u() * self.as_inner().vy()
-                + rhs.z() * self.as_inner().pw(),
-            -(rhs.u() * self.as_inner().vx())
-                + rhs.w() * self.as_inner().pw()
-                + rhs.x() * self.as_inner().px(),
-            -(rhs.u() * self.as_inner().mz())
-                + -(rhs.y() * self.as_inner().py())
-                + -(rhs.z() * self.as_inner().pz()),
-            -(rhs.w() * self.as_inner().pz())
-                + rhs.u() * self.as_inner().my()
-                + rhs.y() * self.as_inner().px(),
-            -(rhs.u() * self.as_inner().mx())
-                + rhs.w() * self.as_inner().py()
-                + rhs.z() * self.as_inner().px(),
-            -(rhs.x() * self.as_inner().mz())
-                + -(rhs.y() * self.as_inner().vy())
-                + -(rhs.z() * self.as_inner().vz()),
-            -(rhs.w() * self.as_inner().vz())
-                + rhs.x() * self.as_inner().my()
-                + rhs.y() * self.as_inner().vx(),
-            -(rhs.x() * self.as_inner().mx())
-                + rhs.w() * self.as_inner().vy()
-                + rhs.z() * self.as_inner().vx(),
-            -(rhs.w() * self.as_inner().mz())
-                + -(rhs.y() * self.as_inner().mx())
-                + -(rhs.z() * self.as_inner().my()),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9711,38 +6407,7 @@ impl<T: Float> LeftContract<Unit<Sphere<T>>> for Dipole<T> {
     type Output = Dipole<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Sphere<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().u() * self.vz())
-                + rhs.as_inner().x() * self.pz()
-                + rhs.as_inner().y() * self.pw(),
-            -(rhs.as_inner().x() * self.py())
-                + rhs.as_inner().u() * self.vy()
-                + rhs.as_inner().z() * self.pw(),
-            -(rhs.as_inner().u() * self.vx())
-                + rhs.as_inner().w() * self.pw()
-                + rhs.as_inner().x() * self.px(),
-            -(rhs.as_inner().u() * self.mz())
-                + -(rhs.as_inner().y() * self.py())
-                + -(rhs.as_inner().z() * self.pz()),
-            -(rhs.as_inner().w() * self.pz())
-                + rhs.as_inner().u() * self.my()
-                + rhs.as_inner().y() * self.px(),
-            -(rhs.as_inner().u() * self.mx())
-                + rhs.as_inner().w() * self.py()
-                + rhs.as_inner().z() * self.px(),
-            -(rhs.as_inner().x() * self.mz())
-                + -(rhs.as_inner().y() * self.vy())
-                + -(rhs.as_inner().z() * self.vz()),
-            -(rhs.as_inner().w() * self.vz())
-                + rhs.as_inner().x() * self.my()
-                + rhs.as_inner().y() * self.vx(),
-            -(rhs.as_inner().x() * self.mx())
-                + rhs.as_inner().w() * self.vy()
-                + rhs.as_inner().z() * self.vx(),
-            -(rhs.as_inner().w() * self.mz())
-                + -(rhs.as_inner().y() * self.mx())
-                + -(rhs.as_inner().z() * self.my()),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9750,38 +6415,7 @@ impl<T: Float> LeftContract<Unit<Sphere<T>>> for Unit<Dipole<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Sphere<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().vz())
-                + rhs.as_inner().x() * self.as_inner().pz()
-                + rhs.as_inner().y() * self.as_inner().pw(),
-            -(rhs.as_inner().x() * self.as_inner().py())
-                + rhs.as_inner().u() * self.as_inner().vy()
-                + rhs.as_inner().z() * self.as_inner().pw(),
-            -(rhs.as_inner().u() * self.as_inner().vx())
-                + rhs.as_inner().w() * self.as_inner().pw()
-                + rhs.as_inner().x() * self.as_inner().px(),
-            -(rhs.as_inner().u() * self.as_inner().mz())
-                + -(rhs.as_inner().y() * self.as_inner().py())
-                + -(rhs.as_inner().z() * self.as_inner().pz()),
-            -(rhs.as_inner().w() * self.as_inner().pz())
-                + rhs.as_inner().u() * self.as_inner().my()
-                + rhs.as_inner().y() * self.as_inner().px(),
-            -(rhs.as_inner().u() * self.as_inner().mx())
-                + rhs.as_inner().w() * self.as_inner().py()
-                + rhs.as_inner().z() * self.as_inner().px(),
-            -(rhs.as_inner().x() * self.as_inner().mz())
-                + -(rhs.as_inner().y() * self.as_inner().vy())
-                + -(rhs.as_inner().z() * self.as_inner().vz()),
-            -(rhs.as_inner().w() * self.as_inner().vz())
-                + rhs.as_inner().x() * self.as_inner().my()
-                + rhs.as_inner().y() * self.as_inner().vx(),
-            -(rhs.as_inner().x() * self.as_inner().mx())
-                + rhs.as_inner().w() * self.as_inner().vy()
-                + rhs.as_inner().z() * self.as_inner().vx(),
-            -(rhs.as_inner().w() * self.as_inner().mz())
-                + -(rhs.as_inner().y() * self.as_inner().mx())
-                + -(rhs.as_inner().z() * self.as_inner().my()),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`FlatPoint`] into [`Dipole`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -9802,12 +6436,7 @@ impl<T: Float> LeftContract<Dipole<T>> for Unit<FlatPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Dipole<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.pw() * self.as_inner().pw()
-                + rhs.px() * self.as_inner().px()
-                + rhs.py() * self.as_inner().py()
-                + rhs.pz() * self.as_inner().pz(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9815,12 +6444,7 @@ impl<T: Float> LeftContract<Unit<Dipole<T>>> for FlatPoint<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Dipole<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().pw() * self.pw()
-                + rhs.as_inner().px() * self.px()
-                + rhs.as_inner().py() * self.py()
-                + rhs.as_inner().pz() * self.pz(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9828,12 +6452,7 @@ impl<T: Float> LeftContract<Unit<Dipole<T>>> for Unit<FlatPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Dipole<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().pw() * self.as_inner().pw()
-                + rhs.as_inner().px() * self.as_inner().px()
-                + rhs.as_inner().py() * self.as_inner().py()
-                + rhs.as_inner().pz() * self.as_inner().pz(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`FlatPoint`] into [`FlatPoint`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -9854,12 +6473,7 @@ impl<T: Float> LeftContract<FlatPoint<T>> for Unit<FlatPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &FlatPoint<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.pw() * self.as_inner().pw()
-                + rhs.px() * self.as_inner().px()
-                + rhs.py() * self.as_inner().py()
-                + rhs.pz() * self.as_inner().pz(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9867,12 +6481,7 @@ impl<T: Float> LeftContract<Unit<FlatPoint<T>>> for FlatPoint<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<FlatPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().pw() * self.pw()
-                + rhs.as_inner().px() * self.px()
-                + rhs.as_inner().py() * self.py()
-                + rhs.as_inner().pz() * self.pz(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9880,12 +6489,7 @@ impl<T: Float> LeftContract<Unit<FlatPoint<T>>> for Unit<FlatPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<FlatPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().pw() * self.as_inner().pw()
-                + rhs.as_inner().px() * self.as_inner().px()
-                + rhs.as_inner().py() * self.as_inner().py()
-                + rhs.as_inner().pz() * self.as_inner().pz(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Line`] into [`Circle`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -9908,14 +6512,7 @@ impl<T: Float> LeftContract<Circle<T>> for Unit<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Circle<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.mx() * self.as_inner().mx()
-                + rhs.my() * self.as_inner().my()
-                + rhs.mz() * self.as_inner().mz()
-                + rhs.vx() * self.as_inner().vx()
-                + rhs.vy() * self.as_inner().vy()
-                + rhs.vz() * self.as_inner().vz(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9923,14 +6520,7 @@ impl<T: Float> LeftContract<Unit<Circle<T>>> for Line<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Circle<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().mx() * self.mx()
-                + rhs.as_inner().my() * self.my()
-                + rhs.as_inner().mz() * self.mz()
-                + rhs.as_inner().vx() * self.vx()
-                + rhs.as_inner().vy() * self.vy()
-                + rhs.as_inner().vz() * self.vz(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9938,14 +6528,7 @@ impl<T: Float> LeftContract<Unit<Circle<T>>> for Unit<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Circle<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().mx() * self.as_inner().mx()
-                + rhs.as_inner().my() * self.as_inner().my()
-                + rhs.as_inner().mz() * self.as_inner().mz()
-                + rhs.as_inner().vx() * self.as_inner().vx()
-                + rhs.as_inner().vy() * self.as_inner().vy()
-                + rhs.as_inner().vz() * self.as_inner().vz(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Line`] into [`Line`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -9968,14 +6551,7 @@ impl<T: Float> LeftContract<Line<T>> for Unit<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Line<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.mx() * self.as_inner().mx()
-                + rhs.my() * self.as_inner().my()
-                + rhs.mz() * self.as_inner().mz()
-                + rhs.vx() * self.as_inner().vx()
-                + rhs.vy() * self.as_inner().vy()
-                + rhs.vz() * self.as_inner().vz(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9983,14 +6559,7 @@ impl<T: Float> LeftContract<Unit<Line<T>>> for Line<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().mx() * self.mx()
-                + rhs.as_inner().my() * self.my()
-                + rhs.as_inner().mz() * self.mz()
-                + rhs.as_inner().vx() * self.vx()
-                + rhs.as_inner().vy() * self.vy()
-                + rhs.as_inner().vz() * self.vz(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9998,14 +6567,7 @@ impl<T: Float> LeftContract<Unit<Line<T>>> for Unit<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().mx() * self.as_inner().mx()
-                + rhs.as_inner().my() * self.as_inner().my()
-                + rhs.as_inner().mz() * self.as_inner().mz()
-                + rhs.as_inner().vx() * self.as_inner().vx()
-                + rhs.as_inner().vy() * self.as_inner().vy()
-                + rhs.as_inner().vz() * self.as_inner().vz(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Plane`] into [`Plane`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -10026,12 +6588,7 @@ impl<T: Float> LeftContract<Plane<T>> for Unit<Plane<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Plane<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.w() * self.as_inner().w())
-                + -(rhs.x() * self.as_inner().x())
-                + -(rhs.y() * self.as_inner().y())
-                + -(rhs.z() * self.as_inner().z()),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -10039,12 +6596,7 @@ impl<T: Float> LeftContract<Unit<Plane<T>>> for Plane<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Plane<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.w())
-                + -(rhs.as_inner().x() * self.x())
-                + -(rhs.as_inner().y() * self.y())
-                + -(rhs.as_inner().z() * self.z()),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -10052,12 +6604,7 @@ impl<T: Float> LeftContract<Unit<Plane<T>>> for Unit<Plane<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Plane<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().w())
-                + -(rhs.as_inner().x() * self.as_inner().x())
-                + -(rhs.as_inner().y() * self.as_inner().y())
-                + -(rhs.as_inner().z() * self.as_inner().z()),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Plane`] into [`Sphere`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -10078,12 +6625,7 @@ impl<T: Float> LeftContract<Sphere<T>> for Unit<Plane<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Sphere<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.w() * self.as_inner().x())
-                + -(rhs.x() * self.as_inner().w())
-                + -(rhs.y() * self.as_inner().z())
-                + -(rhs.z() * self.as_inner().y()),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -10091,12 +6633,7 @@ impl<T: Float> LeftContract<Unit<Sphere<T>>> for Plane<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Sphere<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.x())
-                + -(rhs.as_inner().x() * self.w())
-                + -(rhs.as_inner().y() * self.z())
-                + -(rhs.as_inner().z() * self.y()),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -10104,12 +6641,7 @@ impl<T: Float> LeftContract<Unit<Sphere<T>>> for Unit<Plane<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Sphere<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().x())
-                + -(rhs.as_inner().x() * self.as_inner().w())
-                + -(rhs.as_inner().y() * self.as_inner().z())
-                + -(rhs.as_inner().z() * self.as_inner().y()),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Pseudoscalar`] into [`Pseudoscalar`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -10125,7 +6657,7 @@ impl<T: Float> LeftContract<Pseudoscalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Pseudoscalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.xyzwu() * self.as_inner().xyzwu()))
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -10133,7 +6665,7 @@ impl<T: Float> LeftContract<Unit<Pseudoscalar<T>>> for Pseudoscalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().xyzwu() * self.xyzwu()))
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -10141,7 +6673,7 @@ impl<T: Float> LeftContract<Unit<Pseudoscalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().xyzwu() * self.as_inner().xyzwu()))
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`RoundPoint`] into [`Circle`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -10168,38 +6700,7 @@ impl<T: Float> LeftContract<Circle<T>> for Unit<RoundPoint<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn left_contract(&self, rhs: &Circle<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.mz() * self.as_inner().u())
-                + rhs.gw() * self.as_inner().z()
-                + rhs.gz() * self.as_inner().w(),
-            -(rhs.gw() * self.as_inner().y())
-                + -(rhs.my() * self.as_inner().u())
-                + rhs.gy() * self.as_inner().w(),
-            -(rhs.mx() * self.as_inner().u())
-                + rhs.gw() * self.as_inner().x()
-                + rhs.gx() * self.as_inner().w(),
-            -(rhs.gy() * self.as_inner().z())
-                + -(rhs.gz() * self.as_inner().y())
-                + -(rhs.vx() * self.as_inner().u()),
-            -(rhs.gx() * self.as_inner().z())
-                + -(rhs.vy() * self.as_inner().u())
-                + rhs.gz() * self.as_inner().x(),
-            -(rhs.vz() * self.as_inner().u())
-                + rhs.gx() * self.as_inner().y()
-                + rhs.gy() * self.as_inner().x(),
-            -(rhs.my() * self.as_inner().z())
-                + -(rhs.mz() * self.as_inner().y())
-                + -(rhs.vx() * self.as_inner().w()),
-            -(rhs.mx() * self.as_inner().z())
-                + -(rhs.vy() * self.as_inner().w())
-                + rhs.mz() * self.as_inner().x(),
-            -(rhs.vz() * self.as_inner().w())
-                + rhs.mx() * self.as_inner().y()
-                + rhs.my() * self.as_inner().x(),
-            rhs.vx() * self.as_inner().x()
-                + rhs.vy() * self.as_inner().y()
-                + rhs.vz() * self.as_inner().z(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -10207,38 +6708,7 @@ impl<T: Float> LeftContract<Unit<Circle<T>>> for RoundPoint<T> {
     type Output = Dipole<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Circle<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().mz() * self.u())
-                + rhs.as_inner().gw() * self.z()
-                + rhs.as_inner().gz() * self.w(),
-            -(rhs.as_inner().gw() * self.y())
-                + -(rhs.as_inner().my() * self.u())
-                + rhs.as_inner().gy() * self.w(),
-            -(rhs.as_inner().mx() * self.u())
-                + rhs.as_inner().gw() * self.x()
-                + rhs.as_inner().gx() * self.w(),
-            -(rhs.as_inner().gy() * self.z())
-                + -(rhs.as_inner().gz() * self.y())
-                + -(rhs.as_inner().vx() * self.u()),
-            -(rhs.as_inner().gx() * self.z())
-                + -(rhs.as_inner().vy() * self.u())
-                + rhs.as_inner().gz() * self.x(),
-            -(rhs.as_inner().vz() * self.u())
-                + rhs.as_inner().gx() * self.y()
-                + rhs.as_inner().gy() * self.x(),
-            -(rhs.as_inner().my() * self.z())
-                + -(rhs.as_inner().mz() * self.y())
-                + -(rhs.as_inner().vx() * self.w()),
-            -(rhs.as_inner().mx() * self.z())
-                + -(rhs.as_inner().vy() * self.w())
-                + rhs.as_inner().mz() * self.x(),
-            -(rhs.as_inner().vz() * self.w())
-                + rhs.as_inner().mx() * self.y()
-                + rhs.as_inner().my() * self.x(),
-            rhs.as_inner().vx() * self.x()
-                + rhs.as_inner().vy() * self.y()
-                + rhs.as_inner().vz() * self.z(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -10246,38 +6716,7 @@ impl<T: Float> LeftContract<Unit<Circle<T>>> for Unit<RoundPoint<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Circle<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().mz() * self.as_inner().u())
-                + rhs.as_inner().gw() * self.as_inner().z()
-                + rhs.as_inner().gz() * self.as_inner().w(),
-            -(rhs.as_inner().gw() * self.as_inner().y())
-                + -(rhs.as_inner().my() * self.as_inner().u())
-                + rhs.as_inner().gy() * self.as_inner().w(),
-            -(rhs.as_inner().mx() * self.as_inner().u())
-                + rhs.as_inner().gw() * self.as_inner().x()
-                + rhs.as_inner().gx() * self.as_inner().w(),
-            -(rhs.as_inner().gy() * self.as_inner().z())
-                + -(rhs.as_inner().gz() * self.as_inner().y())
-                + -(rhs.as_inner().vx() * self.as_inner().u()),
-            -(rhs.as_inner().gx() * self.as_inner().z())
-                + -(rhs.as_inner().vy() * self.as_inner().u())
-                + rhs.as_inner().gz() * self.as_inner().x(),
-            -(rhs.as_inner().vz() * self.as_inner().u())
-                + rhs.as_inner().gx() * self.as_inner().y()
-                + rhs.as_inner().gy() * self.as_inner().x(),
-            -(rhs.as_inner().my() * self.as_inner().z())
-                + -(rhs.as_inner().mz() * self.as_inner().y())
-                + -(rhs.as_inner().vx() * self.as_inner().w()),
-            -(rhs.as_inner().mx() * self.as_inner().z())
-                + -(rhs.as_inner().vy() * self.as_inner().w())
-                + rhs.as_inner().mz() * self.as_inner().x(),
-            -(rhs.as_inner().vz() * self.as_inner().w())
-                + rhs.as_inner().mx() * self.as_inner().y()
-                + rhs.as_inner().my() * self.as_inner().x(),
-            rhs.as_inner().vx() * self.as_inner().x()
-                + rhs.as_inner().vy() * self.as_inner().y()
-                + rhs.as_inner().vz() * self.as_inner().z(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`RoundPoint`] into [`Dipole`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -10308,28 +6747,7 @@ impl<T: Float> LeftContract<Dipole<T>> for Unit<RoundPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Dipole<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.mx() * self.as_inner().y())
-                + -(rhs.my() * self.as_inner().z())
-                + -(rhs.vx() * self.as_inner().w())
-                + rhs.px() * self.as_inner().u(),
-            -(rhs.mz() * self.as_inner().z())
-                + -(rhs.vy() * self.as_inner().w())
-                + rhs.mx() * self.as_inner().x()
-                + rhs.py() * self.as_inner().u(),
-            -(rhs.vz() * self.as_inner().w())
-                + rhs.my() * self.as_inner().x()
-                + rhs.mz() * self.as_inner().y()
-                + rhs.pz() * self.as_inner().u(),
-            rhs.pw() * self.as_inner().u()
-                + rhs.vx() * self.as_inner().x()
-                + rhs.vy() * self.as_inner().y()
-                + rhs.vz() * self.as_inner().z(),
-            rhs.pw() * self.as_inner().w()
-                + rhs.px() * self.as_inner().x()
-                + rhs.py() * self.as_inner().y()
-                + rhs.pz() * self.as_inner().z(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -10337,28 +6755,7 @@ impl<T: Float> LeftContract<Unit<Dipole<T>>> for RoundPoint<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Dipole<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().mx() * self.y())
-                + -(rhs.as_inner().my() * self.z())
-                + -(rhs.as_inner().vx() * self.w())
-                + rhs.as_inner().px() * self.u(),
-            -(rhs.as_inner().mz() * self.z())
-                + -(rhs.as_inner().vy() * self.w())
-                + rhs.as_inner().mx() * self.x()
-                + rhs.as_inner().py() * self.u(),
-            -(rhs.as_inner().vz() * self.w())
-                + rhs.as_inner().my() * self.x()
-                + rhs.as_inner().mz() * self.y()
-                + rhs.as_inner().pz() * self.u(),
-            rhs.as_inner().pw() * self.u()
-                + rhs.as_inner().vx() * self.x()
-                + rhs.as_inner().vy() * self.y()
-                + rhs.as_inner().vz() * self.z(),
-            rhs.as_inner().pw() * self.w()
-                + rhs.as_inner().px() * self.x()
-                + rhs.as_inner().py() * self.y()
-                + rhs.as_inner().pz() * self.z(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -10366,28 +6763,7 @@ impl<T: Float> LeftContract<Unit<Dipole<T>>> for Unit<RoundPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Dipole<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().mx() * self.as_inner().y())
-                + -(rhs.as_inner().my() * self.as_inner().z())
-                + -(rhs.as_inner().vx() * self.as_inner().w())
-                + rhs.as_inner().px() * self.as_inner().u(),
-            -(rhs.as_inner().mz() * self.as_inner().z())
-                + -(rhs.as_inner().vy() * self.as_inner().w())
-                + rhs.as_inner().mx() * self.as_inner().x()
-                + rhs.as_inner().py() * self.as_inner().u(),
-            -(rhs.as_inner().vz() * self.as_inner().w())
-                + rhs.as_inner().my() * self.as_inner().x()
-                + rhs.as_inner().mz() * self.as_inner().y()
-                + rhs.as_inner().pz() * self.as_inner().u(),
-            rhs.as_inner().pw() * self.as_inner().u()
-                + rhs.as_inner().vx() * self.as_inner().x()
-                + rhs.as_inner().vy() * self.as_inner().y()
-                + rhs.as_inner().vz() * self.as_inner().z(),
-            rhs.as_inner().pw() * self.as_inner().w()
-                + rhs.as_inner().px() * self.as_inner().x()
-                + rhs.as_inner().py() * self.as_inner().y()
-                + rhs.as_inner().pz() * self.as_inner().z(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`RoundPoint`] into [`FlatPoint`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -10409,16 +6785,7 @@ impl<T: Float> LeftContract<FlatPoint<T>> for Unit<RoundPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &FlatPoint<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.px() * self.as_inner().u(),
-            rhs.py() * self.as_inner().u(),
-            rhs.pz() * self.as_inner().u(),
-            rhs.pw() * self.as_inner().u(),
-            rhs.pw() * self.as_inner().w()
-                + rhs.px() * self.as_inner().x()
-                + rhs.py() * self.as_inner().y()
-                + rhs.pz() * self.as_inner().z(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -10426,16 +6793,7 @@ impl<T: Float> LeftContract<Unit<FlatPoint<T>>> for RoundPoint<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<FlatPoint<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().px() * self.u(),
-            rhs.as_inner().py() * self.u(),
-            rhs.as_inner().pz() * self.u(),
-            rhs.as_inner().pw() * self.u(),
-            rhs.as_inner().pw() * self.w()
-                + rhs.as_inner().px() * self.x()
-                + rhs.as_inner().py() * self.y()
-                + rhs.as_inner().pz() * self.z(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -10443,16 +6801,7 @@ impl<T: Float> LeftContract<Unit<FlatPoint<T>>> for Unit<RoundPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<FlatPoint<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().px() * self.as_inner().u(),
-            rhs.as_inner().py() * self.as_inner().u(),
-            rhs.as_inner().pz() * self.as_inner().u(),
-            rhs.as_inner().pw() * self.as_inner().u(),
-            rhs.as_inner().pw() * self.as_inner().w()
-                + rhs.as_inner().px() * self.as_inner().x()
-                + rhs.as_inner().py() * self.as_inner().y()
-                + rhs.as_inner().pz() * self.as_inner().z(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`RoundPoint`] into [`Line`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -10479,26 +6828,7 @@ impl<T: Float> LeftContract<Line<T>> for Unit<RoundPoint<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn left_contract(&self, rhs: &Line<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.mz() * self.as_inner().u()),
-            -(rhs.my() * self.as_inner().u()),
-            -(rhs.mx() * self.as_inner().u()),
-            -(rhs.vx() * self.as_inner().u()),
-            -(rhs.vy() * self.as_inner().u()),
-            -(rhs.vz() * self.as_inner().u()),
-            -(rhs.my() * self.as_inner().z())
-                + -(rhs.mz() * self.as_inner().y())
-                + -(rhs.vx() * self.as_inner().w()),
-            -(rhs.mx() * self.as_inner().z())
-                + -(rhs.vy() * self.as_inner().w())
-                + rhs.mz() * self.as_inner().x(),
-            -(rhs.vz() * self.as_inner().w())
-                + rhs.mx() * self.as_inner().y()
-                + rhs.my() * self.as_inner().x(),
-            rhs.vx() * self.as_inner().x()
-                + rhs.vy() * self.as_inner().y()
-                + rhs.vz() * self.as_inner().z(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -10506,26 +6836,7 @@ impl<T: Float> LeftContract<Unit<Line<T>>> for RoundPoint<T> {
     type Output = Dipole<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Line<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().mz() * self.u()),
-            -(rhs.as_inner().my() * self.u()),
-            -(rhs.as_inner().mx() * self.u()),
-            -(rhs.as_inner().vx() * self.u()),
-            -(rhs.as_inner().vy() * self.u()),
-            -(rhs.as_inner().vz() * self.u()),
-            -(rhs.as_inner().my() * self.z())
-                + -(rhs.as_inner().mz() * self.y())
-                + -(rhs.as_inner().vx() * self.w()),
-            -(rhs.as_inner().mx() * self.z())
-                + -(rhs.as_inner().vy() * self.w())
-                + rhs.as_inner().mz() * self.x(),
-            -(rhs.as_inner().vz() * self.w())
-                + rhs.as_inner().mx() * self.y()
-                + rhs.as_inner().my() * self.x(),
-            rhs.as_inner().vx() * self.x()
-                + rhs.as_inner().vy() * self.y()
-                + rhs.as_inner().vz() * self.z(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -10533,26 +6844,7 @@ impl<T: Float> LeftContract<Unit<Line<T>>> for Unit<RoundPoint<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Line<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().mz() * self.as_inner().u()),
-            -(rhs.as_inner().my() * self.as_inner().u()),
-            -(rhs.as_inner().mx() * self.as_inner().u()),
-            -(rhs.as_inner().vx() * self.as_inner().u()),
-            -(rhs.as_inner().vy() * self.as_inner().u()),
-            -(rhs.as_inner().vz() * self.as_inner().u()),
-            -(rhs.as_inner().my() * self.as_inner().z())
-                + -(rhs.as_inner().mz() * self.as_inner().y())
-                + -(rhs.as_inner().vx() * self.as_inner().w()),
-            -(rhs.as_inner().mx() * self.as_inner().z())
-                + -(rhs.as_inner().vy() * self.as_inner().w())
-                + rhs.as_inner().mz() * self.as_inner().x(),
-            -(rhs.as_inner().vz() * self.as_inner().w())
-                + rhs.as_inner().mx() * self.as_inner().y()
-                + rhs.as_inner().my() * self.as_inner().x(),
-            rhs.as_inner().vx() * self.as_inner().x()
-                + rhs.as_inner().vy() * self.as_inner().y()
-                + rhs.as_inner().vz() * self.as_inner().z(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`RoundPoint`] into [`Plane`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -10579,18 +6871,7 @@ impl<T: Float> LeftContract<Plane<T>> for Unit<RoundPoint<T>> {
     type Output = Circle<T>;
     #[inline]
     fn left_contract(&self, rhs: &Plane<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.w() * self.as_inner().u(),
-            rhs.z() * self.as_inner().u(),
-            rhs.y() * self.as_inner().u(),
-            rhs.x() * self.as_inner().u(),
-            rhs.w() * self.as_inner().z() + rhs.z() * self.as_inner().w(),
-            -(rhs.w() * self.as_inner().y()) + rhs.y() * self.as_inner().w(),
-            rhs.w() * self.as_inner().x() + rhs.x() * self.as_inner().w(),
-            -(rhs.y() * self.as_inner().z()) + -(rhs.z() * self.as_inner().y()),
-            -(rhs.x() * self.as_inner().z()) + rhs.z() * self.as_inner().x(),
-            rhs.x() * self.as_inner().y() + rhs.y() * self.as_inner().x(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -10598,18 +6879,7 @@ impl<T: Float> LeftContract<Unit<Plane<T>>> for RoundPoint<T> {
     type Output = Circle<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Plane<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().w() * self.u(),
-            rhs.as_inner().z() * self.u(),
-            rhs.as_inner().y() * self.u(),
-            rhs.as_inner().x() * self.u(),
-            rhs.as_inner().w() * self.z() + rhs.as_inner().z() * self.w(),
-            -(rhs.as_inner().w() * self.y()) + rhs.as_inner().y() * self.w(),
-            rhs.as_inner().w() * self.x() + rhs.as_inner().x() * self.w(),
-            -(rhs.as_inner().y() * self.z()) + -(rhs.as_inner().z() * self.y()),
-            -(rhs.as_inner().x() * self.z()) + rhs.as_inner().z() * self.x(),
-            rhs.as_inner().x() * self.y() + rhs.as_inner().y() * self.x(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -10617,19 +6887,7 @@ impl<T: Float> LeftContract<Unit<Plane<T>>> for Unit<RoundPoint<T>> {
     type Output = Circle<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Plane<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().w() * self.as_inner().u(),
-            rhs.as_inner().z() * self.as_inner().u(),
-            rhs.as_inner().y() * self.as_inner().u(),
-            rhs.as_inner().x() * self.as_inner().u(),
-            rhs.as_inner().w() * self.as_inner().z() + rhs.as_inner().z() * self.as_inner().w(),
-            -(rhs.as_inner().w() * self.as_inner().y()) + rhs.as_inner().y() * self.as_inner().w(),
-            rhs.as_inner().w() * self.as_inner().x() + rhs.as_inner().x() * self.as_inner().w(),
-            -(rhs.as_inner().y() * self.as_inner().z())
-                + -(rhs.as_inner().z() * self.as_inner().y()),
-            -(rhs.as_inner().x() * self.as_inner().z()) + rhs.as_inner().z() * self.as_inner().x(),
-            rhs.as_inner().x() * self.as_inner().y() + rhs.as_inner().y() * self.as_inner().x(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`RoundPoint`] into [`Pseudoscalar`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -10651,13 +6909,7 @@ impl<T: Float> LeftContract<Pseudoscalar<T>> for Unit<RoundPoint<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn left_contract(&self, rhs: &Pseudoscalar<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.xyzwu() * self.as_inner().u()),
-            -(rhs.xyzwu() * self.as_inner().w()),
-            rhs.xyzwu() * self.as_inner().z(),
-            -(rhs.xyzwu() * self.as_inner().y()),
-            rhs.xyzwu() * self.as_inner().x(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -10665,13 +6917,7 @@ impl<T: Float> LeftContract<Unit<Pseudoscalar<T>>> for RoundPoint<T> {
     type Output = Sphere<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().xyzwu() * self.u()),
-            -(rhs.as_inner().xyzwu() * self.w()),
-            rhs.as_inner().xyzwu() * self.z(),
-            -(rhs.as_inner().xyzwu() * self.y()),
-            rhs.as_inner().xyzwu() * self.x(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -10679,13 +6925,7 @@ impl<T: Float> LeftContract<Unit<Pseudoscalar<T>>> for Unit<RoundPoint<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().xyzwu() * self.as_inner().u()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().w()),
-            rhs.as_inner().xyzwu() * self.as_inner().z(),
-            -(rhs.as_inner().xyzwu() * self.as_inner().y()),
-            rhs.as_inner().xyzwu() * self.as_inner().x(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`RoundPoint`] into [`RoundPoint`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -10707,13 +6947,7 @@ impl<T: Float> LeftContract<RoundPoint<T>> for Unit<RoundPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &RoundPoint<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.u() * self.as_inner().u())
-                + rhs.w() * self.as_inner().w()
-                + rhs.x() * self.as_inner().x()
-                + rhs.y() * self.as_inner().y()
-                + rhs.z() * self.as_inner().z(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -10721,13 +6955,7 @@ impl<T: Float> LeftContract<Unit<RoundPoint<T>>> for RoundPoint<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().u() * self.u())
-                + rhs.as_inner().w() * self.w()
-                + rhs.as_inner().x() * self.x()
-                + rhs.as_inner().y() * self.y()
-                + rhs.as_inner().z() * self.z(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -10735,13 +6963,7 @@ impl<T: Float> LeftContract<Unit<RoundPoint<T>>> for Unit<RoundPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().u())
-                + rhs.as_inner().w() * self.as_inner().w()
-                + rhs.as_inner().x() * self.as_inner().x()
-                + rhs.as_inner().y() * self.as_inner().y()
-                + rhs.as_inner().z() * self.as_inner().z(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`RoundPoint`] into [`Sphere`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -10768,18 +6990,7 @@ impl<T: Float> LeftContract<Sphere<T>> for Unit<RoundPoint<T>> {
     type Output = Circle<T>;
     #[inline]
     fn left_contract(&self, rhs: &Sphere<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.u() * self.as_inner().w()) + rhs.x() * self.as_inner().u(),
-            rhs.u() * self.as_inner().z() + rhs.y() * self.as_inner().u(),
-            -(rhs.u() * self.as_inner().y()) + rhs.z() * self.as_inner().u(),
-            rhs.u() * self.as_inner().x() + rhs.w() * self.as_inner().u(),
-            rhs.x() * self.as_inner().z() + rhs.y() * self.as_inner().w(),
-            -(rhs.x() * self.as_inner().y()) + rhs.z() * self.as_inner().w(),
-            rhs.w() * self.as_inner().w() + rhs.x() * self.as_inner().x(),
-            -(rhs.y() * self.as_inner().y()) + -(rhs.z() * self.as_inner().z()),
-            -(rhs.w() * self.as_inner().z()) + rhs.y() * self.as_inner().x(),
-            rhs.w() * self.as_inner().y() + rhs.z() * self.as_inner().x(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -10787,18 +6998,7 @@ impl<T: Float> LeftContract<Unit<Sphere<T>>> for RoundPoint<T> {
     type Output = Circle<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Sphere<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().u() * self.w()) + rhs.as_inner().x() * self.u(),
-            rhs.as_inner().u() * self.z() + rhs.as_inner().y() * self.u(),
-            -(rhs.as_inner().u() * self.y()) + rhs.as_inner().z() * self.u(),
-            rhs.as_inner().u() * self.x() + rhs.as_inner().w() * self.u(),
-            rhs.as_inner().x() * self.z() + rhs.as_inner().y() * self.w(),
-            -(rhs.as_inner().x() * self.y()) + rhs.as_inner().z() * self.w(),
-            rhs.as_inner().w() * self.w() + rhs.as_inner().x() * self.x(),
-            -(rhs.as_inner().y() * self.y()) + -(rhs.as_inner().z() * self.z()),
-            -(rhs.as_inner().w() * self.z()) + rhs.as_inner().y() * self.x(),
-            rhs.as_inner().w() * self.y() + rhs.as_inner().z() * self.x(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -10806,19 +7006,7 @@ impl<T: Float> LeftContract<Unit<Sphere<T>>> for Unit<RoundPoint<T>> {
     type Output = Circle<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Sphere<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().w()) + rhs.as_inner().x() * self.as_inner().u(),
-            rhs.as_inner().u() * self.as_inner().z() + rhs.as_inner().y() * self.as_inner().u(),
-            -(rhs.as_inner().u() * self.as_inner().y()) + rhs.as_inner().z() * self.as_inner().u(),
-            rhs.as_inner().u() * self.as_inner().x() + rhs.as_inner().w() * self.as_inner().u(),
-            rhs.as_inner().x() * self.as_inner().z() + rhs.as_inner().y() * self.as_inner().w(),
-            -(rhs.as_inner().x() * self.as_inner().y()) + rhs.as_inner().z() * self.as_inner().w(),
-            rhs.as_inner().w() * self.as_inner().w() + rhs.as_inner().x() * self.as_inner().x(),
-            -(rhs.as_inner().y() * self.as_inner().y())
-                + -(rhs.as_inner().z() * self.as_inner().z()),
-            -(rhs.as_inner().w() * self.as_inner().z()) + rhs.as_inner().y() * self.as_inner().x(),
-            rhs.as_inner().w() * self.as_inner().y() + rhs.as_inner().z() * self.as_inner().x(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Scalar`] into [`Circle`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -10845,18 +7033,7 @@ impl<T: Float> LeftContract<Circle<T>> for Unit<Scalar<T>> {
     type Output = Circle<T>;
     #[inline]
     fn left_contract(&self, rhs: &Circle<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.gw() * self.as_inner().s(),
-            rhs.gz() * self.as_inner().s(),
-            rhs.gy() * self.as_inner().s(),
-            rhs.gx() * self.as_inner().s(),
-            rhs.mz() * self.as_inner().s(),
-            rhs.my() * self.as_inner().s(),
-            rhs.mx() * self.as_inner().s(),
-            rhs.vx() * self.as_inner().s(),
-            rhs.vy() * self.as_inner().s(),
-            rhs.vz() * self.as_inner().s(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -10864,18 +7041,7 @@ impl<T: Float> LeftContract<Unit<Circle<T>>> for Scalar<T> {
     type Output = Circle<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Circle<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().gw() * self.s(),
-            rhs.as_inner().gz() * self.s(),
-            rhs.as_inner().gy() * self.s(),
-            rhs.as_inner().gx() * self.s(),
-            rhs.as_inner().mz() * self.s(),
-            rhs.as_inner().my() * self.s(),
-            rhs.as_inner().mx() * self.s(),
-            rhs.as_inner().vx() * self.s(),
-            rhs.as_inner().vy() * self.s(),
-            rhs.as_inner().vz() * self.s(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -10883,18 +7049,7 @@ impl<T: Float> LeftContract<Unit<Circle<T>>> for Unit<Scalar<T>> {
     type Output = Circle<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Circle<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().gw() * self.as_inner().s(),
-            rhs.as_inner().gz() * self.as_inner().s(),
-            rhs.as_inner().gy() * self.as_inner().s(),
-            rhs.as_inner().gx() * self.as_inner().s(),
-            rhs.as_inner().mz() * self.as_inner().s(),
-            rhs.as_inner().my() * self.as_inner().s(),
-            rhs.as_inner().mx() * self.as_inner().s(),
-            rhs.as_inner().vx() * self.as_inner().s(),
-            rhs.as_inner().vy() * self.as_inner().s(),
-            rhs.as_inner().vz() * self.as_inner().s(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Scalar`] into [`Dipole`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -10921,18 +7076,7 @@ impl<T: Float> LeftContract<Dipole<T>> for Unit<Scalar<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn left_contract(&self, rhs: &Dipole<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.mx() * self.as_inner().s(),
-            rhs.my() * self.as_inner().s(),
-            rhs.mz() * self.as_inner().s(),
-            rhs.vx() * self.as_inner().s(),
-            rhs.vy() * self.as_inner().s(),
-            rhs.vz() * self.as_inner().s(),
-            rhs.px() * self.as_inner().s(),
-            rhs.py() * self.as_inner().s(),
-            rhs.pz() * self.as_inner().s(),
-            rhs.pw() * self.as_inner().s(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -10940,18 +7084,7 @@ impl<T: Float> LeftContract<Unit<Dipole<T>>> for Scalar<T> {
     type Output = Dipole<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Dipole<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().mx() * self.s(),
-            rhs.as_inner().my() * self.s(),
-            rhs.as_inner().mz() * self.s(),
-            rhs.as_inner().vx() * self.s(),
-            rhs.as_inner().vy() * self.s(),
-            rhs.as_inner().vz() * self.s(),
-            rhs.as_inner().px() * self.s(),
-            rhs.as_inner().py() * self.s(),
-            rhs.as_inner().pz() * self.s(),
-            rhs.as_inner().pw() * self.s(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -10959,18 +7092,7 @@ impl<T: Float> LeftContract<Unit<Dipole<T>>> for Unit<Scalar<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Dipole<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().mx() * self.as_inner().s(),
-            rhs.as_inner().my() * self.as_inner().s(),
-            rhs.as_inner().mz() * self.as_inner().s(),
-            rhs.as_inner().vx() * self.as_inner().s(),
-            rhs.as_inner().vy() * self.as_inner().s(),
-            rhs.as_inner().vz() * self.as_inner().s(),
-            rhs.as_inner().px() * self.as_inner().s(),
-            rhs.as_inner().py() * self.as_inner().s(),
-            rhs.as_inner().pz() * self.as_inner().s(),
-            rhs.as_inner().pw() * self.as_inner().s(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Scalar`] into [`FlatPoint`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -10991,12 +7113,7 @@ impl<T: Float> LeftContract<FlatPoint<T>> for Unit<Scalar<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &FlatPoint<T>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.px() * self.as_inner().s(),
-            rhs.py() * self.as_inner().s(),
-            rhs.pz() * self.as_inner().s(),
-            rhs.pw() * self.as_inner().s(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -11004,12 +7121,7 @@ impl<T: Float> LeftContract<Unit<FlatPoint<T>>> for Scalar<T> {
     type Output = FlatPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<FlatPoint<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.as_inner().px() * self.s(),
-            rhs.as_inner().py() * self.s(),
-            rhs.as_inner().pz() * self.s(),
-            rhs.as_inner().pw() * self.s(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -11017,12 +7129,7 @@ impl<T: Float> LeftContract<Unit<FlatPoint<T>>> for Unit<Scalar<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<FlatPoint<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.as_inner().px() * self.as_inner().s(),
-            rhs.as_inner().py() * self.as_inner().s(),
-            rhs.as_inner().pz() * self.as_inner().s(),
-            rhs.as_inner().pw() * self.as_inner().s(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Scalar`] into [`Line`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -11045,14 +7152,7 @@ impl<T: Float> LeftContract<Line<T>> for Unit<Scalar<T>> {
     type Output = Line<T>;
     #[inline]
     fn left_contract(&self, rhs: &Line<T>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.vx() * self.as_inner().s(),
-            rhs.vy() * self.as_inner().s(),
-            rhs.vz() * self.as_inner().s(),
-            rhs.mx() * self.as_inner().s(),
-            rhs.my() * self.as_inner().s(),
-            rhs.mz() * self.as_inner().s(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -11060,14 +7160,7 @@ impl<T: Float> LeftContract<Unit<Line<T>>> for Scalar<T> {
     type Output = Line<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Line<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().vx() * self.s(),
-            rhs.as_inner().vy() * self.s(),
-            rhs.as_inner().vz() * self.s(),
-            rhs.as_inner().mx() * self.s(),
-            rhs.as_inner().my() * self.s(),
-            rhs.as_inner().mz() * self.s(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -11075,14 +7168,7 @@ impl<T: Float> LeftContract<Unit<Line<T>>> for Unit<Scalar<T>> {
     type Output = Line<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Line<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().vx() * self.as_inner().s(),
-            rhs.as_inner().vy() * self.as_inner().s(),
-            rhs.as_inner().vz() * self.as_inner().s(),
-            rhs.as_inner().mx() * self.as_inner().s(),
-            rhs.as_inner().my() * self.as_inner().s(),
-            rhs.as_inner().mz() * self.as_inner().s(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Scalar`] into [`Plane`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -11103,12 +7189,7 @@ impl<T: Float> LeftContract<Plane<T>> for Unit<Scalar<T>> {
     type Output = Plane<T>;
     #[inline]
     fn left_contract(&self, rhs: &Plane<T>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.x() * self.as_inner().s(),
-            rhs.y() * self.as_inner().s(),
-            rhs.z() * self.as_inner().s(),
-            rhs.w() * self.as_inner().s(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -11116,12 +7197,7 @@ impl<T: Float> LeftContract<Unit<Plane<T>>> for Scalar<T> {
     type Output = Plane<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Plane<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().x() * self.s(),
-            rhs.as_inner().y() * self.s(),
-            rhs.as_inner().z() * self.s(),
-            rhs.as_inner().w() * self.s(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -11129,12 +7205,7 @@ impl<T: Float> LeftContract<Unit<Plane<T>>> for Unit<Scalar<T>> {
     type Output = Plane<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Plane<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().x() * self.as_inner().s(),
-            rhs.as_inner().y() * self.as_inner().s(),
-            rhs.as_inner().z() * self.as_inner().s(),
-            rhs.as_inner().w() * self.as_inner().s(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Scalar`] into [`Pseudoscalar`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -11150,7 +7221,7 @@ impl<T: Float> LeftContract<Pseudoscalar<T>> for Unit<Scalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Pseudoscalar<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.xyzwu() * self.as_inner().s())
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -11158,7 +7229,7 @@ impl<T: Float> LeftContract<Unit<Pseudoscalar<T>>> for Scalar<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().xyzwu() * self.s())
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -11166,7 +7237,7 @@ impl<T: Float> LeftContract<Unit<Pseudoscalar<T>>> for Unit<Scalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().xyzwu() * self.as_inner().s())
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Scalar`] into [`RoundPoint`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -11188,13 +7259,7 @@ impl<T: Float> LeftContract<RoundPoint<T>> for Unit<Scalar<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &RoundPoint<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.x() * self.as_inner().s(),
-            rhs.y() * self.as_inner().s(),
-            rhs.z() * self.as_inner().s(),
-            rhs.w() * self.as_inner().s(),
-            rhs.u() * self.as_inner().s(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -11202,13 +7267,7 @@ impl<T: Float> LeftContract<Unit<RoundPoint<T>>> for Scalar<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<RoundPoint<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().x() * self.s(),
-            rhs.as_inner().y() * self.s(),
-            rhs.as_inner().z() * self.s(),
-            rhs.as_inner().w() * self.s(),
-            rhs.as_inner().u() * self.s(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -11216,13 +7275,7 @@ impl<T: Float> LeftContract<Unit<RoundPoint<T>>> for Unit<Scalar<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<RoundPoint<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().x() * self.as_inner().s(),
-            rhs.as_inner().y() * self.as_inner().s(),
-            rhs.as_inner().z() * self.as_inner().s(),
-            rhs.as_inner().w() * self.as_inner().s(),
-            rhs.as_inner().u() * self.as_inner().s(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Scalar`] into [`Scalar`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -11238,7 +7291,7 @@ impl<T: Float> LeftContract<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.s() * self.as_inner().s())
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -11246,7 +7299,7 @@ impl<T: Float> LeftContract<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.s())
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -11254,7 +7307,7 @@ impl<T: Float> LeftContract<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.as_inner().s())
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Scalar`] into [`Sphere`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -11276,13 +7329,7 @@ impl<T: Float> LeftContract<Sphere<T>> for Unit<Scalar<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn left_contract(&self, rhs: &Sphere<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.u() * self.as_inner().s(),
-            rhs.x() * self.as_inner().s(),
-            rhs.y() * self.as_inner().s(),
-            rhs.z() * self.as_inner().s(),
-            rhs.w() * self.as_inner().s(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -11290,13 +7337,7 @@ impl<T: Float> LeftContract<Unit<Sphere<T>>> for Scalar<T> {
     type Output = Sphere<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Sphere<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().u() * self.s(),
-            rhs.as_inner().x() * self.s(),
-            rhs.as_inner().y() * self.s(),
-            rhs.as_inner().z() * self.s(),
-            rhs.as_inner().w() * self.s(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -11304,13 +7345,7 @@ impl<T: Float> LeftContract<Unit<Sphere<T>>> for Unit<Scalar<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Sphere<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().u() * self.as_inner().s(),
-            rhs.as_inner().x() * self.as_inner().s(),
-            rhs.as_inner().y() * self.as_inner().s(),
-            rhs.as_inner().z() * self.as_inner().s(),
-            rhs.as_inner().w() * self.as_inner().s(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Sphere`] into [`Plane`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -11331,12 +7366,7 @@ impl<T: Float> LeftContract<Plane<T>> for Unit<Sphere<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Plane<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.w() * self.as_inner().x())
-                + -(rhs.x() * self.as_inner().w())
-                + -(rhs.y() * self.as_inner().z())
-                + -(rhs.z() * self.as_inner().y()),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -11344,12 +7374,7 @@ impl<T: Float> LeftContract<Unit<Plane<T>>> for Sphere<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Plane<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.x())
-                + -(rhs.as_inner().x() * self.w())
-                + -(rhs.as_inner().y() * self.z())
-                + -(rhs.as_inner().z() * self.y()),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -11357,12 +7382,7 @@ impl<T: Float> LeftContract<Unit<Plane<T>>> for Unit<Sphere<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Plane<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().x())
-                + -(rhs.as_inner().x() * self.as_inner().w())
-                + -(rhs.as_inner().y() * self.as_inner().z())
-                + -(rhs.as_inner().z() * self.as_inner().y()),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Sphere`] into [`Pseudoscalar`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -11384,13 +7404,7 @@ impl<T: Float> LeftContract<Pseudoscalar<T>> for Unit<Sphere<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Pseudoscalar<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.xyzwu() * self.as_inner().w()),
-            rhs.xyzwu() * self.as_inner().z(),
-            -(rhs.xyzwu() * self.as_inner().y()),
-            rhs.xyzwu() * self.as_inner().x(),
-            rhs.xyzwu() * self.as_inner().u(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -11398,13 +7412,7 @@ impl<T: Float> LeftContract<Unit<Pseudoscalar<T>>> for Sphere<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().xyzwu() * self.w()),
-            rhs.as_inner().xyzwu() * self.z(),
-            -(rhs.as_inner().xyzwu() * self.y()),
-            rhs.as_inner().xyzwu() * self.x(),
-            rhs.as_inner().xyzwu() * self.u(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -11412,13 +7420,7 @@ impl<T: Float> LeftContract<Unit<Pseudoscalar<T>>> for Unit<Sphere<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().xyzwu() * self.as_inner().w()),
-            rhs.as_inner().xyzwu() * self.as_inner().z(),
-            -(rhs.as_inner().xyzwu() * self.as_inner().y()),
-            rhs.as_inner().xyzwu() * self.as_inner().x(),
-            rhs.as_inner().xyzwu() * self.as_inner().u(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Sphere`] into [`Sphere`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -11440,13 +7442,7 @@ impl<T: Float> LeftContract<Sphere<T>> for Unit<Sphere<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Sphere<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.w() * self.as_inner().w())
-                + -(rhs.x() * self.as_inner().x())
-                + -(rhs.y() * self.as_inner().y())
-                + -(rhs.z() * self.as_inner().z())
-                + rhs.u() * self.as_inner().u(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -11454,13 +7450,7 @@ impl<T: Float> LeftContract<Unit<Sphere<T>>> for Sphere<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Sphere<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.w())
-                + -(rhs.as_inner().x() * self.x())
-                + -(rhs.as_inner().y() * self.y())
-                + -(rhs.as_inner().z() * self.z())
-                + rhs.as_inner().u() * self.u(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -11468,13 +7458,7 @@ impl<T: Float> LeftContract<Unit<Sphere<T>>> for Unit<Sphere<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Sphere<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().w())
-                + -(rhs.as_inner().x() * self.as_inner().x())
-                + -(rhs.as_inner().y() * self.as_inner().y())
-                + -(rhs.as_inner().z() * self.as_inner().z())
-                + rhs.as_inner().u() * self.as_inner().u(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Circle`] by [`Circle`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -11501,18 +7485,7 @@ impl<T: Float> RightContract<Circle<T>> for Unit<Circle<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Circle<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.gw() * self.as_inner().gw())
-                + -(rhs.gx() * self.as_inner().gx())
-                + -(rhs.gy() * self.as_inner().gy())
-                + -(rhs.gz() * self.as_inner().gz())
-                + rhs.mx() * self.as_inner().mx()
-                + rhs.my() * self.as_inner().my()
-                + rhs.mz() * self.as_inner().mz()
-                + rhs.vx() * self.as_inner().vx()
-                + rhs.vy() * self.as_inner().vy()
-                + rhs.vz() * self.as_inner().vz(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -11520,18 +7493,7 @@ impl<T: Float> RightContract<Unit<Circle<T>>> for Circle<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Circle<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().gw() * self.gw())
-                + -(rhs.as_inner().gx() * self.gx())
-                + -(rhs.as_inner().gy() * self.gy())
-                + -(rhs.as_inner().gz() * self.gz())
-                + rhs.as_inner().mx() * self.mx()
-                + rhs.as_inner().my() * self.my()
-                + rhs.as_inner().mz() * self.mz()
-                + rhs.as_inner().vx() * self.vx()
-                + rhs.as_inner().vy() * self.vy()
-                + rhs.as_inner().vz() * self.vz(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -11539,18 +7501,7 @@ impl<T: Float> RightContract<Unit<Circle<T>>> for Unit<Circle<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Circle<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().gw() * self.as_inner().gw())
-                + -(rhs.as_inner().gx() * self.as_inner().gx())
-                + -(rhs.as_inner().gy() * self.as_inner().gy())
-                + -(rhs.as_inner().gz() * self.as_inner().gz())
-                + rhs.as_inner().mx() * self.as_inner().mx()
-                + rhs.as_inner().my() * self.as_inner().my()
-                + rhs.as_inner().mz() * self.as_inner().mz()
-                + rhs.as_inner().vx() * self.as_inner().vx()
-                + rhs.as_inner().vy() * self.as_inner().vy()
-                + rhs.as_inner().vz() * self.as_inner().vz(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Circle`] by [`Dipole`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -11597,38 +7548,7 @@ impl<T: Float> RightContract<Dipole<T>> for Unit<Circle<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Dipole<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.mz() * self.as_inner().gw())
-                + -(rhs.vy() * self.as_inner().gz())
-                + -(rhs.vz() * self.as_inner().gy())
-                + rhs.pw() * self.as_inner().vx()
-                + rhs.py() * self.as_inner().mz()
-                + rhs.pz() * self.as_inner().my(),
-            -(rhs.px() * self.as_inner().mz())
-                + -(rhs.vz() * self.as_inner().gx())
-                + rhs.my() * self.as_inner().gw()
-                + rhs.pw() * self.as_inner().vy()
-                + rhs.pz() * self.as_inner().mx()
-                + rhs.vx() * self.as_inner().gz(),
-            -(rhs.mx() * self.as_inner().gw())
-                + -(rhs.px() * self.as_inner().my())
-                + -(rhs.py() * self.as_inner().mx())
-                + rhs.pw() * self.as_inner().vz()
-                + rhs.vx() * self.as_inner().gy()
-                + rhs.vy() * self.as_inner().gx(),
-            -(rhs.mx() * self.as_inner().gz())
-                + -(rhs.my() * self.as_inner().gy())
-                + -(rhs.mz() * self.as_inner().gx())
-                + -(rhs.px() * self.as_inner().vx())
-                + -(rhs.py() * self.as_inner().vy())
-                + -(rhs.pz() * self.as_inner().vz()),
-            -(rhs.mx() * self.as_inner().mz())
-                + -(rhs.my() * self.as_inner().my())
-                + -(rhs.mz() * self.as_inner().mx())
-                + -(rhs.vx() * self.as_inner().vx())
-                + -(rhs.vy() * self.as_inner().vy())
-                + -(rhs.vz() * self.as_inner().vz()),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -11636,38 +7556,7 @@ impl<T: Float> RightContract<Unit<Dipole<T>>> for Circle<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Dipole<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().mz() * self.gw())
-                + -(rhs.as_inner().vy() * self.gz())
-                + -(rhs.as_inner().vz() * self.gy())
-                + rhs.as_inner().pw() * self.vx()
-                + rhs.as_inner().py() * self.mz()
-                + rhs.as_inner().pz() * self.my(),
-            -(rhs.as_inner().px() * self.mz())
-                + -(rhs.as_inner().vz() * self.gx())
-                + rhs.as_inner().my() * self.gw()
-                + rhs.as_inner().pw() * self.vy()
-                + rhs.as_inner().pz() * self.mx()
-                + rhs.as_inner().vx() * self.gz(),
-            -(rhs.as_inner().mx() * self.gw())
-                + -(rhs.as_inner().px() * self.my())
-                + -(rhs.as_inner().py() * self.mx())
-                + rhs.as_inner().pw() * self.vz()
-                + rhs.as_inner().vx() * self.gy()
-                + rhs.as_inner().vy() * self.gx(),
-            -(rhs.as_inner().mx() * self.gz())
-                + -(rhs.as_inner().my() * self.gy())
-                + -(rhs.as_inner().mz() * self.gx())
-                + -(rhs.as_inner().px() * self.vx())
-                + -(rhs.as_inner().py() * self.vy())
-                + -(rhs.as_inner().pz() * self.vz()),
-            -(rhs.as_inner().mx() * self.mz())
-                + -(rhs.as_inner().my() * self.my())
-                + -(rhs.as_inner().mz() * self.mx())
-                + -(rhs.as_inner().vx() * self.vx())
-                + -(rhs.as_inner().vy() * self.vy())
-                + -(rhs.as_inner().vz() * self.vz()),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -11675,38 +7564,7 @@ impl<T: Float> RightContract<Unit<Dipole<T>>> for Unit<Circle<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Dipole<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().mz() * self.as_inner().gw())
-                + -(rhs.as_inner().vy() * self.as_inner().gz())
-                + -(rhs.as_inner().vz() * self.as_inner().gy())
-                + rhs.as_inner().pw() * self.as_inner().vx()
-                + rhs.as_inner().py() * self.as_inner().mz()
-                + rhs.as_inner().pz() * self.as_inner().my(),
-            -(rhs.as_inner().px() * self.as_inner().mz())
-                + -(rhs.as_inner().vz() * self.as_inner().gx())
-                + rhs.as_inner().my() * self.as_inner().gw()
-                + rhs.as_inner().pw() * self.as_inner().vy()
-                + rhs.as_inner().pz() * self.as_inner().mx()
-                + rhs.as_inner().vx() * self.as_inner().gz(),
-            -(rhs.as_inner().mx() * self.as_inner().gw())
-                + -(rhs.as_inner().px() * self.as_inner().my())
-                + -(rhs.as_inner().py() * self.as_inner().mx())
-                + rhs.as_inner().pw() * self.as_inner().vz()
-                + rhs.as_inner().vx() * self.as_inner().gy()
-                + rhs.as_inner().vy() * self.as_inner().gx(),
-            -(rhs.as_inner().mx() * self.as_inner().gz())
-                + -(rhs.as_inner().my() * self.as_inner().gy())
-                + -(rhs.as_inner().mz() * self.as_inner().gx())
-                + -(rhs.as_inner().px() * self.as_inner().vx())
-                + -(rhs.as_inner().py() * self.as_inner().vy())
-                + -(rhs.as_inner().pz() * self.as_inner().vz()),
-            -(rhs.as_inner().mx() * self.as_inner().mz())
-                + -(rhs.as_inner().my() * self.as_inner().my())
-                + -(rhs.as_inner().mz() * self.as_inner().mx())
-                + -(rhs.as_inner().vx() * self.as_inner().vx())
-                + -(rhs.as_inner().vy() * self.as_inner().vy())
-                + -(rhs.as_inner().vz() * self.as_inner().vz()),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Circle`] by [`Line`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -11729,14 +7587,7 @@ impl<T: Float> RightContract<Line<T>> for Unit<Circle<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Line<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.mx() * self.as_inner().mx()
-                + rhs.my() * self.as_inner().my()
-                + rhs.mz() * self.as_inner().mz()
-                + rhs.vx() * self.as_inner().vx()
-                + rhs.vy() * self.as_inner().vy()
-                + rhs.vz() * self.as_inner().vz(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -11744,14 +7595,7 @@ impl<T: Float> RightContract<Unit<Line<T>>> for Circle<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().mx() * self.mx()
-                + rhs.as_inner().my() * self.my()
-                + rhs.as_inner().mz() * self.mz()
-                + rhs.as_inner().vx() * self.vx()
-                + rhs.as_inner().vy() * self.vy()
-                + rhs.as_inner().vz() * self.vz(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -11759,14 +7603,7 @@ impl<T: Float> RightContract<Unit<Line<T>>> for Unit<Circle<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().mx() * self.as_inner().mx()
-                + rhs.as_inner().my() * self.as_inner().my()
-                + rhs.as_inner().mz() * self.as_inner().mz()
-                + rhs.as_inner().vx() * self.as_inner().vx()
-                + rhs.as_inner().vy() * self.as_inner().vy()
-                + rhs.as_inner().vz() * self.as_inner().vz(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Circle`] by [`RoundPoint`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -11793,38 +7630,7 @@ impl<T: Float> RightContract<RoundPoint<T>> for Unit<Circle<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn right_contract(&self, rhs: &RoundPoint<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.u() * self.as_inner().mz())
-                + rhs.w() * self.as_inner().gz()
-                + rhs.z() * self.as_inner().gw(),
-            -(rhs.u() * self.as_inner().my())
-                + -(rhs.y() * self.as_inner().gw())
-                + rhs.w() * self.as_inner().gy(),
-            -(rhs.u() * self.as_inner().mx())
-                + rhs.w() * self.as_inner().gx()
-                + rhs.x() * self.as_inner().gw(),
-            -(rhs.u() * self.as_inner().vx())
-                + -(rhs.y() * self.as_inner().gz())
-                + -(rhs.z() * self.as_inner().gy()),
-            -(rhs.u() * self.as_inner().vy())
-                + -(rhs.z() * self.as_inner().gx())
-                + rhs.x() * self.as_inner().gz(),
-            -(rhs.u() * self.as_inner().vz())
-                + rhs.x() * self.as_inner().gy()
-                + rhs.y() * self.as_inner().gx(),
-            -(rhs.w() * self.as_inner().vx())
-                + -(rhs.y() * self.as_inner().mz())
-                + -(rhs.z() * self.as_inner().my()),
-            -(rhs.w() * self.as_inner().vy())
-                + -(rhs.z() * self.as_inner().mx())
-                + rhs.x() * self.as_inner().mz(),
-            -(rhs.w() * self.as_inner().vz())
-                + rhs.x() * self.as_inner().my()
-                + rhs.y() * self.as_inner().mx(),
-            rhs.x() * self.as_inner().vx()
-                + rhs.y() * self.as_inner().vy()
-                + rhs.z() * self.as_inner().vz(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -11832,38 +7638,7 @@ impl<T: Float> RightContract<Unit<RoundPoint<T>>> for Circle<T> {
     type Output = Dipole<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().u() * self.mz())
-                + rhs.as_inner().w() * self.gz()
-                + rhs.as_inner().z() * self.gw(),
-            -(rhs.as_inner().u() * self.my())
-                + -(rhs.as_inner().y() * self.gw())
-                + rhs.as_inner().w() * self.gy(),
-            -(rhs.as_inner().u() * self.mx())
-                + rhs.as_inner().w() * self.gx()
-                + rhs.as_inner().x() * self.gw(),
-            -(rhs.as_inner().u() * self.vx())
-                + -(rhs.as_inner().y() * self.gz())
-                + -(rhs.as_inner().z() * self.gy()),
-            -(rhs.as_inner().u() * self.vy())
-                + -(rhs.as_inner().z() * self.gx())
-                + rhs.as_inner().x() * self.gz(),
-            -(rhs.as_inner().u() * self.vz())
-                + rhs.as_inner().x() * self.gy()
-                + rhs.as_inner().y() * self.gx(),
-            -(rhs.as_inner().w() * self.vx())
-                + -(rhs.as_inner().y() * self.mz())
-                + -(rhs.as_inner().z() * self.my()),
-            -(rhs.as_inner().w() * self.vy())
-                + -(rhs.as_inner().z() * self.mx())
-                + rhs.as_inner().x() * self.mz(),
-            -(rhs.as_inner().w() * self.vz())
-                + rhs.as_inner().x() * self.my()
-                + rhs.as_inner().y() * self.mx(),
-            rhs.as_inner().x() * self.vx()
-                + rhs.as_inner().y() * self.vy()
-                + rhs.as_inner().z() * self.vz(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -11871,38 +7646,7 @@ impl<T: Float> RightContract<Unit<RoundPoint<T>>> for Unit<Circle<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().mz())
-                + rhs.as_inner().w() * self.as_inner().gz()
-                + rhs.as_inner().z() * self.as_inner().gw(),
-            -(rhs.as_inner().u() * self.as_inner().my())
-                + -(rhs.as_inner().y() * self.as_inner().gw())
-                + rhs.as_inner().w() * self.as_inner().gy(),
-            -(rhs.as_inner().u() * self.as_inner().mx())
-                + rhs.as_inner().w() * self.as_inner().gx()
-                + rhs.as_inner().x() * self.as_inner().gw(),
-            -(rhs.as_inner().u() * self.as_inner().vx())
-                + -(rhs.as_inner().y() * self.as_inner().gz())
-                + -(rhs.as_inner().z() * self.as_inner().gy()),
-            -(rhs.as_inner().u() * self.as_inner().vy())
-                + -(rhs.as_inner().z() * self.as_inner().gx())
-                + rhs.as_inner().x() * self.as_inner().gz(),
-            -(rhs.as_inner().u() * self.as_inner().vz())
-                + rhs.as_inner().x() * self.as_inner().gy()
-                + rhs.as_inner().y() * self.as_inner().gx(),
-            -(rhs.as_inner().w() * self.as_inner().vx())
-                + -(rhs.as_inner().y() * self.as_inner().mz())
-                + -(rhs.as_inner().z() * self.as_inner().my()),
-            -(rhs.as_inner().w() * self.as_inner().vy())
-                + -(rhs.as_inner().z() * self.as_inner().mx())
-                + rhs.as_inner().x() * self.as_inner().mz(),
-            -(rhs.as_inner().w() * self.as_inner().vz())
-                + rhs.as_inner().x() * self.as_inner().my()
-                + rhs.as_inner().y() * self.as_inner().mx(),
-            rhs.as_inner().x() * self.as_inner().vx()
-                + rhs.as_inner().y() * self.as_inner().vy()
-                + rhs.as_inner().z() * self.as_inner().vz(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Circle`] by [`Scalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -11929,18 +7673,7 @@ impl<T: Float> RightContract<Scalar<T>> for Unit<Circle<T>> {
     type Output = Circle<T>;
     #[inline]
     fn right_contract(&self, rhs: &Scalar<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.s() * self.as_inner().gw(),
-            rhs.s() * self.as_inner().gz(),
-            rhs.s() * self.as_inner().gy(),
-            rhs.s() * self.as_inner().gx(),
-            rhs.s() * self.as_inner().mz(),
-            rhs.s() * self.as_inner().my(),
-            rhs.s() * self.as_inner().mx(),
-            rhs.s() * self.as_inner().vx(),
-            rhs.s() * self.as_inner().vy(),
-            rhs.s() * self.as_inner().vz(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -11948,18 +7681,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Circle<T> {
     type Output = Circle<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().s() * self.gw(),
-            rhs.as_inner().s() * self.gz(),
-            rhs.as_inner().s() * self.gy(),
-            rhs.as_inner().s() * self.gx(),
-            rhs.as_inner().s() * self.mz(),
-            rhs.as_inner().s() * self.my(),
-            rhs.as_inner().s() * self.mx(),
-            rhs.as_inner().s() * self.vx(),
-            rhs.as_inner().s() * self.vy(),
-            rhs.as_inner().s() * self.vz(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -11967,18 +7689,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Unit<Circle<T>> {
     type Output = Circle<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().gw(),
-            rhs.as_inner().s() * self.as_inner().gz(),
-            rhs.as_inner().s() * self.as_inner().gy(),
-            rhs.as_inner().s() * self.as_inner().gx(),
-            rhs.as_inner().s() * self.as_inner().mz(),
-            rhs.as_inner().s() * self.as_inner().my(),
-            rhs.as_inner().s() * self.as_inner().mx(),
-            rhs.as_inner().s() * self.as_inner().vx(),
-            rhs.as_inner().s() * self.as_inner().vy(),
-            rhs.as_inner().s() * self.as_inner().vz(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Dipole`] by [`Dipole`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -12005,18 +7716,7 @@ impl<T: Float> RightContract<Dipole<T>> for Unit<Dipole<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Dipole<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.mx() * self.as_inner().mx())
-                + -(rhs.my() * self.as_inner().my())
-                + -(rhs.mz() * self.as_inner().mz())
-                + -(rhs.vx() * self.as_inner().vx())
-                + -(rhs.vy() * self.as_inner().vy())
-                + -(rhs.vz() * self.as_inner().vz())
-                + rhs.pw() * self.as_inner().pw()
-                + rhs.px() * self.as_inner().px()
-                + rhs.py() * self.as_inner().py()
-                + rhs.pz() * self.as_inner().pz(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -12024,18 +7724,7 @@ impl<T: Float> RightContract<Unit<Dipole<T>>> for Dipole<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Dipole<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.mx())
-                + -(rhs.as_inner().my() * self.my())
-                + -(rhs.as_inner().mz() * self.mz())
-                + -(rhs.as_inner().vx() * self.vx())
-                + -(rhs.as_inner().vy() * self.vy())
-                + -(rhs.as_inner().vz() * self.vz())
-                + rhs.as_inner().pw() * self.pw()
-                + rhs.as_inner().px() * self.px()
-                + rhs.as_inner().py() * self.py()
-                + rhs.as_inner().pz() * self.pz(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -12043,18 +7732,7 @@ impl<T: Float> RightContract<Unit<Dipole<T>>> for Unit<Dipole<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Dipole<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.as_inner().mx())
-                + -(rhs.as_inner().my() * self.as_inner().my())
-                + -(rhs.as_inner().mz() * self.as_inner().mz())
-                + -(rhs.as_inner().vx() * self.as_inner().vx())
-                + -(rhs.as_inner().vy() * self.as_inner().vy())
-                + -(rhs.as_inner().vz() * self.as_inner().vz())
-                + rhs.as_inner().pw() * self.as_inner().pw()
-                + rhs.as_inner().px() * self.as_inner().px()
-                + rhs.as_inner().py() * self.as_inner().py()
-                + rhs.as_inner().pz() * self.as_inner().pz(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Dipole`] by [`FlatPoint`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -12075,12 +7753,7 @@ impl<T: Float> RightContract<FlatPoint<T>> for Unit<Dipole<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &FlatPoint<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.pw() * self.as_inner().pw()
-                + rhs.px() * self.as_inner().px()
-                + rhs.py() * self.as_inner().py()
-                + rhs.pz() * self.as_inner().pz(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -12088,12 +7761,7 @@ impl<T: Float> RightContract<Unit<FlatPoint<T>>> for Dipole<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<FlatPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().pw() * self.pw()
-                + rhs.as_inner().px() * self.px()
-                + rhs.as_inner().py() * self.py()
-                + rhs.as_inner().pz() * self.pz(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -12101,12 +7769,7 @@ impl<T: Float> RightContract<Unit<FlatPoint<T>>> for Unit<Dipole<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<FlatPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().pw() * self.as_inner().pw()
-                + rhs.as_inner().px() * self.as_inner().px()
-                + rhs.as_inner().py() * self.as_inner().py()
-                + rhs.as_inner().pz() * self.as_inner().pz(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Dipole`] by [`RoundPoint`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -12143,28 +7806,7 @@ impl<T: Float> RightContract<RoundPoint<T>> for Unit<Dipole<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &RoundPoint<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.u() * self.as_inner().px())
-                + rhs.w() * self.as_inner().vx()
-                + rhs.y() * self.as_inner().mx()
-                + rhs.z() * self.as_inner().my(),
-            -(rhs.u() * self.as_inner().py())
-                + -(rhs.x() * self.as_inner().mx())
-                + rhs.w() * self.as_inner().vy()
-                + rhs.z() * self.as_inner().mz(),
-            -(rhs.u() * self.as_inner().pz())
-                + -(rhs.x() * self.as_inner().my())
-                + -(rhs.y() * self.as_inner().mz())
-                + rhs.w() * self.as_inner().vz(),
-            -(rhs.u() * self.as_inner().pw())
-                + -(rhs.x() * self.as_inner().vx())
-                + -(rhs.y() * self.as_inner().vy())
-                + -(rhs.z() * self.as_inner().vz()),
-            -(rhs.w() * self.as_inner().pw())
-                + -(rhs.x() * self.as_inner().px())
-                + -(rhs.y() * self.as_inner().py())
-                + -(rhs.z() * self.as_inner().pz()),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -12172,28 +7814,7 @@ impl<T: Float> RightContract<Unit<RoundPoint<T>>> for Dipole<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<RoundPoint<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().u() * self.px())
-                + rhs.as_inner().w() * self.vx()
-                + rhs.as_inner().y() * self.mx()
-                + rhs.as_inner().z() * self.my(),
-            -(rhs.as_inner().u() * self.py())
-                + -(rhs.as_inner().x() * self.mx())
-                + rhs.as_inner().w() * self.vy()
-                + rhs.as_inner().z() * self.mz(),
-            -(rhs.as_inner().u() * self.pz())
-                + -(rhs.as_inner().x() * self.my())
-                + -(rhs.as_inner().y() * self.mz())
-                + rhs.as_inner().w() * self.vz(),
-            -(rhs.as_inner().u() * self.pw())
-                + -(rhs.as_inner().x() * self.vx())
-                + -(rhs.as_inner().y() * self.vy())
-                + -(rhs.as_inner().z() * self.vz()),
-            -(rhs.as_inner().w() * self.pw())
-                + -(rhs.as_inner().x() * self.px())
-                + -(rhs.as_inner().y() * self.py())
-                + -(rhs.as_inner().z() * self.pz()),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -12201,28 +7822,7 @@ impl<T: Float> RightContract<Unit<RoundPoint<T>>> for Unit<Dipole<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<RoundPoint<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().px())
-                + rhs.as_inner().w() * self.as_inner().vx()
-                + rhs.as_inner().y() * self.as_inner().mx()
-                + rhs.as_inner().z() * self.as_inner().my(),
-            -(rhs.as_inner().u() * self.as_inner().py())
-                + -(rhs.as_inner().x() * self.as_inner().mx())
-                + rhs.as_inner().w() * self.as_inner().vy()
-                + rhs.as_inner().z() * self.as_inner().mz(),
-            -(rhs.as_inner().u() * self.as_inner().pz())
-                + -(rhs.as_inner().x() * self.as_inner().my())
-                + -(rhs.as_inner().y() * self.as_inner().mz())
-                + rhs.as_inner().w() * self.as_inner().vz(),
-            -(rhs.as_inner().u() * self.as_inner().pw())
-                + -(rhs.as_inner().x() * self.as_inner().vx())
-                + -(rhs.as_inner().y() * self.as_inner().vy())
-                + -(rhs.as_inner().z() * self.as_inner().vz()),
-            -(rhs.as_inner().w() * self.as_inner().pw())
-                + -(rhs.as_inner().x() * self.as_inner().px())
-                + -(rhs.as_inner().y() * self.as_inner().py())
-                + -(rhs.as_inner().z() * self.as_inner().pz()),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Dipole`] by [`Scalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -12249,18 +7849,7 @@ impl<T: Float> RightContract<Scalar<T>> for Unit<Dipole<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn right_contract(&self, rhs: &Scalar<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.s() * self.as_inner().mx(),
-            rhs.s() * self.as_inner().my(),
-            rhs.s() * self.as_inner().mz(),
-            rhs.s() * self.as_inner().vx(),
-            rhs.s() * self.as_inner().vy(),
-            rhs.s() * self.as_inner().vz(),
-            rhs.s() * self.as_inner().px(),
-            rhs.s() * self.as_inner().py(),
-            rhs.s() * self.as_inner().pz(),
-            rhs.s() * self.as_inner().pw(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -12268,18 +7857,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Dipole<T> {
     type Output = Dipole<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().s() * self.mx(),
-            rhs.as_inner().s() * self.my(),
-            rhs.as_inner().s() * self.mz(),
-            rhs.as_inner().s() * self.vx(),
-            rhs.as_inner().s() * self.vy(),
-            rhs.as_inner().s() * self.vz(),
-            rhs.as_inner().s() * self.px(),
-            rhs.as_inner().s() * self.py(),
-            rhs.as_inner().s() * self.pz(),
-            rhs.as_inner().s() * self.pw(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -12287,18 +7865,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Unit<Dipole<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().mx(),
-            rhs.as_inner().s() * self.as_inner().my(),
-            rhs.as_inner().s() * self.as_inner().mz(),
-            rhs.as_inner().s() * self.as_inner().vx(),
-            rhs.as_inner().s() * self.as_inner().vy(),
-            rhs.as_inner().s() * self.as_inner().vz(),
-            rhs.as_inner().s() * self.as_inner().px(),
-            rhs.as_inner().s() * self.as_inner().py(),
-            rhs.as_inner().s() * self.as_inner().pz(),
-            rhs.as_inner().s() * self.as_inner().pw(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`FlatPoint`] by [`Dipole`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -12319,12 +7886,7 @@ impl<T: Float> RightContract<Dipole<T>> for Unit<FlatPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Dipole<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.pw() * self.as_inner().pw()
-                + rhs.px() * self.as_inner().px()
-                + rhs.py() * self.as_inner().py()
-                + rhs.pz() * self.as_inner().pz(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -12332,12 +7894,7 @@ impl<T: Float> RightContract<Unit<Dipole<T>>> for FlatPoint<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Dipole<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().pw() * self.pw()
-                + rhs.as_inner().px() * self.px()
-                + rhs.as_inner().py() * self.py()
-                + rhs.as_inner().pz() * self.pz(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -12345,12 +7902,7 @@ impl<T: Float> RightContract<Unit<Dipole<T>>> for Unit<FlatPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Dipole<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().pw() * self.as_inner().pw()
-                + rhs.as_inner().px() * self.as_inner().px()
-                + rhs.as_inner().py() * self.as_inner().py()
-                + rhs.as_inner().pz() * self.as_inner().pz(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`FlatPoint`] by [`FlatPoint`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -12371,12 +7923,7 @@ impl<T: Float> RightContract<FlatPoint<T>> for Unit<FlatPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &FlatPoint<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.pw() * self.as_inner().pw()
-                + rhs.px() * self.as_inner().px()
-                + rhs.py() * self.as_inner().py()
-                + rhs.pz() * self.as_inner().pz(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -12384,12 +7931,7 @@ impl<T: Float> RightContract<Unit<FlatPoint<T>>> for FlatPoint<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<FlatPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().pw() * self.pw()
-                + rhs.as_inner().px() * self.px()
-                + rhs.as_inner().py() * self.py()
-                + rhs.as_inner().pz() * self.pz(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -12397,12 +7939,7 @@ impl<T: Float> RightContract<Unit<FlatPoint<T>>> for Unit<FlatPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<FlatPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().pw() * self.as_inner().pw()
-                + rhs.as_inner().px() * self.as_inner().px()
-                + rhs.as_inner().py() * self.as_inner().py()
-                + rhs.as_inner().pz() * self.as_inner().pz(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`FlatPoint`] by [`RoundPoint`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -12427,16 +7964,7 @@ impl<T: Float> RightContract<RoundPoint<T>> for Unit<FlatPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &RoundPoint<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.u() * self.as_inner().px()),
-            -(rhs.u() * self.as_inner().py()),
-            -(rhs.u() * self.as_inner().pz()),
-            -(rhs.u() * self.as_inner().pw()),
-            -(rhs.w() * self.as_inner().pw())
-                + -(rhs.x() * self.as_inner().px())
-                + -(rhs.y() * self.as_inner().py())
-                + -(rhs.z() * self.as_inner().pz()),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -12444,16 +7972,7 @@ impl<T: Float> RightContract<Unit<RoundPoint<T>>> for FlatPoint<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<RoundPoint<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().u() * self.px()),
-            -(rhs.as_inner().u() * self.py()),
-            -(rhs.as_inner().u() * self.pz()),
-            -(rhs.as_inner().u() * self.pw()),
-            -(rhs.as_inner().w() * self.pw())
-                + -(rhs.as_inner().x() * self.px())
-                + -(rhs.as_inner().y() * self.py())
-                + -(rhs.as_inner().z() * self.pz()),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -12461,16 +7980,7 @@ impl<T: Float> RightContract<Unit<RoundPoint<T>>> for Unit<FlatPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<RoundPoint<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().px()),
-            -(rhs.as_inner().u() * self.as_inner().py()),
-            -(rhs.as_inner().u() * self.as_inner().pz()),
-            -(rhs.as_inner().u() * self.as_inner().pw()),
-            -(rhs.as_inner().w() * self.as_inner().pw())
-                + -(rhs.as_inner().x() * self.as_inner().px())
-                + -(rhs.as_inner().y() * self.as_inner().py())
-                + -(rhs.as_inner().z() * self.as_inner().pz()),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`FlatPoint`] by [`Scalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -12491,12 +8001,7 @@ impl<T: Float> RightContract<Scalar<T>> for Unit<FlatPoint<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Scalar<T>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.s() * self.as_inner().px(),
-            rhs.s() * self.as_inner().py(),
-            rhs.s() * self.as_inner().pz(),
-            rhs.s() * self.as_inner().pw(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -12504,12 +8009,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for FlatPoint<T> {
     type Output = FlatPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.as_inner().s() * self.px(),
-            rhs.as_inner().s() * self.py(),
-            rhs.as_inner().s() * self.pz(),
-            rhs.as_inner().s() * self.pw(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -12517,12 +8017,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Unit<FlatPoint<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().px(),
-            rhs.as_inner().s() * self.as_inner().py(),
-            rhs.as_inner().s() * self.as_inner().pz(),
-            rhs.as_inner().s() * self.as_inner().pw(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Line`] by [`Circle`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -12545,14 +8040,7 @@ impl<T: Float> RightContract<Circle<T>> for Unit<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Circle<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.mx() * self.as_inner().mx()
-                + rhs.my() * self.as_inner().my()
-                + rhs.mz() * self.as_inner().mz()
-                + rhs.vx() * self.as_inner().vx()
-                + rhs.vy() * self.as_inner().vy()
-                + rhs.vz() * self.as_inner().vz(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -12560,14 +8048,7 @@ impl<T: Float> RightContract<Unit<Circle<T>>> for Line<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Circle<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().mx() * self.mx()
-                + rhs.as_inner().my() * self.my()
-                + rhs.as_inner().mz() * self.mz()
-                + rhs.as_inner().vx() * self.vx()
-                + rhs.as_inner().vy() * self.vy()
-                + rhs.as_inner().vz() * self.vz(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -12575,14 +8056,7 @@ impl<T: Float> RightContract<Unit<Circle<T>>> for Unit<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Circle<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().mx() * self.as_inner().mx()
-                + rhs.as_inner().my() * self.as_inner().my()
-                + rhs.as_inner().mz() * self.as_inner().mz()
-                + rhs.as_inner().vx() * self.as_inner().vx()
-                + rhs.as_inner().vy() * self.as_inner().vy()
-                + rhs.as_inner().vz() * self.as_inner().vz(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Line`] by [`Dipole`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -12609,26 +8083,7 @@ impl<T: Float> RightContract<Dipole<T>> for Unit<Line<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Dipole<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.pw() * self.as_inner().vx()
-                + rhs.py() * self.as_inner().mz()
-                + rhs.pz() * self.as_inner().my(),
-            -(rhs.px() * self.as_inner().mz())
-                + rhs.pw() * self.as_inner().vy()
-                + rhs.pz() * self.as_inner().mx(),
-            -(rhs.px() * self.as_inner().my())
-                + -(rhs.py() * self.as_inner().mx())
-                + rhs.pw() * self.as_inner().vz(),
-            -(rhs.px() * self.as_inner().vx())
-                + -(rhs.py() * self.as_inner().vy())
-                + -(rhs.pz() * self.as_inner().vz()),
-            -(rhs.mx() * self.as_inner().mz())
-                + -(rhs.my() * self.as_inner().my())
-                + -(rhs.mz() * self.as_inner().mx())
-                + -(rhs.vx() * self.as_inner().vx())
-                + -(rhs.vy() * self.as_inner().vy())
-                + -(rhs.vz() * self.as_inner().vz()),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -12636,26 +8091,7 @@ impl<T: Float> RightContract<Unit<Dipole<T>>> for Line<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Dipole<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().pw() * self.vx()
-                + rhs.as_inner().py() * self.mz()
-                + rhs.as_inner().pz() * self.my(),
-            -(rhs.as_inner().px() * self.mz())
-                + rhs.as_inner().pw() * self.vy()
-                + rhs.as_inner().pz() * self.mx(),
-            -(rhs.as_inner().px() * self.my())
-                + -(rhs.as_inner().py() * self.mx())
-                + rhs.as_inner().pw() * self.vz(),
-            -(rhs.as_inner().px() * self.vx())
-                + -(rhs.as_inner().py() * self.vy())
-                + -(rhs.as_inner().pz() * self.vz()),
-            -(rhs.as_inner().mx() * self.mz())
-                + -(rhs.as_inner().my() * self.my())
-                + -(rhs.as_inner().mz() * self.mx())
-                + -(rhs.as_inner().vx() * self.vx())
-                + -(rhs.as_inner().vy() * self.vy())
-                + -(rhs.as_inner().vz() * self.vz()),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -12663,26 +8099,7 @@ impl<T: Float> RightContract<Unit<Dipole<T>>> for Unit<Line<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Dipole<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().pw() * self.as_inner().vx()
-                + rhs.as_inner().py() * self.as_inner().mz()
-                + rhs.as_inner().pz() * self.as_inner().my(),
-            -(rhs.as_inner().px() * self.as_inner().mz())
-                + rhs.as_inner().pw() * self.as_inner().vy()
-                + rhs.as_inner().pz() * self.as_inner().mx(),
-            -(rhs.as_inner().px() * self.as_inner().my())
-                + -(rhs.as_inner().py() * self.as_inner().mx())
-                + rhs.as_inner().pw() * self.as_inner().vz(),
-            -(rhs.as_inner().px() * self.as_inner().vx())
-                + -(rhs.as_inner().py() * self.as_inner().vy())
-                + -(rhs.as_inner().pz() * self.as_inner().vz()),
-            -(rhs.as_inner().mx() * self.as_inner().mz())
-                + -(rhs.as_inner().my() * self.as_inner().my())
-                + -(rhs.as_inner().mz() * self.as_inner().mx())
-                + -(rhs.as_inner().vx() * self.as_inner().vx())
-                + -(rhs.as_inner().vy() * self.as_inner().vy())
-                + -(rhs.as_inner().vz() * self.as_inner().vz()),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Line`] by [`Line`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -12705,14 +8122,7 @@ impl<T: Float> RightContract<Line<T>> for Unit<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Line<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.mx() * self.as_inner().mx()
-                + rhs.my() * self.as_inner().my()
-                + rhs.mz() * self.as_inner().mz()
-                + rhs.vx() * self.as_inner().vx()
-                + rhs.vy() * self.as_inner().vy()
-                + rhs.vz() * self.as_inner().vz(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -12720,14 +8130,7 @@ impl<T: Float> RightContract<Unit<Line<T>>> for Line<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().mx() * self.mx()
-                + rhs.as_inner().my() * self.my()
-                + rhs.as_inner().mz() * self.mz()
-                + rhs.as_inner().vx() * self.vx()
-                + rhs.as_inner().vy() * self.vy()
-                + rhs.as_inner().vz() * self.vz(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -12735,14 +8138,7 @@ impl<T: Float> RightContract<Unit<Line<T>>> for Unit<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().mx() * self.as_inner().mx()
-                + rhs.as_inner().my() * self.as_inner().my()
-                + rhs.as_inner().mz() * self.as_inner().mz()
-                + rhs.as_inner().vx() * self.as_inner().vx()
-                + rhs.as_inner().vy() * self.as_inner().vy()
-                + rhs.as_inner().vz() * self.as_inner().vz(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Line`] by [`RoundPoint`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -12769,26 +8165,7 @@ impl<T: Float> RightContract<RoundPoint<T>> for Unit<Line<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn right_contract(&self, rhs: &RoundPoint<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.u() * self.as_inner().mz()),
-            -(rhs.u() * self.as_inner().my()),
-            -(rhs.u() * self.as_inner().mx()),
-            -(rhs.u() * self.as_inner().vx()),
-            -(rhs.u() * self.as_inner().vy()),
-            -(rhs.u() * self.as_inner().vz()),
-            -(rhs.w() * self.as_inner().vx())
-                + -(rhs.y() * self.as_inner().mz())
-                + -(rhs.z() * self.as_inner().my()),
-            -(rhs.w() * self.as_inner().vy())
-                + -(rhs.z() * self.as_inner().mx())
-                + rhs.x() * self.as_inner().mz(),
-            -(rhs.w() * self.as_inner().vz())
-                + rhs.x() * self.as_inner().my()
-                + rhs.y() * self.as_inner().mx(),
-            rhs.x() * self.as_inner().vx()
-                + rhs.y() * self.as_inner().vy()
-                + rhs.z() * self.as_inner().vz(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -12796,26 +8173,7 @@ impl<T: Float> RightContract<Unit<RoundPoint<T>>> for Line<T> {
     type Output = Dipole<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().u() * self.mz()),
-            -(rhs.as_inner().u() * self.my()),
-            -(rhs.as_inner().u() * self.mx()),
-            -(rhs.as_inner().u() * self.vx()),
-            -(rhs.as_inner().u() * self.vy()),
-            -(rhs.as_inner().u() * self.vz()),
-            -(rhs.as_inner().w() * self.vx())
-                + -(rhs.as_inner().y() * self.mz())
-                + -(rhs.as_inner().z() * self.my()),
-            -(rhs.as_inner().w() * self.vy())
-                + -(rhs.as_inner().z() * self.mx())
-                + rhs.as_inner().x() * self.mz(),
-            -(rhs.as_inner().w() * self.vz())
-                + rhs.as_inner().x() * self.my()
-                + rhs.as_inner().y() * self.mx(),
-            rhs.as_inner().x() * self.vx()
-                + rhs.as_inner().y() * self.vy()
-                + rhs.as_inner().z() * self.vz(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -12823,26 +8181,7 @@ impl<T: Float> RightContract<Unit<RoundPoint<T>>> for Unit<Line<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().mz()),
-            -(rhs.as_inner().u() * self.as_inner().my()),
-            -(rhs.as_inner().u() * self.as_inner().mx()),
-            -(rhs.as_inner().u() * self.as_inner().vx()),
-            -(rhs.as_inner().u() * self.as_inner().vy()),
-            -(rhs.as_inner().u() * self.as_inner().vz()),
-            -(rhs.as_inner().w() * self.as_inner().vx())
-                + -(rhs.as_inner().y() * self.as_inner().mz())
-                + -(rhs.as_inner().z() * self.as_inner().my()),
-            -(rhs.as_inner().w() * self.as_inner().vy())
-                + -(rhs.as_inner().z() * self.as_inner().mx())
-                + rhs.as_inner().x() * self.as_inner().mz(),
-            -(rhs.as_inner().w() * self.as_inner().vz())
-                + rhs.as_inner().x() * self.as_inner().my()
-                + rhs.as_inner().y() * self.as_inner().mx(),
-            rhs.as_inner().x() * self.as_inner().vx()
-                + rhs.as_inner().y() * self.as_inner().vy()
-                + rhs.as_inner().z() * self.as_inner().vz(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Line`] by [`Scalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -12865,14 +8204,7 @@ impl<T: Float> RightContract<Scalar<T>> for Unit<Line<T>> {
     type Output = Line<T>;
     #[inline]
     fn right_contract(&self, rhs: &Scalar<T>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.s() * self.as_inner().vx(),
-            rhs.s() * self.as_inner().vy(),
-            rhs.s() * self.as_inner().vz(),
-            rhs.s() * self.as_inner().mx(),
-            rhs.s() * self.as_inner().my(),
-            rhs.s() * self.as_inner().mz(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -12880,14 +8212,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Line<T> {
     type Output = Line<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().s() * self.vx(),
-            rhs.as_inner().s() * self.vy(),
-            rhs.as_inner().s() * self.vz(),
-            rhs.as_inner().s() * self.mx(),
-            rhs.as_inner().s() * self.my(),
-            rhs.as_inner().s() * self.mz(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -12895,14 +8220,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Unit<Line<T>> {
     type Output = Line<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().vx(),
-            rhs.as_inner().s() * self.as_inner().vy(),
-            rhs.as_inner().s() * self.as_inner().vz(),
-            rhs.as_inner().s() * self.as_inner().mx(),
-            rhs.as_inner().s() * self.as_inner().my(),
-            rhs.as_inner().s() * self.as_inner().mz(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Plane`] by [`Circle`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -12924,24 +8242,7 @@ impl<T: Float> RightContract<Circle<T>> for Unit<Plane<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Circle<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.mx() * self.as_inner().w()
-                + rhs.vy() * self.as_inner().z()
-                + rhs.vz() * self.as_inner().y(),
-            -(rhs.my() * self.as_inner().w())
-                + -(rhs.vx() * self.as_inner().z())
-                + rhs.vz() * self.as_inner().x(),
-            -(rhs.vx() * self.as_inner().y())
-                + -(rhs.vy() * self.as_inner().x())
-                + rhs.mz() * self.as_inner().w(),
-            rhs.mx() * self.as_inner().x()
-                + rhs.my() * self.as_inner().y()
-                + rhs.mz() * self.as_inner().z(),
-            rhs.gw() * self.as_inner().w()
-                + rhs.gx() * self.as_inner().x()
-                + rhs.gy() * self.as_inner().y()
-                + rhs.gz() * self.as_inner().z(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -12949,24 +8250,7 @@ impl<T: Float> RightContract<Unit<Circle<T>>> for Plane<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Circle<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().mx() * self.w()
-                + rhs.as_inner().vy() * self.z()
-                + rhs.as_inner().vz() * self.y(),
-            -(rhs.as_inner().my() * self.w())
-                + -(rhs.as_inner().vx() * self.z())
-                + rhs.as_inner().vz() * self.x(),
-            -(rhs.as_inner().vx() * self.y())
-                + -(rhs.as_inner().vy() * self.x())
-                + rhs.as_inner().mz() * self.w(),
-            rhs.as_inner().mx() * self.x()
-                + rhs.as_inner().my() * self.y()
-                + rhs.as_inner().mz() * self.z(),
-            rhs.as_inner().gw() * self.w()
-                + rhs.as_inner().gx() * self.x()
-                + rhs.as_inner().gy() * self.y()
-                + rhs.as_inner().gz() * self.z(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -12974,24 +8258,7 @@ impl<T: Float> RightContract<Unit<Circle<T>>> for Unit<Plane<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Circle<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().mx() * self.as_inner().w()
-                + rhs.as_inner().vy() * self.as_inner().z()
-                + rhs.as_inner().vz() * self.as_inner().y(),
-            -(rhs.as_inner().my() * self.as_inner().w())
-                + -(rhs.as_inner().vx() * self.as_inner().z())
-                + rhs.as_inner().vz() * self.as_inner().x(),
-            -(rhs.as_inner().vx() * self.as_inner().y())
-                + -(rhs.as_inner().vy() * self.as_inner().x())
-                + rhs.as_inner().mz() * self.as_inner().w(),
-            rhs.as_inner().mx() * self.as_inner().x()
-                + rhs.as_inner().my() * self.as_inner().y()
-                + rhs.as_inner().mz() * self.as_inner().z(),
-            rhs.as_inner().gw() * self.as_inner().w()
-                + rhs.as_inner().gx() * self.as_inner().x()
-                + rhs.as_inner().gy() * self.as_inner().y()
-                + rhs.as_inner().gz() * self.as_inner().z(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Plane`] by [`Dipole`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -13018,26 +8285,7 @@ impl<T: Float> RightContract<Dipole<T>> for Unit<Plane<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn right_contract(&self, rhs: &Dipole<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.pw() * self.as_inner().z() + rhs.pz() * self.as_inner().w(),
-            -(rhs.py() * self.as_inner().w()) + rhs.pw() * self.as_inner().y(),
-            rhs.pw() * self.as_inner().x() + rhs.px() * self.as_inner().w(),
-            -(rhs.py() * self.as_inner().z()) + -(rhs.pz() * self.as_inner().y()),
-            -(rhs.pz() * self.as_inner().x()) + rhs.px() * self.as_inner().z(),
-            rhs.px() * self.as_inner().y() + rhs.py() * self.as_inner().x(),
-            -(rhs.mz() * self.as_inner().w())
-                + -(rhs.vy() * self.as_inner().z())
-                + -(rhs.vz() * self.as_inner().y()),
-            -(rhs.vz() * self.as_inner().x())
-                + rhs.my() * self.as_inner().w()
-                + rhs.vx() * self.as_inner().z(),
-            -(rhs.mx() * self.as_inner().w())
-                + rhs.vx() * self.as_inner().y()
-                + rhs.vy() * self.as_inner().x(),
-            -(rhs.mx() * self.as_inner().z())
-                + -(rhs.my() * self.as_inner().y())
-                + -(rhs.mz() * self.as_inner().x()),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -13045,26 +8293,7 @@ impl<T: Float> RightContract<Unit<Dipole<T>>> for Plane<T> {
     type Output = Dipole<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Dipole<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().pw() * self.z() + rhs.as_inner().pz() * self.w(),
-            -(rhs.as_inner().py() * self.w()) + rhs.as_inner().pw() * self.y(),
-            rhs.as_inner().pw() * self.x() + rhs.as_inner().px() * self.w(),
-            -(rhs.as_inner().py() * self.z()) + -(rhs.as_inner().pz() * self.y()),
-            -(rhs.as_inner().pz() * self.x()) + rhs.as_inner().px() * self.z(),
-            rhs.as_inner().px() * self.y() + rhs.as_inner().py() * self.x(),
-            -(rhs.as_inner().mz() * self.w())
-                + -(rhs.as_inner().vy() * self.z())
-                + -(rhs.as_inner().vz() * self.y()),
-            -(rhs.as_inner().vz() * self.x())
-                + rhs.as_inner().my() * self.w()
-                + rhs.as_inner().vx() * self.z(),
-            -(rhs.as_inner().mx() * self.w())
-                + rhs.as_inner().vx() * self.y()
-                + rhs.as_inner().vy() * self.x(),
-            -(rhs.as_inner().mx() * self.z())
-                + -(rhs.as_inner().my() * self.y())
-                + -(rhs.as_inner().mz() * self.x()),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -13072,29 +8301,7 @@ impl<T: Float> RightContract<Unit<Dipole<T>>> for Unit<Plane<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Dipole<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().pw() * self.as_inner().z() + rhs.as_inner().pz() * self.as_inner().w(),
-            -(rhs.as_inner().py() * self.as_inner().w())
-                + rhs.as_inner().pw() * self.as_inner().y(),
-            rhs.as_inner().pw() * self.as_inner().x() + rhs.as_inner().px() * self.as_inner().w(),
-            -(rhs.as_inner().py() * self.as_inner().z())
-                + -(rhs.as_inner().pz() * self.as_inner().y()),
-            -(rhs.as_inner().pz() * self.as_inner().x())
-                + rhs.as_inner().px() * self.as_inner().z(),
-            rhs.as_inner().px() * self.as_inner().y() + rhs.as_inner().py() * self.as_inner().x(),
-            -(rhs.as_inner().mz() * self.as_inner().w())
-                + -(rhs.as_inner().vy() * self.as_inner().z())
-                + -(rhs.as_inner().vz() * self.as_inner().y()),
-            -(rhs.as_inner().vz() * self.as_inner().x())
-                + rhs.as_inner().my() * self.as_inner().w()
-                + rhs.as_inner().vx() * self.as_inner().z(),
-            -(rhs.as_inner().mx() * self.as_inner().w())
-                + rhs.as_inner().vx() * self.as_inner().y()
-                + rhs.as_inner().vy() * self.as_inner().x(),
-            -(rhs.as_inner().mx() * self.as_inner().z())
-                + -(rhs.as_inner().my() * self.as_inner().y())
-                + -(rhs.as_inner().mz() * self.as_inner().x()),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Plane`] by [`Plane`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -13115,12 +8322,7 @@ impl<T: Float> RightContract<Plane<T>> for Unit<Plane<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Plane<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.w() * self.as_inner().w())
-                + -(rhs.x() * self.as_inner().x())
-                + -(rhs.y() * self.as_inner().y())
-                + -(rhs.z() * self.as_inner().z()),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -13128,12 +8330,7 @@ impl<T: Float> RightContract<Unit<Plane<T>>> for Plane<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Plane<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.w())
-                + -(rhs.as_inner().x() * self.x())
-                + -(rhs.as_inner().y() * self.y())
-                + -(rhs.as_inner().z() * self.z()),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -13141,12 +8338,7 @@ impl<T: Float> RightContract<Unit<Plane<T>>> for Unit<Plane<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Plane<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().w())
-                + -(rhs.as_inner().x() * self.as_inner().x())
-                + -(rhs.as_inner().y() * self.as_inner().y())
-                + -(rhs.as_inner().z() * self.as_inner().z()),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Plane`] by [`RoundPoint`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -13173,18 +8365,7 @@ impl<T: Float> RightContract<RoundPoint<T>> for Unit<Plane<T>> {
     type Output = Circle<T>;
     #[inline]
     fn right_contract(&self, rhs: &RoundPoint<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.u() * self.as_inner().w()),
-            -(rhs.u() * self.as_inner().z()),
-            -(rhs.u() * self.as_inner().y()),
-            -(rhs.u() * self.as_inner().x()),
-            -(rhs.w() * self.as_inner().z()) + -(rhs.z() * self.as_inner().w()),
-            -(rhs.w() * self.as_inner().y()) + rhs.y() * self.as_inner().w(),
-            -(rhs.w() * self.as_inner().x()) + -(rhs.x() * self.as_inner().w()),
-            rhs.y() * self.as_inner().z() + rhs.z() * self.as_inner().y(),
-            -(rhs.x() * self.as_inner().z()) + rhs.z() * self.as_inner().x(),
-            -(rhs.x() * self.as_inner().y()) + -(rhs.y() * self.as_inner().x()),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -13192,18 +8373,7 @@ impl<T: Float> RightContract<Unit<RoundPoint<T>>> for Plane<T> {
     type Output = Circle<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().u() * self.w()),
-            -(rhs.as_inner().u() * self.z()),
-            -(rhs.as_inner().u() * self.y()),
-            -(rhs.as_inner().u() * self.x()),
-            -(rhs.as_inner().w() * self.z()) + -(rhs.as_inner().z() * self.w()),
-            -(rhs.as_inner().w() * self.y()) + rhs.as_inner().y() * self.w(),
-            -(rhs.as_inner().w() * self.x()) + -(rhs.as_inner().x() * self.w()),
-            rhs.as_inner().y() * self.z() + rhs.as_inner().z() * self.y(),
-            -(rhs.as_inner().x() * self.z()) + rhs.as_inner().z() * self.x(),
-            -(rhs.as_inner().x() * self.y()) + -(rhs.as_inner().y() * self.x()),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -13211,21 +8381,7 @@ impl<T: Float> RightContract<Unit<RoundPoint<T>>> for Unit<Plane<T>> {
     type Output = Circle<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().w()),
-            -(rhs.as_inner().u() * self.as_inner().z()),
-            -(rhs.as_inner().u() * self.as_inner().y()),
-            -(rhs.as_inner().u() * self.as_inner().x()),
-            -(rhs.as_inner().w() * self.as_inner().z())
-                + -(rhs.as_inner().z() * self.as_inner().w()),
-            -(rhs.as_inner().w() * self.as_inner().y()) + rhs.as_inner().y() * self.as_inner().w(),
-            -(rhs.as_inner().w() * self.as_inner().x())
-                + -(rhs.as_inner().x() * self.as_inner().w()),
-            rhs.as_inner().y() * self.as_inner().z() + rhs.as_inner().z() * self.as_inner().y(),
-            -(rhs.as_inner().x() * self.as_inner().z()) + rhs.as_inner().z() * self.as_inner().x(),
-            -(rhs.as_inner().x() * self.as_inner().y())
-                + -(rhs.as_inner().y() * self.as_inner().x()),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Plane`] by [`Scalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -13246,12 +8402,7 @@ impl<T: Float> RightContract<Scalar<T>> for Unit<Plane<T>> {
     type Output = Plane<T>;
     #[inline]
     fn right_contract(&self, rhs: &Scalar<T>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.s() * self.as_inner().x(),
-            rhs.s() * self.as_inner().y(),
-            rhs.s() * self.as_inner().z(),
-            rhs.s() * self.as_inner().w(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -13259,12 +8410,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Plane<T> {
     type Output = Plane<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().s() * self.x(),
-            rhs.as_inner().s() * self.y(),
-            rhs.as_inner().s() * self.z(),
-            rhs.as_inner().s() * self.w(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -13272,12 +8418,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Unit<Plane<T>> {
     type Output = Plane<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().x(),
-            rhs.as_inner().s() * self.as_inner().y(),
-            rhs.as_inner().s() * self.as_inner().z(),
-            rhs.as_inner().s() * self.as_inner().w(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Plane`] by [`Sphere`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -13298,12 +8439,7 @@ impl<T: Float> RightContract<Sphere<T>> for Unit<Plane<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Sphere<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.w() * self.as_inner().x())
-                + -(rhs.x() * self.as_inner().w())
-                + -(rhs.y() * self.as_inner().z())
-                + -(rhs.z() * self.as_inner().y()),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -13311,12 +8447,7 @@ impl<T: Float> RightContract<Unit<Sphere<T>>> for Plane<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Sphere<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.x())
-                + -(rhs.as_inner().x() * self.w())
-                + -(rhs.as_inner().y() * self.z())
-                + -(rhs.as_inner().z() * self.y()),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -13324,12 +8455,7 @@ impl<T: Float> RightContract<Unit<Sphere<T>>> for Unit<Plane<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Sphere<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().x())
-                + -(rhs.as_inner().x() * self.as_inner().w())
-                + -(rhs.as_inner().y() * self.as_inner().z())
-                + -(rhs.as_inner().z() * self.as_inner().y()),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Pseudoscalar`] by [`Circle`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -13356,18 +8482,7 @@ impl<T: Float> RightContract<Circle<T>> for Unit<Pseudoscalar<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn right_contract(&self, rhs: &Circle<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.vz() * self.as_inner().xyzwu(),
-            -(rhs.vy() * self.as_inner().xyzwu()),
-            rhs.vx() * self.as_inner().xyzwu(),
-            rhs.mx() * self.as_inner().xyzwu(),
-            -(rhs.my() * self.as_inner().xyzwu()),
-            rhs.mz() * self.as_inner().xyzwu(),
-            rhs.gx() * self.as_inner().xyzwu(),
-            -(rhs.gy() * self.as_inner().xyzwu()),
-            rhs.gz() * self.as_inner().xyzwu(),
-            -(rhs.gw() * self.as_inner().xyzwu()),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -13375,18 +8490,7 @@ impl<T: Float> RightContract<Unit<Circle<T>>> for Pseudoscalar<T> {
     type Output = Dipole<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Circle<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().vz() * self.xyzwu(),
-            -(rhs.as_inner().vy() * self.xyzwu()),
-            rhs.as_inner().vx() * self.xyzwu(),
-            rhs.as_inner().mx() * self.xyzwu(),
-            -(rhs.as_inner().my() * self.xyzwu()),
-            rhs.as_inner().mz() * self.xyzwu(),
-            rhs.as_inner().gx() * self.xyzwu(),
-            -(rhs.as_inner().gy() * self.xyzwu()),
-            rhs.as_inner().gz() * self.xyzwu(),
-            -(rhs.as_inner().gw() * self.xyzwu()),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -13394,18 +8498,7 @@ impl<T: Float> RightContract<Unit<Circle<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Circle<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().vz() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().vy() * self.as_inner().xyzwu()),
-            rhs.as_inner().vx() * self.as_inner().xyzwu(),
-            rhs.as_inner().mx() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().my() * self.as_inner().xyzwu()),
-            rhs.as_inner().mz() * self.as_inner().xyzwu(),
-            rhs.as_inner().gx() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().gy() * self.as_inner().xyzwu()),
-            rhs.as_inner().gz() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().gw() * self.as_inner().xyzwu()),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Pseudoscalar`] by [`Dipole`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -13432,18 +8525,7 @@ impl<T: Float> RightContract<Dipole<T>> for Unit<Pseudoscalar<T>> {
     type Output = Circle<T>;
     #[inline]
     fn right_contract(&self, rhs: &Dipole<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.pw() * self.as_inner().xyzwu(),
-            -(rhs.pz() * self.as_inner().xyzwu()),
-            rhs.py() * self.as_inner().xyzwu(),
-            -(rhs.px() * self.as_inner().xyzwu()),
-            -(rhs.vz() * self.as_inner().xyzwu()),
-            rhs.vy() * self.as_inner().xyzwu(),
-            -(rhs.vx() * self.as_inner().xyzwu()),
-            -(rhs.mz() * self.as_inner().xyzwu()),
-            rhs.my() * self.as_inner().xyzwu(),
-            -(rhs.mx() * self.as_inner().xyzwu()),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -13451,18 +8533,7 @@ impl<T: Float> RightContract<Unit<Dipole<T>>> for Pseudoscalar<T> {
     type Output = Circle<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Dipole<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().pw() * self.xyzwu(),
-            -(rhs.as_inner().pz() * self.xyzwu()),
-            rhs.as_inner().py() * self.xyzwu(),
-            -(rhs.as_inner().px() * self.xyzwu()),
-            -(rhs.as_inner().vz() * self.xyzwu()),
-            rhs.as_inner().vy() * self.xyzwu(),
-            -(rhs.as_inner().vx() * self.xyzwu()),
-            -(rhs.as_inner().mz() * self.xyzwu()),
-            rhs.as_inner().my() * self.xyzwu(),
-            -(rhs.as_inner().mx() * self.xyzwu()),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -13470,18 +8541,7 @@ impl<T: Float> RightContract<Unit<Dipole<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Circle<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Dipole<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().pw() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().pz() * self.as_inner().xyzwu()),
-            rhs.as_inner().py() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().px() * self.as_inner().xyzwu()),
-            -(rhs.as_inner().vz() * self.as_inner().xyzwu()),
-            rhs.as_inner().vy() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().vx() * self.as_inner().xyzwu()),
-            -(rhs.as_inner().mz() * self.as_inner().xyzwu()),
-            rhs.as_inner().my() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().mx() * self.as_inner().xyzwu()),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Pseudoscalar`] by [`Pseudoscalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -13497,7 +8557,7 @@ impl<T: Float> RightContract<Pseudoscalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Pseudoscalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.xyzwu() * self.as_inner().xyzwu()))
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -13505,7 +8565,7 @@ impl<T: Float> RightContract<Unit<Pseudoscalar<T>>> for Pseudoscalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().xyzwu() * self.xyzwu()))
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -13513,7 +8573,7 @@ impl<T: Float> RightContract<Unit<Pseudoscalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().xyzwu() * self.as_inner().xyzwu()))
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Pseudoscalar`] by [`RoundPoint`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -13535,13 +8595,7 @@ impl<T: Float> RightContract<RoundPoint<T>> for Unit<Pseudoscalar<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn right_contract(&self, rhs: &RoundPoint<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.u() * self.as_inner().xyzwu()),
-            -(rhs.w() * self.as_inner().xyzwu()),
-            rhs.z() * self.as_inner().xyzwu(),
-            -(rhs.y() * self.as_inner().xyzwu()),
-            rhs.x() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -13549,13 +8603,7 @@ impl<T: Float> RightContract<Unit<RoundPoint<T>>> for Pseudoscalar<T> {
     type Output = Sphere<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().u() * self.xyzwu()),
-            -(rhs.as_inner().w() * self.xyzwu()),
-            rhs.as_inner().z() * self.xyzwu(),
-            -(rhs.as_inner().y() * self.xyzwu()),
-            rhs.as_inner().x() * self.xyzwu(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -13563,13 +8611,7 @@ impl<T: Float> RightContract<Unit<RoundPoint<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().xyzwu()),
-            -(rhs.as_inner().w() * self.as_inner().xyzwu()),
-            rhs.as_inner().z() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().y() * self.as_inner().xyzwu()),
-            rhs.as_inner().x() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Pseudoscalar`] by [`Scalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -13585,7 +8627,7 @@ impl<T: Float> RightContract<Scalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Scalar<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.s() * self.as_inner().xyzwu())
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -13593,7 +8635,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Pseudoscalar<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().s() * self.xyzwu())
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -13601,7 +8643,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().s() * self.as_inner().xyzwu())
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Pseudoscalar`] by [`Sphere`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -13623,13 +8665,7 @@ impl<T: Float> RightContract<Sphere<T>> for Unit<Pseudoscalar<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Sphere<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.w() * self.as_inner().xyzwu()),
-            rhs.z() * self.as_inner().xyzwu(),
-            -(rhs.y() * self.as_inner().xyzwu()),
-            rhs.x() * self.as_inner().xyzwu(),
-            rhs.u() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -13637,13 +8673,7 @@ impl<T: Float> RightContract<Unit<Sphere<T>>> for Pseudoscalar<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Sphere<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().w() * self.xyzwu()),
-            rhs.as_inner().z() * self.xyzwu(),
-            -(rhs.as_inner().y() * self.xyzwu()),
-            rhs.as_inner().x() * self.xyzwu(),
-            rhs.as_inner().u() * self.xyzwu(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -13651,13 +8681,7 @@ impl<T: Float> RightContract<Unit<Sphere<T>>> for Unit<Pseudoscalar<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Sphere<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().xyzwu()),
-            rhs.as_inner().z() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().y() * self.as_inner().xyzwu()),
-            rhs.as_inner().x() * self.as_inner().xyzwu(),
-            rhs.as_inner().u() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`RoundPoint`] by [`RoundPoint`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -13679,13 +8703,7 @@ impl<T: Float> RightContract<RoundPoint<T>> for Unit<RoundPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &RoundPoint<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.u() * self.as_inner().u())
-                + rhs.w() * self.as_inner().w()
-                + rhs.x() * self.as_inner().x()
-                + rhs.y() * self.as_inner().y()
-                + rhs.z() * self.as_inner().z(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -13693,13 +8711,7 @@ impl<T: Float> RightContract<Unit<RoundPoint<T>>> for RoundPoint<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().u() * self.u())
-                + rhs.as_inner().w() * self.w()
-                + rhs.as_inner().x() * self.x()
-                + rhs.as_inner().y() * self.y()
-                + rhs.as_inner().z() * self.z(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -13707,13 +8719,7 @@ impl<T: Float> RightContract<Unit<RoundPoint<T>>> for Unit<RoundPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().u())
-                + rhs.as_inner().w() * self.as_inner().w()
-                + rhs.as_inner().x() * self.as_inner().x()
-                + rhs.as_inner().y() * self.as_inner().y()
-                + rhs.as_inner().z() * self.as_inner().z(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`RoundPoint`] by [`Scalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -13735,13 +8741,7 @@ impl<T: Float> RightContract<Scalar<T>> for Unit<RoundPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Scalar<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.s() * self.as_inner().x(),
-            rhs.s() * self.as_inner().y(),
-            rhs.s() * self.as_inner().z(),
-            rhs.s() * self.as_inner().w(),
-            rhs.s() * self.as_inner().u(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -13749,13 +8749,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for RoundPoint<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().s() * self.x(),
-            rhs.as_inner().s() * self.y(),
-            rhs.as_inner().s() * self.z(),
-            rhs.as_inner().s() * self.w(),
-            rhs.as_inner().s() * self.u(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -13763,13 +8757,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Unit<RoundPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().x(),
-            rhs.as_inner().s() * self.as_inner().y(),
-            rhs.as_inner().s() * self.as_inner().z(),
-            rhs.as_inner().s() * self.as_inner().w(),
-            rhs.as_inner().s() * self.as_inner().u(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Scalar`] by [`Scalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -13785,7 +8773,7 @@ impl<T: Float> RightContract<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.s() * self.as_inner().s())
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -13793,7 +8781,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.s())
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -13801,7 +8789,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.as_inner().s())
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Sphere`] by [`Circle`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -13832,28 +8820,7 @@ impl<T: Float> RightContract<Circle<T>> for Unit<Sphere<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Circle<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.gx() * self.as_inner().u())
-                + rhs.mx() * self.as_inner().x()
-                + rhs.vy() * self.as_inner().y()
-                + rhs.vz() * self.as_inner().z(),
-            -(rhs.my() * self.as_inner().x())
-                + -(rhs.vx() * self.as_inner().y())
-                + rhs.gy() * self.as_inner().u()
-                + rhs.vz() * self.as_inner().w(),
-            -(rhs.gz() * self.as_inner().u())
-                + -(rhs.vx() * self.as_inner().z())
-                + -(rhs.vy() * self.as_inner().w())
-                + rhs.mz() * self.as_inner().x(),
-            rhs.gw() * self.as_inner().u()
-                + rhs.mx() * self.as_inner().w()
-                + rhs.my() * self.as_inner().z()
-                + rhs.mz() * self.as_inner().y(),
-            rhs.gw() * self.as_inner().x()
-                + rhs.gx() * self.as_inner().w()
-                + rhs.gy() * self.as_inner().z()
-                + rhs.gz() * self.as_inner().y(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -13861,28 +8828,7 @@ impl<T: Float> RightContract<Unit<Circle<T>>> for Sphere<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Circle<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().gx() * self.u())
-                + rhs.as_inner().mx() * self.x()
-                + rhs.as_inner().vy() * self.y()
-                + rhs.as_inner().vz() * self.z(),
-            -(rhs.as_inner().my() * self.x())
-                + -(rhs.as_inner().vx() * self.y())
-                + rhs.as_inner().gy() * self.u()
-                + rhs.as_inner().vz() * self.w(),
-            -(rhs.as_inner().gz() * self.u())
-                + -(rhs.as_inner().vx() * self.z())
-                + -(rhs.as_inner().vy() * self.w())
-                + rhs.as_inner().mz() * self.x(),
-            rhs.as_inner().gw() * self.u()
-                + rhs.as_inner().mx() * self.w()
-                + rhs.as_inner().my() * self.z()
-                + rhs.as_inner().mz() * self.y(),
-            rhs.as_inner().gw() * self.x()
-                + rhs.as_inner().gx() * self.w()
-                + rhs.as_inner().gy() * self.z()
-                + rhs.as_inner().gz() * self.y(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -13890,28 +8836,7 @@ impl<T: Float> RightContract<Unit<Circle<T>>> for Unit<Sphere<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Circle<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().gx() * self.as_inner().u())
-                + rhs.as_inner().mx() * self.as_inner().x()
-                + rhs.as_inner().vy() * self.as_inner().y()
-                + rhs.as_inner().vz() * self.as_inner().z(),
-            -(rhs.as_inner().my() * self.as_inner().x())
-                + -(rhs.as_inner().vx() * self.as_inner().y())
-                + rhs.as_inner().gy() * self.as_inner().u()
-                + rhs.as_inner().vz() * self.as_inner().w(),
-            -(rhs.as_inner().gz() * self.as_inner().u())
-                + -(rhs.as_inner().vx() * self.as_inner().z())
-                + -(rhs.as_inner().vy() * self.as_inner().w())
-                + rhs.as_inner().mz() * self.as_inner().x(),
-            rhs.as_inner().gw() * self.as_inner().u()
-                + rhs.as_inner().mx() * self.as_inner().w()
-                + rhs.as_inner().my() * self.as_inner().z()
-                + rhs.as_inner().mz() * self.as_inner().y(),
-            rhs.as_inner().gw() * self.as_inner().x()
-                + rhs.as_inner().gx() * self.as_inner().w()
-                + rhs.as_inner().gy() * self.as_inner().z()
-                + rhs.as_inner().gz() * self.as_inner().y(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Sphere`] by [`Dipole`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -13938,38 +8863,7 @@ impl<T: Float> RightContract<Dipole<T>> for Unit<Sphere<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn right_contract(&self, rhs: &Dipole<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.vz() * self.as_inner().u())
-                + rhs.pw() * self.as_inner().y()
-                + rhs.pz() * self.as_inner().x(),
-            -(rhs.py() * self.as_inner().x())
-                + rhs.pw() * self.as_inner().z()
-                + rhs.vy() * self.as_inner().u(),
-            -(rhs.vx() * self.as_inner().u())
-                + rhs.pw() * self.as_inner().w()
-                + rhs.px() * self.as_inner().x(),
-            -(rhs.mz() * self.as_inner().u())
-                + -(rhs.py() * self.as_inner().y())
-                + -(rhs.pz() * self.as_inner().z()),
-            -(rhs.pz() * self.as_inner().w())
-                + rhs.my() * self.as_inner().u()
-                + rhs.px() * self.as_inner().y(),
-            -(rhs.mx() * self.as_inner().u())
-                + rhs.px() * self.as_inner().z()
-                + rhs.py() * self.as_inner().w(),
-            -(rhs.mz() * self.as_inner().x())
-                + -(rhs.vy() * self.as_inner().y())
-                + -(rhs.vz() * self.as_inner().z()),
-            -(rhs.vz() * self.as_inner().w())
-                + rhs.my() * self.as_inner().x()
-                + rhs.vx() * self.as_inner().y(),
-            -(rhs.mx() * self.as_inner().x())
-                + rhs.vx() * self.as_inner().z()
-                + rhs.vy() * self.as_inner().w(),
-            -(rhs.mx() * self.as_inner().y())
-                + -(rhs.my() * self.as_inner().z())
-                + -(rhs.mz() * self.as_inner().w()),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -13977,38 +8871,7 @@ impl<T: Float> RightContract<Unit<Dipole<T>>> for Sphere<T> {
     type Output = Dipole<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Dipole<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().vz() * self.u())
-                + rhs.as_inner().pw() * self.y()
-                + rhs.as_inner().pz() * self.x(),
-            -(rhs.as_inner().py() * self.x())
-                + rhs.as_inner().pw() * self.z()
-                + rhs.as_inner().vy() * self.u(),
-            -(rhs.as_inner().vx() * self.u())
-                + rhs.as_inner().pw() * self.w()
-                + rhs.as_inner().px() * self.x(),
-            -(rhs.as_inner().mz() * self.u())
-                + -(rhs.as_inner().py() * self.y())
-                + -(rhs.as_inner().pz() * self.z()),
-            -(rhs.as_inner().pz() * self.w())
-                + rhs.as_inner().my() * self.u()
-                + rhs.as_inner().px() * self.y(),
-            -(rhs.as_inner().mx() * self.u())
-                + rhs.as_inner().px() * self.z()
-                + rhs.as_inner().py() * self.w(),
-            -(rhs.as_inner().mz() * self.x())
-                + -(rhs.as_inner().vy() * self.y())
-                + -(rhs.as_inner().vz() * self.z()),
-            -(rhs.as_inner().vz() * self.w())
-                + rhs.as_inner().my() * self.x()
-                + rhs.as_inner().vx() * self.y(),
-            -(rhs.as_inner().mx() * self.x())
-                + rhs.as_inner().vx() * self.z()
-                + rhs.as_inner().vy() * self.w(),
-            -(rhs.as_inner().mx() * self.y())
-                + -(rhs.as_inner().my() * self.z())
-                + -(rhs.as_inner().mz() * self.w()),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -14016,38 +8879,7 @@ impl<T: Float> RightContract<Unit<Dipole<T>>> for Unit<Sphere<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Dipole<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().vz() * self.as_inner().u())
-                + rhs.as_inner().pw() * self.as_inner().y()
-                + rhs.as_inner().pz() * self.as_inner().x(),
-            -(rhs.as_inner().py() * self.as_inner().x())
-                + rhs.as_inner().pw() * self.as_inner().z()
-                + rhs.as_inner().vy() * self.as_inner().u(),
-            -(rhs.as_inner().vx() * self.as_inner().u())
-                + rhs.as_inner().pw() * self.as_inner().w()
-                + rhs.as_inner().px() * self.as_inner().x(),
-            -(rhs.as_inner().mz() * self.as_inner().u())
-                + -(rhs.as_inner().py() * self.as_inner().y())
-                + -(rhs.as_inner().pz() * self.as_inner().z()),
-            -(rhs.as_inner().pz() * self.as_inner().w())
-                + rhs.as_inner().my() * self.as_inner().u()
-                + rhs.as_inner().px() * self.as_inner().y(),
-            -(rhs.as_inner().mx() * self.as_inner().u())
-                + rhs.as_inner().px() * self.as_inner().z()
-                + rhs.as_inner().py() * self.as_inner().w(),
-            -(rhs.as_inner().mz() * self.as_inner().x())
-                + -(rhs.as_inner().vy() * self.as_inner().y())
-                + -(rhs.as_inner().vz() * self.as_inner().z()),
-            -(rhs.as_inner().vz() * self.as_inner().w())
-                + rhs.as_inner().my() * self.as_inner().x()
-                + rhs.as_inner().vx() * self.as_inner().y(),
-            -(rhs.as_inner().mx() * self.as_inner().x())
-                + rhs.as_inner().vx() * self.as_inner().z()
-                + rhs.as_inner().vy() * self.as_inner().w(),
-            -(rhs.as_inner().mx() * self.as_inner().y())
-                + -(rhs.as_inner().my() * self.as_inner().z())
-                + -(rhs.as_inner().mz() * self.as_inner().w()),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Sphere`] by [`Plane`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -14068,12 +8900,7 @@ impl<T: Float> RightContract<Plane<T>> for Unit<Sphere<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Plane<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.w() * self.as_inner().x())
-                + -(rhs.x() * self.as_inner().w())
-                + -(rhs.y() * self.as_inner().z())
-                + -(rhs.z() * self.as_inner().y()),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -14081,12 +8908,7 @@ impl<T: Float> RightContract<Unit<Plane<T>>> for Sphere<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Plane<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.x())
-                + -(rhs.as_inner().x() * self.w())
-                + -(rhs.as_inner().y() * self.z())
-                + -(rhs.as_inner().z() * self.y()),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -14094,12 +8916,7 @@ impl<T: Float> RightContract<Unit<Plane<T>>> for Unit<Sphere<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Plane<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().x())
-                + -(rhs.as_inner().x() * self.as_inner().w())
-                + -(rhs.as_inner().y() * self.as_inner().z())
-                + -(rhs.as_inner().z() * self.as_inner().y()),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Sphere`] by [`RoundPoint`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -14126,18 +8943,7 @@ impl<T: Float> RightContract<RoundPoint<T>> for Unit<Sphere<T>> {
     type Output = Circle<T>;
     #[inline]
     fn right_contract(&self, rhs: &RoundPoint<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.u() * self.as_inner().x()) + rhs.w() * self.as_inner().u(),
-            -(rhs.u() * self.as_inner().y()) + -(rhs.z() * self.as_inner().u()),
-            -(rhs.u() * self.as_inner().z()) + rhs.y() * self.as_inner().u(),
-            -(rhs.u() * self.as_inner().w()) + -(rhs.x() * self.as_inner().u()),
-            -(rhs.w() * self.as_inner().y()) + -(rhs.z() * self.as_inner().x()),
-            -(rhs.w() * self.as_inner().z()) + rhs.y() * self.as_inner().x(),
-            -(rhs.w() * self.as_inner().w()) + -(rhs.x() * self.as_inner().x()),
-            rhs.y() * self.as_inner().y() + rhs.z() * self.as_inner().z(),
-            -(rhs.x() * self.as_inner().y()) + rhs.z() * self.as_inner().w(),
-            -(rhs.x() * self.as_inner().z()) + -(rhs.y() * self.as_inner().w()),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -14145,18 +8951,7 @@ impl<T: Float> RightContract<Unit<RoundPoint<T>>> for Sphere<T> {
     type Output = Circle<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().u() * self.x()) + rhs.as_inner().w() * self.u(),
-            -(rhs.as_inner().u() * self.y()) + -(rhs.as_inner().z() * self.u()),
-            -(rhs.as_inner().u() * self.z()) + rhs.as_inner().y() * self.u(),
-            -(rhs.as_inner().u() * self.w()) + -(rhs.as_inner().x() * self.u()),
-            -(rhs.as_inner().w() * self.y()) + -(rhs.as_inner().z() * self.x()),
-            -(rhs.as_inner().w() * self.z()) + rhs.as_inner().y() * self.x(),
-            -(rhs.as_inner().w() * self.w()) + -(rhs.as_inner().x() * self.x()),
-            rhs.as_inner().y() * self.y() + rhs.as_inner().z() * self.z(),
-            -(rhs.as_inner().x() * self.y()) + rhs.as_inner().z() * self.w(),
-            -(rhs.as_inner().x() * self.z()) + -(rhs.as_inner().y() * self.w()),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -14164,23 +8959,7 @@ impl<T: Float> RightContract<Unit<RoundPoint<T>>> for Unit<Sphere<T>> {
     type Output = Circle<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().x()) + rhs.as_inner().w() * self.as_inner().u(),
-            -(rhs.as_inner().u() * self.as_inner().y())
-                + -(rhs.as_inner().z() * self.as_inner().u()),
-            -(rhs.as_inner().u() * self.as_inner().z()) + rhs.as_inner().y() * self.as_inner().u(),
-            -(rhs.as_inner().u() * self.as_inner().w())
-                + -(rhs.as_inner().x() * self.as_inner().u()),
-            -(rhs.as_inner().w() * self.as_inner().y())
-                + -(rhs.as_inner().z() * self.as_inner().x()),
-            -(rhs.as_inner().w() * self.as_inner().z()) + rhs.as_inner().y() * self.as_inner().x(),
-            -(rhs.as_inner().w() * self.as_inner().w())
-                + -(rhs.as_inner().x() * self.as_inner().x()),
-            rhs.as_inner().y() * self.as_inner().y() + rhs.as_inner().z() * self.as_inner().z(),
-            -(rhs.as_inner().x() * self.as_inner().y()) + rhs.as_inner().z() * self.as_inner().w(),
-            -(rhs.as_inner().x() * self.as_inner().z())
-                + -(rhs.as_inner().y() * self.as_inner().w()),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Sphere`] by [`Scalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -14202,13 +8981,7 @@ impl<T: Float> RightContract<Scalar<T>> for Unit<Sphere<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn right_contract(&self, rhs: &Scalar<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.s() * self.as_inner().u(),
-            rhs.s() * self.as_inner().x(),
-            rhs.s() * self.as_inner().y(),
-            rhs.s() * self.as_inner().z(),
-            rhs.s() * self.as_inner().w(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -14216,13 +8989,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Sphere<T> {
     type Output = Sphere<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().s() * self.u(),
-            rhs.as_inner().s() * self.x(),
-            rhs.as_inner().s() * self.y(),
-            rhs.as_inner().s() * self.z(),
-            rhs.as_inner().s() * self.w(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -14230,13 +8997,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Unit<Sphere<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().u(),
-            rhs.as_inner().s() * self.as_inner().x(),
-            rhs.as_inner().s() * self.as_inner().y(),
-            rhs.as_inner().s() * self.as_inner().z(),
-            rhs.as_inner().s() * self.as_inner().w(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Sphere`] by [`Sphere`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -14258,13 +9019,7 @@ impl<T: Float> RightContract<Sphere<T>> for Unit<Sphere<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Sphere<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.w() * self.as_inner().w())
-                + -(rhs.x() * self.as_inner().x())
-                + -(rhs.y() * self.as_inner().y())
-                + -(rhs.z() * self.as_inner().z())
-                + rhs.u() * self.as_inner().u(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -14272,13 +9027,7 @@ impl<T: Float> RightContract<Unit<Sphere<T>>> for Sphere<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Sphere<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.w())
-                + -(rhs.as_inner().x() * self.x())
-                + -(rhs.as_inner().y() * self.y())
-                + -(rhs.as_inner().z() * self.z())
-                + rhs.as_inner().u() * self.u(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -14286,13 +9035,7 @@ impl<T: Float> RightContract<Unit<Sphere<T>>> for Unit<Sphere<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Sphere<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().w())
-                + -(rhs.as_inner().x() * self.as_inner().x())
-                + -(rhs.as_inner().y() * self.as_inner().y())
-                + -(rhs.as_inner().z() * self.as_inner().z())
-                + rhs.as_inner().u() * self.as_inner().u(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Sandwich product: [`Circle`] x [`Circle`] x rev([`Circle`]).\n\nThe sandwich product `v x a x rev(v)` applies the transformation\nrepresented by the versor `v` to the operand `a`. For rotors, this\nperforms rotation; for motors, it performs rigid body transformation."]
@@ -132296,18 +127039,7 @@ impl<T: Float> BulkContract<Circle<T>> for Unit<Circle<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Circle<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.mx() * self.as_inner().mx())
-                + -(rhs.my() * self.as_inner().my())
-                + -(rhs.mz() * self.as_inner().mz())
-                + -(rhs.vx() * self.as_inner().vx())
-                + -(rhs.vy() * self.as_inner().vy())
-                + -(rhs.vz() * self.as_inner().vz())
-                + rhs.gw() * self.as_inner().gw()
-                + rhs.gx() * self.as_inner().gx()
-                + rhs.gy() * self.as_inner().gy()
-                + rhs.gz() * self.as_inner().gz(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -132315,18 +127047,7 @@ impl<T: Float> BulkContract<Unit<Circle<T>>> for Circle<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Circle<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.mx())
-                + -(rhs.as_inner().my() * self.my())
-                + -(rhs.as_inner().mz() * self.mz())
-                + -(rhs.as_inner().vx() * self.vx())
-                + -(rhs.as_inner().vy() * self.vy())
-                + -(rhs.as_inner().vz() * self.vz())
-                + rhs.as_inner().gw() * self.gw()
-                + rhs.as_inner().gx() * self.gx()
-                + rhs.as_inner().gy() * self.gy()
-                + rhs.as_inner().gz() * self.gz(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -132334,18 +127055,7 @@ impl<T: Float> BulkContract<Unit<Circle<T>>> for Unit<Circle<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Circle<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.as_inner().mx())
-                + -(rhs.as_inner().my() * self.as_inner().my())
-                + -(rhs.as_inner().mz() * self.as_inner().mz())
-                + -(rhs.as_inner().vx() * self.as_inner().vx())
-                + -(rhs.as_inner().vy() * self.as_inner().vy())
-                + -(rhs.as_inner().vz() * self.as_inner().vz())
-                + rhs.as_inner().gw() * self.as_inner().gw()
-                + rhs.as_inner().gx() * self.as_inner().gx()
-                + rhs.as_inner().gy() * self.as_inner().gy()
-                + rhs.as_inner().gz() * self.as_inner().gz(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Circle`] with [`Dipole`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -132392,38 +127102,7 @@ impl<T: Float> BulkContract<Dipole<T>> for Unit<Circle<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Dipole<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.pw() * self.as_inner().vx())
-                + -(rhs.py() * self.as_inner().mz())
-                + -(rhs.pz() * self.as_inner().my())
-                + rhs.mz() * self.as_inner().gw()
-                + rhs.vy() * self.as_inner().gz()
-                + rhs.vz() * self.as_inner().gy(),
-            -(rhs.my() * self.as_inner().gw())
-                + -(rhs.pw() * self.as_inner().vy())
-                + -(rhs.pz() * self.as_inner().mx())
-                + -(rhs.vx() * self.as_inner().gz())
-                + rhs.px() * self.as_inner().mz()
-                + rhs.vz() * self.as_inner().gx(),
-            -(rhs.pw() * self.as_inner().vz())
-                + -(rhs.vx() * self.as_inner().gy())
-                + -(rhs.vy() * self.as_inner().gx())
-                + rhs.mx() * self.as_inner().gw()
-                + rhs.px() * self.as_inner().my()
-                + rhs.py() * self.as_inner().mx(),
-            rhs.mx() * self.as_inner().gz()
-                + rhs.my() * self.as_inner().gy()
-                + rhs.mz() * self.as_inner().gx()
-                + rhs.px() * self.as_inner().vx()
-                + rhs.py() * self.as_inner().vy()
-                + rhs.pz() * self.as_inner().vz(),
-            rhs.mx() * self.as_inner().mz()
-                + rhs.my() * self.as_inner().my()
-                + rhs.mz() * self.as_inner().mx()
-                + rhs.vx() * self.as_inner().vx()
-                + rhs.vy() * self.as_inner().vy()
-                + rhs.vz() * self.as_inner().vz(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -132431,38 +127110,7 @@ impl<T: Float> BulkContract<Unit<Dipole<T>>> for Circle<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Dipole<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().pw() * self.vx())
-                + -(rhs.as_inner().py() * self.mz())
-                + -(rhs.as_inner().pz() * self.my())
-                + rhs.as_inner().mz() * self.gw()
-                + rhs.as_inner().vy() * self.gz()
-                + rhs.as_inner().vz() * self.gy(),
-            -(rhs.as_inner().my() * self.gw())
-                + -(rhs.as_inner().pw() * self.vy())
-                + -(rhs.as_inner().pz() * self.mx())
-                + -(rhs.as_inner().vx() * self.gz())
-                + rhs.as_inner().px() * self.mz()
-                + rhs.as_inner().vz() * self.gx(),
-            -(rhs.as_inner().pw() * self.vz())
-                + -(rhs.as_inner().vx() * self.gy())
-                + -(rhs.as_inner().vy() * self.gx())
-                + rhs.as_inner().mx() * self.gw()
-                + rhs.as_inner().px() * self.my()
-                + rhs.as_inner().py() * self.mx(),
-            rhs.as_inner().mx() * self.gz()
-                + rhs.as_inner().my() * self.gy()
-                + rhs.as_inner().mz() * self.gx()
-                + rhs.as_inner().px() * self.vx()
-                + rhs.as_inner().py() * self.vy()
-                + rhs.as_inner().pz() * self.vz(),
-            rhs.as_inner().mx() * self.mz()
-                + rhs.as_inner().my() * self.my()
-                + rhs.as_inner().mz() * self.mx()
-                + rhs.as_inner().vx() * self.vx()
-                + rhs.as_inner().vy() * self.vy()
-                + rhs.as_inner().vz() * self.vz(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -132470,38 +127118,7 @@ impl<T: Float> BulkContract<Unit<Dipole<T>>> for Unit<Circle<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Dipole<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().pw() * self.as_inner().vx())
-                + -(rhs.as_inner().py() * self.as_inner().mz())
-                + -(rhs.as_inner().pz() * self.as_inner().my())
-                + rhs.as_inner().mz() * self.as_inner().gw()
-                + rhs.as_inner().vy() * self.as_inner().gz()
-                + rhs.as_inner().vz() * self.as_inner().gy(),
-            -(rhs.as_inner().my() * self.as_inner().gw())
-                + -(rhs.as_inner().pw() * self.as_inner().vy())
-                + -(rhs.as_inner().pz() * self.as_inner().mx())
-                + -(rhs.as_inner().vx() * self.as_inner().gz())
-                + rhs.as_inner().px() * self.as_inner().mz()
-                + rhs.as_inner().vz() * self.as_inner().gx(),
-            -(rhs.as_inner().pw() * self.as_inner().vz())
-                + -(rhs.as_inner().vx() * self.as_inner().gy())
-                + -(rhs.as_inner().vy() * self.as_inner().gx())
-                + rhs.as_inner().mx() * self.as_inner().gw()
-                + rhs.as_inner().px() * self.as_inner().my()
-                + rhs.as_inner().py() * self.as_inner().mx(),
-            rhs.as_inner().mx() * self.as_inner().gz()
-                + rhs.as_inner().my() * self.as_inner().gy()
-                + rhs.as_inner().mz() * self.as_inner().gx()
-                + rhs.as_inner().px() * self.as_inner().vx()
-                + rhs.as_inner().py() * self.as_inner().vy()
-                + rhs.as_inner().pz() * self.as_inner().vz(),
-            rhs.as_inner().mx() * self.as_inner().mz()
-                + rhs.as_inner().my() * self.as_inner().my()
-                + rhs.as_inner().mz() * self.as_inner().mx()
-                + rhs.as_inner().vx() * self.as_inner().vx()
-                + rhs.as_inner().vy() * self.as_inner().vy()
-                + rhs.as_inner().vz() * self.as_inner().vz(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Circle`] with [`Line`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -132524,14 +127141,7 @@ impl<T: Float> BulkContract<Line<T>> for Unit<Circle<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Line<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.mx() * self.as_inner().mx())
-                + -(rhs.my() * self.as_inner().my())
-                + -(rhs.mz() * self.as_inner().mz())
-                + -(rhs.vx() * self.as_inner().vx())
-                + -(rhs.vy() * self.as_inner().vy())
-                + -(rhs.vz() * self.as_inner().vz()),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -132539,14 +127149,7 @@ impl<T: Float> BulkContract<Unit<Line<T>>> for Circle<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.mx())
-                + -(rhs.as_inner().my() * self.my())
-                + -(rhs.as_inner().mz() * self.mz())
-                + -(rhs.as_inner().vx() * self.vx())
-                + -(rhs.as_inner().vy() * self.vy())
-                + -(rhs.as_inner().vz() * self.vz()),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -132554,14 +127157,7 @@ impl<T: Float> BulkContract<Unit<Line<T>>> for Unit<Circle<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.as_inner().mx())
-                + -(rhs.as_inner().my() * self.as_inner().my())
-                + -(rhs.as_inner().mz() * self.as_inner().mz())
-                + -(rhs.as_inner().vx() * self.as_inner().vx())
-                + -(rhs.as_inner().vy() * self.as_inner().vy())
-                + -(rhs.as_inner().vz() * self.as_inner().vz()),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Circle`] with [`RoundPoint`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -132588,38 +127184,7 @@ impl<T: Float> BulkContract<RoundPoint<T>> for Unit<Circle<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &RoundPoint<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.u() * self.as_inner().mz())
-                + rhs.w() * self.as_inner().gz()
-                + rhs.z() * self.as_inner().gw(),
-            -(rhs.u() * self.as_inner().my())
-                + -(rhs.y() * self.as_inner().gw())
-                + rhs.w() * self.as_inner().gy(),
-            -(rhs.u() * self.as_inner().mx())
-                + rhs.w() * self.as_inner().gx()
-                + rhs.x() * self.as_inner().gw(),
-            -(rhs.u() * self.as_inner().vx())
-                + -(rhs.y() * self.as_inner().gz())
-                + -(rhs.z() * self.as_inner().gy()),
-            -(rhs.u() * self.as_inner().vy())
-                + -(rhs.z() * self.as_inner().gx())
-                + rhs.x() * self.as_inner().gz(),
-            -(rhs.u() * self.as_inner().vz())
-                + rhs.x() * self.as_inner().gy()
-                + rhs.y() * self.as_inner().gx(),
-            -(rhs.w() * self.as_inner().vx())
-                + -(rhs.y() * self.as_inner().mz())
-                + -(rhs.z() * self.as_inner().my()),
-            -(rhs.w() * self.as_inner().vy())
-                + -(rhs.z() * self.as_inner().mx())
-                + rhs.x() * self.as_inner().mz(),
-            -(rhs.w() * self.as_inner().vz())
-                + rhs.x() * self.as_inner().my()
-                + rhs.y() * self.as_inner().mx(),
-            rhs.x() * self.as_inner().vx()
-                + rhs.y() * self.as_inner().vy()
-                + rhs.z() * self.as_inner().vz(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -132627,38 +127192,7 @@ impl<T: Float> BulkContract<Unit<RoundPoint<T>>> for Circle<T> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().u() * self.mz())
-                + rhs.as_inner().w() * self.gz()
-                + rhs.as_inner().z() * self.gw(),
-            -(rhs.as_inner().u() * self.my())
-                + -(rhs.as_inner().y() * self.gw())
-                + rhs.as_inner().w() * self.gy(),
-            -(rhs.as_inner().u() * self.mx())
-                + rhs.as_inner().w() * self.gx()
-                + rhs.as_inner().x() * self.gw(),
-            -(rhs.as_inner().u() * self.vx())
-                + -(rhs.as_inner().y() * self.gz())
-                + -(rhs.as_inner().z() * self.gy()),
-            -(rhs.as_inner().u() * self.vy())
-                + -(rhs.as_inner().z() * self.gx())
-                + rhs.as_inner().x() * self.gz(),
-            -(rhs.as_inner().u() * self.vz())
-                + rhs.as_inner().x() * self.gy()
-                + rhs.as_inner().y() * self.gx(),
-            -(rhs.as_inner().w() * self.vx())
-                + -(rhs.as_inner().y() * self.mz())
-                + -(rhs.as_inner().z() * self.my()),
-            -(rhs.as_inner().w() * self.vy())
-                + -(rhs.as_inner().z() * self.mx())
-                + rhs.as_inner().x() * self.mz(),
-            -(rhs.as_inner().w() * self.vz())
-                + rhs.as_inner().x() * self.my()
-                + rhs.as_inner().y() * self.mx(),
-            rhs.as_inner().x() * self.vx()
-                + rhs.as_inner().y() * self.vy()
-                + rhs.as_inner().z() * self.vz(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -132666,38 +127200,7 @@ impl<T: Float> BulkContract<Unit<RoundPoint<T>>> for Unit<Circle<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().mz())
-                + rhs.as_inner().w() * self.as_inner().gz()
-                + rhs.as_inner().z() * self.as_inner().gw(),
-            -(rhs.as_inner().u() * self.as_inner().my())
-                + -(rhs.as_inner().y() * self.as_inner().gw())
-                + rhs.as_inner().w() * self.as_inner().gy(),
-            -(rhs.as_inner().u() * self.as_inner().mx())
-                + rhs.as_inner().w() * self.as_inner().gx()
-                + rhs.as_inner().x() * self.as_inner().gw(),
-            -(rhs.as_inner().u() * self.as_inner().vx())
-                + -(rhs.as_inner().y() * self.as_inner().gz())
-                + -(rhs.as_inner().z() * self.as_inner().gy()),
-            -(rhs.as_inner().u() * self.as_inner().vy())
-                + -(rhs.as_inner().z() * self.as_inner().gx())
-                + rhs.as_inner().x() * self.as_inner().gz(),
-            -(rhs.as_inner().u() * self.as_inner().vz())
-                + rhs.as_inner().x() * self.as_inner().gy()
-                + rhs.as_inner().y() * self.as_inner().gx(),
-            -(rhs.as_inner().w() * self.as_inner().vx())
-                + -(rhs.as_inner().y() * self.as_inner().mz())
-                + -(rhs.as_inner().z() * self.as_inner().my()),
-            -(rhs.as_inner().w() * self.as_inner().vy())
-                + -(rhs.as_inner().z() * self.as_inner().mx())
-                + rhs.as_inner().x() * self.as_inner().mz(),
-            -(rhs.as_inner().w() * self.as_inner().vz())
-                + rhs.as_inner().x() * self.as_inner().my()
-                + rhs.as_inner().y() * self.as_inner().mx(),
-            rhs.as_inner().x() * self.as_inner().vx()
-                + rhs.as_inner().y() * self.as_inner().vy()
-                + rhs.as_inner().z() * self.as_inner().vz(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Circle`] with [`Scalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -132724,18 +127227,7 @@ impl<T: Float> BulkContract<Scalar<T>> for Unit<Circle<T>> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Scalar<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.s() * self.as_inner().gw(),
-            rhs.s() * self.as_inner().gz(),
-            rhs.s() * self.as_inner().gy(),
-            rhs.s() * self.as_inner().gx(),
-            rhs.s() * self.as_inner().mz(),
-            rhs.s() * self.as_inner().my(),
-            rhs.s() * self.as_inner().mx(),
-            rhs.s() * self.as_inner().vx(),
-            rhs.s() * self.as_inner().vy(),
-            rhs.s() * self.as_inner().vz(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -132743,18 +127235,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Circle<T> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().s() * self.gw(),
-            rhs.as_inner().s() * self.gz(),
-            rhs.as_inner().s() * self.gy(),
-            rhs.as_inner().s() * self.gx(),
-            rhs.as_inner().s() * self.mz(),
-            rhs.as_inner().s() * self.my(),
-            rhs.as_inner().s() * self.mx(),
-            rhs.as_inner().s() * self.vx(),
-            rhs.as_inner().s() * self.vy(),
-            rhs.as_inner().s() * self.vz(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -132762,18 +127243,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Unit<Circle<T>> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().gw(),
-            rhs.as_inner().s() * self.as_inner().gz(),
-            rhs.as_inner().s() * self.as_inner().gy(),
-            rhs.as_inner().s() * self.as_inner().gx(),
-            rhs.as_inner().s() * self.as_inner().mz(),
-            rhs.as_inner().s() * self.as_inner().my(),
-            rhs.as_inner().s() * self.as_inner().mx(),
-            rhs.as_inner().s() * self.as_inner().vx(),
-            rhs.as_inner().s() * self.as_inner().vy(),
-            rhs.as_inner().s() * self.as_inner().vz(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Dipole`] with [`Dipole`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -132800,18 +127270,7 @@ impl<T: Float> BulkContract<Dipole<T>> for Unit<Dipole<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Dipole<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.pw() * self.as_inner().pw())
-                + -(rhs.px() * self.as_inner().px())
-                + -(rhs.py() * self.as_inner().py())
-                + -(rhs.pz() * self.as_inner().pz())
-                + rhs.mx() * self.as_inner().mx()
-                + rhs.my() * self.as_inner().my()
-                + rhs.mz() * self.as_inner().mz()
-                + rhs.vx() * self.as_inner().vx()
-                + rhs.vy() * self.as_inner().vy()
-                + rhs.vz() * self.as_inner().vz(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -132819,18 +127278,7 @@ impl<T: Float> BulkContract<Unit<Dipole<T>>> for Dipole<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Dipole<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().pw() * self.pw())
-                + -(rhs.as_inner().px() * self.px())
-                + -(rhs.as_inner().py() * self.py())
-                + -(rhs.as_inner().pz() * self.pz())
-                + rhs.as_inner().mx() * self.mx()
-                + rhs.as_inner().my() * self.my()
-                + rhs.as_inner().mz() * self.mz()
-                + rhs.as_inner().vx() * self.vx()
-                + rhs.as_inner().vy() * self.vy()
-                + rhs.as_inner().vz() * self.vz(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -132838,18 +127286,7 @@ impl<T: Float> BulkContract<Unit<Dipole<T>>> for Unit<Dipole<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Dipole<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().pw() * self.as_inner().pw())
-                + -(rhs.as_inner().px() * self.as_inner().px())
-                + -(rhs.as_inner().py() * self.as_inner().py())
-                + -(rhs.as_inner().pz() * self.as_inner().pz())
-                + rhs.as_inner().mx() * self.as_inner().mx()
-                + rhs.as_inner().my() * self.as_inner().my()
-                + rhs.as_inner().mz() * self.as_inner().mz()
-                + rhs.as_inner().vx() * self.as_inner().vx()
-                + rhs.as_inner().vy() * self.as_inner().vy()
-                + rhs.as_inner().vz() * self.as_inner().vz(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Dipole`] with [`FlatPoint`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -132870,12 +127307,7 @@ impl<T: Float> BulkContract<FlatPoint<T>> for Unit<Dipole<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &FlatPoint<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.pw() * self.as_inner().pw())
-                + -(rhs.px() * self.as_inner().px())
-                + -(rhs.py() * self.as_inner().py())
-                + -(rhs.pz() * self.as_inner().pz()),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -132883,12 +127315,7 @@ impl<T: Float> BulkContract<Unit<FlatPoint<T>>> for Dipole<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<FlatPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().pw() * self.pw())
-                + -(rhs.as_inner().px() * self.px())
-                + -(rhs.as_inner().py() * self.py())
-                + -(rhs.as_inner().pz() * self.pz()),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -132896,12 +127323,7 @@ impl<T: Float> BulkContract<Unit<FlatPoint<T>>> for Unit<Dipole<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<FlatPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().pw() * self.as_inner().pw())
-                + -(rhs.as_inner().px() * self.as_inner().px())
-                + -(rhs.as_inner().py() * self.as_inner().py())
-                + -(rhs.as_inner().pz() * self.as_inner().pz()),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Dipole`] with [`RoundPoint`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -132932,28 +127354,7 @@ impl<T: Float> BulkContract<RoundPoint<T>> for Unit<Dipole<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &RoundPoint<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.w() * self.as_inner().vx())
-                + -(rhs.y() * self.as_inner().mx())
-                + -(rhs.z() * self.as_inner().my())
-                + rhs.u() * self.as_inner().px(),
-            -(rhs.w() * self.as_inner().vy())
-                + -(rhs.z() * self.as_inner().mz())
-                + rhs.u() * self.as_inner().py()
-                + rhs.x() * self.as_inner().mx(),
-            -(rhs.w() * self.as_inner().vz())
-                + rhs.u() * self.as_inner().pz()
-                + rhs.x() * self.as_inner().my()
-                + rhs.y() * self.as_inner().mz(),
-            rhs.u() * self.as_inner().pw()
-                + rhs.x() * self.as_inner().vx()
-                + rhs.y() * self.as_inner().vy()
-                + rhs.z() * self.as_inner().vz(),
-            rhs.w() * self.as_inner().pw()
-                + rhs.x() * self.as_inner().px()
-                + rhs.y() * self.as_inner().py()
-                + rhs.z() * self.as_inner().pz(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -132961,28 +127362,7 @@ impl<T: Float> BulkContract<Unit<RoundPoint<T>>> for Dipole<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<RoundPoint<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().w() * self.vx())
-                + -(rhs.as_inner().y() * self.mx())
-                + -(rhs.as_inner().z() * self.my())
-                + rhs.as_inner().u() * self.px(),
-            -(rhs.as_inner().w() * self.vy())
-                + -(rhs.as_inner().z() * self.mz())
-                + rhs.as_inner().u() * self.py()
-                + rhs.as_inner().x() * self.mx(),
-            -(rhs.as_inner().w() * self.vz())
-                + rhs.as_inner().u() * self.pz()
-                + rhs.as_inner().x() * self.my()
-                + rhs.as_inner().y() * self.mz(),
-            rhs.as_inner().u() * self.pw()
-                + rhs.as_inner().x() * self.vx()
-                + rhs.as_inner().y() * self.vy()
-                + rhs.as_inner().z() * self.vz(),
-            rhs.as_inner().w() * self.pw()
-                + rhs.as_inner().x() * self.px()
-                + rhs.as_inner().y() * self.py()
-                + rhs.as_inner().z() * self.pz(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -132990,28 +127370,7 @@ impl<T: Float> BulkContract<Unit<RoundPoint<T>>> for Unit<Dipole<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<RoundPoint<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().vx())
-                + -(rhs.as_inner().y() * self.as_inner().mx())
-                + -(rhs.as_inner().z() * self.as_inner().my())
-                + rhs.as_inner().u() * self.as_inner().px(),
-            -(rhs.as_inner().w() * self.as_inner().vy())
-                + -(rhs.as_inner().z() * self.as_inner().mz())
-                + rhs.as_inner().u() * self.as_inner().py()
-                + rhs.as_inner().x() * self.as_inner().mx(),
-            -(rhs.as_inner().w() * self.as_inner().vz())
-                + rhs.as_inner().u() * self.as_inner().pz()
-                + rhs.as_inner().x() * self.as_inner().my()
-                + rhs.as_inner().y() * self.as_inner().mz(),
-            rhs.as_inner().u() * self.as_inner().pw()
-                + rhs.as_inner().x() * self.as_inner().vx()
-                + rhs.as_inner().y() * self.as_inner().vy()
-                + rhs.as_inner().z() * self.as_inner().vz(),
-            rhs.as_inner().w() * self.as_inner().pw()
-                + rhs.as_inner().x() * self.as_inner().px()
-                + rhs.as_inner().y() * self.as_inner().py()
-                + rhs.as_inner().z() * self.as_inner().pz(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Dipole`] with [`Scalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -133038,18 +127397,7 @@ impl<T: Float> BulkContract<Scalar<T>> for Unit<Dipole<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Scalar<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.s() * self.as_inner().mx(),
-            rhs.s() * self.as_inner().my(),
-            rhs.s() * self.as_inner().mz(),
-            rhs.s() * self.as_inner().vx(),
-            rhs.s() * self.as_inner().vy(),
-            rhs.s() * self.as_inner().vz(),
-            rhs.s() * self.as_inner().px(),
-            rhs.s() * self.as_inner().py(),
-            rhs.s() * self.as_inner().pz(),
-            rhs.s() * self.as_inner().pw(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -133057,18 +127405,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Dipole<T> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().s() * self.mx(),
-            rhs.as_inner().s() * self.my(),
-            rhs.as_inner().s() * self.mz(),
-            rhs.as_inner().s() * self.vx(),
-            rhs.as_inner().s() * self.vy(),
-            rhs.as_inner().s() * self.vz(),
-            rhs.as_inner().s() * self.px(),
-            rhs.as_inner().s() * self.py(),
-            rhs.as_inner().s() * self.pz(),
-            rhs.as_inner().s() * self.pw(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -133076,18 +127413,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Unit<Dipole<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().mx(),
-            rhs.as_inner().s() * self.as_inner().my(),
-            rhs.as_inner().s() * self.as_inner().mz(),
-            rhs.as_inner().s() * self.as_inner().vx(),
-            rhs.as_inner().s() * self.as_inner().vy(),
-            rhs.as_inner().s() * self.as_inner().vz(),
-            rhs.as_inner().s() * self.as_inner().px(),
-            rhs.as_inner().s() * self.as_inner().py(),
-            rhs.as_inner().s() * self.as_inner().pz(),
-            rhs.as_inner().s() * self.as_inner().pw(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`FlatPoint`] with [`Dipole`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -133108,12 +127434,7 @@ impl<T: Float> BulkContract<Dipole<T>> for Unit<FlatPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Dipole<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.pw() * self.as_inner().pw())
-                + -(rhs.px() * self.as_inner().px())
-                + -(rhs.py() * self.as_inner().py())
-                + -(rhs.pz() * self.as_inner().pz()),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -133121,12 +127442,7 @@ impl<T: Float> BulkContract<Unit<Dipole<T>>> for FlatPoint<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Dipole<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().pw() * self.pw())
-                + -(rhs.as_inner().px() * self.px())
-                + -(rhs.as_inner().py() * self.py())
-                + -(rhs.as_inner().pz() * self.pz()),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -133134,12 +127450,7 @@ impl<T: Float> BulkContract<Unit<Dipole<T>>> for Unit<FlatPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Dipole<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().pw() * self.as_inner().pw())
-                + -(rhs.as_inner().px() * self.as_inner().px())
-                + -(rhs.as_inner().py() * self.as_inner().py())
-                + -(rhs.as_inner().pz() * self.as_inner().pz()),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`FlatPoint`] with [`FlatPoint`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -133160,12 +127471,7 @@ impl<T: Float> BulkContract<FlatPoint<T>> for Unit<FlatPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &FlatPoint<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.pw() * self.as_inner().pw())
-                + -(rhs.px() * self.as_inner().px())
-                + -(rhs.py() * self.as_inner().py())
-                + -(rhs.pz() * self.as_inner().pz()),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -133173,12 +127479,7 @@ impl<T: Float> BulkContract<Unit<FlatPoint<T>>> for FlatPoint<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<FlatPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().pw() * self.pw())
-                + -(rhs.as_inner().px() * self.px())
-                + -(rhs.as_inner().py() * self.py())
-                + -(rhs.as_inner().pz() * self.pz()),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -133186,12 +127487,7 @@ impl<T: Float> BulkContract<Unit<FlatPoint<T>>> for Unit<FlatPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<FlatPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().pw() * self.as_inner().pw())
-                + -(rhs.as_inner().px() * self.as_inner().px())
-                + -(rhs.as_inner().py() * self.as_inner().py())
-                + -(rhs.as_inner().pz() * self.as_inner().pz()),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`FlatPoint`] with [`RoundPoint`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -133213,16 +127509,7 @@ impl<T: Float> BulkContract<RoundPoint<T>> for Unit<FlatPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &RoundPoint<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.u() * self.as_inner().px(),
-            rhs.u() * self.as_inner().py(),
-            rhs.u() * self.as_inner().pz(),
-            rhs.u() * self.as_inner().pw(),
-            rhs.w() * self.as_inner().pw()
-                + rhs.x() * self.as_inner().px()
-                + rhs.y() * self.as_inner().py()
-                + rhs.z() * self.as_inner().pz(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -133230,16 +127517,7 @@ impl<T: Float> BulkContract<Unit<RoundPoint<T>>> for FlatPoint<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<RoundPoint<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().u() * self.px(),
-            rhs.as_inner().u() * self.py(),
-            rhs.as_inner().u() * self.pz(),
-            rhs.as_inner().u() * self.pw(),
-            rhs.as_inner().w() * self.pw()
-                + rhs.as_inner().x() * self.px()
-                + rhs.as_inner().y() * self.py()
-                + rhs.as_inner().z() * self.pz(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -133247,16 +127525,7 @@ impl<T: Float> BulkContract<Unit<RoundPoint<T>>> for Unit<FlatPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<RoundPoint<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().u() * self.as_inner().px(),
-            rhs.as_inner().u() * self.as_inner().py(),
-            rhs.as_inner().u() * self.as_inner().pz(),
-            rhs.as_inner().u() * self.as_inner().pw(),
-            rhs.as_inner().w() * self.as_inner().pw()
-                + rhs.as_inner().x() * self.as_inner().px()
-                + rhs.as_inner().y() * self.as_inner().py()
-                + rhs.as_inner().z() * self.as_inner().pz(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`FlatPoint`] with [`Scalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -133277,12 +127546,7 @@ impl<T: Float> BulkContract<Scalar<T>> for Unit<FlatPoint<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Scalar<T>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.s() * self.as_inner().px(),
-            rhs.s() * self.as_inner().py(),
-            rhs.s() * self.as_inner().pz(),
-            rhs.s() * self.as_inner().pw(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -133290,12 +127554,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for FlatPoint<T> {
     type Output = FlatPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.as_inner().s() * self.px(),
-            rhs.as_inner().s() * self.py(),
-            rhs.as_inner().s() * self.pz(),
-            rhs.as_inner().s() * self.pw(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -133303,12 +127562,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Unit<FlatPoint<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().px(),
-            rhs.as_inner().s() * self.as_inner().py(),
-            rhs.as_inner().s() * self.as_inner().pz(),
-            rhs.as_inner().s() * self.as_inner().pw(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Line`] with [`Circle`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -133331,14 +127585,7 @@ impl<T: Float> BulkContract<Circle<T>> for Unit<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Circle<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.mx() * self.as_inner().mx())
-                + -(rhs.my() * self.as_inner().my())
-                + -(rhs.mz() * self.as_inner().mz())
-                + -(rhs.vx() * self.as_inner().vx())
-                + -(rhs.vy() * self.as_inner().vy())
-                + -(rhs.vz() * self.as_inner().vz()),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -133346,14 +127593,7 @@ impl<T: Float> BulkContract<Unit<Circle<T>>> for Line<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Circle<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.mx())
-                + -(rhs.as_inner().my() * self.my())
-                + -(rhs.as_inner().mz() * self.mz())
-                + -(rhs.as_inner().vx() * self.vx())
-                + -(rhs.as_inner().vy() * self.vy())
-                + -(rhs.as_inner().vz() * self.vz()),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -133361,14 +127601,7 @@ impl<T: Float> BulkContract<Unit<Circle<T>>> for Unit<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Circle<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.as_inner().mx())
-                + -(rhs.as_inner().my() * self.as_inner().my())
-                + -(rhs.as_inner().mz() * self.as_inner().mz())
-                + -(rhs.as_inner().vx() * self.as_inner().vx())
-                + -(rhs.as_inner().vy() * self.as_inner().vy())
-                + -(rhs.as_inner().vz() * self.as_inner().vz()),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Line`] with [`Dipole`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -133395,26 +127628,7 @@ impl<T: Float> BulkContract<Dipole<T>> for Unit<Line<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Dipole<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.pw() * self.as_inner().vx())
-                + -(rhs.py() * self.as_inner().mz())
-                + -(rhs.pz() * self.as_inner().my()),
-            -(rhs.pw() * self.as_inner().vy())
-                + -(rhs.pz() * self.as_inner().mx())
-                + rhs.px() * self.as_inner().mz(),
-            -(rhs.pw() * self.as_inner().vz())
-                + rhs.px() * self.as_inner().my()
-                + rhs.py() * self.as_inner().mx(),
-            rhs.px() * self.as_inner().vx()
-                + rhs.py() * self.as_inner().vy()
-                + rhs.pz() * self.as_inner().vz(),
-            rhs.mx() * self.as_inner().mz()
-                + rhs.my() * self.as_inner().my()
-                + rhs.mz() * self.as_inner().mx()
-                + rhs.vx() * self.as_inner().vx()
-                + rhs.vy() * self.as_inner().vy()
-                + rhs.vz() * self.as_inner().vz(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -133422,26 +127636,7 @@ impl<T: Float> BulkContract<Unit<Dipole<T>>> for Line<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Dipole<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().pw() * self.vx())
-                + -(rhs.as_inner().py() * self.mz())
-                + -(rhs.as_inner().pz() * self.my()),
-            -(rhs.as_inner().pw() * self.vy())
-                + -(rhs.as_inner().pz() * self.mx())
-                + rhs.as_inner().px() * self.mz(),
-            -(rhs.as_inner().pw() * self.vz())
-                + rhs.as_inner().px() * self.my()
-                + rhs.as_inner().py() * self.mx(),
-            rhs.as_inner().px() * self.vx()
-                + rhs.as_inner().py() * self.vy()
-                + rhs.as_inner().pz() * self.vz(),
-            rhs.as_inner().mx() * self.mz()
-                + rhs.as_inner().my() * self.my()
-                + rhs.as_inner().mz() * self.mx()
-                + rhs.as_inner().vx() * self.vx()
-                + rhs.as_inner().vy() * self.vy()
-                + rhs.as_inner().vz() * self.vz(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -133449,26 +127644,7 @@ impl<T: Float> BulkContract<Unit<Dipole<T>>> for Unit<Line<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Dipole<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().pw() * self.as_inner().vx())
-                + -(rhs.as_inner().py() * self.as_inner().mz())
-                + -(rhs.as_inner().pz() * self.as_inner().my()),
-            -(rhs.as_inner().pw() * self.as_inner().vy())
-                + -(rhs.as_inner().pz() * self.as_inner().mx())
-                + rhs.as_inner().px() * self.as_inner().mz(),
-            -(rhs.as_inner().pw() * self.as_inner().vz())
-                + rhs.as_inner().px() * self.as_inner().my()
-                + rhs.as_inner().py() * self.as_inner().mx(),
-            rhs.as_inner().px() * self.as_inner().vx()
-                + rhs.as_inner().py() * self.as_inner().vy()
-                + rhs.as_inner().pz() * self.as_inner().vz(),
-            rhs.as_inner().mx() * self.as_inner().mz()
-                + rhs.as_inner().my() * self.as_inner().my()
-                + rhs.as_inner().mz() * self.as_inner().mx()
-                + rhs.as_inner().vx() * self.as_inner().vx()
-                + rhs.as_inner().vy() * self.as_inner().vy()
-                + rhs.as_inner().vz() * self.as_inner().vz(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Line`] with [`Line`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -133491,14 +127667,7 @@ impl<T: Float> BulkContract<Line<T>> for Unit<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Line<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.mx() * self.as_inner().mx())
-                + -(rhs.my() * self.as_inner().my())
-                + -(rhs.mz() * self.as_inner().mz())
-                + -(rhs.vx() * self.as_inner().vx())
-                + -(rhs.vy() * self.as_inner().vy())
-                + -(rhs.vz() * self.as_inner().vz()),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -133506,14 +127675,7 @@ impl<T: Float> BulkContract<Unit<Line<T>>> for Line<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.mx())
-                + -(rhs.as_inner().my() * self.my())
-                + -(rhs.as_inner().mz() * self.mz())
-                + -(rhs.as_inner().vx() * self.vx())
-                + -(rhs.as_inner().vy() * self.vy())
-                + -(rhs.as_inner().vz() * self.vz()),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -133521,14 +127683,7 @@ impl<T: Float> BulkContract<Unit<Line<T>>> for Unit<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.as_inner().mx())
-                + -(rhs.as_inner().my() * self.as_inner().my())
-                + -(rhs.as_inner().mz() * self.as_inner().mz())
-                + -(rhs.as_inner().vx() * self.as_inner().vx())
-                + -(rhs.as_inner().vy() * self.as_inner().vy())
-                + -(rhs.as_inner().vz() * self.as_inner().vz()),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Line`] with [`RoundPoint`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -133555,26 +127710,7 @@ impl<T: Float> BulkContract<RoundPoint<T>> for Unit<Line<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &RoundPoint<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.u() * self.as_inner().mz()),
-            -(rhs.u() * self.as_inner().my()),
-            -(rhs.u() * self.as_inner().mx()),
-            -(rhs.u() * self.as_inner().vx()),
-            -(rhs.u() * self.as_inner().vy()),
-            -(rhs.u() * self.as_inner().vz()),
-            -(rhs.w() * self.as_inner().vx())
-                + -(rhs.y() * self.as_inner().mz())
-                + -(rhs.z() * self.as_inner().my()),
-            -(rhs.w() * self.as_inner().vy())
-                + -(rhs.z() * self.as_inner().mx())
-                + rhs.x() * self.as_inner().mz(),
-            -(rhs.w() * self.as_inner().vz())
-                + rhs.x() * self.as_inner().my()
-                + rhs.y() * self.as_inner().mx(),
-            rhs.x() * self.as_inner().vx()
-                + rhs.y() * self.as_inner().vy()
-                + rhs.z() * self.as_inner().vz(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -133582,26 +127718,7 @@ impl<T: Float> BulkContract<Unit<RoundPoint<T>>> for Line<T> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().u() * self.mz()),
-            -(rhs.as_inner().u() * self.my()),
-            -(rhs.as_inner().u() * self.mx()),
-            -(rhs.as_inner().u() * self.vx()),
-            -(rhs.as_inner().u() * self.vy()),
-            -(rhs.as_inner().u() * self.vz()),
-            -(rhs.as_inner().w() * self.vx())
-                + -(rhs.as_inner().y() * self.mz())
-                + -(rhs.as_inner().z() * self.my()),
-            -(rhs.as_inner().w() * self.vy())
-                + -(rhs.as_inner().z() * self.mx())
-                + rhs.as_inner().x() * self.mz(),
-            -(rhs.as_inner().w() * self.vz())
-                + rhs.as_inner().x() * self.my()
-                + rhs.as_inner().y() * self.mx(),
-            rhs.as_inner().x() * self.vx()
-                + rhs.as_inner().y() * self.vy()
-                + rhs.as_inner().z() * self.vz(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -133609,26 +127726,7 @@ impl<T: Float> BulkContract<Unit<RoundPoint<T>>> for Unit<Line<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().mz()),
-            -(rhs.as_inner().u() * self.as_inner().my()),
-            -(rhs.as_inner().u() * self.as_inner().mx()),
-            -(rhs.as_inner().u() * self.as_inner().vx()),
-            -(rhs.as_inner().u() * self.as_inner().vy()),
-            -(rhs.as_inner().u() * self.as_inner().vz()),
-            -(rhs.as_inner().w() * self.as_inner().vx())
-                + -(rhs.as_inner().y() * self.as_inner().mz())
-                + -(rhs.as_inner().z() * self.as_inner().my()),
-            -(rhs.as_inner().w() * self.as_inner().vy())
-                + -(rhs.as_inner().z() * self.as_inner().mx())
-                + rhs.as_inner().x() * self.as_inner().mz(),
-            -(rhs.as_inner().w() * self.as_inner().vz())
-                + rhs.as_inner().x() * self.as_inner().my()
-                + rhs.as_inner().y() * self.as_inner().mx(),
-            rhs.as_inner().x() * self.as_inner().vx()
-                + rhs.as_inner().y() * self.as_inner().vy()
-                + rhs.as_inner().z() * self.as_inner().vz(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Line`] with [`Scalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -133651,14 +127749,7 @@ impl<T: Float> BulkContract<Scalar<T>> for Unit<Line<T>> {
     type Output = Line<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Scalar<T>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.s() * self.as_inner().vx(),
-            rhs.s() * self.as_inner().vy(),
-            rhs.s() * self.as_inner().vz(),
-            rhs.s() * self.as_inner().mx(),
-            rhs.s() * self.as_inner().my(),
-            rhs.s() * self.as_inner().mz(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -133666,14 +127757,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Line<T> {
     type Output = Line<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().s() * self.vx(),
-            rhs.as_inner().s() * self.vy(),
-            rhs.as_inner().s() * self.vz(),
-            rhs.as_inner().s() * self.mx(),
-            rhs.as_inner().s() * self.my(),
-            rhs.as_inner().s() * self.mz(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -133681,14 +127765,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Unit<Line<T>> {
     type Output = Line<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().vx(),
-            rhs.as_inner().s() * self.as_inner().vy(),
-            rhs.as_inner().s() * self.as_inner().vz(),
-            rhs.as_inner().s() * self.as_inner().mx(),
-            rhs.as_inner().s() * self.as_inner().my(),
-            rhs.as_inner().s() * self.as_inner().mz(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Plane`] with [`Circle`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -133710,24 +127787,7 @@ impl<T: Float> BulkContract<Circle<T>> for Unit<Plane<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Circle<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.mx() * self.as_inner().w()
-                + rhs.vy() * self.as_inner().z()
-                + rhs.vz() * self.as_inner().y(),
-            -(rhs.my() * self.as_inner().w())
-                + -(rhs.vx() * self.as_inner().z())
-                + rhs.vz() * self.as_inner().x(),
-            -(rhs.vx() * self.as_inner().y())
-                + -(rhs.vy() * self.as_inner().x())
-                + rhs.mz() * self.as_inner().w(),
-            rhs.mx() * self.as_inner().x()
-                + rhs.my() * self.as_inner().y()
-                + rhs.mz() * self.as_inner().z(),
-            rhs.gw() * self.as_inner().w()
-                + rhs.gx() * self.as_inner().x()
-                + rhs.gy() * self.as_inner().y()
-                + rhs.gz() * self.as_inner().z(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -133735,24 +127795,7 @@ impl<T: Float> BulkContract<Unit<Circle<T>>> for Plane<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Circle<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().mx() * self.w()
-                + rhs.as_inner().vy() * self.z()
-                + rhs.as_inner().vz() * self.y(),
-            -(rhs.as_inner().my() * self.w())
-                + -(rhs.as_inner().vx() * self.z())
-                + rhs.as_inner().vz() * self.x(),
-            -(rhs.as_inner().vx() * self.y())
-                + -(rhs.as_inner().vy() * self.x())
-                + rhs.as_inner().mz() * self.w(),
-            rhs.as_inner().mx() * self.x()
-                + rhs.as_inner().my() * self.y()
-                + rhs.as_inner().mz() * self.z(),
-            rhs.as_inner().gw() * self.w()
-                + rhs.as_inner().gx() * self.x()
-                + rhs.as_inner().gy() * self.y()
-                + rhs.as_inner().gz() * self.z(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -133760,24 +127803,7 @@ impl<T: Float> BulkContract<Unit<Circle<T>>> for Unit<Plane<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Circle<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().mx() * self.as_inner().w()
-                + rhs.as_inner().vy() * self.as_inner().z()
-                + rhs.as_inner().vz() * self.as_inner().y(),
-            -(rhs.as_inner().my() * self.as_inner().w())
-                + -(rhs.as_inner().vx() * self.as_inner().z())
-                + rhs.as_inner().vz() * self.as_inner().x(),
-            -(rhs.as_inner().vx() * self.as_inner().y())
-                + -(rhs.as_inner().vy() * self.as_inner().x())
-                + rhs.as_inner().mz() * self.as_inner().w(),
-            rhs.as_inner().mx() * self.as_inner().x()
-                + rhs.as_inner().my() * self.as_inner().y()
-                + rhs.as_inner().mz() * self.as_inner().z(),
-            rhs.as_inner().gw() * self.as_inner().w()
-                + rhs.as_inner().gx() * self.as_inner().x()
-                + rhs.as_inner().gy() * self.as_inner().y()
-                + rhs.as_inner().gz() * self.as_inner().z(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Plane`] with [`Dipole`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -133804,26 +127830,7 @@ impl<T: Float> BulkContract<Dipole<T>> for Unit<Plane<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Dipole<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.pw() * self.as_inner().z()) + -(rhs.pz() * self.as_inner().w()),
-            -(rhs.pw() * self.as_inner().y()) + rhs.py() * self.as_inner().w(),
-            -(rhs.pw() * self.as_inner().x()) + -(rhs.px() * self.as_inner().w()),
-            rhs.py() * self.as_inner().z() + rhs.pz() * self.as_inner().y(),
-            -(rhs.px() * self.as_inner().z()) + rhs.pz() * self.as_inner().x(),
-            -(rhs.px() * self.as_inner().y()) + -(rhs.py() * self.as_inner().x()),
-            rhs.mz() * self.as_inner().w()
-                + rhs.vy() * self.as_inner().z()
-                + rhs.vz() * self.as_inner().y(),
-            -(rhs.my() * self.as_inner().w())
-                + -(rhs.vx() * self.as_inner().z())
-                + rhs.vz() * self.as_inner().x(),
-            -(rhs.vx() * self.as_inner().y())
-                + -(rhs.vy() * self.as_inner().x())
-                + rhs.mx() * self.as_inner().w(),
-            rhs.mx() * self.as_inner().z()
-                + rhs.my() * self.as_inner().y()
-                + rhs.mz() * self.as_inner().x(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -133831,26 +127838,7 @@ impl<T: Float> BulkContract<Unit<Dipole<T>>> for Plane<T> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Dipole<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().pw() * self.z()) + -(rhs.as_inner().pz() * self.w()),
-            -(rhs.as_inner().pw() * self.y()) + rhs.as_inner().py() * self.w(),
-            -(rhs.as_inner().pw() * self.x()) + -(rhs.as_inner().px() * self.w()),
-            rhs.as_inner().py() * self.z() + rhs.as_inner().pz() * self.y(),
-            -(rhs.as_inner().px() * self.z()) + rhs.as_inner().pz() * self.x(),
-            -(rhs.as_inner().px() * self.y()) + -(rhs.as_inner().py() * self.x()),
-            rhs.as_inner().mz() * self.w()
-                + rhs.as_inner().vy() * self.z()
-                + rhs.as_inner().vz() * self.y(),
-            -(rhs.as_inner().my() * self.w())
-                + -(rhs.as_inner().vx() * self.z())
-                + rhs.as_inner().vz() * self.x(),
-            -(rhs.as_inner().vx() * self.y())
-                + -(rhs.as_inner().vy() * self.x())
-                + rhs.as_inner().mx() * self.w(),
-            rhs.as_inner().mx() * self.z()
-                + rhs.as_inner().my() * self.y()
-                + rhs.as_inner().mz() * self.x(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -133858,31 +127846,7 @@ impl<T: Float> BulkContract<Unit<Dipole<T>>> for Unit<Plane<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Dipole<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().pw() * self.as_inner().z())
-                + -(rhs.as_inner().pz() * self.as_inner().w()),
-            -(rhs.as_inner().pw() * self.as_inner().y())
-                + rhs.as_inner().py() * self.as_inner().w(),
-            -(rhs.as_inner().pw() * self.as_inner().x())
-                + -(rhs.as_inner().px() * self.as_inner().w()),
-            rhs.as_inner().py() * self.as_inner().z() + rhs.as_inner().pz() * self.as_inner().y(),
-            -(rhs.as_inner().px() * self.as_inner().z())
-                + rhs.as_inner().pz() * self.as_inner().x(),
-            -(rhs.as_inner().px() * self.as_inner().y())
-                + -(rhs.as_inner().py() * self.as_inner().x()),
-            rhs.as_inner().mz() * self.as_inner().w()
-                + rhs.as_inner().vy() * self.as_inner().z()
-                + rhs.as_inner().vz() * self.as_inner().y(),
-            -(rhs.as_inner().my() * self.as_inner().w())
-                + -(rhs.as_inner().vx() * self.as_inner().z())
-                + rhs.as_inner().vz() * self.as_inner().x(),
-            -(rhs.as_inner().vx() * self.as_inner().y())
-                + -(rhs.as_inner().vy() * self.as_inner().x())
-                + rhs.as_inner().mx() * self.as_inner().w(),
-            rhs.as_inner().mx() * self.as_inner().z()
-                + rhs.as_inner().my() * self.as_inner().y()
-                + rhs.as_inner().mz() * self.as_inner().x(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Plane`] with [`Plane`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -133903,12 +127867,7 @@ impl<T: Float> BulkContract<Plane<T>> for Unit<Plane<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Plane<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.w() * self.as_inner().w())
-                + -(rhs.x() * self.as_inner().x())
-                + -(rhs.y() * self.as_inner().y())
-                + -(rhs.z() * self.as_inner().z()),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -133916,12 +127875,7 @@ impl<T: Float> BulkContract<Unit<Plane<T>>> for Plane<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Plane<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.w())
-                + -(rhs.as_inner().x() * self.x())
-                + -(rhs.as_inner().y() * self.y())
-                + -(rhs.as_inner().z() * self.z()),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -133929,12 +127883,7 @@ impl<T: Float> BulkContract<Unit<Plane<T>>> for Unit<Plane<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Plane<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().w())
-                + -(rhs.as_inner().x() * self.as_inner().x())
-                + -(rhs.as_inner().y() * self.as_inner().y())
-                + -(rhs.as_inner().z() * self.as_inner().z()),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Plane`] with [`RoundPoint`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -133961,18 +127910,7 @@ impl<T: Float> BulkContract<RoundPoint<T>> for Unit<Plane<T>> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &RoundPoint<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.u() * self.as_inner().w(),
-            rhs.u() * self.as_inner().z(),
-            rhs.u() * self.as_inner().y(),
-            rhs.u() * self.as_inner().x(),
-            rhs.w() * self.as_inner().z() + rhs.z() * self.as_inner().w(),
-            -(rhs.y() * self.as_inner().w()) + rhs.w() * self.as_inner().y(),
-            rhs.w() * self.as_inner().x() + rhs.x() * self.as_inner().w(),
-            -(rhs.y() * self.as_inner().z()) + -(rhs.z() * self.as_inner().y()),
-            -(rhs.z() * self.as_inner().x()) + rhs.x() * self.as_inner().z(),
-            rhs.x() * self.as_inner().y() + rhs.y() * self.as_inner().x(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -133980,18 +127918,7 @@ impl<T: Float> BulkContract<Unit<RoundPoint<T>>> for Plane<T> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().u() * self.w(),
-            rhs.as_inner().u() * self.z(),
-            rhs.as_inner().u() * self.y(),
-            rhs.as_inner().u() * self.x(),
-            rhs.as_inner().w() * self.z() + rhs.as_inner().z() * self.w(),
-            -(rhs.as_inner().y() * self.w()) + rhs.as_inner().w() * self.y(),
-            rhs.as_inner().w() * self.x() + rhs.as_inner().x() * self.w(),
-            -(rhs.as_inner().y() * self.z()) + -(rhs.as_inner().z() * self.y()),
-            -(rhs.as_inner().z() * self.x()) + rhs.as_inner().x() * self.z(),
-            rhs.as_inner().x() * self.y() + rhs.as_inner().y() * self.x(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -133999,19 +127926,7 @@ impl<T: Float> BulkContract<Unit<RoundPoint<T>>> for Unit<Plane<T>> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().u() * self.as_inner().w(),
-            rhs.as_inner().u() * self.as_inner().z(),
-            rhs.as_inner().u() * self.as_inner().y(),
-            rhs.as_inner().u() * self.as_inner().x(),
-            rhs.as_inner().w() * self.as_inner().z() + rhs.as_inner().z() * self.as_inner().w(),
-            -(rhs.as_inner().y() * self.as_inner().w()) + rhs.as_inner().w() * self.as_inner().y(),
-            rhs.as_inner().w() * self.as_inner().x() + rhs.as_inner().x() * self.as_inner().w(),
-            -(rhs.as_inner().y() * self.as_inner().z())
-                + -(rhs.as_inner().z() * self.as_inner().y()),
-            -(rhs.as_inner().z() * self.as_inner().x()) + rhs.as_inner().x() * self.as_inner().z(),
-            rhs.as_inner().x() * self.as_inner().y() + rhs.as_inner().y() * self.as_inner().x(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Plane`] with [`Scalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -134032,12 +127947,7 @@ impl<T: Float> BulkContract<Scalar<T>> for Unit<Plane<T>> {
     type Output = Plane<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Scalar<T>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.s() * self.as_inner().x(),
-            rhs.s() * self.as_inner().y(),
-            rhs.s() * self.as_inner().z(),
-            rhs.s() * self.as_inner().w(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -134045,12 +127955,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Plane<T> {
     type Output = Plane<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().s() * self.x(),
-            rhs.as_inner().s() * self.y(),
-            rhs.as_inner().s() * self.z(),
-            rhs.as_inner().s() * self.w(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -134058,12 +127963,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Unit<Plane<T>> {
     type Output = Plane<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().x(),
-            rhs.as_inner().s() * self.as_inner().y(),
-            rhs.as_inner().s() * self.as_inner().z(),
-            rhs.as_inner().s() * self.as_inner().w(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Plane`] with [`Sphere`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -134084,12 +127984,7 @@ impl<T: Float> BulkContract<Sphere<T>> for Unit<Plane<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Sphere<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.w() * self.as_inner().x())
-                + -(rhs.x() * self.as_inner().w())
-                + -(rhs.y() * self.as_inner().z())
-                + -(rhs.z() * self.as_inner().y()),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -134097,12 +127992,7 @@ impl<T: Float> BulkContract<Unit<Sphere<T>>> for Plane<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Sphere<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.x())
-                + -(rhs.as_inner().x() * self.w())
-                + -(rhs.as_inner().y() * self.z())
-                + -(rhs.as_inner().z() * self.y()),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -134110,12 +128000,7 @@ impl<T: Float> BulkContract<Unit<Sphere<T>>> for Unit<Plane<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Sphere<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().x())
-                + -(rhs.as_inner().x() * self.as_inner().w())
-                + -(rhs.as_inner().y() * self.as_inner().z())
-                + -(rhs.as_inner().z() * self.as_inner().y()),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Pseudoscalar`] with [`Circle`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -134142,18 +128027,7 @@ impl<T: Float> BulkContract<Circle<T>> for Unit<Pseudoscalar<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Circle<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.vz() * self.as_inner().xyzwu()),
-            rhs.vy() * self.as_inner().xyzwu(),
-            -(rhs.vx() * self.as_inner().xyzwu()),
-            -(rhs.mx() * self.as_inner().xyzwu()),
-            rhs.my() * self.as_inner().xyzwu(),
-            -(rhs.mz() * self.as_inner().xyzwu()),
-            -(rhs.gx() * self.as_inner().xyzwu()),
-            rhs.gy() * self.as_inner().xyzwu(),
-            -(rhs.gz() * self.as_inner().xyzwu()),
-            rhs.gw() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -134161,18 +128035,7 @@ impl<T: Float> BulkContract<Unit<Circle<T>>> for Pseudoscalar<T> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Circle<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().vz() * self.xyzwu()),
-            rhs.as_inner().vy() * self.xyzwu(),
-            -(rhs.as_inner().vx() * self.xyzwu()),
-            -(rhs.as_inner().mx() * self.xyzwu()),
-            rhs.as_inner().my() * self.xyzwu(),
-            -(rhs.as_inner().mz() * self.xyzwu()),
-            -(rhs.as_inner().gx() * self.xyzwu()),
-            rhs.as_inner().gy() * self.xyzwu(),
-            -(rhs.as_inner().gz() * self.xyzwu()),
-            rhs.as_inner().gw() * self.xyzwu(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -134180,18 +128043,7 @@ impl<T: Float> BulkContract<Unit<Circle<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Circle<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().vz() * self.as_inner().xyzwu()),
-            rhs.as_inner().vy() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().vx() * self.as_inner().xyzwu()),
-            -(rhs.as_inner().mx() * self.as_inner().xyzwu()),
-            rhs.as_inner().my() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().mz() * self.as_inner().xyzwu()),
-            -(rhs.as_inner().gx() * self.as_inner().xyzwu()),
-            rhs.as_inner().gy() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().gz() * self.as_inner().xyzwu()),
-            rhs.as_inner().gw() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Pseudoscalar`] with [`Dipole`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -134218,18 +128070,7 @@ impl<T: Float> BulkContract<Dipole<T>> for Unit<Pseudoscalar<T>> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Dipole<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.pw() * self.as_inner().xyzwu()),
-            rhs.pz() * self.as_inner().xyzwu(),
-            -(rhs.py() * self.as_inner().xyzwu()),
-            rhs.px() * self.as_inner().xyzwu(),
-            rhs.vz() * self.as_inner().xyzwu(),
-            -(rhs.vy() * self.as_inner().xyzwu()),
-            rhs.vx() * self.as_inner().xyzwu(),
-            rhs.mz() * self.as_inner().xyzwu(),
-            -(rhs.my() * self.as_inner().xyzwu()),
-            rhs.mx() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -134237,18 +128078,7 @@ impl<T: Float> BulkContract<Unit<Dipole<T>>> for Pseudoscalar<T> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Dipole<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().pw() * self.xyzwu()),
-            rhs.as_inner().pz() * self.xyzwu(),
-            -(rhs.as_inner().py() * self.xyzwu()),
-            rhs.as_inner().px() * self.xyzwu(),
-            rhs.as_inner().vz() * self.xyzwu(),
-            -(rhs.as_inner().vy() * self.xyzwu()),
-            rhs.as_inner().vx() * self.xyzwu(),
-            rhs.as_inner().mz() * self.xyzwu(),
-            -(rhs.as_inner().my() * self.xyzwu()),
-            rhs.as_inner().mx() * self.xyzwu(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -134256,18 +128086,7 @@ impl<T: Float> BulkContract<Unit<Dipole<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Dipole<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().pw() * self.as_inner().xyzwu()),
-            rhs.as_inner().pz() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().py() * self.as_inner().xyzwu()),
-            rhs.as_inner().px() * self.as_inner().xyzwu(),
-            rhs.as_inner().vz() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().vy() * self.as_inner().xyzwu()),
-            rhs.as_inner().vx() * self.as_inner().xyzwu(),
-            rhs.as_inner().mz() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().my() * self.as_inner().xyzwu()),
-            rhs.as_inner().mx() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Pseudoscalar`] with [`Pseudoscalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -134283,7 +128102,7 @@ impl<T: Float> BulkContract<Pseudoscalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Pseudoscalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.xyzwu() * self.as_inner().xyzwu()))
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -134291,7 +128110,7 @@ impl<T: Float> BulkContract<Unit<Pseudoscalar<T>>> for Pseudoscalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().xyzwu() * self.xyzwu()))
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -134299,7 +128118,7 @@ impl<T: Float> BulkContract<Unit<Pseudoscalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().xyzwu() * self.as_inner().xyzwu()))
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Pseudoscalar`] with [`RoundPoint`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -134321,13 +128140,7 @@ impl<T: Float> BulkContract<RoundPoint<T>> for Unit<Pseudoscalar<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &RoundPoint<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.u() * self.as_inner().xyzwu()),
-            -(rhs.w() * self.as_inner().xyzwu()),
-            rhs.z() * self.as_inner().xyzwu(),
-            -(rhs.y() * self.as_inner().xyzwu()),
-            rhs.x() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -134335,13 +128148,7 @@ impl<T: Float> BulkContract<Unit<RoundPoint<T>>> for Pseudoscalar<T> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().u() * self.xyzwu()),
-            -(rhs.as_inner().w() * self.xyzwu()),
-            rhs.as_inner().z() * self.xyzwu(),
-            -(rhs.as_inner().y() * self.xyzwu()),
-            rhs.as_inner().x() * self.xyzwu(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -134349,13 +128156,7 @@ impl<T: Float> BulkContract<Unit<RoundPoint<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().xyzwu()),
-            -(rhs.as_inner().w() * self.as_inner().xyzwu()),
-            rhs.as_inner().z() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().y() * self.as_inner().xyzwu()),
-            rhs.as_inner().x() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Pseudoscalar`] with [`Scalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -134371,7 +128172,7 @@ impl<T: Float> BulkContract<Scalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Scalar<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.s() * self.as_inner().xyzwu())
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -134379,7 +128180,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Pseudoscalar<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().s() * self.xyzwu())
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -134387,7 +128188,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().s() * self.as_inner().xyzwu())
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Pseudoscalar`] with [`Sphere`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -134409,13 +128210,7 @@ impl<T: Float> BulkContract<Sphere<T>> for Unit<Pseudoscalar<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Sphere<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.w() * self.as_inner().xyzwu()),
-            rhs.z() * self.as_inner().xyzwu(),
-            -(rhs.y() * self.as_inner().xyzwu()),
-            rhs.x() * self.as_inner().xyzwu(),
-            rhs.u() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -134423,13 +128218,7 @@ impl<T: Float> BulkContract<Unit<Sphere<T>>> for Pseudoscalar<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Sphere<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().w() * self.xyzwu()),
-            rhs.as_inner().z() * self.xyzwu(),
-            -(rhs.as_inner().y() * self.xyzwu()),
-            rhs.as_inner().x() * self.xyzwu(),
-            rhs.as_inner().u() * self.xyzwu(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -134437,13 +128226,7 @@ impl<T: Float> BulkContract<Unit<Sphere<T>>> for Unit<Pseudoscalar<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Sphere<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().xyzwu()),
-            rhs.as_inner().z() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().y() * self.as_inner().xyzwu()),
-            rhs.as_inner().x() * self.as_inner().xyzwu(),
-            rhs.as_inner().u() * self.as_inner().xyzwu(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`RoundPoint`] with [`RoundPoint`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -134465,13 +128248,7 @@ impl<T: Float> BulkContract<RoundPoint<T>> for Unit<RoundPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &RoundPoint<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.u() * self.as_inner().u())
-                + rhs.w() * self.as_inner().w()
-                + rhs.x() * self.as_inner().x()
-                + rhs.y() * self.as_inner().y()
-                + rhs.z() * self.as_inner().z(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -134479,13 +128256,7 @@ impl<T: Float> BulkContract<Unit<RoundPoint<T>>> for RoundPoint<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().u() * self.u())
-                + rhs.as_inner().w() * self.w()
-                + rhs.as_inner().x() * self.x()
-                + rhs.as_inner().y() * self.y()
-                + rhs.as_inner().z() * self.z(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -134493,13 +128264,7 @@ impl<T: Float> BulkContract<Unit<RoundPoint<T>>> for Unit<RoundPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().u())
-                + rhs.as_inner().w() * self.as_inner().w()
-                + rhs.as_inner().x() * self.as_inner().x()
-                + rhs.as_inner().y() * self.as_inner().y()
-                + rhs.as_inner().z() * self.as_inner().z(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`RoundPoint`] with [`Scalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -134521,13 +128286,7 @@ impl<T: Float> BulkContract<Scalar<T>> for Unit<RoundPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Scalar<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.s() * self.as_inner().x(),
-            rhs.s() * self.as_inner().y(),
-            rhs.s() * self.as_inner().z(),
-            rhs.s() * self.as_inner().w(),
-            rhs.s() * self.as_inner().u(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -134535,13 +128294,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for RoundPoint<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().s() * self.x(),
-            rhs.as_inner().s() * self.y(),
-            rhs.as_inner().s() * self.z(),
-            rhs.as_inner().s() * self.w(),
-            rhs.as_inner().s() * self.u(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -134549,13 +128302,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Unit<RoundPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().x(),
-            rhs.as_inner().s() * self.as_inner().y(),
-            rhs.as_inner().s() * self.as_inner().z(),
-            rhs.as_inner().s() * self.as_inner().w(),
-            rhs.as_inner().s() * self.as_inner().u(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Scalar`] with [`Scalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -134571,7 +128318,7 @@ impl<T: Float> BulkContract<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.s() * self.as_inner().s())
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -134579,7 +128326,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.s())
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -134587,7 +128334,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.as_inner().s())
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Sphere`] with [`Circle`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -134618,28 +128365,7 @@ impl<T: Float> BulkContract<Circle<T>> for Unit<Sphere<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Circle<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.gx() * self.as_inner().u())
-                + rhs.mx() * self.as_inner().x()
-                + rhs.vy() * self.as_inner().y()
-                + rhs.vz() * self.as_inner().z(),
-            -(rhs.my() * self.as_inner().x())
-                + -(rhs.vx() * self.as_inner().y())
-                + rhs.gy() * self.as_inner().u()
-                + rhs.vz() * self.as_inner().w(),
-            -(rhs.gz() * self.as_inner().u())
-                + -(rhs.vx() * self.as_inner().z())
-                + -(rhs.vy() * self.as_inner().w())
-                + rhs.mz() * self.as_inner().x(),
-            rhs.gw() * self.as_inner().u()
-                + rhs.mx() * self.as_inner().w()
-                + rhs.my() * self.as_inner().z()
-                + rhs.mz() * self.as_inner().y(),
-            rhs.gw() * self.as_inner().x()
-                + rhs.gx() * self.as_inner().w()
-                + rhs.gy() * self.as_inner().z()
-                + rhs.gz() * self.as_inner().y(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -134647,28 +128373,7 @@ impl<T: Float> BulkContract<Unit<Circle<T>>> for Sphere<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Circle<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().gx() * self.u())
-                + rhs.as_inner().mx() * self.x()
-                + rhs.as_inner().vy() * self.y()
-                + rhs.as_inner().vz() * self.z(),
-            -(rhs.as_inner().my() * self.x())
-                + -(rhs.as_inner().vx() * self.y())
-                + rhs.as_inner().gy() * self.u()
-                + rhs.as_inner().vz() * self.w(),
-            -(rhs.as_inner().gz() * self.u())
-                + -(rhs.as_inner().vx() * self.z())
-                + -(rhs.as_inner().vy() * self.w())
-                + rhs.as_inner().mz() * self.x(),
-            rhs.as_inner().gw() * self.u()
-                + rhs.as_inner().mx() * self.w()
-                + rhs.as_inner().my() * self.z()
-                + rhs.as_inner().mz() * self.y(),
-            rhs.as_inner().gw() * self.x()
-                + rhs.as_inner().gx() * self.w()
-                + rhs.as_inner().gy() * self.z()
-                + rhs.as_inner().gz() * self.y(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -134676,28 +128381,7 @@ impl<T: Float> BulkContract<Unit<Circle<T>>> for Unit<Sphere<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Circle<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().gx() * self.as_inner().u())
-                + rhs.as_inner().mx() * self.as_inner().x()
-                + rhs.as_inner().vy() * self.as_inner().y()
-                + rhs.as_inner().vz() * self.as_inner().z(),
-            -(rhs.as_inner().my() * self.as_inner().x())
-                + -(rhs.as_inner().vx() * self.as_inner().y())
-                + rhs.as_inner().gy() * self.as_inner().u()
-                + rhs.as_inner().vz() * self.as_inner().w(),
-            -(rhs.as_inner().gz() * self.as_inner().u())
-                + -(rhs.as_inner().vx() * self.as_inner().z())
-                + -(rhs.as_inner().vy() * self.as_inner().w())
-                + rhs.as_inner().mz() * self.as_inner().x(),
-            rhs.as_inner().gw() * self.as_inner().u()
-                + rhs.as_inner().mx() * self.as_inner().w()
-                + rhs.as_inner().my() * self.as_inner().z()
-                + rhs.as_inner().mz() * self.as_inner().y(),
-            rhs.as_inner().gw() * self.as_inner().x()
-                + rhs.as_inner().gx() * self.as_inner().w()
-                + rhs.as_inner().gy() * self.as_inner().z()
-                + rhs.as_inner().gz() * self.as_inner().y(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Sphere`] with [`Dipole`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -134724,38 +128408,7 @@ impl<T: Float> BulkContract<Dipole<T>> for Unit<Sphere<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Dipole<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.pw() * self.as_inner().y())
-                + -(rhs.pz() * self.as_inner().x())
-                + rhs.vz() * self.as_inner().u(),
-            -(rhs.pw() * self.as_inner().z())
-                + -(rhs.vy() * self.as_inner().u())
-                + rhs.py() * self.as_inner().x(),
-            -(rhs.pw() * self.as_inner().w())
-                + -(rhs.px() * self.as_inner().x())
-                + rhs.vx() * self.as_inner().u(),
-            rhs.mz() * self.as_inner().u()
-                + rhs.py() * self.as_inner().y()
-                + rhs.pz() * self.as_inner().z(),
-            -(rhs.my() * self.as_inner().u())
-                + -(rhs.px() * self.as_inner().y())
-                + rhs.pz() * self.as_inner().w(),
-            -(rhs.px() * self.as_inner().z())
-                + -(rhs.py() * self.as_inner().w())
-                + rhs.mx() * self.as_inner().u(),
-            rhs.mz() * self.as_inner().x()
-                + rhs.vy() * self.as_inner().y()
-                + rhs.vz() * self.as_inner().z(),
-            -(rhs.my() * self.as_inner().x())
-                + -(rhs.vx() * self.as_inner().y())
-                + rhs.vz() * self.as_inner().w(),
-            -(rhs.vx() * self.as_inner().z())
-                + -(rhs.vy() * self.as_inner().w())
-                + rhs.mx() * self.as_inner().x(),
-            rhs.mx() * self.as_inner().y()
-                + rhs.my() * self.as_inner().z()
-                + rhs.mz() * self.as_inner().w(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -134763,38 +128416,7 @@ impl<T: Float> BulkContract<Unit<Dipole<T>>> for Sphere<T> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Dipole<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().pw() * self.y())
-                + -(rhs.as_inner().pz() * self.x())
-                + rhs.as_inner().vz() * self.u(),
-            -(rhs.as_inner().pw() * self.z())
-                + -(rhs.as_inner().vy() * self.u())
-                + rhs.as_inner().py() * self.x(),
-            -(rhs.as_inner().pw() * self.w())
-                + -(rhs.as_inner().px() * self.x())
-                + rhs.as_inner().vx() * self.u(),
-            rhs.as_inner().mz() * self.u()
-                + rhs.as_inner().py() * self.y()
-                + rhs.as_inner().pz() * self.z(),
-            -(rhs.as_inner().my() * self.u())
-                + -(rhs.as_inner().px() * self.y())
-                + rhs.as_inner().pz() * self.w(),
-            -(rhs.as_inner().px() * self.z())
-                + -(rhs.as_inner().py() * self.w())
-                + rhs.as_inner().mx() * self.u(),
-            rhs.as_inner().mz() * self.x()
-                + rhs.as_inner().vy() * self.y()
-                + rhs.as_inner().vz() * self.z(),
-            -(rhs.as_inner().my() * self.x())
-                + -(rhs.as_inner().vx() * self.y())
-                + rhs.as_inner().vz() * self.w(),
-            -(rhs.as_inner().vx() * self.z())
-                + -(rhs.as_inner().vy() * self.w())
-                + rhs.as_inner().mx() * self.x(),
-            rhs.as_inner().mx() * self.y()
-                + rhs.as_inner().my() * self.z()
-                + rhs.as_inner().mz() * self.w(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -134802,38 +128424,7 @@ impl<T: Float> BulkContract<Unit<Dipole<T>>> for Unit<Sphere<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Dipole<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().pw() * self.as_inner().y())
-                + -(rhs.as_inner().pz() * self.as_inner().x())
-                + rhs.as_inner().vz() * self.as_inner().u(),
-            -(rhs.as_inner().pw() * self.as_inner().z())
-                + -(rhs.as_inner().vy() * self.as_inner().u())
-                + rhs.as_inner().py() * self.as_inner().x(),
-            -(rhs.as_inner().pw() * self.as_inner().w())
-                + -(rhs.as_inner().px() * self.as_inner().x())
-                + rhs.as_inner().vx() * self.as_inner().u(),
-            rhs.as_inner().mz() * self.as_inner().u()
-                + rhs.as_inner().py() * self.as_inner().y()
-                + rhs.as_inner().pz() * self.as_inner().z(),
-            -(rhs.as_inner().my() * self.as_inner().u())
-                + -(rhs.as_inner().px() * self.as_inner().y())
-                + rhs.as_inner().pz() * self.as_inner().w(),
-            -(rhs.as_inner().px() * self.as_inner().z())
-                + -(rhs.as_inner().py() * self.as_inner().w())
-                + rhs.as_inner().mx() * self.as_inner().u(),
-            rhs.as_inner().mz() * self.as_inner().x()
-                + rhs.as_inner().vy() * self.as_inner().y()
-                + rhs.as_inner().vz() * self.as_inner().z(),
-            -(rhs.as_inner().my() * self.as_inner().x())
-                + -(rhs.as_inner().vx() * self.as_inner().y())
-                + rhs.as_inner().vz() * self.as_inner().w(),
-            -(rhs.as_inner().vx() * self.as_inner().z())
-                + -(rhs.as_inner().vy() * self.as_inner().w())
-                + rhs.as_inner().mx() * self.as_inner().x(),
-            rhs.as_inner().mx() * self.as_inner().y()
-                + rhs.as_inner().my() * self.as_inner().z()
-                + rhs.as_inner().mz() * self.as_inner().w(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Sphere`] with [`Plane`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -134854,12 +128445,7 @@ impl<T: Float> BulkContract<Plane<T>> for Unit<Sphere<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Plane<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.w() * self.as_inner().x())
-                + -(rhs.x() * self.as_inner().w())
-                + -(rhs.y() * self.as_inner().z())
-                + -(rhs.z() * self.as_inner().y()),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -134867,12 +128453,7 @@ impl<T: Float> BulkContract<Unit<Plane<T>>> for Sphere<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Plane<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.x())
-                + -(rhs.as_inner().x() * self.w())
-                + -(rhs.as_inner().y() * self.z())
-                + -(rhs.as_inner().z() * self.y()),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -134880,12 +128461,7 @@ impl<T: Float> BulkContract<Unit<Plane<T>>> for Unit<Sphere<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Plane<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().x())
-                + -(rhs.as_inner().x() * self.as_inner().w())
-                + -(rhs.as_inner().y() * self.as_inner().z())
-                + -(rhs.as_inner().z() * self.as_inner().y()),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Sphere`] with [`RoundPoint`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -134912,18 +128488,7 @@ impl<T: Float> BulkContract<RoundPoint<T>> for Unit<Sphere<T>> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &RoundPoint<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.w() * self.as_inner().u()) + rhs.u() * self.as_inner().x(),
-            rhs.u() * self.as_inner().y() + rhs.z() * self.as_inner().u(),
-            -(rhs.y() * self.as_inner().u()) + rhs.u() * self.as_inner().z(),
-            rhs.u() * self.as_inner().w() + rhs.x() * self.as_inner().u(),
-            rhs.w() * self.as_inner().y() + rhs.z() * self.as_inner().x(),
-            -(rhs.y() * self.as_inner().x()) + rhs.w() * self.as_inner().z(),
-            rhs.w() * self.as_inner().w() + rhs.x() * self.as_inner().x(),
-            -(rhs.y() * self.as_inner().y()) + -(rhs.z() * self.as_inner().z()),
-            -(rhs.z() * self.as_inner().w()) + rhs.x() * self.as_inner().y(),
-            rhs.x() * self.as_inner().z() + rhs.y() * self.as_inner().w(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -134931,18 +128496,7 @@ impl<T: Float> BulkContract<Unit<RoundPoint<T>>> for Sphere<T> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().w() * self.u()) + rhs.as_inner().u() * self.x(),
-            rhs.as_inner().u() * self.y() + rhs.as_inner().z() * self.u(),
-            -(rhs.as_inner().y() * self.u()) + rhs.as_inner().u() * self.z(),
-            rhs.as_inner().u() * self.w() + rhs.as_inner().x() * self.u(),
-            rhs.as_inner().w() * self.y() + rhs.as_inner().z() * self.x(),
-            -(rhs.as_inner().y() * self.x()) + rhs.as_inner().w() * self.z(),
-            rhs.as_inner().w() * self.w() + rhs.as_inner().x() * self.x(),
-            -(rhs.as_inner().y() * self.y()) + -(rhs.as_inner().z() * self.z()),
-            -(rhs.as_inner().z() * self.w()) + rhs.as_inner().x() * self.y(),
-            rhs.as_inner().x() * self.z() + rhs.as_inner().y() * self.w(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -134950,19 +128504,7 @@ impl<T: Float> BulkContract<Unit<RoundPoint<T>>> for Unit<Sphere<T>> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().u()) + rhs.as_inner().u() * self.as_inner().x(),
-            rhs.as_inner().u() * self.as_inner().y() + rhs.as_inner().z() * self.as_inner().u(),
-            -(rhs.as_inner().y() * self.as_inner().u()) + rhs.as_inner().u() * self.as_inner().z(),
-            rhs.as_inner().u() * self.as_inner().w() + rhs.as_inner().x() * self.as_inner().u(),
-            rhs.as_inner().w() * self.as_inner().y() + rhs.as_inner().z() * self.as_inner().x(),
-            -(rhs.as_inner().y() * self.as_inner().x()) + rhs.as_inner().w() * self.as_inner().z(),
-            rhs.as_inner().w() * self.as_inner().w() + rhs.as_inner().x() * self.as_inner().x(),
-            -(rhs.as_inner().y() * self.as_inner().y())
-                + -(rhs.as_inner().z() * self.as_inner().z()),
-            -(rhs.as_inner().z() * self.as_inner().w()) + rhs.as_inner().x() * self.as_inner().y(),
-            rhs.as_inner().x() * self.as_inner().z() + rhs.as_inner().y() * self.as_inner().w(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Sphere`] with [`Scalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -134984,13 +128526,7 @@ impl<T: Float> BulkContract<Scalar<T>> for Unit<Sphere<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Scalar<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.s() * self.as_inner().u(),
-            rhs.s() * self.as_inner().x(),
-            rhs.s() * self.as_inner().y(),
-            rhs.s() * self.as_inner().z(),
-            rhs.s() * self.as_inner().w(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -134998,13 +128534,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Sphere<T> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().s() * self.u(),
-            rhs.as_inner().s() * self.x(),
-            rhs.as_inner().s() * self.y(),
-            rhs.as_inner().s() * self.z(),
-            rhs.as_inner().s() * self.w(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -135012,13 +128542,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Unit<Sphere<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().u(),
-            rhs.as_inner().s() * self.as_inner().x(),
-            rhs.as_inner().s() * self.as_inner().y(),
-            rhs.as_inner().s() * self.as_inner().z(),
-            rhs.as_inner().s() * self.as_inner().w(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Sphere`] with [`Sphere`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -135040,13 +128564,7 @@ impl<T: Float> BulkContract<Sphere<T>> for Unit<Sphere<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Sphere<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.w() * self.as_inner().w())
-                + -(rhs.x() * self.as_inner().x())
-                + -(rhs.y() * self.as_inner().y())
-                + -(rhs.z() * self.as_inner().z())
-                + rhs.u() * self.as_inner().u(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -135054,13 +128572,7 @@ impl<T: Float> BulkContract<Unit<Sphere<T>>> for Sphere<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Sphere<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.w())
-                + -(rhs.as_inner().x() * self.x())
-                + -(rhs.as_inner().y() * self.y())
-                + -(rhs.as_inner().z() * self.z())
-                + rhs.as_inner().u() * self.u(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -135068,13 +128580,7 @@ impl<T: Float> BulkContract<Unit<Sphere<T>>> for Unit<Sphere<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Sphere<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().w())
-                + -(rhs.as_inner().x() * self.as_inner().x())
-                + -(rhs.as_inner().y() * self.as_inner().y())
-                + -(rhs.as_inner().z() * self.as_inner().z())
-                + rhs.as_inner().u() * self.as_inner().u(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Circle`] with [`Circle`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -135101,18 +128607,7 @@ impl<T: Float> WeightContract<Circle<T>> for Unit<Circle<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Circle<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.gw() * self.as_inner().gw())
-                + -(rhs.gx() * self.as_inner().gx())
-                + -(rhs.gy() * self.as_inner().gy())
-                + -(rhs.gz() * self.as_inner().gz())
-                + rhs.mx() * self.as_inner().mx()
-                + rhs.my() * self.as_inner().my()
-                + rhs.mz() * self.as_inner().mz()
-                + rhs.vx() * self.as_inner().vx()
-                + rhs.vy() * self.as_inner().vy()
-                + rhs.vz() * self.as_inner().vz(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -135120,18 +128615,7 @@ impl<T: Float> WeightContract<Unit<Circle<T>>> for Circle<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Circle<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().gw() * self.gw())
-                + -(rhs.as_inner().gx() * self.gx())
-                + -(rhs.as_inner().gy() * self.gy())
-                + -(rhs.as_inner().gz() * self.gz())
-                + rhs.as_inner().mx() * self.mx()
-                + rhs.as_inner().my() * self.my()
-                + rhs.as_inner().mz() * self.mz()
-                + rhs.as_inner().vx() * self.vx()
-                + rhs.as_inner().vy() * self.vy()
-                + rhs.as_inner().vz() * self.vz(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -135139,18 +128623,7 @@ impl<T: Float> WeightContract<Unit<Circle<T>>> for Unit<Circle<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Circle<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().gw() * self.as_inner().gw())
-                + -(rhs.as_inner().gx() * self.as_inner().gx())
-                + -(rhs.as_inner().gy() * self.as_inner().gy())
-                + -(rhs.as_inner().gz() * self.as_inner().gz())
-                + rhs.as_inner().mx() * self.as_inner().mx()
-                + rhs.as_inner().my() * self.as_inner().my()
-                + rhs.as_inner().mz() * self.as_inner().mz()
-                + rhs.as_inner().vx() * self.as_inner().vx()
-                + rhs.as_inner().vy() * self.as_inner().vy()
-                + rhs.as_inner().vz() * self.as_inner().vz(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Circle`] with [`Dipole`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -135197,38 +128670,7 @@ impl<T: Float> WeightContract<Dipole<T>> for Unit<Circle<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Dipole<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.mz() * self.as_inner().gw())
-                + -(rhs.vy() * self.as_inner().gz())
-                + -(rhs.vz() * self.as_inner().gy())
-                + rhs.pw() * self.as_inner().vx()
-                + rhs.py() * self.as_inner().mz()
-                + rhs.pz() * self.as_inner().my(),
-            -(rhs.px() * self.as_inner().mz())
-                + -(rhs.vz() * self.as_inner().gx())
-                + rhs.my() * self.as_inner().gw()
-                + rhs.pw() * self.as_inner().vy()
-                + rhs.pz() * self.as_inner().mx()
-                + rhs.vx() * self.as_inner().gz(),
-            -(rhs.mx() * self.as_inner().gw())
-                + -(rhs.px() * self.as_inner().my())
-                + -(rhs.py() * self.as_inner().mx())
-                + rhs.pw() * self.as_inner().vz()
-                + rhs.vx() * self.as_inner().gy()
-                + rhs.vy() * self.as_inner().gx(),
-            -(rhs.mx() * self.as_inner().gz())
-                + -(rhs.my() * self.as_inner().gy())
-                + -(rhs.mz() * self.as_inner().gx())
-                + -(rhs.px() * self.as_inner().vx())
-                + -(rhs.py() * self.as_inner().vy())
-                + -(rhs.pz() * self.as_inner().vz()),
-            -(rhs.mx() * self.as_inner().mz())
-                + -(rhs.my() * self.as_inner().my())
-                + -(rhs.mz() * self.as_inner().mx())
-                + -(rhs.vx() * self.as_inner().vx())
-                + -(rhs.vy() * self.as_inner().vy())
-                + -(rhs.vz() * self.as_inner().vz()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -135236,38 +128678,7 @@ impl<T: Float> WeightContract<Unit<Dipole<T>>> for Circle<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Dipole<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().mz() * self.gw())
-                + -(rhs.as_inner().vy() * self.gz())
-                + -(rhs.as_inner().vz() * self.gy())
-                + rhs.as_inner().pw() * self.vx()
-                + rhs.as_inner().py() * self.mz()
-                + rhs.as_inner().pz() * self.my(),
-            -(rhs.as_inner().px() * self.mz())
-                + -(rhs.as_inner().vz() * self.gx())
-                + rhs.as_inner().my() * self.gw()
-                + rhs.as_inner().pw() * self.vy()
-                + rhs.as_inner().pz() * self.mx()
-                + rhs.as_inner().vx() * self.gz(),
-            -(rhs.as_inner().mx() * self.gw())
-                + -(rhs.as_inner().px() * self.my())
-                + -(rhs.as_inner().py() * self.mx())
-                + rhs.as_inner().pw() * self.vz()
-                + rhs.as_inner().vx() * self.gy()
-                + rhs.as_inner().vy() * self.gx(),
-            -(rhs.as_inner().mx() * self.gz())
-                + -(rhs.as_inner().my() * self.gy())
-                + -(rhs.as_inner().mz() * self.gx())
-                + -(rhs.as_inner().px() * self.vx())
-                + -(rhs.as_inner().py() * self.vy())
-                + -(rhs.as_inner().pz() * self.vz()),
-            -(rhs.as_inner().mx() * self.mz())
-                + -(rhs.as_inner().my() * self.my())
-                + -(rhs.as_inner().mz() * self.mx())
-                + -(rhs.as_inner().vx() * self.vx())
-                + -(rhs.as_inner().vy() * self.vy())
-                + -(rhs.as_inner().vz() * self.vz()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -135275,38 +128686,7 @@ impl<T: Float> WeightContract<Unit<Dipole<T>>> for Unit<Circle<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Dipole<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().mz() * self.as_inner().gw())
-                + -(rhs.as_inner().vy() * self.as_inner().gz())
-                + -(rhs.as_inner().vz() * self.as_inner().gy())
-                + rhs.as_inner().pw() * self.as_inner().vx()
-                + rhs.as_inner().py() * self.as_inner().mz()
-                + rhs.as_inner().pz() * self.as_inner().my(),
-            -(rhs.as_inner().px() * self.as_inner().mz())
-                + -(rhs.as_inner().vz() * self.as_inner().gx())
-                + rhs.as_inner().my() * self.as_inner().gw()
-                + rhs.as_inner().pw() * self.as_inner().vy()
-                + rhs.as_inner().pz() * self.as_inner().mx()
-                + rhs.as_inner().vx() * self.as_inner().gz(),
-            -(rhs.as_inner().mx() * self.as_inner().gw())
-                + -(rhs.as_inner().px() * self.as_inner().my())
-                + -(rhs.as_inner().py() * self.as_inner().mx())
-                + rhs.as_inner().pw() * self.as_inner().vz()
-                + rhs.as_inner().vx() * self.as_inner().gy()
-                + rhs.as_inner().vy() * self.as_inner().gx(),
-            -(rhs.as_inner().mx() * self.as_inner().gz())
-                + -(rhs.as_inner().my() * self.as_inner().gy())
-                + -(rhs.as_inner().mz() * self.as_inner().gx())
-                + -(rhs.as_inner().px() * self.as_inner().vx())
-                + -(rhs.as_inner().py() * self.as_inner().vy())
-                + -(rhs.as_inner().pz() * self.as_inner().vz()),
-            -(rhs.as_inner().mx() * self.as_inner().mz())
-                + -(rhs.as_inner().my() * self.as_inner().my())
-                + -(rhs.as_inner().mz() * self.as_inner().mx())
-                + -(rhs.as_inner().vx() * self.as_inner().vx())
-                + -(rhs.as_inner().vy() * self.as_inner().vy())
-                + -(rhs.as_inner().vz() * self.as_inner().vz()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Circle`] with [`Line`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -135329,14 +128709,7 @@ impl<T: Float> WeightContract<Line<T>> for Unit<Circle<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Line<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.mx() * self.as_inner().mx()
-                + rhs.my() * self.as_inner().my()
-                + rhs.mz() * self.as_inner().mz()
-                + rhs.vx() * self.as_inner().vx()
-                + rhs.vy() * self.as_inner().vy()
-                + rhs.vz() * self.as_inner().vz(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -135344,14 +128717,7 @@ impl<T: Float> WeightContract<Unit<Line<T>>> for Circle<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().mx() * self.mx()
-                + rhs.as_inner().my() * self.my()
-                + rhs.as_inner().mz() * self.mz()
-                + rhs.as_inner().vx() * self.vx()
-                + rhs.as_inner().vy() * self.vy()
-                + rhs.as_inner().vz() * self.vz(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -135359,14 +128725,7 @@ impl<T: Float> WeightContract<Unit<Line<T>>> for Unit<Circle<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().mx() * self.as_inner().mx()
-                + rhs.as_inner().my() * self.as_inner().my()
-                + rhs.as_inner().mz() * self.as_inner().mz()
-                + rhs.as_inner().vx() * self.as_inner().vx()
-                + rhs.as_inner().vy() * self.as_inner().vy()
-                + rhs.as_inner().vz() * self.as_inner().vz(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Circle`] with [`RoundPoint`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -135393,38 +128752,7 @@ impl<T: Float> WeightContract<RoundPoint<T>> for Unit<Circle<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_contract(&self, rhs: &RoundPoint<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.w() * self.as_inner().gz())
-                + -(rhs.z() * self.as_inner().gw())
-                + rhs.u() * self.as_inner().mz(),
-            -(rhs.w() * self.as_inner().gy())
-                + rhs.u() * self.as_inner().my()
-                + rhs.y() * self.as_inner().gw(),
-            -(rhs.w() * self.as_inner().gx())
-                + -(rhs.x() * self.as_inner().gw())
-                + rhs.u() * self.as_inner().mx(),
-            rhs.u() * self.as_inner().vx()
-                + rhs.y() * self.as_inner().gz()
-                + rhs.z() * self.as_inner().gy(),
-            -(rhs.x() * self.as_inner().gz())
-                + rhs.u() * self.as_inner().vy()
-                + rhs.z() * self.as_inner().gx(),
-            -(rhs.x() * self.as_inner().gy())
-                + -(rhs.y() * self.as_inner().gx())
-                + rhs.u() * self.as_inner().vz(),
-            rhs.w() * self.as_inner().vx()
-                + rhs.y() * self.as_inner().mz()
-                + rhs.z() * self.as_inner().my(),
-            -(rhs.x() * self.as_inner().mz())
-                + rhs.w() * self.as_inner().vy()
-                + rhs.z() * self.as_inner().mx(),
-            -(rhs.x() * self.as_inner().my())
-                + -(rhs.y() * self.as_inner().mx())
-                + rhs.w() * self.as_inner().vz(),
-            -(rhs.x() * self.as_inner().vx())
-                + -(rhs.y() * self.as_inner().vy())
-                + -(rhs.z() * self.as_inner().vz()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -135432,38 +128760,7 @@ impl<T: Float> WeightContract<Unit<RoundPoint<T>>> for Circle<T> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().w() * self.gz())
-                + -(rhs.as_inner().z() * self.gw())
-                + rhs.as_inner().u() * self.mz(),
-            -(rhs.as_inner().w() * self.gy())
-                + rhs.as_inner().u() * self.my()
-                + rhs.as_inner().y() * self.gw(),
-            -(rhs.as_inner().w() * self.gx())
-                + -(rhs.as_inner().x() * self.gw())
-                + rhs.as_inner().u() * self.mx(),
-            rhs.as_inner().u() * self.vx()
-                + rhs.as_inner().y() * self.gz()
-                + rhs.as_inner().z() * self.gy(),
-            -(rhs.as_inner().x() * self.gz())
-                + rhs.as_inner().u() * self.vy()
-                + rhs.as_inner().z() * self.gx(),
-            -(rhs.as_inner().x() * self.gy())
-                + -(rhs.as_inner().y() * self.gx())
-                + rhs.as_inner().u() * self.vz(),
-            rhs.as_inner().w() * self.vx()
-                + rhs.as_inner().y() * self.mz()
-                + rhs.as_inner().z() * self.my(),
-            -(rhs.as_inner().x() * self.mz())
-                + rhs.as_inner().w() * self.vy()
-                + rhs.as_inner().z() * self.mx(),
-            -(rhs.as_inner().x() * self.my())
-                + -(rhs.as_inner().y() * self.mx())
-                + rhs.as_inner().w() * self.vz(),
-            -(rhs.as_inner().x() * self.vx())
-                + -(rhs.as_inner().y() * self.vy())
-                + -(rhs.as_inner().z() * self.vz()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -135471,38 +128768,7 @@ impl<T: Float> WeightContract<Unit<RoundPoint<T>>> for Unit<Circle<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().gz())
-                + -(rhs.as_inner().z() * self.as_inner().gw())
-                + rhs.as_inner().u() * self.as_inner().mz(),
-            -(rhs.as_inner().w() * self.as_inner().gy())
-                + rhs.as_inner().u() * self.as_inner().my()
-                + rhs.as_inner().y() * self.as_inner().gw(),
-            -(rhs.as_inner().w() * self.as_inner().gx())
-                + -(rhs.as_inner().x() * self.as_inner().gw())
-                + rhs.as_inner().u() * self.as_inner().mx(),
-            rhs.as_inner().u() * self.as_inner().vx()
-                + rhs.as_inner().y() * self.as_inner().gz()
-                + rhs.as_inner().z() * self.as_inner().gy(),
-            -(rhs.as_inner().x() * self.as_inner().gz())
-                + rhs.as_inner().u() * self.as_inner().vy()
-                + rhs.as_inner().z() * self.as_inner().gx(),
-            -(rhs.as_inner().x() * self.as_inner().gy())
-                + -(rhs.as_inner().y() * self.as_inner().gx())
-                + rhs.as_inner().u() * self.as_inner().vz(),
-            rhs.as_inner().w() * self.as_inner().vx()
-                + rhs.as_inner().y() * self.as_inner().mz()
-                + rhs.as_inner().z() * self.as_inner().my(),
-            -(rhs.as_inner().x() * self.as_inner().mz())
-                + rhs.as_inner().w() * self.as_inner().vy()
-                + rhs.as_inner().z() * self.as_inner().mx(),
-            -(rhs.as_inner().x() * self.as_inner().my())
-                + -(rhs.as_inner().y() * self.as_inner().mx())
-                + rhs.as_inner().w() * self.as_inner().vz(),
-            -(rhs.as_inner().x() * self.as_inner().vx())
-                + -(rhs.as_inner().y() * self.as_inner().vy())
-                + -(rhs.as_inner().z() * self.as_inner().vz()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Circle`] with [`Scalar`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -135529,18 +128795,7 @@ impl<T: Float> WeightContract<Scalar<T>> for Unit<Circle<T>> {
     type Output = Circle<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Scalar<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.s() * self.as_inner().gw()),
-            -(rhs.s() * self.as_inner().gz()),
-            -(rhs.s() * self.as_inner().gy()),
-            -(rhs.s() * self.as_inner().gx()),
-            -(rhs.s() * self.as_inner().mz()),
-            -(rhs.s() * self.as_inner().my()),
-            -(rhs.s() * self.as_inner().mx()),
-            -(rhs.s() * self.as_inner().vx()),
-            -(rhs.s() * self.as_inner().vy()),
-            -(rhs.s() * self.as_inner().vz()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -135548,18 +128803,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Circle<T> {
     type Output = Circle<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().s() * self.gw()),
-            -(rhs.as_inner().s() * self.gz()),
-            -(rhs.as_inner().s() * self.gy()),
-            -(rhs.as_inner().s() * self.gx()),
-            -(rhs.as_inner().s() * self.mz()),
-            -(rhs.as_inner().s() * self.my()),
-            -(rhs.as_inner().s() * self.mx()),
-            -(rhs.as_inner().s() * self.vx()),
-            -(rhs.as_inner().s() * self.vy()),
-            -(rhs.as_inner().s() * self.vz()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -135567,18 +128811,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Unit<Circle<T>> {
     type Output = Circle<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().s() * self.as_inner().gw()),
-            -(rhs.as_inner().s() * self.as_inner().gz()),
-            -(rhs.as_inner().s() * self.as_inner().gy()),
-            -(rhs.as_inner().s() * self.as_inner().gx()),
-            -(rhs.as_inner().s() * self.as_inner().mz()),
-            -(rhs.as_inner().s() * self.as_inner().my()),
-            -(rhs.as_inner().s() * self.as_inner().mx()),
-            -(rhs.as_inner().s() * self.as_inner().vx()),
-            -(rhs.as_inner().s() * self.as_inner().vy()),
-            -(rhs.as_inner().s() * self.as_inner().vz()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Dipole`] with [`Dipole`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -135605,18 +128838,7 @@ impl<T: Float> WeightContract<Dipole<T>> for Unit<Dipole<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Dipole<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.mx() * self.as_inner().mx())
-                + -(rhs.my() * self.as_inner().my())
-                + -(rhs.mz() * self.as_inner().mz())
-                + -(rhs.vx() * self.as_inner().vx())
-                + -(rhs.vy() * self.as_inner().vy())
-                + -(rhs.vz() * self.as_inner().vz())
-                + rhs.pw() * self.as_inner().pw()
-                + rhs.px() * self.as_inner().px()
-                + rhs.py() * self.as_inner().py()
-                + rhs.pz() * self.as_inner().pz(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -135624,18 +128846,7 @@ impl<T: Float> WeightContract<Unit<Dipole<T>>> for Dipole<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Dipole<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.mx())
-                + -(rhs.as_inner().my() * self.my())
-                + -(rhs.as_inner().mz() * self.mz())
-                + -(rhs.as_inner().vx() * self.vx())
-                + -(rhs.as_inner().vy() * self.vy())
-                + -(rhs.as_inner().vz() * self.vz())
-                + rhs.as_inner().pw() * self.pw()
-                + rhs.as_inner().px() * self.px()
-                + rhs.as_inner().py() * self.py()
-                + rhs.as_inner().pz() * self.pz(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -135643,18 +128854,7 @@ impl<T: Float> WeightContract<Unit<Dipole<T>>> for Unit<Dipole<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Dipole<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.as_inner().mx())
-                + -(rhs.as_inner().my() * self.as_inner().my())
-                + -(rhs.as_inner().mz() * self.as_inner().mz())
-                + -(rhs.as_inner().vx() * self.as_inner().vx())
-                + -(rhs.as_inner().vy() * self.as_inner().vy())
-                + -(rhs.as_inner().vz() * self.as_inner().vz())
-                + rhs.as_inner().pw() * self.as_inner().pw()
-                + rhs.as_inner().px() * self.as_inner().px()
-                + rhs.as_inner().py() * self.as_inner().py()
-                + rhs.as_inner().pz() * self.as_inner().pz(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Dipole`] with [`FlatPoint`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -135675,12 +128875,7 @@ impl<T: Float> WeightContract<FlatPoint<T>> for Unit<Dipole<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &FlatPoint<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.pw() * self.as_inner().pw()
-                + rhs.px() * self.as_inner().px()
-                + rhs.py() * self.as_inner().py()
-                + rhs.pz() * self.as_inner().pz(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -135688,12 +128883,7 @@ impl<T: Float> WeightContract<Unit<FlatPoint<T>>> for Dipole<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<FlatPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().pw() * self.pw()
-                + rhs.as_inner().px() * self.px()
-                + rhs.as_inner().py() * self.py()
-                + rhs.as_inner().pz() * self.pz(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -135701,12 +128891,7 @@ impl<T: Float> WeightContract<Unit<FlatPoint<T>>> for Unit<Dipole<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<FlatPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().pw() * self.as_inner().pw()
-                + rhs.as_inner().px() * self.as_inner().px()
-                + rhs.as_inner().py() * self.as_inner().py()
-                + rhs.as_inner().pz() * self.as_inner().pz(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Dipole`] with [`RoundPoint`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -135743,28 +128928,7 @@ impl<T: Float> WeightContract<RoundPoint<T>> for Unit<Dipole<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &RoundPoint<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.u() * self.as_inner().px())
-                + rhs.w() * self.as_inner().vx()
-                + rhs.y() * self.as_inner().mx()
-                + rhs.z() * self.as_inner().my(),
-            -(rhs.u() * self.as_inner().py())
-                + -(rhs.x() * self.as_inner().mx())
-                + rhs.w() * self.as_inner().vy()
-                + rhs.z() * self.as_inner().mz(),
-            -(rhs.u() * self.as_inner().pz())
-                + -(rhs.x() * self.as_inner().my())
-                + -(rhs.y() * self.as_inner().mz())
-                + rhs.w() * self.as_inner().vz(),
-            -(rhs.u() * self.as_inner().pw())
-                + -(rhs.x() * self.as_inner().vx())
-                + -(rhs.y() * self.as_inner().vy())
-                + -(rhs.z() * self.as_inner().vz()),
-            -(rhs.w() * self.as_inner().pw())
-                + -(rhs.x() * self.as_inner().px())
-                + -(rhs.y() * self.as_inner().py())
-                + -(rhs.z() * self.as_inner().pz()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -135772,28 +128936,7 @@ impl<T: Float> WeightContract<Unit<RoundPoint<T>>> for Dipole<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<RoundPoint<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().u() * self.px())
-                + rhs.as_inner().w() * self.vx()
-                + rhs.as_inner().y() * self.mx()
-                + rhs.as_inner().z() * self.my(),
-            -(rhs.as_inner().u() * self.py())
-                + -(rhs.as_inner().x() * self.mx())
-                + rhs.as_inner().w() * self.vy()
-                + rhs.as_inner().z() * self.mz(),
-            -(rhs.as_inner().u() * self.pz())
-                + -(rhs.as_inner().x() * self.my())
-                + -(rhs.as_inner().y() * self.mz())
-                + rhs.as_inner().w() * self.vz(),
-            -(rhs.as_inner().u() * self.pw())
-                + -(rhs.as_inner().x() * self.vx())
-                + -(rhs.as_inner().y() * self.vy())
-                + -(rhs.as_inner().z() * self.vz()),
-            -(rhs.as_inner().w() * self.pw())
-                + -(rhs.as_inner().x() * self.px())
-                + -(rhs.as_inner().y() * self.py())
-                + -(rhs.as_inner().z() * self.pz()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -135801,28 +128944,7 @@ impl<T: Float> WeightContract<Unit<RoundPoint<T>>> for Unit<Dipole<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<RoundPoint<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().px())
-                + rhs.as_inner().w() * self.as_inner().vx()
-                + rhs.as_inner().y() * self.as_inner().mx()
-                + rhs.as_inner().z() * self.as_inner().my(),
-            -(rhs.as_inner().u() * self.as_inner().py())
-                + -(rhs.as_inner().x() * self.as_inner().mx())
-                + rhs.as_inner().w() * self.as_inner().vy()
-                + rhs.as_inner().z() * self.as_inner().mz(),
-            -(rhs.as_inner().u() * self.as_inner().pz())
-                + -(rhs.as_inner().x() * self.as_inner().my())
-                + -(rhs.as_inner().y() * self.as_inner().mz())
-                + rhs.as_inner().w() * self.as_inner().vz(),
-            -(rhs.as_inner().u() * self.as_inner().pw())
-                + -(rhs.as_inner().x() * self.as_inner().vx())
-                + -(rhs.as_inner().y() * self.as_inner().vy())
-                + -(rhs.as_inner().z() * self.as_inner().vz()),
-            -(rhs.as_inner().w() * self.as_inner().pw())
-                + -(rhs.as_inner().x() * self.as_inner().px())
-                + -(rhs.as_inner().y() * self.as_inner().py())
-                + -(rhs.as_inner().z() * self.as_inner().pz()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Dipole`] with [`Scalar`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -135849,18 +128971,7 @@ impl<T: Float> WeightContract<Scalar<T>> for Unit<Dipole<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Scalar<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.s() * self.as_inner().mx()),
-            -(rhs.s() * self.as_inner().my()),
-            -(rhs.s() * self.as_inner().mz()),
-            -(rhs.s() * self.as_inner().vx()),
-            -(rhs.s() * self.as_inner().vy()),
-            -(rhs.s() * self.as_inner().vz()),
-            -(rhs.s() * self.as_inner().px()),
-            -(rhs.s() * self.as_inner().py()),
-            -(rhs.s() * self.as_inner().pz()),
-            -(rhs.s() * self.as_inner().pw()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -135868,18 +128979,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Dipole<T> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().s() * self.mx()),
-            -(rhs.as_inner().s() * self.my()),
-            -(rhs.as_inner().s() * self.mz()),
-            -(rhs.as_inner().s() * self.vx()),
-            -(rhs.as_inner().s() * self.vy()),
-            -(rhs.as_inner().s() * self.vz()),
-            -(rhs.as_inner().s() * self.px()),
-            -(rhs.as_inner().s() * self.py()),
-            -(rhs.as_inner().s() * self.pz()),
-            -(rhs.as_inner().s() * self.pw()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -135887,18 +128987,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Unit<Dipole<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().s() * self.as_inner().mx()),
-            -(rhs.as_inner().s() * self.as_inner().my()),
-            -(rhs.as_inner().s() * self.as_inner().mz()),
-            -(rhs.as_inner().s() * self.as_inner().vx()),
-            -(rhs.as_inner().s() * self.as_inner().vy()),
-            -(rhs.as_inner().s() * self.as_inner().vz()),
-            -(rhs.as_inner().s() * self.as_inner().px()),
-            -(rhs.as_inner().s() * self.as_inner().py()),
-            -(rhs.as_inner().s() * self.as_inner().pz()),
-            -(rhs.as_inner().s() * self.as_inner().pw()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`FlatPoint`] with [`Dipole`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -135919,12 +129008,7 @@ impl<T: Float> WeightContract<Dipole<T>> for Unit<FlatPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Dipole<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.pw() * self.as_inner().pw()
-                + rhs.px() * self.as_inner().px()
-                + rhs.py() * self.as_inner().py()
-                + rhs.pz() * self.as_inner().pz(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -135932,12 +129016,7 @@ impl<T: Float> WeightContract<Unit<Dipole<T>>> for FlatPoint<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Dipole<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().pw() * self.pw()
-                + rhs.as_inner().px() * self.px()
-                + rhs.as_inner().py() * self.py()
-                + rhs.as_inner().pz() * self.pz(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -135945,12 +129024,7 @@ impl<T: Float> WeightContract<Unit<Dipole<T>>> for Unit<FlatPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Dipole<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().pw() * self.as_inner().pw()
-                + rhs.as_inner().px() * self.as_inner().px()
-                + rhs.as_inner().py() * self.as_inner().py()
-                + rhs.as_inner().pz() * self.as_inner().pz(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`FlatPoint`] with [`FlatPoint`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -135971,12 +129045,7 @@ impl<T: Float> WeightContract<FlatPoint<T>> for Unit<FlatPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &FlatPoint<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.pw() * self.as_inner().pw()
-                + rhs.px() * self.as_inner().px()
-                + rhs.py() * self.as_inner().py()
-                + rhs.pz() * self.as_inner().pz(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -135984,12 +129053,7 @@ impl<T: Float> WeightContract<Unit<FlatPoint<T>>> for FlatPoint<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<FlatPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().pw() * self.pw()
-                + rhs.as_inner().px() * self.px()
-                + rhs.as_inner().py() * self.py()
-                + rhs.as_inner().pz() * self.pz(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -135997,12 +129061,7 @@ impl<T: Float> WeightContract<Unit<FlatPoint<T>>> for Unit<FlatPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<FlatPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().pw() * self.as_inner().pw()
-                + rhs.as_inner().px() * self.as_inner().px()
-                + rhs.as_inner().py() * self.as_inner().py()
-                + rhs.as_inner().pz() * self.as_inner().pz(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`FlatPoint`] with [`RoundPoint`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -136027,16 +129086,7 @@ impl<T: Float> WeightContract<RoundPoint<T>> for Unit<FlatPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &RoundPoint<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.u() * self.as_inner().px()),
-            -(rhs.u() * self.as_inner().py()),
-            -(rhs.u() * self.as_inner().pz()),
-            -(rhs.u() * self.as_inner().pw()),
-            -(rhs.w() * self.as_inner().pw())
-                + -(rhs.x() * self.as_inner().px())
-                + -(rhs.y() * self.as_inner().py())
-                + -(rhs.z() * self.as_inner().pz()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -136044,16 +129094,7 @@ impl<T: Float> WeightContract<Unit<RoundPoint<T>>> for FlatPoint<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<RoundPoint<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().u() * self.px()),
-            -(rhs.as_inner().u() * self.py()),
-            -(rhs.as_inner().u() * self.pz()),
-            -(rhs.as_inner().u() * self.pw()),
-            -(rhs.as_inner().w() * self.pw())
-                + -(rhs.as_inner().x() * self.px())
-                + -(rhs.as_inner().y() * self.py())
-                + -(rhs.as_inner().z() * self.pz()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -136061,16 +129102,7 @@ impl<T: Float> WeightContract<Unit<RoundPoint<T>>> for Unit<FlatPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<RoundPoint<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().px()),
-            -(rhs.as_inner().u() * self.as_inner().py()),
-            -(rhs.as_inner().u() * self.as_inner().pz()),
-            -(rhs.as_inner().u() * self.as_inner().pw()),
-            -(rhs.as_inner().w() * self.as_inner().pw())
-                + -(rhs.as_inner().x() * self.as_inner().px())
-                + -(rhs.as_inner().y() * self.as_inner().py())
-                + -(rhs.as_inner().z() * self.as_inner().pz()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`FlatPoint`] with [`Scalar`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -136091,12 +129123,7 @@ impl<T: Float> WeightContract<Scalar<T>> for Unit<FlatPoint<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Scalar<T>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            -(rhs.s() * self.as_inner().px()),
-            -(rhs.s() * self.as_inner().py()),
-            -(rhs.s() * self.as_inner().pz()),
-            -(rhs.s() * self.as_inner().pw()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -136104,12 +129131,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for FlatPoint<T> {
     type Output = FlatPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            -(rhs.as_inner().s() * self.px()),
-            -(rhs.as_inner().s() * self.py()),
-            -(rhs.as_inner().s() * self.pz()),
-            -(rhs.as_inner().s() * self.pw()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -136117,12 +129139,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Unit<FlatPoint<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            -(rhs.as_inner().s() * self.as_inner().px()),
-            -(rhs.as_inner().s() * self.as_inner().py()),
-            -(rhs.as_inner().s() * self.as_inner().pz()),
-            -(rhs.as_inner().s() * self.as_inner().pw()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Line`] with [`Circle`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -136145,14 +129162,7 @@ impl<T: Float> WeightContract<Circle<T>> for Unit<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Circle<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.mx() * self.as_inner().mx()
-                + rhs.my() * self.as_inner().my()
-                + rhs.mz() * self.as_inner().mz()
-                + rhs.vx() * self.as_inner().vx()
-                + rhs.vy() * self.as_inner().vy()
-                + rhs.vz() * self.as_inner().vz(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -136160,14 +129170,7 @@ impl<T: Float> WeightContract<Unit<Circle<T>>> for Line<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Circle<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().mx() * self.mx()
-                + rhs.as_inner().my() * self.my()
-                + rhs.as_inner().mz() * self.mz()
-                + rhs.as_inner().vx() * self.vx()
-                + rhs.as_inner().vy() * self.vy()
-                + rhs.as_inner().vz() * self.vz(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -136175,14 +129178,7 @@ impl<T: Float> WeightContract<Unit<Circle<T>>> for Unit<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Circle<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().mx() * self.as_inner().mx()
-                + rhs.as_inner().my() * self.as_inner().my()
-                + rhs.as_inner().mz() * self.as_inner().mz()
-                + rhs.as_inner().vx() * self.as_inner().vx()
-                + rhs.as_inner().vy() * self.as_inner().vy()
-                + rhs.as_inner().vz() * self.as_inner().vz(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Line`] with [`Dipole`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -136209,26 +129205,7 @@ impl<T: Float> WeightContract<Dipole<T>> for Unit<Line<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Dipole<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.pw() * self.as_inner().vx()
-                + rhs.py() * self.as_inner().mz()
-                + rhs.pz() * self.as_inner().my(),
-            -(rhs.px() * self.as_inner().mz())
-                + rhs.pw() * self.as_inner().vy()
-                + rhs.pz() * self.as_inner().mx(),
-            -(rhs.px() * self.as_inner().my())
-                + -(rhs.py() * self.as_inner().mx())
-                + rhs.pw() * self.as_inner().vz(),
-            -(rhs.px() * self.as_inner().vx())
-                + -(rhs.py() * self.as_inner().vy())
-                + -(rhs.pz() * self.as_inner().vz()),
-            -(rhs.mx() * self.as_inner().mz())
-                + -(rhs.my() * self.as_inner().my())
-                + -(rhs.mz() * self.as_inner().mx())
-                + -(rhs.vx() * self.as_inner().vx())
-                + -(rhs.vy() * self.as_inner().vy())
-                + -(rhs.vz() * self.as_inner().vz()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -136236,26 +129213,7 @@ impl<T: Float> WeightContract<Unit<Dipole<T>>> for Line<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Dipole<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().pw() * self.vx()
-                + rhs.as_inner().py() * self.mz()
-                + rhs.as_inner().pz() * self.my(),
-            -(rhs.as_inner().px() * self.mz())
-                + rhs.as_inner().pw() * self.vy()
-                + rhs.as_inner().pz() * self.mx(),
-            -(rhs.as_inner().px() * self.my())
-                + -(rhs.as_inner().py() * self.mx())
-                + rhs.as_inner().pw() * self.vz(),
-            -(rhs.as_inner().px() * self.vx())
-                + -(rhs.as_inner().py() * self.vy())
-                + -(rhs.as_inner().pz() * self.vz()),
-            -(rhs.as_inner().mx() * self.mz())
-                + -(rhs.as_inner().my() * self.my())
-                + -(rhs.as_inner().mz() * self.mx())
-                + -(rhs.as_inner().vx() * self.vx())
-                + -(rhs.as_inner().vy() * self.vy())
-                + -(rhs.as_inner().vz() * self.vz()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -136263,26 +129221,7 @@ impl<T: Float> WeightContract<Unit<Dipole<T>>> for Unit<Line<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Dipole<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().pw() * self.as_inner().vx()
-                + rhs.as_inner().py() * self.as_inner().mz()
-                + rhs.as_inner().pz() * self.as_inner().my(),
-            -(rhs.as_inner().px() * self.as_inner().mz())
-                + rhs.as_inner().pw() * self.as_inner().vy()
-                + rhs.as_inner().pz() * self.as_inner().mx(),
-            -(rhs.as_inner().px() * self.as_inner().my())
-                + -(rhs.as_inner().py() * self.as_inner().mx())
-                + rhs.as_inner().pw() * self.as_inner().vz(),
-            -(rhs.as_inner().px() * self.as_inner().vx())
-                + -(rhs.as_inner().py() * self.as_inner().vy())
-                + -(rhs.as_inner().pz() * self.as_inner().vz()),
-            -(rhs.as_inner().mx() * self.as_inner().mz())
-                + -(rhs.as_inner().my() * self.as_inner().my())
-                + -(rhs.as_inner().mz() * self.as_inner().mx())
-                + -(rhs.as_inner().vx() * self.as_inner().vx())
-                + -(rhs.as_inner().vy() * self.as_inner().vy())
-                + -(rhs.as_inner().vz() * self.as_inner().vz()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Line`] with [`Line`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -136305,14 +129244,7 @@ impl<T: Float> WeightContract<Line<T>> for Unit<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Line<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.mx() * self.as_inner().mx()
-                + rhs.my() * self.as_inner().my()
-                + rhs.mz() * self.as_inner().mz()
-                + rhs.vx() * self.as_inner().vx()
-                + rhs.vy() * self.as_inner().vy()
-                + rhs.vz() * self.as_inner().vz(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -136320,14 +129252,7 @@ impl<T: Float> WeightContract<Unit<Line<T>>> for Line<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().mx() * self.mx()
-                + rhs.as_inner().my() * self.my()
-                + rhs.as_inner().mz() * self.mz()
-                + rhs.as_inner().vx() * self.vx()
-                + rhs.as_inner().vy() * self.vy()
-                + rhs.as_inner().vz() * self.vz(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -136335,14 +129260,7 @@ impl<T: Float> WeightContract<Unit<Line<T>>> for Unit<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().mx() * self.as_inner().mx()
-                + rhs.as_inner().my() * self.as_inner().my()
-                + rhs.as_inner().mz() * self.as_inner().mz()
-                + rhs.as_inner().vx() * self.as_inner().vx()
-                + rhs.as_inner().vy() * self.as_inner().vy()
-                + rhs.as_inner().vz() * self.as_inner().vz(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Line`] with [`RoundPoint`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -136369,26 +129287,7 @@ impl<T: Float> WeightContract<RoundPoint<T>> for Unit<Line<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_contract(&self, rhs: &RoundPoint<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.u() * self.as_inner().mz(),
-            rhs.u() * self.as_inner().my(),
-            rhs.u() * self.as_inner().mx(),
-            rhs.u() * self.as_inner().vx(),
-            rhs.u() * self.as_inner().vy(),
-            rhs.u() * self.as_inner().vz(),
-            rhs.w() * self.as_inner().vx()
-                + rhs.y() * self.as_inner().mz()
-                + rhs.z() * self.as_inner().my(),
-            -(rhs.x() * self.as_inner().mz())
-                + rhs.w() * self.as_inner().vy()
-                + rhs.z() * self.as_inner().mx(),
-            -(rhs.x() * self.as_inner().my())
-                + -(rhs.y() * self.as_inner().mx())
-                + rhs.w() * self.as_inner().vz(),
-            -(rhs.x() * self.as_inner().vx())
-                + -(rhs.y() * self.as_inner().vy())
-                + -(rhs.z() * self.as_inner().vz()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -136396,26 +129295,7 @@ impl<T: Float> WeightContract<Unit<RoundPoint<T>>> for Line<T> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().u() * self.mz(),
-            rhs.as_inner().u() * self.my(),
-            rhs.as_inner().u() * self.mx(),
-            rhs.as_inner().u() * self.vx(),
-            rhs.as_inner().u() * self.vy(),
-            rhs.as_inner().u() * self.vz(),
-            rhs.as_inner().w() * self.vx()
-                + rhs.as_inner().y() * self.mz()
-                + rhs.as_inner().z() * self.my(),
-            -(rhs.as_inner().x() * self.mz())
-                + rhs.as_inner().w() * self.vy()
-                + rhs.as_inner().z() * self.mx(),
-            -(rhs.as_inner().x() * self.my())
-                + -(rhs.as_inner().y() * self.mx())
-                + rhs.as_inner().w() * self.vz(),
-            -(rhs.as_inner().x() * self.vx())
-                + -(rhs.as_inner().y() * self.vy())
-                + -(rhs.as_inner().z() * self.vz()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -136423,26 +129303,7 @@ impl<T: Float> WeightContract<Unit<RoundPoint<T>>> for Unit<Line<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().u() * self.as_inner().mz(),
-            rhs.as_inner().u() * self.as_inner().my(),
-            rhs.as_inner().u() * self.as_inner().mx(),
-            rhs.as_inner().u() * self.as_inner().vx(),
-            rhs.as_inner().u() * self.as_inner().vy(),
-            rhs.as_inner().u() * self.as_inner().vz(),
-            rhs.as_inner().w() * self.as_inner().vx()
-                + rhs.as_inner().y() * self.as_inner().mz()
-                + rhs.as_inner().z() * self.as_inner().my(),
-            -(rhs.as_inner().x() * self.as_inner().mz())
-                + rhs.as_inner().w() * self.as_inner().vy()
-                + rhs.as_inner().z() * self.as_inner().mx(),
-            -(rhs.as_inner().x() * self.as_inner().my())
-                + -(rhs.as_inner().y() * self.as_inner().mx())
-                + rhs.as_inner().w() * self.as_inner().vz(),
-            -(rhs.as_inner().x() * self.as_inner().vx())
-                + -(rhs.as_inner().y() * self.as_inner().vy())
-                + -(rhs.as_inner().z() * self.as_inner().vz()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Line`] with [`Scalar`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -136465,14 +129326,7 @@ impl<T: Float> WeightContract<Scalar<T>> for Unit<Line<T>> {
     type Output = Line<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Scalar<T>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.s() * self.as_inner().vx()),
-            -(rhs.s() * self.as_inner().vy()),
-            -(rhs.s() * self.as_inner().vz()),
-            -(rhs.s() * self.as_inner().mx()),
-            -(rhs.s() * self.as_inner().my()),
-            -(rhs.s() * self.as_inner().mz()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -136480,14 +129334,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Line<T> {
     type Output = Line<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.as_inner().s() * self.vx()),
-            -(rhs.as_inner().s() * self.vy()),
-            -(rhs.as_inner().s() * self.vz()),
-            -(rhs.as_inner().s() * self.mx()),
-            -(rhs.as_inner().s() * self.my()),
-            -(rhs.as_inner().s() * self.mz()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -136495,14 +129342,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Unit<Line<T>> {
     type Output = Line<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.as_inner().s() * self.as_inner().vx()),
-            -(rhs.as_inner().s() * self.as_inner().vy()),
-            -(rhs.as_inner().s() * self.as_inner().vz()),
-            -(rhs.as_inner().s() * self.as_inner().mx()),
-            -(rhs.as_inner().s() * self.as_inner().my()),
-            -(rhs.as_inner().s() * self.as_inner().mz()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Plane`] with [`Circle`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -136527,24 +129367,7 @@ impl<T: Float> WeightContract<Circle<T>> for Unit<Plane<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Circle<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.mx() * self.as_inner().w())
-                + -(rhs.vy() * self.as_inner().z())
-                + -(rhs.vz() * self.as_inner().y()),
-            -(rhs.vz() * self.as_inner().x())
-                + rhs.my() * self.as_inner().w()
-                + rhs.vx() * self.as_inner().z(),
-            -(rhs.mz() * self.as_inner().w())
-                + rhs.vx() * self.as_inner().y()
-                + rhs.vy() * self.as_inner().x(),
-            -(rhs.mx() * self.as_inner().x())
-                + -(rhs.my() * self.as_inner().y())
-                + -(rhs.mz() * self.as_inner().z()),
-            -(rhs.gw() * self.as_inner().w())
-                + -(rhs.gx() * self.as_inner().x())
-                + -(rhs.gy() * self.as_inner().y())
-                + -(rhs.gz() * self.as_inner().z()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -136552,24 +129375,7 @@ impl<T: Float> WeightContract<Unit<Circle<T>>> for Plane<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Circle<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().mx() * self.w())
-                + -(rhs.as_inner().vy() * self.z())
-                + -(rhs.as_inner().vz() * self.y()),
-            -(rhs.as_inner().vz() * self.x())
-                + rhs.as_inner().my() * self.w()
-                + rhs.as_inner().vx() * self.z(),
-            -(rhs.as_inner().mz() * self.w())
-                + rhs.as_inner().vx() * self.y()
-                + rhs.as_inner().vy() * self.x(),
-            -(rhs.as_inner().mx() * self.x())
-                + -(rhs.as_inner().my() * self.y())
-                + -(rhs.as_inner().mz() * self.z()),
-            -(rhs.as_inner().gw() * self.w())
-                + -(rhs.as_inner().gx() * self.x())
-                + -(rhs.as_inner().gy() * self.y())
-                + -(rhs.as_inner().gz() * self.z()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -136577,24 +129383,7 @@ impl<T: Float> WeightContract<Unit<Circle<T>>> for Unit<Plane<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Circle<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().mx() * self.as_inner().w())
-                + -(rhs.as_inner().vy() * self.as_inner().z())
-                + -(rhs.as_inner().vz() * self.as_inner().y()),
-            -(rhs.as_inner().vz() * self.as_inner().x())
-                + rhs.as_inner().my() * self.as_inner().w()
-                + rhs.as_inner().vx() * self.as_inner().z(),
-            -(rhs.as_inner().mz() * self.as_inner().w())
-                + rhs.as_inner().vx() * self.as_inner().y()
-                + rhs.as_inner().vy() * self.as_inner().x(),
-            -(rhs.as_inner().mx() * self.as_inner().x())
-                + -(rhs.as_inner().my() * self.as_inner().y())
-                + -(rhs.as_inner().mz() * self.as_inner().z()),
-            -(rhs.as_inner().gw() * self.as_inner().w())
-                + -(rhs.as_inner().gx() * self.as_inner().x())
-                + -(rhs.as_inner().gy() * self.as_inner().y())
-                + -(rhs.as_inner().gz() * self.as_inner().z()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Plane`] with [`Dipole`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -136621,26 +129410,7 @@ impl<T: Float> WeightContract<Dipole<T>> for Unit<Plane<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Dipole<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.pw() * self.as_inner().z() + rhs.pz() * self.as_inner().w(),
-            -(rhs.py() * self.as_inner().w()) + rhs.pw() * self.as_inner().y(),
-            rhs.pw() * self.as_inner().x() + rhs.px() * self.as_inner().w(),
-            -(rhs.py() * self.as_inner().z()) + -(rhs.pz() * self.as_inner().y()),
-            -(rhs.pz() * self.as_inner().x()) + rhs.px() * self.as_inner().z(),
-            rhs.px() * self.as_inner().y() + rhs.py() * self.as_inner().x(),
-            -(rhs.mz() * self.as_inner().w())
-                + -(rhs.vy() * self.as_inner().z())
-                + -(rhs.vz() * self.as_inner().y()),
-            -(rhs.vz() * self.as_inner().x())
-                + rhs.my() * self.as_inner().w()
-                + rhs.vx() * self.as_inner().z(),
-            -(rhs.mx() * self.as_inner().w())
-                + rhs.vx() * self.as_inner().y()
-                + rhs.vy() * self.as_inner().x(),
-            -(rhs.mx() * self.as_inner().z())
-                + -(rhs.my() * self.as_inner().y())
-                + -(rhs.mz() * self.as_inner().x()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -136648,26 +129418,7 @@ impl<T: Float> WeightContract<Unit<Dipole<T>>> for Plane<T> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Dipole<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().pw() * self.z() + rhs.as_inner().pz() * self.w(),
-            -(rhs.as_inner().py() * self.w()) + rhs.as_inner().pw() * self.y(),
-            rhs.as_inner().pw() * self.x() + rhs.as_inner().px() * self.w(),
-            -(rhs.as_inner().py() * self.z()) + -(rhs.as_inner().pz() * self.y()),
-            -(rhs.as_inner().pz() * self.x()) + rhs.as_inner().px() * self.z(),
-            rhs.as_inner().px() * self.y() + rhs.as_inner().py() * self.x(),
-            -(rhs.as_inner().mz() * self.w())
-                + -(rhs.as_inner().vy() * self.z())
-                + -(rhs.as_inner().vz() * self.y()),
-            -(rhs.as_inner().vz() * self.x())
-                + rhs.as_inner().my() * self.w()
-                + rhs.as_inner().vx() * self.z(),
-            -(rhs.as_inner().mx() * self.w())
-                + rhs.as_inner().vx() * self.y()
-                + rhs.as_inner().vy() * self.x(),
-            -(rhs.as_inner().mx() * self.z())
-                + -(rhs.as_inner().my() * self.y())
-                + -(rhs.as_inner().mz() * self.x()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -136675,29 +129426,7 @@ impl<T: Float> WeightContract<Unit<Dipole<T>>> for Unit<Plane<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Dipole<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().pw() * self.as_inner().z() + rhs.as_inner().pz() * self.as_inner().w(),
-            -(rhs.as_inner().py() * self.as_inner().w())
-                + rhs.as_inner().pw() * self.as_inner().y(),
-            rhs.as_inner().pw() * self.as_inner().x() + rhs.as_inner().px() * self.as_inner().w(),
-            -(rhs.as_inner().py() * self.as_inner().z())
-                + -(rhs.as_inner().pz() * self.as_inner().y()),
-            -(rhs.as_inner().pz() * self.as_inner().x())
-                + rhs.as_inner().px() * self.as_inner().z(),
-            rhs.as_inner().px() * self.as_inner().y() + rhs.as_inner().py() * self.as_inner().x(),
-            -(rhs.as_inner().mz() * self.as_inner().w())
-                + -(rhs.as_inner().vy() * self.as_inner().z())
-                + -(rhs.as_inner().vz() * self.as_inner().y()),
-            -(rhs.as_inner().vz() * self.as_inner().x())
-                + rhs.as_inner().my() * self.as_inner().w()
-                + rhs.as_inner().vx() * self.as_inner().z(),
-            -(rhs.as_inner().mx() * self.as_inner().w())
-                + rhs.as_inner().vx() * self.as_inner().y()
-                + rhs.as_inner().vy() * self.as_inner().x(),
-            -(rhs.as_inner().mx() * self.as_inner().z())
-                + -(rhs.as_inner().my() * self.as_inner().y())
-                + -(rhs.as_inner().mz() * self.as_inner().x()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Plane`] with [`Plane`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -136715,12 +129444,7 @@ impl<T: Float> WeightContract<Plane<T>> for Unit<Plane<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Plane<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.w() * self.as_inner().w()
-                + rhs.x() * self.as_inner().x()
-                + rhs.y() * self.as_inner().y()
-                + rhs.z() * self.as_inner().z(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -136728,12 +129452,7 @@ impl<T: Float> WeightContract<Unit<Plane<T>>> for Plane<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Plane<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().w() * self.w()
-                + rhs.as_inner().x() * self.x()
-                + rhs.as_inner().y() * self.y()
-                + rhs.as_inner().z() * self.z(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -136741,12 +129460,7 @@ impl<T: Float> WeightContract<Unit<Plane<T>>> for Unit<Plane<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Plane<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().w() * self.as_inner().w()
-                + rhs.as_inner().x() * self.as_inner().x()
-                + rhs.as_inner().y() * self.as_inner().y()
-                + rhs.as_inner().z() * self.as_inner().z(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Plane`] with [`RoundPoint`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -136773,18 +129487,7 @@ impl<T: Float> WeightContract<RoundPoint<T>> for Unit<Plane<T>> {
     type Output = Circle<T>;
     #[inline]
     fn weight_contract(&self, rhs: &RoundPoint<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.u() * self.as_inner().w()),
-            -(rhs.u() * self.as_inner().z()),
-            -(rhs.u() * self.as_inner().y()),
-            -(rhs.u() * self.as_inner().x()),
-            -(rhs.w() * self.as_inner().z()) + -(rhs.z() * self.as_inner().w()),
-            -(rhs.w() * self.as_inner().y()) + rhs.y() * self.as_inner().w(),
-            -(rhs.w() * self.as_inner().x()) + -(rhs.x() * self.as_inner().w()),
-            rhs.y() * self.as_inner().z() + rhs.z() * self.as_inner().y(),
-            -(rhs.x() * self.as_inner().z()) + rhs.z() * self.as_inner().x(),
-            -(rhs.x() * self.as_inner().y()) + -(rhs.y() * self.as_inner().x()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -136792,18 +129495,7 @@ impl<T: Float> WeightContract<Unit<RoundPoint<T>>> for Plane<T> {
     type Output = Circle<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().u() * self.w()),
-            -(rhs.as_inner().u() * self.z()),
-            -(rhs.as_inner().u() * self.y()),
-            -(rhs.as_inner().u() * self.x()),
-            -(rhs.as_inner().w() * self.z()) + -(rhs.as_inner().z() * self.w()),
-            -(rhs.as_inner().w() * self.y()) + rhs.as_inner().y() * self.w(),
-            -(rhs.as_inner().w() * self.x()) + -(rhs.as_inner().x() * self.w()),
-            rhs.as_inner().y() * self.z() + rhs.as_inner().z() * self.y(),
-            -(rhs.as_inner().x() * self.z()) + rhs.as_inner().z() * self.x(),
-            -(rhs.as_inner().x() * self.y()) + -(rhs.as_inner().y() * self.x()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -136811,21 +129503,7 @@ impl<T: Float> WeightContract<Unit<RoundPoint<T>>> for Unit<Plane<T>> {
     type Output = Circle<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().w()),
-            -(rhs.as_inner().u() * self.as_inner().z()),
-            -(rhs.as_inner().u() * self.as_inner().y()),
-            -(rhs.as_inner().u() * self.as_inner().x()),
-            -(rhs.as_inner().w() * self.as_inner().z())
-                + -(rhs.as_inner().z() * self.as_inner().w()),
-            -(rhs.as_inner().w() * self.as_inner().y()) + rhs.as_inner().y() * self.as_inner().w(),
-            -(rhs.as_inner().w() * self.as_inner().x())
-                + -(rhs.as_inner().x() * self.as_inner().w()),
-            rhs.as_inner().y() * self.as_inner().z() + rhs.as_inner().z() * self.as_inner().y(),
-            -(rhs.as_inner().x() * self.as_inner().z()) + rhs.as_inner().z() * self.as_inner().x(),
-            -(rhs.as_inner().x() * self.as_inner().y())
-                + -(rhs.as_inner().y() * self.as_inner().x()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Plane`] with [`Scalar`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -136846,12 +129524,7 @@ impl<T: Float> WeightContract<Scalar<T>> for Unit<Plane<T>> {
     type Output = Plane<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Scalar<T>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.s() * self.as_inner().x()),
-            -(rhs.s() * self.as_inner().y()),
-            -(rhs.s() * self.as_inner().z()),
-            -(rhs.s() * self.as_inner().w()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -136859,12 +129532,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Plane<T> {
     type Output = Plane<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.as_inner().s() * self.x()),
-            -(rhs.as_inner().s() * self.y()),
-            -(rhs.as_inner().s() * self.z()),
-            -(rhs.as_inner().s() * self.w()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -136872,12 +129540,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Unit<Plane<T>> {
     type Output = Plane<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.as_inner().s() * self.as_inner().x()),
-            -(rhs.as_inner().s() * self.as_inner().y()),
-            -(rhs.as_inner().s() * self.as_inner().z()),
-            -(rhs.as_inner().s() * self.as_inner().w()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Plane`] with [`Sphere`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -136895,12 +129558,7 @@ impl<T: Float> WeightContract<Sphere<T>> for Unit<Plane<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Sphere<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.w() * self.as_inner().x()
-                + rhs.x() * self.as_inner().w()
-                + rhs.y() * self.as_inner().z()
-                + rhs.z() * self.as_inner().y(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -136908,12 +129566,7 @@ impl<T: Float> WeightContract<Unit<Sphere<T>>> for Plane<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Sphere<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().w() * self.x()
-                + rhs.as_inner().x() * self.w()
-                + rhs.as_inner().y() * self.z()
-                + rhs.as_inner().z() * self.y(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -136921,12 +129574,7 @@ impl<T: Float> WeightContract<Unit<Sphere<T>>> for Unit<Plane<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Sphere<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().w() * self.as_inner().x()
-                + rhs.as_inner().x() * self.as_inner().w()
-                + rhs.as_inner().y() * self.as_inner().z()
-                + rhs.as_inner().z() * self.as_inner().y(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Pseudoscalar`] with [`Circle`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -136953,18 +129601,7 @@ impl<T: Float> WeightContract<Circle<T>> for Unit<Pseudoscalar<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Circle<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.vz() * self.as_inner().xyzwu(),
-            -(rhs.vy() * self.as_inner().xyzwu()),
-            rhs.vx() * self.as_inner().xyzwu(),
-            rhs.mx() * self.as_inner().xyzwu(),
-            -(rhs.my() * self.as_inner().xyzwu()),
-            rhs.mz() * self.as_inner().xyzwu(),
-            rhs.gx() * self.as_inner().xyzwu(),
-            -(rhs.gy() * self.as_inner().xyzwu()),
-            rhs.gz() * self.as_inner().xyzwu(),
-            -(rhs.gw() * self.as_inner().xyzwu()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -136972,18 +129609,7 @@ impl<T: Float> WeightContract<Unit<Circle<T>>> for Pseudoscalar<T> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Circle<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().vz() * self.xyzwu(),
-            -(rhs.as_inner().vy() * self.xyzwu()),
-            rhs.as_inner().vx() * self.xyzwu(),
-            rhs.as_inner().mx() * self.xyzwu(),
-            -(rhs.as_inner().my() * self.xyzwu()),
-            rhs.as_inner().mz() * self.xyzwu(),
-            rhs.as_inner().gx() * self.xyzwu(),
-            -(rhs.as_inner().gy() * self.xyzwu()),
-            rhs.as_inner().gz() * self.xyzwu(),
-            -(rhs.as_inner().gw() * self.xyzwu()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -136991,18 +129617,7 @@ impl<T: Float> WeightContract<Unit<Circle<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Circle<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().vz() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().vy() * self.as_inner().xyzwu()),
-            rhs.as_inner().vx() * self.as_inner().xyzwu(),
-            rhs.as_inner().mx() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().my() * self.as_inner().xyzwu()),
-            rhs.as_inner().mz() * self.as_inner().xyzwu(),
-            rhs.as_inner().gx() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().gy() * self.as_inner().xyzwu()),
-            rhs.as_inner().gz() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().gw() * self.as_inner().xyzwu()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Pseudoscalar`] with [`Dipole`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -137029,18 +129644,7 @@ impl<T: Float> WeightContract<Dipole<T>> for Unit<Pseudoscalar<T>> {
     type Output = Circle<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Dipole<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.pw() * self.as_inner().xyzwu(),
-            -(rhs.pz() * self.as_inner().xyzwu()),
-            rhs.py() * self.as_inner().xyzwu(),
-            -(rhs.px() * self.as_inner().xyzwu()),
-            -(rhs.vz() * self.as_inner().xyzwu()),
-            rhs.vy() * self.as_inner().xyzwu(),
-            -(rhs.vx() * self.as_inner().xyzwu()),
-            -(rhs.mz() * self.as_inner().xyzwu()),
-            rhs.my() * self.as_inner().xyzwu(),
-            -(rhs.mx() * self.as_inner().xyzwu()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -137048,18 +129652,7 @@ impl<T: Float> WeightContract<Unit<Dipole<T>>> for Pseudoscalar<T> {
     type Output = Circle<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Dipole<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().pw() * self.xyzwu(),
-            -(rhs.as_inner().pz() * self.xyzwu()),
-            rhs.as_inner().py() * self.xyzwu(),
-            -(rhs.as_inner().px() * self.xyzwu()),
-            -(rhs.as_inner().vz() * self.xyzwu()),
-            rhs.as_inner().vy() * self.xyzwu(),
-            -(rhs.as_inner().vx() * self.xyzwu()),
-            -(rhs.as_inner().mz() * self.xyzwu()),
-            rhs.as_inner().my() * self.xyzwu(),
-            -(rhs.as_inner().mx() * self.xyzwu()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -137067,18 +129660,7 @@ impl<T: Float> WeightContract<Unit<Dipole<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Circle<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Dipole<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().pw() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().pz() * self.as_inner().xyzwu()),
-            rhs.as_inner().py() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().px() * self.as_inner().xyzwu()),
-            -(rhs.as_inner().vz() * self.as_inner().xyzwu()),
-            rhs.as_inner().vy() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().vx() * self.as_inner().xyzwu()),
-            -(rhs.as_inner().mz() * self.as_inner().xyzwu()),
-            rhs.as_inner().my() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().mx() * self.as_inner().xyzwu()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Pseudoscalar`] with [`Pseudoscalar`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -137094,7 +129676,7 @@ impl<T: Float> WeightContract<Pseudoscalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Pseudoscalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.xyzwu() * self.as_inner().xyzwu())
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -137102,7 +129684,7 @@ impl<T: Float> WeightContract<Unit<Pseudoscalar<T>>> for Pseudoscalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().xyzwu() * self.xyzwu())
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -137110,7 +129692,7 @@ impl<T: Float> WeightContract<Unit<Pseudoscalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().xyzwu() * self.as_inner().xyzwu())
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Pseudoscalar`] with [`RoundPoint`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -137132,13 +129714,7 @@ impl<T: Float> WeightContract<RoundPoint<T>> for Unit<Pseudoscalar<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_contract(&self, rhs: &RoundPoint<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.u() * self.as_inner().xyzwu(),
-            rhs.w() * self.as_inner().xyzwu(),
-            -(rhs.z() * self.as_inner().xyzwu()),
-            rhs.y() * self.as_inner().xyzwu(),
-            -(rhs.x() * self.as_inner().xyzwu()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -137146,13 +129722,7 @@ impl<T: Float> WeightContract<Unit<RoundPoint<T>>> for Pseudoscalar<T> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().u() * self.xyzwu(),
-            rhs.as_inner().w() * self.xyzwu(),
-            -(rhs.as_inner().z() * self.xyzwu()),
-            rhs.as_inner().y() * self.xyzwu(),
-            -(rhs.as_inner().x() * self.xyzwu()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -137160,13 +129730,7 @@ impl<T: Float> WeightContract<Unit<RoundPoint<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().u() * self.as_inner().xyzwu(),
-            rhs.as_inner().w() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().z() * self.as_inner().xyzwu()),
-            rhs.as_inner().y() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().x() * self.as_inner().xyzwu()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Pseudoscalar`] with [`Scalar`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -137182,7 +129746,7 @@ impl<T: Float> WeightContract<Scalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Scalar<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(-(rhs.s() * self.as_inner().xyzwu()))
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -137190,7 +129754,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Pseudoscalar<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(-(rhs.as_inner().s() * self.xyzwu()))
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -137198,7 +129762,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(-(rhs.as_inner().s() * self.as_inner().xyzwu()))
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Pseudoscalar`] with [`Sphere`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -137220,13 +129784,7 @@ impl<T: Float> WeightContract<Sphere<T>> for Unit<Pseudoscalar<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Sphere<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.w() * self.as_inner().xyzwu(),
-            -(rhs.z() * self.as_inner().xyzwu()),
-            rhs.y() * self.as_inner().xyzwu(),
-            -(rhs.x() * self.as_inner().xyzwu()),
-            -(rhs.u() * self.as_inner().xyzwu()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -137234,13 +129792,7 @@ impl<T: Float> WeightContract<Unit<Sphere<T>>> for Pseudoscalar<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Sphere<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().w() * self.xyzwu(),
-            -(rhs.as_inner().z() * self.xyzwu()),
-            rhs.as_inner().y() * self.xyzwu(),
-            -(rhs.as_inner().x() * self.xyzwu()),
-            -(rhs.as_inner().u() * self.xyzwu()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -137248,13 +129800,7 @@ impl<T: Float> WeightContract<Unit<Sphere<T>>> for Unit<Pseudoscalar<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Sphere<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().w() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().z() * self.as_inner().xyzwu()),
-            rhs.as_inner().y() * self.as_inner().xyzwu(),
-            -(rhs.as_inner().x() * self.as_inner().xyzwu()),
-            -(rhs.as_inner().u() * self.as_inner().xyzwu()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`RoundPoint`] with [`RoundPoint`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -137276,13 +129822,7 @@ impl<T: Float> WeightContract<RoundPoint<T>> for Unit<RoundPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &RoundPoint<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.w() * self.as_inner().w())
-                + -(rhs.x() * self.as_inner().x())
-                + -(rhs.y() * self.as_inner().y())
-                + -(rhs.z() * self.as_inner().z())
-                + rhs.u() * self.as_inner().u(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -137290,13 +129830,7 @@ impl<T: Float> WeightContract<Unit<RoundPoint<T>>> for RoundPoint<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.w())
-                + -(rhs.as_inner().x() * self.x())
-                + -(rhs.as_inner().y() * self.y())
-                + -(rhs.as_inner().z() * self.z())
-                + rhs.as_inner().u() * self.u(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -137304,13 +129838,7 @@ impl<T: Float> WeightContract<Unit<RoundPoint<T>>> for Unit<RoundPoint<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().w())
-                + -(rhs.as_inner().x() * self.as_inner().x())
-                + -(rhs.as_inner().y() * self.as_inner().y())
-                + -(rhs.as_inner().z() * self.as_inner().z())
-                + rhs.as_inner().u() * self.as_inner().u(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`RoundPoint`] with [`Scalar`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -137332,13 +129860,7 @@ impl<T: Float> WeightContract<Scalar<T>> for Unit<RoundPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Scalar<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.s() * self.as_inner().x()),
-            -(rhs.s() * self.as_inner().y()),
-            -(rhs.s() * self.as_inner().z()),
-            -(rhs.s() * self.as_inner().w()),
-            -(rhs.s() * self.as_inner().u()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -137346,13 +129868,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for RoundPoint<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().s() * self.x()),
-            -(rhs.as_inner().s() * self.y()),
-            -(rhs.as_inner().s() * self.z()),
-            -(rhs.as_inner().s() * self.w()),
-            -(rhs.as_inner().s() * self.u()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -137360,13 +129876,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Unit<RoundPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().s() * self.as_inner().x()),
-            -(rhs.as_inner().s() * self.as_inner().y()),
-            -(rhs.as_inner().s() * self.as_inner().z()),
-            -(rhs.as_inner().s() * self.as_inner().w()),
-            -(rhs.as_inner().s() * self.as_inner().u()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Scalar`] with [`Scalar`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -137382,7 +129892,7 @@ impl<T: Float> WeightContract<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.s() * self.as_inner().s()))
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -137390,7 +129900,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().s() * self.s()))
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -137398,7 +129908,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().s() * self.as_inner().s()))
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Sphere`] with [`Circle`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -137435,28 +129945,7 @@ impl<T: Float> WeightContract<Circle<T>> for Unit<Sphere<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Circle<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.mx() * self.as_inner().x())
-                + -(rhs.vy() * self.as_inner().y())
-                + -(rhs.vz() * self.as_inner().z())
-                + rhs.gx() * self.as_inner().u(),
-            -(rhs.gy() * self.as_inner().u())
-                + -(rhs.vz() * self.as_inner().w())
-                + rhs.my() * self.as_inner().x()
-                + rhs.vx() * self.as_inner().y(),
-            -(rhs.mz() * self.as_inner().x())
-                + rhs.gz() * self.as_inner().u()
-                + rhs.vx() * self.as_inner().z()
-                + rhs.vy() * self.as_inner().w(),
-            -(rhs.gw() * self.as_inner().u())
-                + -(rhs.mx() * self.as_inner().w())
-                + -(rhs.my() * self.as_inner().z())
-                + -(rhs.mz() * self.as_inner().y()),
-            -(rhs.gw() * self.as_inner().x())
-                + -(rhs.gx() * self.as_inner().w())
-                + -(rhs.gy() * self.as_inner().z())
-                + -(rhs.gz() * self.as_inner().y()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -137464,28 +129953,7 @@ impl<T: Float> WeightContract<Unit<Circle<T>>> for Sphere<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Circle<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().mx() * self.x())
-                + -(rhs.as_inner().vy() * self.y())
-                + -(rhs.as_inner().vz() * self.z())
-                + rhs.as_inner().gx() * self.u(),
-            -(rhs.as_inner().gy() * self.u())
-                + -(rhs.as_inner().vz() * self.w())
-                + rhs.as_inner().my() * self.x()
-                + rhs.as_inner().vx() * self.y(),
-            -(rhs.as_inner().mz() * self.x())
-                + rhs.as_inner().gz() * self.u()
-                + rhs.as_inner().vx() * self.z()
-                + rhs.as_inner().vy() * self.w(),
-            -(rhs.as_inner().gw() * self.u())
-                + -(rhs.as_inner().mx() * self.w())
-                + -(rhs.as_inner().my() * self.z())
-                + -(rhs.as_inner().mz() * self.y()),
-            -(rhs.as_inner().gw() * self.x())
-                + -(rhs.as_inner().gx() * self.w())
-                + -(rhs.as_inner().gy() * self.z())
-                + -(rhs.as_inner().gz() * self.y()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -137493,28 +129961,7 @@ impl<T: Float> WeightContract<Unit<Circle<T>>> for Unit<Sphere<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Circle<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().mx() * self.as_inner().x())
-                + -(rhs.as_inner().vy() * self.as_inner().y())
-                + -(rhs.as_inner().vz() * self.as_inner().z())
-                + rhs.as_inner().gx() * self.as_inner().u(),
-            -(rhs.as_inner().gy() * self.as_inner().u())
-                + -(rhs.as_inner().vz() * self.as_inner().w())
-                + rhs.as_inner().my() * self.as_inner().x()
-                + rhs.as_inner().vx() * self.as_inner().y(),
-            -(rhs.as_inner().mz() * self.as_inner().x())
-                + rhs.as_inner().gz() * self.as_inner().u()
-                + rhs.as_inner().vx() * self.as_inner().z()
-                + rhs.as_inner().vy() * self.as_inner().w(),
-            -(rhs.as_inner().gw() * self.as_inner().u())
-                + -(rhs.as_inner().mx() * self.as_inner().w())
-                + -(rhs.as_inner().my() * self.as_inner().z())
-                + -(rhs.as_inner().mz() * self.as_inner().y()),
-            -(rhs.as_inner().gw() * self.as_inner().x())
-                + -(rhs.as_inner().gx() * self.as_inner().w())
-                + -(rhs.as_inner().gy() * self.as_inner().z())
-                + -(rhs.as_inner().gz() * self.as_inner().y()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Sphere`] with [`Dipole`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -137541,38 +129988,7 @@ impl<T: Float> WeightContract<Dipole<T>> for Unit<Sphere<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Dipole<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.vz() * self.as_inner().u())
-                + rhs.pw() * self.as_inner().y()
-                + rhs.pz() * self.as_inner().x(),
-            -(rhs.py() * self.as_inner().x())
-                + rhs.pw() * self.as_inner().z()
-                + rhs.vy() * self.as_inner().u(),
-            -(rhs.vx() * self.as_inner().u())
-                + rhs.pw() * self.as_inner().w()
-                + rhs.px() * self.as_inner().x(),
-            -(rhs.mz() * self.as_inner().u())
-                + -(rhs.py() * self.as_inner().y())
-                + -(rhs.pz() * self.as_inner().z()),
-            -(rhs.pz() * self.as_inner().w())
-                + rhs.my() * self.as_inner().u()
-                + rhs.px() * self.as_inner().y(),
-            -(rhs.mx() * self.as_inner().u())
-                + rhs.px() * self.as_inner().z()
-                + rhs.py() * self.as_inner().w(),
-            -(rhs.mz() * self.as_inner().x())
-                + -(rhs.vy() * self.as_inner().y())
-                + -(rhs.vz() * self.as_inner().z()),
-            -(rhs.vz() * self.as_inner().w())
-                + rhs.my() * self.as_inner().x()
-                + rhs.vx() * self.as_inner().y(),
-            -(rhs.mx() * self.as_inner().x())
-                + rhs.vx() * self.as_inner().z()
-                + rhs.vy() * self.as_inner().w(),
-            -(rhs.mx() * self.as_inner().y())
-                + -(rhs.my() * self.as_inner().z())
-                + -(rhs.mz() * self.as_inner().w()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -137580,38 +129996,7 @@ impl<T: Float> WeightContract<Unit<Dipole<T>>> for Sphere<T> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Dipole<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().vz() * self.u())
-                + rhs.as_inner().pw() * self.y()
-                + rhs.as_inner().pz() * self.x(),
-            -(rhs.as_inner().py() * self.x())
-                + rhs.as_inner().pw() * self.z()
-                + rhs.as_inner().vy() * self.u(),
-            -(rhs.as_inner().vx() * self.u())
-                + rhs.as_inner().pw() * self.w()
-                + rhs.as_inner().px() * self.x(),
-            -(rhs.as_inner().mz() * self.u())
-                + -(rhs.as_inner().py() * self.y())
-                + -(rhs.as_inner().pz() * self.z()),
-            -(rhs.as_inner().pz() * self.w())
-                + rhs.as_inner().my() * self.u()
-                + rhs.as_inner().px() * self.y(),
-            -(rhs.as_inner().mx() * self.u())
-                + rhs.as_inner().px() * self.z()
-                + rhs.as_inner().py() * self.w(),
-            -(rhs.as_inner().mz() * self.x())
-                + -(rhs.as_inner().vy() * self.y())
-                + -(rhs.as_inner().vz() * self.z()),
-            -(rhs.as_inner().vz() * self.w())
-                + rhs.as_inner().my() * self.x()
-                + rhs.as_inner().vx() * self.y(),
-            -(rhs.as_inner().mx() * self.x())
-                + rhs.as_inner().vx() * self.z()
-                + rhs.as_inner().vy() * self.w(),
-            -(rhs.as_inner().mx() * self.y())
-                + -(rhs.as_inner().my() * self.z())
-                + -(rhs.as_inner().mz() * self.w()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -137619,38 +130004,7 @@ impl<T: Float> WeightContract<Unit<Dipole<T>>> for Unit<Sphere<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Dipole<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().vz() * self.as_inner().u())
-                + rhs.as_inner().pw() * self.as_inner().y()
-                + rhs.as_inner().pz() * self.as_inner().x(),
-            -(rhs.as_inner().py() * self.as_inner().x())
-                + rhs.as_inner().pw() * self.as_inner().z()
-                + rhs.as_inner().vy() * self.as_inner().u(),
-            -(rhs.as_inner().vx() * self.as_inner().u())
-                + rhs.as_inner().pw() * self.as_inner().w()
-                + rhs.as_inner().px() * self.as_inner().x(),
-            -(rhs.as_inner().mz() * self.as_inner().u())
-                + -(rhs.as_inner().py() * self.as_inner().y())
-                + -(rhs.as_inner().pz() * self.as_inner().z()),
-            -(rhs.as_inner().pz() * self.as_inner().w())
-                + rhs.as_inner().my() * self.as_inner().u()
-                + rhs.as_inner().px() * self.as_inner().y(),
-            -(rhs.as_inner().mx() * self.as_inner().u())
-                + rhs.as_inner().px() * self.as_inner().z()
-                + rhs.as_inner().py() * self.as_inner().w(),
-            -(rhs.as_inner().mz() * self.as_inner().x())
-                + -(rhs.as_inner().vy() * self.as_inner().y())
-                + -(rhs.as_inner().vz() * self.as_inner().z()),
-            -(rhs.as_inner().vz() * self.as_inner().w())
-                + rhs.as_inner().my() * self.as_inner().x()
-                + rhs.as_inner().vx() * self.as_inner().y(),
-            -(rhs.as_inner().mx() * self.as_inner().x())
-                + rhs.as_inner().vx() * self.as_inner().z()
-                + rhs.as_inner().vy() * self.as_inner().w(),
-            -(rhs.as_inner().mx() * self.as_inner().y())
-                + -(rhs.as_inner().my() * self.as_inner().z())
-                + -(rhs.as_inner().mz() * self.as_inner().w()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Sphere`] with [`Plane`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -137668,12 +130022,7 @@ impl<T: Float> WeightContract<Plane<T>> for Unit<Sphere<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Plane<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.w() * self.as_inner().x()
-                + rhs.x() * self.as_inner().w()
-                + rhs.y() * self.as_inner().z()
-                + rhs.z() * self.as_inner().y(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -137681,12 +130030,7 @@ impl<T: Float> WeightContract<Unit<Plane<T>>> for Sphere<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Plane<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().w() * self.x()
-                + rhs.as_inner().x() * self.w()
-                + rhs.as_inner().y() * self.z()
-                + rhs.as_inner().z() * self.y(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -137694,12 +130038,7 @@ impl<T: Float> WeightContract<Unit<Plane<T>>> for Unit<Sphere<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Plane<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().w() * self.as_inner().x()
-                + rhs.as_inner().x() * self.as_inner().w()
-                + rhs.as_inner().y() * self.as_inner().z()
-                + rhs.as_inner().z() * self.as_inner().y(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Sphere`] with [`RoundPoint`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -137726,18 +130065,7 @@ impl<T: Float> WeightContract<RoundPoint<T>> for Unit<Sphere<T>> {
     type Output = Circle<T>;
     #[inline]
     fn weight_contract(&self, rhs: &RoundPoint<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.u() * self.as_inner().x()) + rhs.w() * self.as_inner().u(),
-            -(rhs.u() * self.as_inner().y()) + -(rhs.z() * self.as_inner().u()),
-            -(rhs.u() * self.as_inner().z()) + rhs.y() * self.as_inner().u(),
-            -(rhs.u() * self.as_inner().w()) + -(rhs.x() * self.as_inner().u()),
-            -(rhs.w() * self.as_inner().y()) + -(rhs.z() * self.as_inner().x()),
-            -(rhs.w() * self.as_inner().z()) + rhs.y() * self.as_inner().x(),
-            -(rhs.w() * self.as_inner().w()) + -(rhs.x() * self.as_inner().x()),
-            rhs.y() * self.as_inner().y() + rhs.z() * self.as_inner().z(),
-            -(rhs.x() * self.as_inner().y()) + rhs.z() * self.as_inner().w(),
-            -(rhs.x() * self.as_inner().z()) + -(rhs.y() * self.as_inner().w()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -137745,18 +130073,7 @@ impl<T: Float> WeightContract<Unit<RoundPoint<T>>> for Sphere<T> {
     type Output = Circle<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().u() * self.x()) + rhs.as_inner().w() * self.u(),
-            -(rhs.as_inner().u() * self.y()) + -(rhs.as_inner().z() * self.u()),
-            -(rhs.as_inner().u() * self.z()) + rhs.as_inner().y() * self.u(),
-            -(rhs.as_inner().u() * self.w()) + -(rhs.as_inner().x() * self.u()),
-            -(rhs.as_inner().w() * self.y()) + -(rhs.as_inner().z() * self.x()),
-            -(rhs.as_inner().w() * self.z()) + rhs.as_inner().y() * self.x(),
-            -(rhs.as_inner().w() * self.w()) + -(rhs.as_inner().x() * self.x()),
-            rhs.as_inner().y() * self.y() + rhs.as_inner().z() * self.z(),
-            -(rhs.as_inner().x() * self.y()) + rhs.as_inner().z() * self.w(),
-            -(rhs.as_inner().x() * self.z()) + -(rhs.as_inner().y() * self.w()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -137764,23 +130081,7 @@ impl<T: Float> WeightContract<Unit<RoundPoint<T>>> for Unit<Sphere<T>> {
     type Output = Circle<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<RoundPoint<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().x()) + rhs.as_inner().w() * self.as_inner().u(),
-            -(rhs.as_inner().u() * self.as_inner().y())
-                + -(rhs.as_inner().z() * self.as_inner().u()),
-            -(rhs.as_inner().u() * self.as_inner().z()) + rhs.as_inner().y() * self.as_inner().u(),
-            -(rhs.as_inner().u() * self.as_inner().w())
-                + -(rhs.as_inner().x() * self.as_inner().u()),
-            -(rhs.as_inner().w() * self.as_inner().y())
-                + -(rhs.as_inner().z() * self.as_inner().x()),
-            -(rhs.as_inner().w() * self.as_inner().z()) + rhs.as_inner().y() * self.as_inner().x(),
-            -(rhs.as_inner().w() * self.as_inner().w())
-                + -(rhs.as_inner().x() * self.as_inner().x()),
-            rhs.as_inner().y() * self.as_inner().y() + rhs.as_inner().z() * self.as_inner().z(),
-            -(rhs.as_inner().x() * self.as_inner().y()) + rhs.as_inner().z() * self.as_inner().w(),
-            -(rhs.as_inner().x() * self.as_inner().z())
-                + -(rhs.as_inner().y() * self.as_inner().w()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Sphere`] with [`Scalar`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -137802,13 +130103,7 @@ impl<T: Float> WeightContract<Scalar<T>> for Unit<Sphere<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Scalar<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.s() * self.as_inner().u()),
-            -(rhs.s() * self.as_inner().x()),
-            -(rhs.s() * self.as_inner().y()),
-            -(rhs.s() * self.as_inner().z()),
-            -(rhs.s() * self.as_inner().w()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -137816,13 +130111,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Sphere<T> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().s() * self.u()),
-            -(rhs.as_inner().s() * self.x()),
-            -(rhs.as_inner().s() * self.y()),
-            -(rhs.as_inner().s() * self.z()),
-            -(rhs.as_inner().s() * self.w()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -137830,13 +130119,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Unit<Sphere<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().s() * self.as_inner().u()),
-            -(rhs.as_inner().s() * self.as_inner().x()),
-            -(rhs.as_inner().s() * self.as_inner().y()),
-            -(rhs.as_inner().s() * self.as_inner().z()),
-            -(rhs.as_inner().s() * self.as_inner().w()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Sphere`] with [`Sphere`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -137858,13 +130141,7 @@ impl<T: Float> WeightContract<Sphere<T>> for Unit<Sphere<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Sphere<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.u() * self.as_inner().u())
-                + rhs.w() * self.as_inner().w()
-                + rhs.x() * self.as_inner().x()
-                + rhs.y() * self.as_inner().y()
-                + rhs.z() * self.as_inner().z(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -137872,13 +130149,7 @@ impl<T: Float> WeightContract<Unit<Sphere<T>>> for Sphere<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Sphere<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().u() * self.u())
-                + rhs.as_inner().w() * self.w()
-                + rhs.as_inner().x() * self.x()
-                + rhs.as_inner().y() * self.y()
-                + rhs.as_inner().z() * self.z(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -137886,13 +130157,7 @@ impl<T: Float> WeightContract<Unit<Sphere<T>>> for Unit<Sphere<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Sphere<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().u())
-                + rhs.as_inner().w() * self.as_inner().w()
-                + rhs.as_inner().x() * self.as_inner().x()
-                + rhs.as_inner().y() * self.as_inner().y()
-                + rhs.as_inner().z() * self.as_inner().z(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Circle`] with [`Circle`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -137919,18 +130184,7 @@ impl<T: Float> BulkExpand<Circle<T>> for Unit<Circle<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Circle<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.mx() * self.as_inner().mx())
-                + -(rhs.my() * self.as_inner().my())
-                + -(rhs.mz() * self.as_inner().mz())
-                + -(rhs.vx() * self.as_inner().vx())
-                + -(rhs.vy() * self.as_inner().vy())
-                + -(rhs.vz() * self.as_inner().vz())
-                + rhs.gw() * self.as_inner().gw()
-                + rhs.gx() * self.as_inner().gx()
-                + rhs.gy() * self.as_inner().gy()
-                + rhs.gz() * self.as_inner().gz(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -137938,18 +130192,7 @@ impl<T: Float> BulkExpand<Unit<Circle<T>>> for Circle<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Circle<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.mx())
-                + -(rhs.as_inner().my() * self.my())
-                + -(rhs.as_inner().mz() * self.mz())
-                + -(rhs.as_inner().vx() * self.vx())
-                + -(rhs.as_inner().vy() * self.vy())
-                + -(rhs.as_inner().vz() * self.vz())
-                + rhs.as_inner().gw() * self.gw()
-                + rhs.as_inner().gx() * self.gx()
-                + rhs.as_inner().gy() * self.gy()
-                + rhs.as_inner().gz() * self.gz(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -137957,18 +130200,7 @@ impl<T: Float> BulkExpand<Unit<Circle<T>>> for Unit<Circle<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Circle<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.as_inner().mx())
-                + -(rhs.as_inner().my() * self.as_inner().my())
-                + -(rhs.as_inner().mz() * self.as_inner().mz())
-                + -(rhs.as_inner().vx() * self.as_inner().vx())
-                + -(rhs.as_inner().vy() * self.as_inner().vy())
-                + -(rhs.as_inner().vz() * self.as_inner().vz())
-                + rhs.as_inner().gw() * self.as_inner().gw()
-                + rhs.as_inner().gx() * self.as_inner().gx()
-                + rhs.as_inner().gy() * self.as_inner().gy()
-                + rhs.as_inner().gz() * self.as_inner().gz(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Circle`] with [`Line`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -137991,14 +130223,7 @@ impl<T: Float> BulkExpand<Line<T>> for Unit<Circle<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Line<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.mx() * self.as_inner().mx())
-                + -(rhs.my() * self.as_inner().my())
-                + -(rhs.mz() * self.as_inner().mz())
-                + -(rhs.vx() * self.as_inner().vx())
-                + -(rhs.vy() * self.as_inner().vy())
-                + -(rhs.vz() * self.as_inner().vz()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -138006,14 +130231,7 @@ impl<T: Float> BulkExpand<Unit<Line<T>>> for Circle<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Line<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.mx())
-                + -(rhs.as_inner().my() * self.my())
-                + -(rhs.as_inner().mz() * self.mz())
-                + -(rhs.as_inner().vx() * self.vx())
-                + -(rhs.as_inner().vy() * self.vy())
-                + -(rhs.as_inner().vz() * self.vz()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -138021,14 +130239,7 @@ impl<T: Float> BulkExpand<Unit<Line<T>>> for Unit<Circle<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Line<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.as_inner().mx())
-                + -(rhs.as_inner().my() * self.as_inner().my())
-                + -(rhs.as_inner().mz() * self.as_inner().mz())
-                + -(rhs.as_inner().vx() * self.as_inner().vx())
-                + -(rhs.as_inner().vy() * self.as_inner().vy())
-                + -(rhs.as_inner().vz() * self.as_inner().vz()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Circle`] with [`Plane`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -138050,24 +130261,7 @@ impl<T: Float> BulkExpand<Plane<T>> for Unit<Circle<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Plane<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.w() * self.as_inner().gw()
-                + rhs.x() * self.as_inner().gx()
-                + rhs.y() * self.as_inner().gy()
-                + rhs.z() * self.as_inner().gz(),
-            rhs.x() * self.as_inner().mx()
-                + rhs.y() * self.as_inner().my()
-                + rhs.z() * self.as_inner().mz(),
-            -(rhs.w() * self.as_inner().mz())
-                + rhs.x() * self.as_inner().vy()
-                + rhs.y() * self.as_inner().vx(),
-            -(rhs.w() * self.as_inner().my())
-                + -(rhs.z() * self.as_inner().vx())
-                + rhs.x() * self.as_inner().vz(),
-            -(rhs.w() * self.as_inner().mx())
-                + -(rhs.y() * self.as_inner().vz())
-                + -(rhs.z() * self.as_inner().vy()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -138075,24 +130269,7 @@ impl<T: Float> BulkExpand<Unit<Plane<T>>> for Circle<T> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Plane<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().w() * self.gw()
-                + rhs.as_inner().x() * self.gx()
-                + rhs.as_inner().y() * self.gy()
-                + rhs.as_inner().z() * self.gz(),
-            rhs.as_inner().x() * self.mx()
-                + rhs.as_inner().y() * self.my()
-                + rhs.as_inner().z() * self.mz(),
-            -(rhs.as_inner().w() * self.mz())
-                + rhs.as_inner().x() * self.vy()
-                + rhs.as_inner().y() * self.vx(),
-            -(rhs.as_inner().w() * self.my())
-                + -(rhs.as_inner().z() * self.vx())
-                + rhs.as_inner().x() * self.vz(),
-            -(rhs.as_inner().w() * self.mx())
-                + -(rhs.as_inner().y() * self.vz())
-                + -(rhs.as_inner().z() * self.vy()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -138100,24 +130277,7 @@ impl<T: Float> BulkExpand<Unit<Plane<T>>> for Unit<Circle<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Plane<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().w() * self.as_inner().gw()
-                + rhs.as_inner().x() * self.as_inner().gx()
-                + rhs.as_inner().y() * self.as_inner().gy()
-                + rhs.as_inner().z() * self.as_inner().gz(),
-            rhs.as_inner().x() * self.as_inner().mx()
-                + rhs.as_inner().y() * self.as_inner().my()
-                + rhs.as_inner().z() * self.as_inner().mz(),
-            -(rhs.as_inner().w() * self.as_inner().mz())
-                + rhs.as_inner().x() * self.as_inner().vy()
-                + rhs.as_inner().y() * self.as_inner().vx(),
-            -(rhs.as_inner().w() * self.as_inner().my())
-                + -(rhs.as_inner().z() * self.as_inner().vx())
-                + rhs.as_inner().x() * self.as_inner().vz(),
-            -(rhs.as_inner().w() * self.as_inner().mx())
-                + -(rhs.as_inner().y() * self.as_inner().vz())
-                + -(rhs.as_inner().z() * self.as_inner().vy()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Circle`] with [`Pseudoscalar`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -138144,18 +130304,7 @@ impl<T: Float> BulkExpand<Pseudoscalar<T>> for Unit<Circle<T>> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Pseudoscalar<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.xyzwu() * self.as_inner().gw()),
-            -(rhs.xyzwu() * self.as_inner().gz()),
-            -(rhs.xyzwu() * self.as_inner().gy()),
-            -(rhs.xyzwu() * self.as_inner().gx()),
-            -(rhs.xyzwu() * self.as_inner().mz()),
-            -(rhs.xyzwu() * self.as_inner().my()),
-            -(rhs.xyzwu() * self.as_inner().mx()),
-            -(rhs.xyzwu() * self.as_inner().vx()),
-            -(rhs.xyzwu() * self.as_inner().vy()),
-            -(rhs.xyzwu() * self.as_inner().vz()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -138163,18 +130312,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Circle<T> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().xyzwu() * self.gw()),
-            -(rhs.as_inner().xyzwu() * self.gz()),
-            -(rhs.as_inner().xyzwu() * self.gy()),
-            -(rhs.as_inner().xyzwu() * self.gx()),
-            -(rhs.as_inner().xyzwu() * self.mz()),
-            -(rhs.as_inner().xyzwu() * self.my()),
-            -(rhs.as_inner().xyzwu() * self.mx()),
-            -(rhs.as_inner().xyzwu() * self.vx()),
-            -(rhs.as_inner().xyzwu() * self.vy()),
-            -(rhs.as_inner().xyzwu() * self.vz()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -138182,18 +130320,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Unit<Circle<T>> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().xyzwu() * self.as_inner().gw()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().gz()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().gy()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().gx()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().mz()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().my()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().mx()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().vx()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().vy()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().vz()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Circle`] with [`Sphere`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -138224,28 +130351,7 @@ impl<T: Float> BulkExpand<Sphere<T>> for Unit<Circle<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Sphere<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.w() * self.as_inner().gx()
-                + rhs.x() * self.as_inner().gw()
-                + rhs.y() * self.as_inner().gz()
-                + rhs.z() * self.as_inner().gy(),
-            rhs.u() * self.as_inner().gw()
-                + rhs.w() * self.as_inner().mx()
-                + rhs.y() * self.as_inner().mz()
-                + rhs.z() * self.as_inner().my(),
-            -(rhs.x() * self.as_inner().mz())
-                + rhs.u() * self.as_inner().gz()
-                + rhs.w() * self.as_inner().vy()
-                + rhs.z() * self.as_inner().vx(),
-            -(rhs.x() * self.as_inner().my())
-                + -(rhs.y() * self.as_inner().vx())
-                + rhs.u() * self.as_inner().gy()
-                + rhs.w() * self.as_inner().vz(),
-            -(rhs.x() * self.as_inner().mx())
-                + -(rhs.y() * self.as_inner().vy())
-                + -(rhs.z() * self.as_inner().vz())
-                + rhs.u() * self.as_inner().gx(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -138253,28 +130359,7 @@ impl<T: Float> BulkExpand<Unit<Sphere<T>>> for Circle<T> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Sphere<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().w() * self.gx()
-                + rhs.as_inner().x() * self.gw()
-                + rhs.as_inner().y() * self.gz()
-                + rhs.as_inner().z() * self.gy(),
-            rhs.as_inner().u() * self.gw()
-                + rhs.as_inner().w() * self.mx()
-                + rhs.as_inner().y() * self.mz()
-                + rhs.as_inner().z() * self.my(),
-            -(rhs.as_inner().x() * self.mz())
-                + rhs.as_inner().u() * self.gz()
-                + rhs.as_inner().w() * self.vy()
-                + rhs.as_inner().z() * self.vx(),
-            -(rhs.as_inner().x() * self.my())
-                + -(rhs.as_inner().y() * self.vx())
-                + rhs.as_inner().u() * self.gy()
-                + rhs.as_inner().w() * self.vz(),
-            -(rhs.as_inner().x() * self.mx())
-                + -(rhs.as_inner().y() * self.vy())
-                + -(rhs.as_inner().z() * self.vz())
-                + rhs.as_inner().u() * self.gx(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -138282,28 +130367,7 @@ impl<T: Float> BulkExpand<Unit<Sphere<T>>> for Unit<Circle<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Sphere<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().w() * self.as_inner().gx()
-                + rhs.as_inner().x() * self.as_inner().gw()
-                + rhs.as_inner().y() * self.as_inner().gz()
-                + rhs.as_inner().z() * self.as_inner().gy(),
-            rhs.as_inner().u() * self.as_inner().gw()
-                + rhs.as_inner().w() * self.as_inner().mx()
-                + rhs.as_inner().y() * self.as_inner().mz()
-                + rhs.as_inner().z() * self.as_inner().my(),
-            -(rhs.as_inner().x() * self.as_inner().mz())
-                + rhs.as_inner().u() * self.as_inner().gz()
-                + rhs.as_inner().w() * self.as_inner().vy()
-                + rhs.as_inner().z() * self.as_inner().vx(),
-            -(rhs.as_inner().x() * self.as_inner().my())
-                + -(rhs.as_inner().y() * self.as_inner().vx())
-                + rhs.as_inner().u() * self.as_inner().gy()
-                + rhs.as_inner().w() * self.as_inner().vz(),
-            -(rhs.as_inner().x() * self.as_inner().mx())
-                + -(rhs.as_inner().y() * self.as_inner().vy())
-                + -(rhs.as_inner().z() * self.as_inner().vz())
-                + rhs.as_inner().u() * self.as_inner().gx(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Dipole`] with [`Circle`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -138350,38 +130414,7 @@ impl<T: Float> BulkExpand<Circle<T>> for Unit<Dipole<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Circle<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.mx() * self.as_inner().mz())
-                + -(rhs.my() * self.as_inner().my())
-                + -(rhs.mz() * self.as_inner().mx())
-                + -(rhs.vx() * self.as_inner().vx())
-                + -(rhs.vy() * self.as_inner().vy())
-                + -(rhs.vz() * self.as_inner().vz()),
-            -(rhs.gx() * self.as_inner().mz())
-                + -(rhs.gy() * self.as_inner().my())
-                + -(rhs.gz() * self.as_inner().mx())
-                + -(rhs.vx() * self.as_inner().px())
-                + -(rhs.vy() * self.as_inner().py())
-                + -(rhs.vz() * self.as_inner().pz()),
-            -(rhs.gx() * self.as_inner().vy())
-                + -(rhs.gy() * self.as_inner().vx())
-                + -(rhs.vz() * self.as_inner().pw())
-                + rhs.gw() * self.as_inner().mx()
-                + rhs.mx() * self.as_inner().py()
-                + rhs.my() * self.as_inner().px(),
-            -(rhs.gx() * self.as_inner().vz())
-                + -(rhs.mz() * self.as_inner().px())
-                + rhs.gw() * self.as_inner().my()
-                + rhs.gz() * self.as_inner().vx()
-                + rhs.mx() * self.as_inner().pz()
-                + rhs.vy() * self.as_inner().pw(),
-            -(rhs.my() * self.as_inner().pz())
-                + -(rhs.mz() * self.as_inner().py())
-                + -(rhs.vx() * self.as_inner().pw())
-                + rhs.gw() * self.as_inner().mz()
-                + rhs.gy() * self.as_inner().vz()
-                + rhs.gz() * self.as_inner().vy(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -138389,38 +130422,7 @@ impl<T: Float> BulkExpand<Unit<Circle<T>>> for Dipole<T> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Circle<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().mx() * self.mz())
-                + -(rhs.as_inner().my() * self.my())
-                + -(rhs.as_inner().mz() * self.mx())
-                + -(rhs.as_inner().vx() * self.vx())
-                + -(rhs.as_inner().vy() * self.vy())
-                + -(rhs.as_inner().vz() * self.vz()),
-            -(rhs.as_inner().gx() * self.mz())
-                + -(rhs.as_inner().gy() * self.my())
-                + -(rhs.as_inner().gz() * self.mx())
-                + -(rhs.as_inner().vx() * self.px())
-                + -(rhs.as_inner().vy() * self.py())
-                + -(rhs.as_inner().vz() * self.pz()),
-            -(rhs.as_inner().gx() * self.vy())
-                + -(rhs.as_inner().gy() * self.vx())
-                + -(rhs.as_inner().vz() * self.pw())
-                + rhs.as_inner().gw() * self.mx()
-                + rhs.as_inner().mx() * self.py()
-                + rhs.as_inner().my() * self.px(),
-            -(rhs.as_inner().gx() * self.vz())
-                + -(rhs.as_inner().mz() * self.px())
-                + rhs.as_inner().gw() * self.my()
-                + rhs.as_inner().gz() * self.vx()
-                + rhs.as_inner().mx() * self.pz()
-                + rhs.as_inner().vy() * self.pw(),
-            -(rhs.as_inner().my() * self.pz())
-                + -(rhs.as_inner().mz() * self.py())
-                + -(rhs.as_inner().vx() * self.pw())
-                + rhs.as_inner().gw() * self.mz()
-                + rhs.as_inner().gy() * self.vz()
-                + rhs.as_inner().gz() * self.vy(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -138428,38 +130430,7 @@ impl<T: Float> BulkExpand<Unit<Circle<T>>> for Unit<Dipole<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Circle<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().mx() * self.as_inner().mz())
-                + -(rhs.as_inner().my() * self.as_inner().my())
-                + -(rhs.as_inner().mz() * self.as_inner().mx())
-                + -(rhs.as_inner().vx() * self.as_inner().vx())
-                + -(rhs.as_inner().vy() * self.as_inner().vy())
-                + -(rhs.as_inner().vz() * self.as_inner().vz()),
-            -(rhs.as_inner().gx() * self.as_inner().mz())
-                + -(rhs.as_inner().gy() * self.as_inner().my())
-                + -(rhs.as_inner().gz() * self.as_inner().mx())
-                + -(rhs.as_inner().vx() * self.as_inner().px())
-                + -(rhs.as_inner().vy() * self.as_inner().py())
-                + -(rhs.as_inner().vz() * self.as_inner().pz()),
-            -(rhs.as_inner().gx() * self.as_inner().vy())
-                + -(rhs.as_inner().gy() * self.as_inner().vx())
-                + -(rhs.as_inner().vz() * self.as_inner().pw())
-                + rhs.as_inner().gw() * self.as_inner().mx()
-                + rhs.as_inner().mx() * self.as_inner().py()
-                + rhs.as_inner().my() * self.as_inner().px(),
-            -(rhs.as_inner().gx() * self.as_inner().vz())
-                + -(rhs.as_inner().mz() * self.as_inner().px())
-                + rhs.as_inner().gw() * self.as_inner().my()
-                + rhs.as_inner().gz() * self.as_inner().vx()
-                + rhs.as_inner().mx() * self.as_inner().pz()
-                + rhs.as_inner().vy() * self.as_inner().pw(),
-            -(rhs.as_inner().my() * self.as_inner().pz())
-                + -(rhs.as_inner().mz() * self.as_inner().py())
-                + -(rhs.as_inner().vx() * self.as_inner().pw())
-                + rhs.as_inner().gw() * self.as_inner().mz()
-                + rhs.as_inner().gy() * self.as_inner().vz()
-                + rhs.as_inner().gz() * self.as_inner().vy(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Dipole`] with [`Dipole`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -138486,18 +130457,7 @@ impl<T: Float> BulkExpand<Dipole<T>> for Unit<Dipole<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Dipole<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.pw() * self.as_inner().pw())
-                + -(rhs.px() * self.as_inner().px())
-                + -(rhs.py() * self.as_inner().py())
-                + -(rhs.pz() * self.as_inner().pz())
-                + rhs.mx() * self.as_inner().mx()
-                + rhs.my() * self.as_inner().my()
-                + rhs.mz() * self.as_inner().mz()
-                + rhs.vx() * self.as_inner().vx()
-                + rhs.vy() * self.as_inner().vy()
-                + rhs.vz() * self.as_inner().vz(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -138505,18 +130465,7 @@ impl<T: Float> BulkExpand<Unit<Dipole<T>>> for Dipole<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Dipole<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().pw() * self.pw())
-                + -(rhs.as_inner().px() * self.px())
-                + -(rhs.as_inner().py() * self.py())
-                + -(rhs.as_inner().pz() * self.pz())
-                + rhs.as_inner().mx() * self.mx()
-                + rhs.as_inner().my() * self.my()
-                + rhs.as_inner().mz() * self.mz()
-                + rhs.as_inner().vx() * self.vx()
-                + rhs.as_inner().vy() * self.vy()
-                + rhs.as_inner().vz() * self.vz(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -138524,18 +130473,7 @@ impl<T: Float> BulkExpand<Unit<Dipole<T>>> for Unit<Dipole<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Dipole<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().pw() * self.as_inner().pw())
-                + -(rhs.as_inner().px() * self.as_inner().px())
-                + -(rhs.as_inner().py() * self.as_inner().py())
-                + -(rhs.as_inner().pz() * self.as_inner().pz())
-                + rhs.as_inner().mx() * self.as_inner().mx()
-                + rhs.as_inner().my() * self.as_inner().my()
-                + rhs.as_inner().mz() * self.as_inner().mz()
-                + rhs.as_inner().vx() * self.as_inner().vx()
-                + rhs.as_inner().vy() * self.as_inner().vy()
-                + rhs.as_inner().vz() * self.as_inner().vz(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Dipole`] with [`FlatPoint`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -138556,12 +130494,7 @@ impl<T: Float> BulkExpand<FlatPoint<T>> for Unit<Dipole<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &FlatPoint<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.pw() * self.as_inner().pw())
-                + -(rhs.px() * self.as_inner().px())
-                + -(rhs.py() * self.as_inner().py())
-                + -(rhs.pz() * self.as_inner().pz()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -138569,12 +130502,7 @@ impl<T: Float> BulkExpand<Unit<FlatPoint<T>>> for Dipole<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<FlatPoint<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().pw() * self.pw())
-                + -(rhs.as_inner().px() * self.px())
-                + -(rhs.as_inner().py() * self.py())
-                + -(rhs.as_inner().pz() * self.pz()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -138582,12 +130510,7 @@ impl<T: Float> BulkExpand<Unit<FlatPoint<T>>> for Unit<Dipole<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<FlatPoint<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().pw() * self.as_inner().pw())
-                + -(rhs.as_inner().px() * self.as_inner().px())
-                + -(rhs.as_inner().py() * self.as_inner().py())
-                + -(rhs.as_inner().pz() * self.as_inner().pz()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Dipole`] with [`Line`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -138614,26 +130537,7 @@ impl<T: Float> BulkExpand<Line<T>> for Unit<Dipole<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Line<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.mx() * self.as_inner().mz())
-                + -(rhs.my() * self.as_inner().my())
-                + -(rhs.mz() * self.as_inner().mx())
-                + -(rhs.vx() * self.as_inner().vx())
-                + -(rhs.vy() * self.as_inner().vy())
-                + -(rhs.vz() * self.as_inner().vz()),
-            -(rhs.vx() * self.as_inner().px())
-                + -(rhs.vy() * self.as_inner().py())
-                + -(rhs.vz() * self.as_inner().pz()),
-            -(rhs.vz() * self.as_inner().pw())
-                + rhs.mx() * self.as_inner().py()
-                + rhs.my() * self.as_inner().px(),
-            -(rhs.mz() * self.as_inner().px())
-                + rhs.mx() * self.as_inner().pz()
-                + rhs.vy() * self.as_inner().pw(),
-            -(rhs.my() * self.as_inner().pz())
-                + -(rhs.mz() * self.as_inner().py())
-                + -(rhs.vx() * self.as_inner().pw()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -138641,26 +130545,7 @@ impl<T: Float> BulkExpand<Unit<Line<T>>> for Dipole<T> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Line<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().mx() * self.mz())
-                + -(rhs.as_inner().my() * self.my())
-                + -(rhs.as_inner().mz() * self.mx())
-                + -(rhs.as_inner().vx() * self.vx())
-                + -(rhs.as_inner().vy() * self.vy())
-                + -(rhs.as_inner().vz() * self.vz()),
-            -(rhs.as_inner().vx() * self.px())
-                + -(rhs.as_inner().vy() * self.py())
-                + -(rhs.as_inner().vz() * self.pz()),
-            -(rhs.as_inner().vz() * self.pw())
-                + rhs.as_inner().mx() * self.py()
-                + rhs.as_inner().my() * self.px(),
-            -(rhs.as_inner().mz() * self.px())
-                + rhs.as_inner().mx() * self.pz()
-                + rhs.as_inner().vy() * self.pw(),
-            -(rhs.as_inner().my() * self.pz())
-                + -(rhs.as_inner().mz() * self.py())
-                + -(rhs.as_inner().vx() * self.pw()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -138668,26 +130553,7 @@ impl<T: Float> BulkExpand<Unit<Line<T>>> for Unit<Dipole<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Line<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().mx() * self.as_inner().mz())
-                + -(rhs.as_inner().my() * self.as_inner().my())
-                + -(rhs.as_inner().mz() * self.as_inner().mx())
-                + -(rhs.as_inner().vx() * self.as_inner().vx())
-                + -(rhs.as_inner().vy() * self.as_inner().vy())
-                + -(rhs.as_inner().vz() * self.as_inner().vz()),
-            -(rhs.as_inner().vx() * self.as_inner().px())
-                + -(rhs.as_inner().vy() * self.as_inner().py())
-                + -(rhs.as_inner().vz() * self.as_inner().pz()),
-            -(rhs.as_inner().vz() * self.as_inner().pw())
-                + rhs.as_inner().mx() * self.as_inner().py()
-                + rhs.as_inner().my() * self.as_inner().px(),
-            -(rhs.as_inner().mz() * self.as_inner().px())
-                + rhs.as_inner().mx() * self.as_inner().pz()
-                + rhs.as_inner().vy() * self.as_inner().pw(),
-            -(rhs.as_inner().my() * self.as_inner().pz())
-                + -(rhs.as_inner().mz() * self.as_inner().py())
-                + -(rhs.as_inner().vx() * self.as_inner().pw()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Dipole`] with [`Plane`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -138714,26 +130580,7 @@ impl<T: Float> BulkExpand<Plane<T>> for Unit<Dipole<T>> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Plane<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.x() * self.as_inner().mz())
-                + -(rhs.y() * self.as_inner().my())
-                + -(rhs.z() * self.as_inner().mx()),
-            -(rhs.x() * self.as_inner().vy())
-                + -(rhs.y() * self.as_inner().vx())
-                + rhs.w() * self.as_inner().mx(),
-            -(rhs.x() * self.as_inner().vz())
-                + rhs.w() * self.as_inner().my()
-                + rhs.z() * self.as_inner().vx(),
-            rhs.w() * self.as_inner().mz()
-                + rhs.y() * self.as_inner().vz()
-                + rhs.z() * self.as_inner().vy(),
-            -(rhs.x() * self.as_inner().py()) + -(rhs.y() * self.as_inner().px()),
-            -(rhs.x() * self.as_inner().pz()) + rhs.z() * self.as_inner().px(),
-            rhs.y() * self.as_inner().pz() + rhs.z() * self.as_inner().py(),
-            -(rhs.w() * self.as_inner().px()) + -(rhs.x() * self.as_inner().pw()),
-            -(rhs.w() * self.as_inner().py()) + rhs.y() * self.as_inner().pw(),
-            -(rhs.w() * self.as_inner().pz()) + -(rhs.z() * self.as_inner().pw()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -138741,26 +130588,7 @@ impl<T: Float> BulkExpand<Unit<Plane<T>>> for Dipole<T> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Plane<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().x() * self.mz())
-                + -(rhs.as_inner().y() * self.my())
-                + -(rhs.as_inner().z() * self.mx()),
-            -(rhs.as_inner().x() * self.vy())
-                + -(rhs.as_inner().y() * self.vx())
-                + rhs.as_inner().w() * self.mx(),
-            -(rhs.as_inner().x() * self.vz())
-                + rhs.as_inner().w() * self.my()
-                + rhs.as_inner().z() * self.vx(),
-            rhs.as_inner().w() * self.mz()
-                + rhs.as_inner().y() * self.vz()
-                + rhs.as_inner().z() * self.vy(),
-            -(rhs.as_inner().x() * self.py()) + -(rhs.as_inner().y() * self.px()),
-            -(rhs.as_inner().x() * self.pz()) + rhs.as_inner().z() * self.px(),
-            rhs.as_inner().y() * self.pz() + rhs.as_inner().z() * self.py(),
-            -(rhs.as_inner().w() * self.px()) + -(rhs.as_inner().x() * self.pw()),
-            -(rhs.as_inner().w() * self.py()) + rhs.as_inner().y() * self.pw(),
-            -(rhs.as_inner().w() * self.pz()) + -(rhs.as_inner().z() * self.pw()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -138768,31 +130596,7 @@ impl<T: Float> BulkExpand<Unit<Plane<T>>> for Unit<Dipole<T>> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Plane<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().x() * self.as_inner().mz())
-                + -(rhs.as_inner().y() * self.as_inner().my())
-                + -(rhs.as_inner().z() * self.as_inner().mx()),
-            -(rhs.as_inner().x() * self.as_inner().vy())
-                + -(rhs.as_inner().y() * self.as_inner().vx())
-                + rhs.as_inner().w() * self.as_inner().mx(),
-            -(rhs.as_inner().x() * self.as_inner().vz())
-                + rhs.as_inner().w() * self.as_inner().my()
-                + rhs.as_inner().z() * self.as_inner().vx(),
-            rhs.as_inner().w() * self.as_inner().mz()
-                + rhs.as_inner().y() * self.as_inner().vz()
-                + rhs.as_inner().z() * self.as_inner().vy(),
-            -(rhs.as_inner().x() * self.as_inner().py())
-                + -(rhs.as_inner().y() * self.as_inner().px()),
-            -(rhs.as_inner().x() * self.as_inner().pz())
-                + rhs.as_inner().z() * self.as_inner().px(),
-            rhs.as_inner().y() * self.as_inner().pz() + rhs.as_inner().z() * self.as_inner().py(),
-            -(rhs.as_inner().w() * self.as_inner().px())
-                + -(rhs.as_inner().x() * self.as_inner().pw()),
-            -(rhs.as_inner().w() * self.as_inner().py())
-                + rhs.as_inner().y() * self.as_inner().pw(),
-            -(rhs.as_inner().w() * self.as_inner().pz())
-                + -(rhs.as_inner().z() * self.as_inner().pw()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Dipole`] with [`Pseudoscalar`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -138819,18 +130623,7 @@ impl<T: Float> BulkExpand<Pseudoscalar<T>> for Unit<Dipole<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Pseudoscalar<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.xyzwu() * self.as_inner().mx()),
-            -(rhs.xyzwu() * self.as_inner().my()),
-            -(rhs.xyzwu() * self.as_inner().mz()),
-            -(rhs.xyzwu() * self.as_inner().vx()),
-            -(rhs.xyzwu() * self.as_inner().vy()),
-            -(rhs.xyzwu() * self.as_inner().vz()),
-            -(rhs.xyzwu() * self.as_inner().px()),
-            -(rhs.xyzwu() * self.as_inner().py()),
-            -(rhs.xyzwu() * self.as_inner().pz()),
-            -(rhs.xyzwu() * self.as_inner().pw()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -138838,18 +130631,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Dipole<T> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().xyzwu() * self.mx()),
-            -(rhs.as_inner().xyzwu() * self.my()),
-            -(rhs.as_inner().xyzwu() * self.mz()),
-            -(rhs.as_inner().xyzwu() * self.vx()),
-            -(rhs.as_inner().xyzwu() * self.vy()),
-            -(rhs.as_inner().xyzwu() * self.vz()),
-            -(rhs.as_inner().xyzwu() * self.px()),
-            -(rhs.as_inner().xyzwu() * self.py()),
-            -(rhs.as_inner().xyzwu() * self.pz()),
-            -(rhs.as_inner().xyzwu() * self.pw()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -138857,18 +130639,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Unit<Dipole<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().xyzwu() * self.as_inner().mx()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().my()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().mz()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().vx()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().vy()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().vz()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().px()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().py()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().pz()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().pw()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Dipole`] with [`Sphere`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -138895,38 +130666,7 @@ impl<T: Float> BulkExpand<Sphere<T>> for Unit<Dipole<T>> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Sphere<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.w() * self.as_inner().mz())
-                + -(rhs.y() * self.as_inner().mx())
-                + -(rhs.z() * self.as_inner().my()),
-            -(rhs.w() * self.as_inner().vy())
-                + -(rhs.z() * self.as_inner().vx())
-                + rhs.x() * self.as_inner().mx(),
-            -(rhs.w() * self.as_inner().vz())
-                + rhs.x() * self.as_inner().my()
-                + rhs.y() * self.as_inner().vx(),
-            rhs.x() * self.as_inner().mz()
-                + rhs.y() * self.as_inner().vy()
-                + rhs.z() * self.as_inner().vz(),
-            -(rhs.w() * self.as_inner().py())
-                + -(rhs.z() * self.as_inner().px())
-                + rhs.u() * self.as_inner().mx(),
-            -(rhs.w() * self.as_inner().pz())
-                + rhs.u() * self.as_inner().my()
-                + rhs.y() * self.as_inner().px(),
-            rhs.u() * self.as_inner().mz()
-                + rhs.y() * self.as_inner().py()
-                + rhs.z() * self.as_inner().pz(),
-            -(rhs.w() * self.as_inner().pw())
-                + -(rhs.x() * self.as_inner().px())
-                + rhs.u() * self.as_inner().vx(),
-            -(rhs.x() * self.as_inner().py())
-                + rhs.u() * self.as_inner().vy()
-                + rhs.z() * self.as_inner().pw(),
-            -(rhs.x() * self.as_inner().pz())
-                + -(rhs.y() * self.as_inner().pw())
-                + rhs.u() * self.as_inner().vz(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -138934,38 +130674,7 @@ impl<T: Float> BulkExpand<Unit<Sphere<T>>> for Dipole<T> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Sphere<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().w() * self.mz())
-                + -(rhs.as_inner().y() * self.mx())
-                + -(rhs.as_inner().z() * self.my()),
-            -(rhs.as_inner().w() * self.vy())
-                + -(rhs.as_inner().z() * self.vx())
-                + rhs.as_inner().x() * self.mx(),
-            -(rhs.as_inner().w() * self.vz())
-                + rhs.as_inner().x() * self.my()
-                + rhs.as_inner().y() * self.vx(),
-            rhs.as_inner().x() * self.mz()
-                + rhs.as_inner().y() * self.vy()
-                + rhs.as_inner().z() * self.vz(),
-            -(rhs.as_inner().w() * self.py())
-                + -(rhs.as_inner().z() * self.px())
-                + rhs.as_inner().u() * self.mx(),
-            -(rhs.as_inner().w() * self.pz())
-                + rhs.as_inner().u() * self.my()
-                + rhs.as_inner().y() * self.px(),
-            rhs.as_inner().u() * self.mz()
-                + rhs.as_inner().y() * self.py()
-                + rhs.as_inner().z() * self.pz(),
-            -(rhs.as_inner().w() * self.pw())
-                + -(rhs.as_inner().x() * self.px())
-                + rhs.as_inner().u() * self.vx(),
-            -(rhs.as_inner().x() * self.py())
-                + rhs.as_inner().u() * self.vy()
-                + rhs.as_inner().z() * self.pw(),
-            -(rhs.as_inner().x() * self.pz())
-                + -(rhs.as_inner().y() * self.pw())
-                + rhs.as_inner().u() * self.vz(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -138973,38 +130682,7 @@ impl<T: Float> BulkExpand<Unit<Sphere<T>>> for Unit<Dipole<T>> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Sphere<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().mz())
-                + -(rhs.as_inner().y() * self.as_inner().mx())
-                + -(rhs.as_inner().z() * self.as_inner().my()),
-            -(rhs.as_inner().w() * self.as_inner().vy())
-                + -(rhs.as_inner().z() * self.as_inner().vx())
-                + rhs.as_inner().x() * self.as_inner().mx(),
-            -(rhs.as_inner().w() * self.as_inner().vz())
-                + rhs.as_inner().x() * self.as_inner().my()
-                + rhs.as_inner().y() * self.as_inner().vx(),
-            rhs.as_inner().x() * self.as_inner().mz()
-                + rhs.as_inner().y() * self.as_inner().vy()
-                + rhs.as_inner().z() * self.as_inner().vz(),
-            -(rhs.as_inner().w() * self.as_inner().py())
-                + -(rhs.as_inner().z() * self.as_inner().px())
-                + rhs.as_inner().u() * self.as_inner().mx(),
-            -(rhs.as_inner().w() * self.as_inner().pz())
-                + rhs.as_inner().u() * self.as_inner().my()
-                + rhs.as_inner().y() * self.as_inner().px(),
-            rhs.as_inner().u() * self.as_inner().mz()
-                + rhs.as_inner().y() * self.as_inner().py()
-                + rhs.as_inner().z() * self.as_inner().pz(),
-            -(rhs.as_inner().w() * self.as_inner().pw())
-                + -(rhs.as_inner().x() * self.as_inner().px())
-                + rhs.as_inner().u() * self.as_inner().vx(),
-            -(rhs.as_inner().x() * self.as_inner().py())
-                + rhs.as_inner().u() * self.as_inner().vy()
-                + rhs.as_inner().z() * self.as_inner().pw(),
-            -(rhs.as_inner().x() * self.as_inner().pz())
-                + -(rhs.as_inner().y() * self.as_inner().pw())
-                + rhs.as_inner().u() * self.as_inner().vz(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`FlatPoint`] with [`Circle`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -139025,20 +130703,7 @@ impl<T: Float> BulkExpand<Circle<T>> for Unit<FlatPoint<T>> {
     type Output = Plane<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Circle<T>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.my() * self.as_inner().pz())
-                + -(rhs.mz() * self.as_inner().py())
-                + -(rhs.vx() * self.as_inner().pw()),
-            -(rhs.mz() * self.as_inner().px())
-                + rhs.mx() * self.as_inner().pz()
-                + rhs.vy() * self.as_inner().pw(),
-            -(rhs.vz() * self.as_inner().pw())
-                + rhs.mx() * self.as_inner().py()
-                + rhs.my() * self.as_inner().px(),
-            -(rhs.vx() * self.as_inner().px())
-                + -(rhs.vy() * self.as_inner().py())
-                + -(rhs.vz() * self.as_inner().pz()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -139046,20 +130711,7 @@ impl<T: Float> BulkExpand<Unit<Circle<T>>> for FlatPoint<T> {
     type Output = Plane<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Circle<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.as_inner().my() * self.pz())
-                + -(rhs.as_inner().mz() * self.py())
-                + -(rhs.as_inner().vx() * self.pw()),
-            -(rhs.as_inner().mz() * self.px())
-                + rhs.as_inner().mx() * self.pz()
-                + rhs.as_inner().vy() * self.pw(),
-            -(rhs.as_inner().vz() * self.pw())
-                + rhs.as_inner().mx() * self.py()
-                + rhs.as_inner().my() * self.px(),
-            -(rhs.as_inner().vx() * self.px())
-                + -(rhs.as_inner().vy() * self.py())
-                + -(rhs.as_inner().vz() * self.pz()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -139067,20 +130719,7 @@ impl<T: Float> BulkExpand<Unit<Circle<T>>> for Unit<FlatPoint<T>> {
     type Output = Plane<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Circle<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.as_inner().my() * self.as_inner().pz())
-                + -(rhs.as_inner().mz() * self.as_inner().py())
-                + -(rhs.as_inner().vx() * self.as_inner().pw()),
-            -(rhs.as_inner().mz() * self.as_inner().px())
-                + rhs.as_inner().mx() * self.as_inner().pz()
-                + rhs.as_inner().vy() * self.as_inner().pw(),
-            -(rhs.as_inner().vz() * self.as_inner().pw())
-                + rhs.as_inner().mx() * self.as_inner().py()
-                + rhs.as_inner().my() * self.as_inner().px(),
-            -(rhs.as_inner().vx() * self.as_inner().px())
-                + -(rhs.as_inner().vy() * self.as_inner().py())
-                + -(rhs.as_inner().vz() * self.as_inner().pz()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`FlatPoint`] with [`Dipole`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -139101,12 +130740,7 @@ impl<T: Float> BulkExpand<Dipole<T>> for Unit<FlatPoint<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Dipole<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.pw() * self.as_inner().pw())
-                + -(rhs.px() * self.as_inner().px())
-                + -(rhs.py() * self.as_inner().py())
-                + -(rhs.pz() * self.as_inner().pz()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -139114,12 +130748,7 @@ impl<T: Float> BulkExpand<Unit<Dipole<T>>> for FlatPoint<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Dipole<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().pw() * self.pw())
-                + -(rhs.as_inner().px() * self.px())
-                + -(rhs.as_inner().py() * self.py())
-                + -(rhs.as_inner().pz() * self.pz()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -139127,12 +130756,7 @@ impl<T: Float> BulkExpand<Unit<Dipole<T>>> for Unit<FlatPoint<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Dipole<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().pw() * self.as_inner().pw())
-                + -(rhs.as_inner().px() * self.as_inner().px())
-                + -(rhs.as_inner().py() * self.as_inner().py())
-                + -(rhs.as_inner().pz() * self.as_inner().pz()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`FlatPoint`] with [`FlatPoint`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -139153,12 +130777,7 @@ impl<T: Float> BulkExpand<FlatPoint<T>> for Unit<FlatPoint<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &FlatPoint<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.pw() * self.as_inner().pw())
-                + -(rhs.px() * self.as_inner().px())
-                + -(rhs.py() * self.as_inner().py())
-                + -(rhs.pz() * self.as_inner().pz()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -139166,12 +130785,7 @@ impl<T: Float> BulkExpand<Unit<FlatPoint<T>>> for FlatPoint<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<FlatPoint<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().pw() * self.pw())
-                + -(rhs.as_inner().px() * self.px())
-                + -(rhs.as_inner().py() * self.py())
-                + -(rhs.as_inner().pz() * self.pz()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -139179,12 +130793,7 @@ impl<T: Float> BulkExpand<Unit<FlatPoint<T>>> for Unit<FlatPoint<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<FlatPoint<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().pw() * self.as_inner().pw())
-                + -(rhs.as_inner().px() * self.as_inner().px())
-                + -(rhs.as_inner().py() * self.as_inner().py())
-                + -(rhs.as_inner().pz() * self.as_inner().pz()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`FlatPoint`] with [`Line`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -139205,20 +130814,7 @@ impl<T: Float> BulkExpand<Line<T>> for Unit<FlatPoint<T>> {
     type Output = Plane<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Line<T>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.my() * self.as_inner().pz())
-                + -(rhs.mz() * self.as_inner().py())
-                + -(rhs.vx() * self.as_inner().pw()),
-            -(rhs.mz() * self.as_inner().px())
-                + rhs.mx() * self.as_inner().pz()
-                + rhs.vy() * self.as_inner().pw(),
-            -(rhs.vz() * self.as_inner().pw())
-                + rhs.mx() * self.as_inner().py()
-                + rhs.my() * self.as_inner().px(),
-            -(rhs.vx() * self.as_inner().px())
-                + -(rhs.vy() * self.as_inner().py())
-                + -(rhs.vz() * self.as_inner().pz()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -139226,20 +130822,7 @@ impl<T: Float> BulkExpand<Unit<Line<T>>> for FlatPoint<T> {
     type Output = Plane<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Line<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.as_inner().my() * self.pz())
-                + -(rhs.as_inner().mz() * self.py())
-                + -(rhs.as_inner().vx() * self.pw()),
-            -(rhs.as_inner().mz() * self.px())
-                + rhs.as_inner().mx() * self.pz()
-                + rhs.as_inner().vy() * self.pw(),
-            -(rhs.as_inner().vz() * self.pw())
-                + rhs.as_inner().mx() * self.py()
-                + rhs.as_inner().my() * self.px(),
-            -(rhs.as_inner().vx() * self.px())
-                + -(rhs.as_inner().vy() * self.py())
-                + -(rhs.as_inner().vz() * self.pz()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -139247,20 +130830,7 @@ impl<T: Float> BulkExpand<Unit<Line<T>>> for Unit<FlatPoint<T>> {
     type Output = Plane<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Line<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.as_inner().my() * self.as_inner().pz())
-                + -(rhs.as_inner().mz() * self.as_inner().py())
-                + -(rhs.as_inner().vx() * self.as_inner().pw()),
-            -(rhs.as_inner().mz() * self.as_inner().px())
-                + rhs.as_inner().mx() * self.as_inner().pz()
-                + rhs.as_inner().vy() * self.as_inner().pw(),
-            -(rhs.as_inner().vz() * self.as_inner().pw())
-                + rhs.as_inner().mx() * self.as_inner().py()
-                + rhs.as_inner().my() * self.as_inner().px(),
-            -(rhs.as_inner().vx() * self.as_inner().px())
-                + -(rhs.as_inner().vy() * self.as_inner().py())
-                + -(rhs.as_inner().vz() * self.as_inner().pz()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`FlatPoint`] with [`Plane`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -139283,14 +130853,7 @@ impl<T: Float> BulkExpand<Plane<T>> for Unit<FlatPoint<T>> {
     type Output = Line<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Plane<T>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.w() * self.as_inner().px()) + -(rhs.x() * self.as_inner().pw()),
-            -(rhs.w() * self.as_inner().py()) + rhs.y() * self.as_inner().pw(),
-            -(rhs.w() * self.as_inner().pz()) + -(rhs.z() * self.as_inner().pw()),
-            rhs.y() * self.as_inner().pz() + rhs.z() * self.as_inner().py(),
-            -(rhs.x() * self.as_inner().pz()) + rhs.z() * self.as_inner().px(),
-            -(rhs.x() * self.as_inner().py()) + -(rhs.y() * self.as_inner().px()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -139298,14 +130861,7 @@ impl<T: Float> BulkExpand<Unit<Plane<T>>> for FlatPoint<T> {
     type Output = Line<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Plane<T>>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.as_inner().w() * self.px()) + -(rhs.as_inner().x() * self.pw()),
-            -(rhs.as_inner().w() * self.py()) + rhs.as_inner().y() * self.pw(),
-            -(rhs.as_inner().w() * self.pz()) + -(rhs.as_inner().z() * self.pw()),
-            rhs.as_inner().y() * self.pz() + rhs.as_inner().z() * self.py(),
-            -(rhs.as_inner().x() * self.pz()) + rhs.as_inner().z() * self.px(),
-            -(rhs.as_inner().x() * self.py()) + -(rhs.as_inner().y() * self.px()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -139313,19 +130869,7 @@ impl<T: Float> BulkExpand<Unit<Plane<T>>> for Unit<FlatPoint<T>> {
     type Output = Line<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Plane<T>>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().px())
-                + -(rhs.as_inner().x() * self.as_inner().pw()),
-            -(rhs.as_inner().w() * self.as_inner().py())
-                + rhs.as_inner().y() * self.as_inner().pw(),
-            -(rhs.as_inner().w() * self.as_inner().pz())
-                + -(rhs.as_inner().z() * self.as_inner().pw()),
-            rhs.as_inner().y() * self.as_inner().pz() + rhs.as_inner().z() * self.as_inner().py(),
-            -(rhs.as_inner().x() * self.as_inner().pz())
-                + rhs.as_inner().z() * self.as_inner().px(),
-            -(rhs.as_inner().x() * self.as_inner().py())
-                + -(rhs.as_inner().y() * self.as_inner().px()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`FlatPoint`] with [`Pseudoscalar`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -139346,12 +130890,7 @@ impl<T: Float> BulkExpand<Pseudoscalar<T>> for Unit<FlatPoint<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Pseudoscalar<T>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            -(rhs.xyzwu() * self.as_inner().px()),
-            -(rhs.xyzwu() * self.as_inner().py()),
-            -(rhs.xyzwu() * self.as_inner().pz()),
-            -(rhs.xyzwu() * self.as_inner().pw()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -139359,12 +130898,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for FlatPoint<T> {
     type Output = FlatPoint<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            -(rhs.as_inner().xyzwu() * self.px()),
-            -(rhs.as_inner().xyzwu() * self.py()),
-            -(rhs.as_inner().xyzwu() * self.pz()),
-            -(rhs.as_inner().xyzwu() * self.pw()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -139372,12 +130906,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Unit<FlatPoint<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            -(rhs.as_inner().xyzwu() * self.as_inner().px()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().py()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().pz()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().pw()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`FlatPoint`] with [`Sphere`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -139400,14 +130929,7 @@ impl<T: Float> BulkExpand<Sphere<T>> for Unit<FlatPoint<T>> {
     type Output = Line<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Sphere<T>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.w() * self.as_inner().pw()) + -(rhs.x() * self.as_inner().px()),
-            -(rhs.x() * self.as_inner().py()) + rhs.z() * self.as_inner().pw(),
-            -(rhs.x() * self.as_inner().pz()) + -(rhs.y() * self.as_inner().pw()),
-            rhs.y() * self.as_inner().py() + rhs.z() * self.as_inner().pz(),
-            -(rhs.w() * self.as_inner().pz()) + rhs.y() * self.as_inner().px(),
-            -(rhs.w() * self.as_inner().py()) + -(rhs.z() * self.as_inner().px()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -139415,14 +130937,7 @@ impl<T: Float> BulkExpand<Unit<Sphere<T>>> for FlatPoint<T> {
     type Output = Line<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Sphere<T>>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.as_inner().w() * self.pw()) + -(rhs.as_inner().x() * self.px()),
-            -(rhs.as_inner().x() * self.py()) + rhs.as_inner().z() * self.pw(),
-            -(rhs.as_inner().x() * self.pz()) + -(rhs.as_inner().y() * self.pw()),
-            rhs.as_inner().y() * self.py() + rhs.as_inner().z() * self.pz(),
-            -(rhs.as_inner().w() * self.pz()) + rhs.as_inner().y() * self.px(),
-            -(rhs.as_inner().w() * self.py()) + -(rhs.as_inner().z() * self.px()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -139430,19 +130945,7 @@ impl<T: Float> BulkExpand<Unit<Sphere<T>>> for Unit<FlatPoint<T>> {
     type Output = Line<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Sphere<T>>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().pw())
-                + -(rhs.as_inner().x() * self.as_inner().px()),
-            -(rhs.as_inner().x() * self.as_inner().py())
-                + rhs.as_inner().z() * self.as_inner().pw(),
-            -(rhs.as_inner().x() * self.as_inner().pz())
-                + -(rhs.as_inner().y() * self.as_inner().pw()),
-            rhs.as_inner().y() * self.as_inner().py() + rhs.as_inner().z() * self.as_inner().pz(),
-            -(rhs.as_inner().w() * self.as_inner().pz())
-                + rhs.as_inner().y() * self.as_inner().px(),
-            -(rhs.as_inner().w() * self.as_inner().py())
-                + -(rhs.as_inner().z() * self.as_inner().px()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Line`] with [`Circle`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -139465,14 +130968,7 @@ impl<T: Float> BulkExpand<Circle<T>> for Unit<Line<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Circle<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.mx() * self.as_inner().mx())
-                + -(rhs.my() * self.as_inner().my())
-                + -(rhs.mz() * self.as_inner().mz())
-                + -(rhs.vx() * self.as_inner().vx())
-                + -(rhs.vy() * self.as_inner().vy())
-                + -(rhs.vz() * self.as_inner().vz()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -139480,14 +130976,7 @@ impl<T: Float> BulkExpand<Unit<Circle<T>>> for Line<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Circle<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.mx())
-                + -(rhs.as_inner().my() * self.my())
-                + -(rhs.as_inner().mz() * self.mz())
-                + -(rhs.as_inner().vx() * self.vx())
-                + -(rhs.as_inner().vy() * self.vy())
-                + -(rhs.as_inner().vz() * self.vz()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -139495,14 +130984,7 @@ impl<T: Float> BulkExpand<Unit<Circle<T>>> for Unit<Line<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Circle<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.as_inner().mx())
-                + -(rhs.as_inner().my() * self.as_inner().my())
-                + -(rhs.as_inner().mz() * self.as_inner().mz())
-                + -(rhs.as_inner().vx() * self.as_inner().vx())
-                + -(rhs.as_inner().vy() * self.as_inner().vy())
-                + -(rhs.as_inner().vz() * self.as_inner().vz()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Line`] with [`Line`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -139525,14 +131007,7 @@ impl<T: Float> BulkExpand<Line<T>> for Unit<Line<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Line<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.mx() * self.as_inner().mx())
-                + -(rhs.my() * self.as_inner().my())
-                + -(rhs.mz() * self.as_inner().mz())
-                + -(rhs.vx() * self.as_inner().vx())
-                + -(rhs.vy() * self.as_inner().vy())
-                + -(rhs.vz() * self.as_inner().vz()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -139540,14 +131015,7 @@ impl<T: Float> BulkExpand<Unit<Line<T>>> for Line<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Line<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.mx())
-                + -(rhs.as_inner().my() * self.my())
-                + -(rhs.as_inner().mz() * self.mz())
-                + -(rhs.as_inner().vx() * self.vx())
-                + -(rhs.as_inner().vy() * self.vy())
-                + -(rhs.as_inner().vz() * self.vz()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -139555,14 +131023,7 @@ impl<T: Float> BulkExpand<Unit<Line<T>>> for Unit<Line<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Line<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.as_inner().mx())
-                + -(rhs.as_inner().my() * self.as_inner().my())
-                + -(rhs.as_inner().mz() * self.as_inner().mz())
-                + -(rhs.as_inner().vx() * self.as_inner().vx())
-                + -(rhs.as_inner().vy() * self.as_inner().vy())
-                + -(rhs.as_inner().vz() * self.as_inner().vz()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Line`] with [`Plane`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -139583,20 +131044,7 @@ impl<T: Float> BulkExpand<Plane<T>> for Unit<Line<T>> {
     type Output = Plane<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Plane<T>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.w() * self.as_inner().mx())
-                + -(rhs.y() * self.as_inner().vz())
-                + -(rhs.z() * self.as_inner().vy()),
-            -(rhs.w() * self.as_inner().my())
-                + -(rhs.z() * self.as_inner().vx())
-                + rhs.x() * self.as_inner().vz(),
-            -(rhs.w() * self.as_inner().mz())
-                + rhs.x() * self.as_inner().vy()
-                + rhs.y() * self.as_inner().vx(),
-            rhs.x() * self.as_inner().mx()
-                + rhs.y() * self.as_inner().my()
-                + rhs.z() * self.as_inner().mz(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -139604,20 +131052,7 @@ impl<T: Float> BulkExpand<Unit<Plane<T>>> for Line<T> {
     type Output = Plane<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Plane<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.as_inner().w() * self.mx())
-                + -(rhs.as_inner().y() * self.vz())
-                + -(rhs.as_inner().z() * self.vy()),
-            -(rhs.as_inner().w() * self.my())
-                + -(rhs.as_inner().z() * self.vx())
-                + rhs.as_inner().x() * self.vz(),
-            -(rhs.as_inner().w() * self.mz())
-                + rhs.as_inner().x() * self.vy()
-                + rhs.as_inner().y() * self.vx(),
-            rhs.as_inner().x() * self.mx()
-                + rhs.as_inner().y() * self.my()
-                + rhs.as_inner().z() * self.mz(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -139625,20 +131060,7 @@ impl<T: Float> BulkExpand<Unit<Plane<T>>> for Unit<Line<T>> {
     type Output = Plane<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Plane<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().mx())
-                + -(rhs.as_inner().y() * self.as_inner().vz())
-                + -(rhs.as_inner().z() * self.as_inner().vy()),
-            -(rhs.as_inner().w() * self.as_inner().my())
-                + -(rhs.as_inner().z() * self.as_inner().vx())
-                + rhs.as_inner().x() * self.as_inner().vz(),
-            -(rhs.as_inner().w() * self.as_inner().mz())
-                + rhs.as_inner().x() * self.as_inner().vy()
-                + rhs.as_inner().y() * self.as_inner().vx(),
-            rhs.as_inner().x() * self.as_inner().mx()
-                + rhs.as_inner().y() * self.as_inner().my()
-                + rhs.as_inner().z() * self.as_inner().mz(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Line`] with [`Pseudoscalar`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -139661,14 +131083,7 @@ impl<T: Float> BulkExpand<Pseudoscalar<T>> for Unit<Line<T>> {
     type Output = Line<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Pseudoscalar<T>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.xyzwu() * self.as_inner().vx()),
-            -(rhs.xyzwu() * self.as_inner().vy()),
-            -(rhs.xyzwu() * self.as_inner().vz()),
-            -(rhs.xyzwu() * self.as_inner().mx()),
-            -(rhs.xyzwu() * self.as_inner().my()),
-            -(rhs.xyzwu() * self.as_inner().mz()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -139676,14 +131091,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Line<T> {
     type Output = Line<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.as_inner().xyzwu() * self.vx()),
-            -(rhs.as_inner().xyzwu() * self.vy()),
-            -(rhs.as_inner().xyzwu() * self.vz()),
-            -(rhs.as_inner().xyzwu() * self.mx()),
-            -(rhs.as_inner().xyzwu() * self.my()),
-            -(rhs.as_inner().xyzwu() * self.mz()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -139691,14 +131099,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Unit<Line<T>> {
     type Output = Line<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.as_inner().xyzwu() * self.as_inner().vx()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().vy()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().vz()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().mx()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().my()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().mz()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Line`] with [`Sphere`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -139719,20 +131120,7 @@ impl<T: Float> BulkExpand<Sphere<T>> for Unit<Line<T>> {
     type Output = Plane<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Sphere<T>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.x() * self.as_inner().mx())
-                + -(rhs.y() * self.as_inner().vy())
-                + -(rhs.z() * self.as_inner().vz()),
-            -(rhs.x() * self.as_inner().my())
-                + -(rhs.y() * self.as_inner().vx())
-                + rhs.w() * self.as_inner().vz(),
-            -(rhs.x() * self.as_inner().mz())
-                + rhs.w() * self.as_inner().vy()
-                + rhs.z() * self.as_inner().vx(),
-            rhs.w() * self.as_inner().mx()
-                + rhs.y() * self.as_inner().mz()
-                + rhs.z() * self.as_inner().my(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -139740,20 +131128,7 @@ impl<T: Float> BulkExpand<Unit<Sphere<T>>> for Line<T> {
     type Output = Plane<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Sphere<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.as_inner().x() * self.mx())
-                + -(rhs.as_inner().y() * self.vy())
-                + -(rhs.as_inner().z() * self.vz()),
-            -(rhs.as_inner().x() * self.my())
-                + -(rhs.as_inner().y() * self.vx())
-                + rhs.as_inner().w() * self.vz(),
-            -(rhs.as_inner().x() * self.mz())
-                + rhs.as_inner().w() * self.vy()
-                + rhs.as_inner().z() * self.vx(),
-            rhs.as_inner().w() * self.mx()
-                + rhs.as_inner().y() * self.mz()
-                + rhs.as_inner().z() * self.my(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -139761,20 +131136,7 @@ impl<T: Float> BulkExpand<Unit<Sphere<T>>> for Unit<Line<T>> {
     type Output = Plane<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Sphere<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.as_inner().x() * self.as_inner().mx())
-                + -(rhs.as_inner().y() * self.as_inner().vy())
-                + -(rhs.as_inner().z() * self.as_inner().vz()),
-            -(rhs.as_inner().x() * self.as_inner().my())
-                + -(rhs.as_inner().y() * self.as_inner().vx())
-                + rhs.as_inner().w() * self.as_inner().vz(),
-            -(rhs.as_inner().x() * self.as_inner().mz())
-                + rhs.as_inner().w() * self.as_inner().vy()
-                + rhs.as_inner().z() * self.as_inner().vx(),
-            rhs.as_inner().w() * self.as_inner().mx()
-                + rhs.as_inner().y() * self.as_inner().mz()
-                + rhs.as_inner().z() * self.as_inner().my(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Plane`] with [`Plane`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -139795,12 +131157,7 @@ impl<T: Float> BulkExpand<Plane<T>> for Unit<Plane<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Plane<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.w() * self.as_inner().w())
-                + -(rhs.x() * self.as_inner().x())
-                + -(rhs.y() * self.as_inner().y())
-                + -(rhs.z() * self.as_inner().z()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -139808,12 +131165,7 @@ impl<T: Float> BulkExpand<Unit<Plane<T>>> for Plane<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Plane<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().w() * self.w())
-                + -(rhs.as_inner().x() * self.x())
-                + -(rhs.as_inner().y() * self.y())
-                + -(rhs.as_inner().z() * self.z()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -139821,12 +131173,7 @@ impl<T: Float> BulkExpand<Unit<Plane<T>>> for Unit<Plane<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Plane<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().w())
-                + -(rhs.as_inner().x() * self.as_inner().x())
-                + -(rhs.as_inner().y() * self.as_inner().y())
-                + -(rhs.as_inner().z() * self.as_inner().z()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Plane`] with [`Pseudoscalar`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -139847,12 +131194,7 @@ impl<T: Float> BulkExpand<Pseudoscalar<T>> for Unit<Plane<T>> {
     type Output = Plane<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Pseudoscalar<T>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.xyzwu() * self.as_inner().x()),
-            -(rhs.xyzwu() * self.as_inner().y()),
-            -(rhs.xyzwu() * self.as_inner().z()),
-            -(rhs.xyzwu() * self.as_inner().w()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -139860,12 +131202,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Plane<T> {
     type Output = Plane<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.as_inner().xyzwu() * self.x()),
-            -(rhs.as_inner().xyzwu() * self.y()),
-            -(rhs.as_inner().xyzwu() * self.z()),
-            -(rhs.as_inner().xyzwu() * self.w()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -139873,12 +131210,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Unit<Plane<T>> {
     type Output = Plane<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            -(rhs.as_inner().xyzwu() * self.as_inner().x()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().y()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().z()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().w()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Plane`] with [`Sphere`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -139899,12 +131231,7 @@ impl<T: Float> BulkExpand<Sphere<T>> for Unit<Plane<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Sphere<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.w() * self.as_inner().x())
-                + -(rhs.x() * self.as_inner().w())
-                + -(rhs.y() * self.as_inner().z())
-                + -(rhs.z() * self.as_inner().y()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -139912,12 +131239,7 @@ impl<T: Float> BulkExpand<Unit<Sphere<T>>> for Plane<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Sphere<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().w() * self.x())
-                + -(rhs.as_inner().x() * self.w())
-                + -(rhs.as_inner().y() * self.z())
-                + -(rhs.as_inner().z() * self.y()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -139925,12 +131247,7 @@ impl<T: Float> BulkExpand<Unit<Sphere<T>>> for Unit<Plane<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Sphere<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().x())
-                + -(rhs.as_inner().x() * self.as_inner().w())
-                + -(rhs.as_inner().y() * self.as_inner().z())
-                + -(rhs.as_inner().z() * self.as_inner().y()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Pseudoscalar`] with [`Pseudoscalar`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -139946,7 +131263,7 @@ impl<T: Float> BulkExpand<Pseudoscalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Pseudoscalar<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(-(rhs.xyzwu() * self.as_inner().xyzwu()))
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -139954,7 +131271,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Pseudoscalar<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(-(rhs.as_inner().xyzwu() * self.xyzwu()))
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -139962,7 +131279,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(-(rhs.as_inner().xyzwu() * self.as_inner().xyzwu()))
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`RoundPoint`] with [`Circle`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -139989,38 +131306,7 @@ impl<T: Float> BulkExpand<Circle<T>> for Unit<RoundPoint<T>> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Circle<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.vx() * self.as_inner().x())
-                + -(rhs.vy() * self.as_inner().y())
-                + -(rhs.vz() * self.as_inner().z()),
-            -(rhs.vz() * self.as_inner().w())
-                + rhs.mx() * self.as_inner().y()
-                + rhs.my() * self.as_inner().x(),
-            -(rhs.mz() * self.as_inner().x())
-                + rhs.mx() * self.as_inner().z()
-                + rhs.vy() * self.as_inner().w(),
-            -(rhs.my() * self.as_inner().z())
-                + -(rhs.mz() * self.as_inner().y())
-                + -(rhs.vx() * self.as_inner().w()),
-            -(rhs.vz() * self.as_inner().u())
-                + rhs.gx() * self.as_inner().y()
-                + rhs.gy() * self.as_inner().x(),
-            -(rhs.gz() * self.as_inner().x())
-                + rhs.gx() * self.as_inner().z()
-                + rhs.vy() * self.as_inner().u(),
-            -(rhs.gy() * self.as_inner().z())
-                + -(rhs.gz() * self.as_inner().y())
-                + -(rhs.vx() * self.as_inner().u()),
-            -(rhs.mx() * self.as_inner().u())
-                + rhs.gw() * self.as_inner().x()
-                + rhs.gx() * self.as_inner().w(),
-            -(rhs.gy() * self.as_inner().w())
-                + rhs.gw() * self.as_inner().y()
-                + rhs.my() * self.as_inner().u(),
-            -(rhs.mz() * self.as_inner().u())
-                + rhs.gw() * self.as_inner().z()
-                + rhs.gz() * self.as_inner().w(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -140028,38 +131314,7 @@ impl<T: Float> BulkExpand<Unit<Circle<T>>> for RoundPoint<T> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Circle<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().vx() * self.x())
-                + -(rhs.as_inner().vy() * self.y())
-                + -(rhs.as_inner().vz() * self.z()),
-            -(rhs.as_inner().vz() * self.w())
-                + rhs.as_inner().mx() * self.y()
-                + rhs.as_inner().my() * self.x(),
-            -(rhs.as_inner().mz() * self.x())
-                + rhs.as_inner().mx() * self.z()
-                + rhs.as_inner().vy() * self.w(),
-            -(rhs.as_inner().my() * self.z())
-                + -(rhs.as_inner().mz() * self.y())
-                + -(rhs.as_inner().vx() * self.w()),
-            -(rhs.as_inner().vz() * self.u())
-                + rhs.as_inner().gx() * self.y()
-                + rhs.as_inner().gy() * self.x(),
-            -(rhs.as_inner().gz() * self.x())
-                + rhs.as_inner().gx() * self.z()
-                + rhs.as_inner().vy() * self.u(),
-            -(rhs.as_inner().gy() * self.z())
-                + -(rhs.as_inner().gz() * self.y())
-                + -(rhs.as_inner().vx() * self.u()),
-            -(rhs.as_inner().mx() * self.u())
-                + rhs.as_inner().gw() * self.x()
-                + rhs.as_inner().gx() * self.w(),
-            -(rhs.as_inner().gy() * self.w())
-                + rhs.as_inner().gw() * self.y()
-                + rhs.as_inner().my() * self.u(),
-            -(rhs.as_inner().mz() * self.u())
-                + rhs.as_inner().gw() * self.z()
-                + rhs.as_inner().gz() * self.w(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -140067,38 +131322,7 @@ impl<T: Float> BulkExpand<Unit<Circle<T>>> for Unit<RoundPoint<T>> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Circle<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().vx() * self.as_inner().x())
-                + -(rhs.as_inner().vy() * self.as_inner().y())
-                + -(rhs.as_inner().vz() * self.as_inner().z()),
-            -(rhs.as_inner().vz() * self.as_inner().w())
-                + rhs.as_inner().mx() * self.as_inner().y()
-                + rhs.as_inner().my() * self.as_inner().x(),
-            -(rhs.as_inner().mz() * self.as_inner().x())
-                + rhs.as_inner().mx() * self.as_inner().z()
-                + rhs.as_inner().vy() * self.as_inner().w(),
-            -(rhs.as_inner().my() * self.as_inner().z())
-                + -(rhs.as_inner().mz() * self.as_inner().y())
-                + -(rhs.as_inner().vx() * self.as_inner().w()),
-            -(rhs.as_inner().vz() * self.as_inner().u())
-                + rhs.as_inner().gx() * self.as_inner().y()
-                + rhs.as_inner().gy() * self.as_inner().x(),
-            -(rhs.as_inner().gz() * self.as_inner().x())
-                + rhs.as_inner().gx() * self.as_inner().z()
-                + rhs.as_inner().vy() * self.as_inner().u(),
-            -(rhs.as_inner().gy() * self.as_inner().z())
-                + -(rhs.as_inner().gz() * self.as_inner().y())
-                + -(rhs.as_inner().vx() * self.as_inner().u()),
-            -(rhs.as_inner().mx() * self.as_inner().u())
-                + rhs.as_inner().gw() * self.as_inner().x()
-                + rhs.as_inner().gx() * self.as_inner().w(),
-            -(rhs.as_inner().gy() * self.as_inner().w())
-                + rhs.as_inner().gw() * self.as_inner().y()
-                + rhs.as_inner().my() * self.as_inner().u(),
-            -(rhs.as_inner().mz() * self.as_inner().u())
-                + rhs.as_inner().gw() * self.as_inner().z()
-                + rhs.as_inner().gz() * self.as_inner().w(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`RoundPoint`] with [`Dipole`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -140129,28 +131353,7 @@ impl<T: Float> BulkExpand<Dipole<T>> for Unit<RoundPoint<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Dipole<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.pw() * self.as_inner().w()
-                + rhs.px() * self.as_inner().x()
-                + rhs.py() * self.as_inner().y()
-                + rhs.pz() * self.as_inner().z(),
-            rhs.pw() * self.as_inner().u()
-                + rhs.vx() * self.as_inner().x()
-                + rhs.vy() * self.as_inner().y()
-                + rhs.vz() * self.as_inner().z(),
-            -(rhs.my() * self.as_inner().x())
-                + -(rhs.mz() * self.as_inner().y())
-                + -(rhs.pz() * self.as_inner().u())
-                + rhs.vz() * self.as_inner().w(),
-            -(rhs.mz() * self.as_inner().z())
-                + -(rhs.vy() * self.as_inner().w())
-                + rhs.mx() * self.as_inner().x()
-                + rhs.py() * self.as_inner().u(),
-            -(rhs.px() * self.as_inner().u())
-                + rhs.mx() * self.as_inner().y()
-                + rhs.my() * self.as_inner().z()
-                + rhs.vx() * self.as_inner().w(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -140158,28 +131361,7 @@ impl<T: Float> BulkExpand<Unit<Dipole<T>>> for RoundPoint<T> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Dipole<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().pw() * self.w()
-                + rhs.as_inner().px() * self.x()
-                + rhs.as_inner().py() * self.y()
-                + rhs.as_inner().pz() * self.z(),
-            rhs.as_inner().pw() * self.u()
-                + rhs.as_inner().vx() * self.x()
-                + rhs.as_inner().vy() * self.y()
-                + rhs.as_inner().vz() * self.z(),
-            -(rhs.as_inner().my() * self.x())
-                + -(rhs.as_inner().mz() * self.y())
-                + -(rhs.as_inner().pz() * self.u())
-                + rhs.as_inner().vz() * self.w(),
-            -(rhs.as_inner().mz() * self.z())
-                + -(rhs.as_inner().vy() * self.w())
-                + rhs.as_inner().mx() * self.x()
-                + rhs.as_inner().py() * self.u(),
-            -(rhs.as_inner().px() * self.u())
-                + rhs.as_inner().mx() * self.y()
-                + rhs.as_inner().my() * self.z()
-                + rhs.as_inner().vx() * self.w(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -140187,28 +131369,7 @@ impl<T: Float> BulkExpand<Unit<Dipole<T>>> for Unit<RoundPoint<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Dipole<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().pw() * self.as_inner().w()
-                + rhs.as_inner().px() * self.as_inner().x()
-                + rhs.as_inner().py() * self.as_inner().y()
-                + rhs.as_inner().pz() * self.as_inner().z(),
-            rhs.as_inner().pw() * self.as_inner().u()
-                + rhs.as_inner().vx() * self.as_inner().x()
-                + rhs.as_inner().vy() * self.as_inner().y()
-                + rhs.as_inner().vz() * self.as_inner().z(),
-            -(rhs.as_inner().my() * self.as_inner().x())
-                + -(rhs.as_inner().mz() * self.as_inner().y())
-                + -(rhs.as_inner().pz() * self.as_inner().u())
-                + rhs.as_inner().vz() * self.as_inner().w(),
-            -(rhs.as_inner().mz() * self.as_inner().z())
-                + -(rhs.as_inner().vy() * self.as_inner().w())
-                + rhs.as_inner().mx() * self.as_inner().x()
-                + rhs.as_inner().py() * self.as_inner().u(),
-            -(rhs.as_inner().px() * self.as_inner().u())
-                + rhs.as_inner().mx() * self.as_inner().y()
-                + rhs.as_inner().my() * self.as_inner().z()
-                + rhs.as_inner().vx() * self.as_inner().w(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`RoundPoint`] with [`FlatPoint`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -140230,16 +131391,7 @@ impl<T: Float> BulkExpand<FlatPoint<T>> for Unit<RoundPoint<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &FlatPoint<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.pw() * self.as_inner().w()
-                + rhs.px() * self.as_inner().x()
-                + rhs.py() * self.as_inner().y()
-                + rhs.pz() * self.as_inner().z(),
-            rhs.pw() * self.as_inner().u(),
-            -(rhs.pz() * self.as_inner().u()),
-            rhs.py() * self.as_inner().u(),
-            -(rhs.px() * self.as_inner().u()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -140247,16 +131399,7 @@ impl<T: Float> BulkExpand<Unit<FlatPoint<T>>> for RoundPoint<T> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<FlatPoint<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().pw() * self.w()
-                + rhs.as_inner().px() * self.x()
-                + rhs.as_inner().py() * self.y()
-                + rhs.as_inner().pz() * self.z(),
-            rhs.as_inner().pw() * self.u(),
-            -(rhs.as_inner().pz() * self.u()),
-            rhs.as_inner().py() * self.u(),
-            -(rhs.as_inner().px() * self.u()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -140264,16 +131407,7 @@ impl<T: Float> BulkExpand<Unit<FlatPoint<T>>> for Unit<RoundPoint<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<FlatPoint<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().pw() * self.as_inner().w()
-                + rhs.as_inner().px() * self.as_inner().x()
-                + rhs.as_inner().py() * self.as_inner().y()
-                + rhs.as_inner().pz() * self.as_inner().z(),
-            rhs.as_inner().pw() * self.as_inner().u(),
-            -(rhs.as_inner().pz() * self.as_inner().u()),
-            rhs.as_inner().py() * self.as_inner().u(),
-            -(rhs.as_inner().px() * self.as_inner().u()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`RoundPoint`] with [`Line`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -140300,26 +131434,7 @@ impl<T: Float> BulkExpand<Line<T>> for Unit<RoundPoint<T>> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Line<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.vx() * self.as_inner().x())
-                + -(rhs.vy() * self.as_inner().y())
-                + -(rhs.vz() * self.as_inner().z()),
-            -(rhs.vz() * self.as_inner().w())
-                + rhs.mx() * self.as_inner().y()
-                + rhs.my() * self.as_inner().x(),
-            -(rhs.mz() * self.as_inner().x())
-                + rhs.mx() * self.as_inner().z()
-                + rhs.vy() * self.as_inner().w(),
-            -(rhs.my() * self.as_inner().z())
-                + -(rhs.mz() * self.as_inner().y())
-                + -(rhs.vx() * self.as_inner().w()),
-            -(rhs.vz() * self.as_inner().u()),
-            rhs.vy() * self.as_inner().u(),
-            -(rhs.vx() * self.as_inner().u()),
-            -(rhs.mx() * self.as_inner().u()),
-            rhs.my() * self.as_inner().u(),
-            -(rhs.mz() * self.as_inner().u()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -140327,26 +131442,7 @@ impl<T: Float> BulkExpand<Unit<Line<T>>> for RoundPoint<T> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Line<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().vx() * self.x())
-                + -(rhs.as_inner().vy() * self.y())
-                + -(rhs.as_inner().vz() * self.z()),
-            -(rhs.as_inner().vz() * self.w())
-                + rhs.as_inner().mx() * self.y()
-                + rhs.as_inner().my() * self.x(),
-            -(rhs.as_inner().mz() * self.x())
-                + rhs.as_inner().mx() * self.z()
-                + rhs.as_inner().vy() * self.w(),
-            -(rhs.as_inner().my() * self.z())
-                + -(rhs.as_inner().mz() * self.y())
-                + -(rhs.as_inner().vx() * self.w()),
-            -(rhs.as_inner().vz() * self.u()),
-            rhs.as_inner().vy() * self.u(),
-            -(rhs.as_inner().vx() * self.u()),
-            -(rhs.as_inner().mx() * self.u()),
-            rhs.as_inner().my() * self.u(),
-            -(rhs.as_inner().mz() * self.u()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -140354,26 +131450,7 @@ impl<T: Float> BulkExpand<Unit<Line<T>>> for Unit<RoundPoint<T>> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Line<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().vx() * self.as_inner().x())
-                + -(rhs.as_inner().vy() * self.as_inner().y())
-                + -(rhs.as_inner().vz() * self.as_inner().z()),
-            -(rhs.as_inner().vz() * self.as_inner().w())
-                + rhs.as_inner().mx() * self.as_inner().y()
-                + rhs.as_inner().my() * self.as_inner().x(),
-            -(rhs.as_inner().mz() * self.as_inner().x())
-                + rhs.as_inner().mx() * self.as_inner().z()
-                + rhs.as_inner().vy() * self.as_inner().w(),
-            -(rhs.as_inner().my() * self.as_inner().z())
-                + -(rhs.as_inner().mz() * self.as_inner().y())
-                + -(rhs.as_inner().vx() * self.as_inner().w()),
-            -(rhs.as_inner().vz() * self.as_inner().u()),
-            rhs.as_inner().vy() * self.as_inner().u(),
-            -(rhs.as_inner().vx() * self.as_inner().u()),
-            -(rhs.as_inner().mx() * self.as_inner().u()),
-            rhs.as_inner().my() * self.as_inner().u(),
-            -(rhs.as_inner().mz() * self.as_inner().u()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`RoundPoint`] with [`Plane`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -140400,18 +131477,7 @@ impl<T: Float> BulkExpand<Plane<T>> for Unit<RoundPoint<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Plane<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.x() * self.as_inner().y() + rhs.y() * self.as_inner().x(),
-            -(rhs.z() * self.as_inner().x()) + rhs.x() * self.as_inner().z(),
-            -(rhs.y() * self.as_inner().z()) + -(rhs.z() * self.as_inner().y()),
-            rhs.w() * self.as_inner().x() + rhs.x() * self.as_inner().w(),
-            -(rhs.y() * self.as_inner().w()) + rhs.w() * self.as_inner().y(),
-            rhs.w() * self.as_inner().z() + rhs.z() * self.as_inner().w(),
-            rhs.x() * self.as_inner().u(),
-            -(rhs.y() * self.as_inner().u()),
-            rhs.z() * self.as_inner().u(),
-            -(rhs.w() * self.as_inner().u()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -140419,18 +131485,7 @@ impl<T: Float> BulkExpand<Unit<Plane<T>>> for RoundPoint<T> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Plane<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().x() * self.y() + rhs.as_inner().y() * self.x(),
-            -(rhs.as_inner().z() * self.x()) + rhs.as_inner().x() * self.z(),
-            -(rhs.as_inner().y() * self.z()) + -(rhs.as_inner().z() * self.y()),
-            rhs.as_inner().w() * self.x() + rhs.as_inner().x() * self.w(),
-            -(rhs.as_inner().y() * self.w()) + rhs.as_inner().w() * self.y(),
-            rhs.as_inner().w() * self.z() + rhs.as_inner().z() * self.w(),
-            rhs.as_inner().x() * self.u(),
-            -(rhs.as_inner().y() * self.u()),
-            rhs.as_inner().z() * self.u(),
-            -(rhs.as_inner().w() * self.u()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -140438,19 +131493,7 @@ impl<T: Float> BulkExpand<Unit<Plane<T>>> for Unit<RoundPoint<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Plane<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().x() * self.as_inner().y() + rhs.as_inner().y() * self.as_inner().x(),
-            -(rhs.as_inner().z() * self.as_inner().x()) + rhs.as_inner().x() * self.as_inner().z(),
-            -(rhs.as_inner().y() * self.as_inner().z())
-                + -(rhs.as_inner().z() * self.as_inner().y()),
-            rhs.as_inner().w() * self.as_inner().x() + rhs.as_inner().x() * self.as_inner().w(),
-            -(rhs.as_inner().y() * self.as_inner().w()) + rhs.as_inner().w() * self.as_inner().y(),
-            rhs.as_inner().w() * self.as_inner().z() + rhs.as_inner().z() * self.as_inner().w(),
-            rhs.as_inner().x() * self.as_inner().u(),
-            -(rhs.as_inner().y() * self.as_inner().u()),
-            rhs.as_inner().z() * self.as_inner().u(),
-            -(rhs.as_inner().w() * self.as_inner().u()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`RoundPoint`] with [`Pseudoscalar`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -140472,13 +131515,7 @@ impl<T: Float> BulkExpand<Pseudoscalar<T>> for Unit<RoundPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Pseudoscalar<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.xyzwu() * self.as_inner().x()),
-            -(rhs.xyzwu() * self.as_inner().y()),
-            -(rhs.xyzwu() * self.as_inner().z()),
-            -(rhs.xyzwu() * self.as_inner().w()),
-            -(rhs.xyzwu() * self.as_inner().u()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -140486,13 +131523,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for RoundPoint<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().xyzwu() * self.x()),
-            -(rhs.as_inner().xyzwu() * self.y()),
-            -(rhs.as_inner().xyzwu() * self.z()),
-            -(rhs.as_inner().xyzwu() * self.w()),
-            -(rhs.as_inner().xyzwu() * self.u()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -140500,13 +131531,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Unit<RoundPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().xyzwu() * self.as_inner().x()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().y()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().z()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().w()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().u()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`RoundPoint`] with [`RoundPoint`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -140528,13 +131553,7 @@ impl<T: Float> BulkExpand<RoundPoint<T>> for Unit<RoundPoint<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &RoundPoint<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.u() * self.as_inner().u())
-                + rhs.w() * self.as_inner().w()
-                + rhs.x() * self.as_inner().x()
-                + rhs.y() * self.as_inner().y()
-                + rhs.z() * self.as_inner().z(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -140542,13 +131561,7 @@ impl<T: Float> BulkExpand<Unit<RoundPoint<T>>> for RoundPoint<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<RoundPoint<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().u() * self.u())
-                + rhs.as_inner().w() * self.w()
-                + rhs.as_inner().x() * self.x()
-                + rhs.as_inner().y() * self.y()
-                + rhs.as_inner().z() * self.z(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -140556,13 +131569,7 @@ impl<T: Float> BulkExpand<Unit<RoundPoint<T>>> for Unit<RoundPoint<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<RoundPoint<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().u())
-                + rhs.as_inner().w() * self.as_inner().w()
-                + rhs.as_inner().x() * self.as_inner().x()
-                + rhs.as_inner().y() * self.as_inner().y()
-                + rhs.as_inner().z() * self.as_inner().z(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`RoundPoint`] with [`Sphere`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -140589,18 +131596,7 @@ impl<T: Float> BulkExpand<Sphere<T>> for Unit<RoundPoint<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Sphere<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.w() * self.as_inner().y() + rhs.z() * self.as_inner().x(),
-            -(rhs.y() * self.as_inner().x()) + rhs.w() * self.as_inner().z(),
-            -(rhs.y() * self.as_inner().y()) + -(rhs.z() * self.as_inner().z()),
-            rhs.w() * self.as_inner().w() + rhs.x() * self.as_inner().x(),
-            -(rhs.z() * self.as_inner().w()) + rhs.x() * self.as_inner().y(),
-            rhs.x() * self.as_inner().z() + rhs.y() * self.as_inner().w(),
-            rhs.u() * self.as_inner().x() + rhs.w() * self.as_inner().u(),
-            -(rhs.z() * self.as_inner().u()) + rhs.u() * self.as_inner().y(),
-            rhs.u() * self.as_inner().z() + rhs.y() * self.as_inner().u(),
-            -(rhs.x() * self.as_inner().u()) + rhs.u() * self.as_inner().w(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -140608,18 +131604,7 @@ impl<T: Float> BulkExpand<Unit<Sphere<T>>> for RoundPoint<T> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Sphere<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().w() * self.y() + rhs.as_inner().z() * self.x(),
-            -(rhs.as_inner().y() * self.x()) + rhs.as_inner().w() * self.z(),
-            -(rhs.as_inner().y() * self.y()) + -(rhs.as_inner().z() * self.z()),
-            rhs.as_inner().w() * self.w() + rhs.as_inner().x() * self.x(),
-            -(rhs.as_inner().z() * self.w()) + rhs.as_inner().x() * self.y(),
-            rhs.as_inner().x() * self.z() + rhs.as_inner().y() * self.w(),
-            rhs.as_inner().u() * self.x() + rhs.as_inner().w() * self.u(),
-            -(rhs.as_inner().z() * self.u()) + rhs.as_inner().u() * self.y(),
-            rhs.as_inner().u() * self.z() + rhs.as_inner().y() * self.u(),
-            -(rhs.as_inner().x() * self.u()) + rhs.as_inner().u() * self.w(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -140627,19 +131612,7 @@ impl<T: Float> BulkExpand<Unit<Sphere<T>>> for Unit<RoundPoint<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Sphere<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().w() * self.as_inner().y() + rhs.as_inner().z() * self.as_inner().x(),
-            -(rhs.as_inner().y() * self.as_inner().x()) + rhs.as_inner().w() * self.as_inner().z(),
-            -(rhs.as_inner().y() * self.as_inner().y())
-                + -(rhs.as_inner().z() * self.as_inner().z()),
-            rhs.as_inner().w() * self.as_inner().w() + rhs.as_inner().x() * self.as_inner().x(),
-            -(rhs.as_inner().z() * self.as_inner().w()) + rhs.as_inner().x() * self.as_inner().y(),
-            rhs.as_inner().x() * self.as_inner().z() + rhs.as_inner().y() * self.as_inner().w(),
-            rhs.as_inner().u() * self.as_inner().x() + rhs.as_inner().w() * self.as_inner().u(),
-            -(rhs.as_inner().z() * self.as_inner().u()) + rhs.as_inner().u() * self.as_inner().y(),
-            rhs.as_inner().u() * self.as_inner().z() + rhs.as_inner().y() * self.as_inner().u(),
-            -(rhs.as_inner().x() * self.as_inner().u()) + rhs.as_inner().u() * self.as_inner().w(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Scalar`] with [`Circle`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -140666,18 +131639,7 @@ impl<T: Float> BulkExpand<Circle<T>> for Unit<Scalar<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Circle<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.vz() * self.as_inner().s()),
-            rhs.vy() * self.as_inner().s(),
-            -(rhs.vx() * self.as_inner().s()),
-            -(rhs.mx() * self.as_inner().s()),
-            rhs.my() * self.as_inner().s(),
-            -(rhs.mz() * self.as_inner().s()),
-            -(rhs.gx() * self.as_inner().s()),
-            rhs.gy() * self.as_inner().s(),
-            -(rhs.gz() * self.as_inner().s()),
-            rhs.gw() * self.as_inner().s(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -140685,18 +131647,7 @@ impl<T: Float> BulkExpand<Unit<Circle<T>>> for Scalar<T> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Circle<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().vz() * self.s()),
-            rhs.as_inner().vy() * self.s(),
-            -(rhs.as_inner().vx() * self.s()),
-            -(rhs.as_inner().mx() * self.s()),
-            rhs.as_inner().my() * self.s(),
-            -(rhs.as_inner().mz() * self.s()),
-            -(rhs.as_inner().gx() * self.s()),
-            rhs.as_inner().gy() * self.s(),
-            -(rhs.as_inner().gz() * self.s()),
-            rhs.as_inner().gw() * self.s(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -140704,18 +131655,7 @@ impl<T: Float> BulkExpand<Unit<Circle<T>>> for Unit<Scalar<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Circle<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().vz() * self.as_inner().s()),
-            rhs.as_inner().vy() * self.as_inner().s(),
-            -(rhs.as_inner().vx() * self.as_inner().s()),
-            -(rhs.as_inner().mx() * self.as_inner().s()),
-            rhs.as_inner().my() * self.as_inner().s(),
-            -(rhs.as_inner().mz() * self.as_inner().s()),
-            -(rhs.as_inner().gx() * self.as_inner().s()),
-            rhs.as_inner().gy() * self.as_inner().s(),
-            -(rhs.as_inner().gz() * self.as_inner().s()),
-            rhs.as_inner().gw() * self.as_inner().s(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Scalar`] with [`Dipole`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -140742,18 +131682,7 @@ impl<T: Float> BulkExpand<Dipole<T>> for Unit<Scalar<T>> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Dipole<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.pw() * self.as_inner().s()),
-            rhs.pz() * self.as_inner().s(),
-            -(rhs.py() * self.as_inner().s()),
-            rhs.px() * self.as_inner().s(),
-            rhs.vz() * self.as_inner().s(),
-            -(rhs.vy() * self.as_inner().s()),
-            rhs.vx() * self.as_inner().s(),
-            rhs.mz() * self.as_inner().s(),
-            -(rhs.my() * self.as_inner().s()),
-            rhs.mx() * self.as_inner().s(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -140761,18 +131690,7 @@ impl<T: Float> BulkExpand<Unit<Dipole<T>>> for Scalar<T> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Dipole<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().pw() * self.s()),
-            rhs.as_inner().pz() * self.s(),
-            -(rhs.as_inner().py() * self.s()),
-            rhs.as_inner().px() * self.s(),
-            rhs.as_inner().vz() * self.s(),
-            -(rhs.as_inner().vy() * self.s()),
-            rhs.as_inner().vx() * self.s(),
-            rhs.as_inner().mz() * self.s(),
-            -(rhs.as_inner().my() * self.s()),
-            rhs.as_inner().mx() * self.s(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -140780,18 +131698,7 @@ impl<T: Float> BulkExpand<Unit<Dipole<T>>> for Unit<Scalar<T>> {
     type Output = Circle<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Dipole<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            -(rhs.as_inner().pw() * self.as_inner().s()),
-            rhs.as_inner().pz() * self.as_inner().s(),
-            -(rhs.as_inner().py() * self.as_inner().s()),
-            rhs.as_inner().px() * self.as_inner().s(),
-            rhs.as_inner().vz() * self.as_inner().s(),
-            -(rhs.as_inner().vy() * self.as_inner().s()),
-            rhs.as_inner().vx() * self.as_inner().s(),
-            rhs.as_inner().mz() * self.as_inner().s(),
-            -(rhs.as_inner().my() * self.as_inner().s()),
-            rhs.as_inner().mx() * self.as_inner().s(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Scalar`] with [`Pseudoscalar`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -140807,7 +131714,7 @@ impl<T: Float> BulkExpand<Pseudoscalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Pseudoscalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.xyzwu() * self.as_inner().s()))
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -140815,7 +131722,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().xyzwu() * self.s()))
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -140823,7 +131730,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().xyzwu() * self.as_inner().s()))
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Scalar`] with [`RoundPoint`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -140845,13 +131752,7 @@ impl<T: Float> BulkExpand<RoundPoint<T>> for Unit<Scalar<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &RoundPoint<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.u() * self.as_inner().s()),
-            -(rhs.w() * self.as_inner().s()),
-            rhs.z() * self.as_inner().s(),
-            -(rhs.y() * self.as_inner().s()),
-            rhs.x() * self.as_inner().s(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -140859,13 +131760,7 @@ impl<T: Float> BulkExpand<Unit<RoundPoint<T>>> for Scalar<T> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<RoundPoint<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().u() * self.s()),
-            -(rhs.as_inner().w() * self.s()),
-            rhs.as_inner().z() * self.s(),
-            -(rhs.as_inner().y() * self.s()),
-            rhs.as_inner().x() * self.s(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -140873,13 +131768,7 @@ impl<T: Float> BulkExpand<Unit<RoundPoint<T>>> for Unit<Scalar<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<RoundPoint<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().s()),
-            -(rhs.as_inner().w() * self.as_inner().s()),
-            rhs.as_inner().z() * self.as_inner().s(),
-            -(rhs.as_inner().y() * self.as_inner().s()),
-            rhs.as_inner().x() * self.as_inner().s(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Scalar`] with [`Scalar`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -140895,7 +131784,7 @@ impl<T: Float> BulkExpand<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Scalar<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.s() * self.as_inner().s())
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -140903,7 +131792,7 @@ impl<T: Float> BulkExpand<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().s() * self.s())
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -140911,7 +131800,7 @@ impl<T: Float> BulkExpand<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().s() * self.as_inner().s())
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Scalar`] with [`Sphere`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -140933,13 +131822,7 @@ impl<T: Float> BulkExpand<Sphere<T>> for Unit<Scalar<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Sphere<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.w() * self.as_inner().s()),
-            rhs.z() * self.as_inner().s(),
-            -(rhs.y() * self.as_inner().s()),
-            rhs.x() * self.as_inner().s(),
-            rhs.u() * self.as_inner().s(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -140947,13 +131830,7 @@ impl<T: Float> BulkExpand<Unit<Sphere<T>>> for Scalar<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Sphere<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().w() * self.s()),
-            rhs.as_inner().z() * self.s(),
-            -(rhs.as_inner().y() * self.s()),
-            rhs.as_inner().x() * self.s(),
-            rhs.as_inner().u() * self.s(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -140961,13 +131838,7 @@ impl<T: Float> BulkExpand<Unit<Sphere<T>>> for Unit<Scalar<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Sphere<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().s()),
-            rhs.as_inner().z() * self.as_inner().s(),
-            -(rhs.as_inner().y() * self.as_inner().s()),
-            rhs.as_inner().x() * self.as_inner().s(),
-            rhs.as_inner().u() * self.as_inner().s(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Sphere`] with [`Plane`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -140988,12 +131859,7 @@ impl<T: Float> BulkExpand<Plane<T>> for Unit<Sphere<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Plane<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.w() * self.as_inner().x())
-                + -(rhs.x() * self.as_inner().w())
-                + -(rhs.y() * self.as_inner().z())
-                + -(rhs.z() * self.as_inner().y()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -141001,12 +131867,7 @@ impl<T: Float> BulkExpand<Unit<Plane<T>>> for Sphere<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Plane<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().w() * self.x())
-                + -(rhs.as_inner().x() * self.w())
-                + -(rhs.as_inner().y() * self.z())
-                + -(rhs.as_inner().z() * self.y()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -141014,12 +131875,7 @@ impl<T: Float> BulkExpand<Unit<Plane<T>>> for Unit<Sphere<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Plane<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().x())
-                + -(rhs.as_inner().x() * self.as_inner().w())
-                + -(rhs.as_inner().y() * self.as_inner().z())
-                + -(rhs.as_inner().z() * self.as_inner().y()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Sphere`] with [`Pseudoscalar`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -141041,13 +131897,7 @@ impl<T: Float> BulkExpand<Pseudoscalar<T>> for Unit<Sphere<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Pseudoscalar<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.xyzwu() * self.as_inner().u()),
-            -(rhs.xyzwu() * self.as_inner().x()),
-            -(rhs.xyzwu() * self.as_inner().y()),
-            -(rhs.xyzwu() * self.as_inner().z()),
-            -(rhs.xyzwu() * self.as_inner().w()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -141055,13 +131905,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Sphere<T> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().xyzwu() * self.u()),
-            -(rhs.as_inner().xyzwu() * self.x()),
-            -(rhs.as_inner().xyzwu() * self.y()),
-            -(rhs.as_inner().xyzwu() * self.z()),
-            -(rhs.as_inner().xyzwu() * self.w()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -141069,13 +131913,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Unit<Sphere<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().xyzwu() * self.as_inner().u()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().x()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().y()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().z()),
-            -(rhs.as_inner().xyzwu() * self.as_inner().w()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Sphere`] with [`Sphere`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -141097,13 +131935,7 @@ impl<T: Float> BulkExpand<Sphere<T>> for Unit<Sphere<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Sphere<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.w() * self.as_inner().w())
-                + -(rhs.x() * self.as_inner().x())
-                + -(rhs.y() * self.as_inner().y())
-                + -(rhs.z() * self.as_inner().z())
-                + rhs.u() * self.as_inner().u(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -141111,13 +131943,7 @@ impl<T: Float> BulkExpand<Unit<Sphere<T>>> for Sphere<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Sphere<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().w() * self.w())
-                + -(rhs.as_inner().x() * self.x())
-                + -(rhs.as_inner().y() * self.y())
-                + -(rhs.as_inner().z() * self.z())
-                + rhs.as_inner().u() * self.u(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -141125,13 +131951,7 @@ impl<T: Float> BulkExpand<Unit<Sphere<T>>> for Unit<Sphere<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Sphere<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().w())
-                + -(rhs.as_inner().x() * self.as_inner().x())
-                + -(rhs.as_inner().y() * self.as_inner().y())
-                + -(rhs.as_inner().z() * self.as_inner().z())
-                + rhs.as_inner().u() * self.as_inner().u(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Circle`] with [`Circle`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -141158,18 +131978,7 @@ impl<T: Float> WeightExpand<Circle<T>> for Unit<Circle<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Circle<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.gw() * self.as_inner().gw())
-                + -(rhs.gx() * self.as_inner().gx())
-                + -(rhs.gy() * self.as_inner().gy())
-                + -(rhs.gz() * self.as_inner().gz())
-                + rhs.mx() * self.as_inner().mx()
-                + rhs.my() * self.as_inner().my()
-                + rhs.mz() * self.as_inner().mz()
-                + rhs.vx() * self.as_inner().vx()
-                + rhs.vy() * self.as_inner().vy()
-                + rhs.vz() * self.as_inner().vz(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -141177,18 +131986,7 @@ impl<T: Float> WeightExpand<Unit<Circle<T>>> for Circle<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Circle<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().gw() * self.gw())
-                + -(rhs.as_inner().gx() * self.gx())
-                + -(rhs.as_inner().gy() * self.gy())
-                + -(rhs.as_inner().gz() * self.gz())
-                + rhs.as_inner().mx() * self.mx()
-                + rhs.as_inner().my() * self.my()
-                + rhs.as_inner().mz() * self.mz()
-                + rhs.as_inner().vx() * self.vx()
-                + rhs.as_inner().vy() * self.vy()
-                + rhs.as_inner().vz() * self.vz(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -141196,18 +131994,7 @@ impl<T: Float> WeightExpand<Unit<Circle<T>>> for Unit<Circle<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Circle<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().gw() * self.as_inner().gw())
-                + -(rhs.as_inner().gx() * self.as_inner().gx())
-                + -(rhs.as_inner().gy() * self.as_inner().gy())
-                + -(rhs.as_inner().gz() * self.as_inner().gz())
-                + rhs.as_inner().mx() * self.as_inner().mx()
-                + rhs.as_inner().my() * self.as_inner().my()
-                + rhs.as_inner().mz() * self.as_inner().mz()
-                + rhs.as_inner().vx() * self.as_inner().vx()
-                + rhs.as_inner().vy() * self.as_inner().vy()
-                + rhs.as_inner().vz() * self.as_inner().vz(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Circle`] with [`Line`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -141230,14 +132017,7 @@ impl<T: Float> WeightExpand<Line<T>> for Unit<Circle<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Line<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.mx() * self.as_inner().mx()
-                + rhs.my() * self.as_inner().my()
-                + rhs.mz() * self.as_inner().mz()
-                + rhs.vx() * self.as_inner().vx()
-                + rhs.vy() * self.as_inner().vy()
-                + rhs.vz() * self.as_inner().vz(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -141245,14 +132025,7 @@ impl<T: Float> WeightExpand<Unit<Line<T>>> for Circle<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Line<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.as_inner().mx() * self.mx()
-                + rhs.as_inner().my() * self.my()
-                + rhs.as_inner().mz() * self.mz()
-                + rhs.as_inner().vx() * self.vx()
-                + rhs.as_inner().vy() * self.vy()
-                + rhs.as_inner().vz() * self.vz(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -141260,14 +132033,7 @@ impl<T: Float> WeightExpand<Unit<Line<T>>> for Unit<Circle<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Line<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.as_inner().mx() * self.as_inner().mx()
-                + rhs.as_inner().my() * self.as_inner().my()
-                + rhs.as_inner().mz() * self.as_inner().mz()
-                + rhs.as_inner().vx() * self.as_inner().vx()
-                + rhs.as_inner().vy() * self.as_inner().vy()
-                + rhs.as_inner().vz() * self.as_inner().vz(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Circle`] with [`Plane`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -141292,24 +132058,7 @@ impl<T: Float> WeightExpand<Plane<T>> for Unit<Circle<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Plane<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.w() * self.as_inner().gw())
-                + -(rhs.x() * self.as_inner().gx())
-                + -(rhs.y() * self.as_inner().gy())
-                + -(rhs.z() * self.as_inner().gz()),
-            -(rhs.x() * self.as_inner().mx())
-                + -(rhs.y() * self.as_inner().my())
-                + -(rhs.z() * self.as_inner().mz()),
-            -(rhs.x() * self.as_inner().vy())
-                + -(rhs.y() * self.as_inner().vx())
-                + rhs.w() * self.as_inner().mz(),
-            -(rhs.x() * self.as_inner().vz())
-                + rhs.w() * self.as_inner().my()
-                + rhs.z() * self.as_inner().vx(),
-            rhs.w() * self.as_inner().mx()
-                + rhs.y() * self.as_inner().vz()
-                + rhs.z() * self.as_inner().vy(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -141317,24 +132066,7 @@ impl<T: Float> WeightExpand<Unit<Plane<T>>> for Circle<T> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Plane<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().w() * self.gw())
-                + -(rhs.as_inner().x() * self.gx())
-                + -(rhs.as_inner().y() * self.gy())
-                + -(rhs.as_inner().z() * self.gz()),
-            -(rhs.as_inner().x() * self.mx())
-                + -(rhs.as_inner().y() * self.my())
-                + -(rhs.as_inner().z() * self.mz()),
-            -(rhs.as_inner().x() * self.vy())
-                + -(rhs.as_inner().y() * self.vx())
-                + rhs.as_inner().w() * self.mz(),
-            -(rhs.as_inner().x() * self.vz())
-                + rhs.as_inner().w() * self.my()
-                + rhs.as_inner().z() * self.vx(),
-            rhs.as_inner().w() * self.mx()
-                + rhs.as_inner().y() * self.vz()
-                + rhs.as_inner().z() * self.vy(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -141342,24 +132074,7 @@ impl<T: Float> WeightExpand<Unit<Plane<T>>> for Unit<Circle<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Plane<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().gw())
-                + -(rhs.as_inner().x() * self.as_inner().gx())
-                + -(rhs.as_inner().y() * self.as_inner().gy())
-                + -(rhs.as_inner().z() * self.as_inner().gz()),
-            -(rhs.as_inner().x() * self.as_inner().mx())
-                + -(rhs.as_inner().y() * self.as_inner().my())
-                + -(rhs.as_inner().z() * self.as_inner().mz()),
-            -(rhs.as_inner().x() * self.as_inner().vy())
-                + -(rhs.as_inner().y() * self.as_inner().vx())
-                + rhs.as_inner().w() * self.as_inner().mz(),
-            -(rhs.as_inner().x() * self.as_inner().vz())
-                + rhs.as_inner().w() * self.as_inner().my()
-                + rhs.as_inner().z() * self.as_inner().vx(),
-            rhs.as_inner().w() * self.as_inner().mx()
-                + rhs.as_inner().y() * self.as_inner().vz()
-                + rhs.as_inner().z() * self.as_inner().vy(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Circle`] with [`Pseudoscalar`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -141386,18 +132101,7 @@ impl<T: Float> WeightExpand<Pseudoscalar<T>> for Unit<Circle<T>> {
     type Output = Circle<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Pseudoscalar<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.xyzwu() * self.as_inner().gw(),
-            rhs.xyzwu() * self.as_inner().gz(),
-            rhs.xyzwu() * self.as_inner().gy(),
-            rhs.xyzwu() * self.as_inner().gx(),
-            rhs.xyzwu() * self.as_inner().mz(),
-            rhs.xyzwu() * self.as_inner().my(),
-            rhs.xyzwu() * self.as_inner().mx(),
-            rhs.xyzwu() * self.as_inner().vx(),
-            rhs.xyzwu() * self.as_inner().vy(),
-            rhs.xyzwu() * self.as_inner().vz(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -141405,18 +132109,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Circle<T> {
     type Output = Circle<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().xyzwu() * self.gw(),
-            rhs.as_inner().xyzwu() * self.gz(),
-            rhs.as_inner().xyzwu() * self.gy(),
-            rhs.as_inner().xyzwu() * self.gx(),
-            rhs.as_inner().xyzwu() * self.mz(),
-            rhs.as_inner().xyzwu() * self.my(),
-            rhs.as_inner().xyzwu() * self.mx(),
-            rhs.as_inner().xyzwu() * self.vx(),
-            rhs.as_inner().xyzwu() * self.vy(),
-            rhs.as_inner().xyzwu() * self.vz(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -141424,18 +132117,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Unit<Circle<T>> {
     type Output = Circle<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().xyzwu() * self.as_inner().gw(),
-            rhs.as_inner().xyzwu() * self.as_inner().gz(),
-            rhs.as_inner().xyzwu() * self.as_inner().gy(),
-            rhs.as_inner().xyzwu() * self.as_inner().gx(),
-            rhs.as_inner().xyzwu() * self.as_inner().mz(),
-            rhs.as_inner().xyzwu() * self.as_inner().my(),
-            rhs.as_inner().xyzwu() * self.as_inner().mx(),
-            rhs.as_inner().xyzwu() * self.as_inner().vx(),
-            rhs.as_inner().xyzwu() * self.as_inner().vy(),
-            rhs.as_inner().xyzwu() * self.as_inner().vz(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Circle`] with [`Sphere`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -141472,28 +132154,7 @@ impl<T: Float> WeightExpand<Sphere<T>> for Unit<Circle<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Sphere<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.w() * self.as_inner().gx())
-                + -(rhs.x() * self.as_inner().gw())
-                + -(rhs.y() * self.as_inner().gz())
-                + -(rhs.z() * self.as_inner().gy()),
-            -(rhs.u() * self.as_inner().gw())
-                + -(rhs.w() * self.as_inner().mx())
-                + -(rhs.y() * self.as_inner().mz())
-                + -(rhs.z() * self.as_inner().my()),
-            -(rhs.u() * self.as_inner().gz())
-                + -(rhs.w() * self.as_inner().vy())
-                + -(rhs.z() * self.as_inner().vx())
-                + rhs.x() * self.as_inner().mz(),
-            -(rhs.u() * self.as_inner().gy())
-                + -(rhs.w() * self.as_inner().vz())
-                + rhs.x() * self.as_inner().my()
-                + rhs.y() * self.as_inner().vx(),
-            -(rhs.u() * self.as_inner().gx())
-                + rhs.x() * self.as_inner().mx()
-                + rhs.y() * self.as_inner().vy()
-                + rhs.z() * self.as_inner().vz(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -141501,28 +132162,7 @@ impl<T: Float> WeightExpand<Unit<Sphere<T>>> for Circle<T> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Sphere<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().w() * self.gx())
-                + -(rhs.as_inner().x() * self.gw())
-                + -(rhs.as_inner().y() * self.gz())
-                + -(rhs.as_inner().z() * self.gy()),
-            -(rhs.as_inner().u() * self.gw())
-                + -(rhs.as_inner().w() * self.mx())
-                + -(rhs.as_inner().y() * self.mz())
-                + -(rhs.as_inner().z() * self.my()),
-            -(rhs.as_inner().u() * self.gz())
-                + -(rhs.as_inner().w() * self.vy())
-                + -(rhs.as_inner().z() * self.vx())
-                + rhs.as_inner().x() * self.mz(),
-            -(rhs.as_inner().u() * self.gy())
-                + -(rhs.as_inner().w() * self.vz())
-                + rhs.as_inner().x() * self.my()
-                + rhs.as_inner().y() * self.vx(),
-            -(rhs.as_inner().u() * self.gx())
-                + rhs.as_inner().x() * self.mx()
-                + rhs.as_inner().y() * self.vy()
-                + rhs.as_inner().z() * self.vz(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -141530,28 +132170,7 @@ impl<T: Float> WeightExpand<Unit<Sphere<T>>> for Unit<Circle<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Sphere<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().gx())
-                + -(rhs.as_inner().x() * self.as_inner().gw())
-                + -(rhs.as_inner().y() * self.as_inner().gz())
-                + -(rhs.as_inner().z() * self.as_inner().gy()),
-            -(rhs.as_inner().u() * self.as_inner().gw())
-                + -(rhs.as_inner().w() * self.as_inner().mx())
-                + -(rhs.as_inner().y() * self.as_inner().mz())
-                + -(rhs.as_inner().z() * self.as_inner().my()),
-            -(rhs.as_inner().u() * self.as_inner().gz())
-                + -(rhs.as_inner().w() * self.as_inner().vy())
-                + -(rhs.as_inner().z() * self.as_inner().vx())
-                + rhs.as_inner().x() * self.as_inner().mz(),
-            -(rhs.as_inner().u() * self.as_inner().gy())
-                + -(rhs.as_inner().w() * self.as_inner().vz())
-                + rhs.as_inner().x() * self.as_inner().my()
-                + rhs.as_inner().y() * self.as_inner().vx(),
-            -(rhs.as_inner().u() * self.as_inner().gx())
-                + rhs.as_inner().x() * self.as_inner().mx()
-                + rhs.as_inner().y() * self.as_inner().vy()
-                + rhs.as_inner().z() * self.as_inner().vz(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Dipole`] with [`Circle`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -141598,38 +132217,7 @@ impl<T: Float> WeightExpand<Circle<T>> for Unit<Dipole<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Circle<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.mx() * self.as_inner().mz()
-                + rhs.my() * self.as_inner().my()
-                + rhs.mz() * self.as_inner().mx()
-                + rhs.vx() * self.as_inner().vx()
-                + rhs.vy() * self.as_inner().vy()
-                + rhs.vz() * self.as_inner().vz(),
-            rhs.gx() * self.as_inner().mz()
-                + rhs.gy() * self.as_inner().my()
-                + rhs.gz() * self.as_inner().mx()
-                + rhs.vx() * self.as_inner().px()
-                + rhs.vy() * self.as_inner().py()
-                + rhs.vz() * self.as_inner().pz(),
-            -(rhs.gw() * self.as_inner().mx())
-                + -(rhs.mx() * self.as_inner().py())
-                + -(rhs.my() * self.as_inner().px())
-                + rhs.gx() * self.as_inner().vy()
-                + rhs.gy() * self.as_inner().vx()
-                + rhs.vz() * self.as_inner().pw(),
-            -(rhs.gw() * self.as_inner().my())
-                + -(rhs.gz() * self.as_inner().vx())
-                + -(rhs.mx() * self.as_inner().pz())
-                + -(rhs.vy() * self.as_inner().pw())
-                + rhs.gx() * self.as_inner().vz()
-                + rhs.mz() * self.as_inner().px(),
-            -(rhs.gw() * self.as_inner().mz())
-                + -(rhs.gy() * self.as_inner().vz())
-                + -(rhs.gz() * self.as_inner().vy())
-                + rhs.my() * self.as_inner().pz()
-                + rhs.mz() * self.as_inner().py()
-                + rhs.vx() * self.as_inner().pw(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -141637,38 +132225,7 @@ impl<T: Float> WeightExpand<Unit<Circle<T>>> for Dipole<T> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Circle<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().mx() * self.mz()
-                + rhs.as_inner().my() * self.my()
-                + rhs.as_inner().mz() * self.mx()
-                + rhs.as_inner().vx() * self.vx()
-                + rhs.as_inner().vy() * self.vy()
-                + rhs.as_inner().vz() * self.vz(),
-            rhs.as_inner().gx() * self.mz()
-                + rhs.as_inner().gy() * self.my()
-                + rhs.as_inner().gz() * self.mx()
-                + rhs.as_inner().vx() * self.px()
-                + rhs.as_inner().vy() * self.py()
-                + rhs.as_inner().vz() * self.pz(),
-            -(rhs.as_inner().gw() * self.mx())
-                + -(rhs.as_inner().mx() * self.py())
-                + -(rhs.as_inner().my() * self.px())
-                + rhs.as_inner().gx() * self.vy()
-                + rhs.as_inner().gy() * self.vx()
-                + rhs.as_inner().vz() * self.pw(),
-            -(rhs.as_inner().gw() * self.my())
-                + -(rhs.as_inner().gz() * self.vx())
-                + -(rhs.as_inner().mx() * self.pz())
-                + -(rhs.as_inner().vy() * self.pw())
-                + rhs.as_inner().gx() * self.vz()
-                + rhs.as_inner().mz() * self.px(),
-            -(rhs.as_inner().gw() * self.mz())
-                + -(rhs.as_inner().gy() * self.vz())
-                + -(rhs.as_inner().gz() * self.vy())
-                + rhs.as_inner().my() * self.pz()
-                + rhs.as_inner().mz() * self.py()
-                + rhs.as_inner().vx() * self.pw(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -141676,38 +132233,7 @@ impl<T: Float> WeightExpand<Unit<Circle<T>>> for Unit<Dipole<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Circle<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().mx() * self.as_inner().mz()
-                + rhs.as_inner().my() * self.as_inner().my()
-                + rhs.as_inner().mz() * self.as_inner().mx()
-                + rhs.as_inner().vx() * self.as_inner().vx()
-                + rhs.as_inner().vy() * self.as_inner().vy()
-                + rhs.as_inner().vz() * self.as_inner().vz(),
-            rhs.as_inner().gx() * self.as_inner().mz()
-                + rhs.as_inner().gy() * self.as_inner().my()
-                + rhs.as_inner().gz() * self.as_inner().mx()
-                + rhs.as_inner().vx() * self.as_inner().px()
-                + rhs.as_inner().vy() * self.as_inner().py()
-                + rhs.as_inner().vz() * self.as_inner().pz(),
-            -(rhs.as_inner().gw() * self.as_inner().mx())
-                + -(rhs.as_inner().mx() * self.as_inner().py())
-                + -(rhs.as_inner().my() * self.as_inner().px())
-                + rhs.as_inner().gx() * self.as_inner().vy()
-                + rhs.as_inner().gy() * self.as_inner().vx()
-                + rhs.as_inner().vz() * self.as_inner().pw(),
-            -(rhs.as_inner().gw() * self.as_inner().my())
-                + -(rhs.as_inner().gz() * self.as_inner().vx())
-                + -(rhs.as_inner().mx() * self.as_inner().pz())
-                + -(rhs.as_inner().vy() * self.as_inner().pw())
-                + rhs.as_inner().gx() * self.as_inner().vz()
-                + rhs.as_inner().mz() * self.as_inner().px(),
-            -(rhs.as_inner().gw() * self.as_inner().mz())
-                + -(rhs.as_inner().gy() * self.as_inner().vz())
-                + -(rhs.as_inner().gz() * self.as_inner().vy())
-                + rhs.as_inner().my() * self.as_inner().pz()
-                + rhs.as_inner().mz() * self.as_inner().py()
-                + rhs.as_inner().vx() * self.as_inner().pw(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Dipole`] with [`Dipole`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -141734,18 +132260,7 @@ impl<T: Float> WeightExpand<Dipole<T>> for Unit<Dipole<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Dipole<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.mx() * self.as_inner().mx())
-                + -(rhs.my() * self.as_inner().my())
-                + -(rhs.mz() * self.as_inner().mz())
-                + -(rhs.vx() * self.as_inner().vx())
-                + -(rhs.vy() * self.as_inner().vy())
-                + -(rhs.vz() * self.as_inner().vz())
-                + rhs.pw() * self.as_inner().pw()
-                + rhs.px() * self.as_inner().px()
-                + rhs.py() * self.as_inner().py()
-                + rhs.pz() * self.as_inner().pz(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -141753,18 +132268,7 @@ impl<T: Float> WeightExpand<Unit<Dipole<T>>> for Dipole<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Dipole<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.mx())
-                + -(rhs.as_inner().my() * self.my())
-                + -(rhs.as_inner().mz() * self.mz())
-                + -(rhs.as_inner().vx() * self.vx())
-                + -(rhs.as_inner().vy() * self.vy())
-                + -(rhs.as_inner().vz() * self.vz())
-                + rhs.as_inner().pw() * self.pw()
-                + rhs.as_inner().px() * self.px()
-                + rhs.as_inner().py() * self.py()
-                + rhs.as_inner().pz() * self.pz(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -141772,18 +132276,7 @@ impl<T: Float> WeightExpand<Unit<Dipole<T>>> for Unit<Dipole<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Dipole<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().mx() * self.as_inner().mx())
-                + -(rhs.as_inner().my() * self.as_inner().my())
-                + -(rhs.as_inner().mz() * self.as_inner().mz())
-                + -(rhs.as_inner().vx() * self.as_inner().vx())
-                + -(rhs.as_inner().vy() * self.as_inner().vy())
-                + -(rhs.as_inner().vz() * self.as_inner().vz())
-                + rhs.as_inner().pw() * self.as_inner().pw()
-                + rhs.as_inner().px() * self.as_inner().px()
-                + rhs.as_inner().py() * self.as_inner().py()
-                + rhs.as_inner().pz() * self.as_inner().pz(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Dipole`] with [`FlatPoint`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -141804,12 +132297,7 @@ impl<T: Float> WeightExpand<FlatPoint<T>> for Unit<Dipole<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &FlatPoint<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.pw() * self.as_inner().pw()
-                + rhs.px() * self.as_inner().px()
-                + rhs.py() * self.as_inner().py()
-                + rhs.pz() * self.as_inner().pz(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -141817,12 +132305,7 @@ impl<T: Float> WeightExpand<Unit<FlatPoint<T>>> for Dipole<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<FlatPoint<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.as_inner().pw() * self.pw()
-                + rhs.as_inner().px() * self.px()
-                + rhs.as_inner().py() * self.py()
-                + rhs.as_inner().pz() * self.pz(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -141830,12 +132313,7 @@ impl<T: Float> WeightExpand<Unit<FlatPoint<T>>> for Unit<Dipole<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<FlatPoint<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.as_inner().pw() * self.as_inner().pw()
-                + rhs.as_inner().px() * self.as_inner().px()
-                + rhs.as_inner().py() * self.as_inner().py()
-                + rhs.as_inner().pz() * self.as_inner().pz(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Dipole`] with [`Line`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -141862,26 +132340,7 @@ impl<T: Float> WeightExpand<Line<T>> for Unit<Dipole<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Line<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.mx() * self.as_inner().mz()
-                + rhs.my() * self.as_inner().my()
-                + rhs.mz() * self.as_inner().mx()
-                + rhs.vx() * self.as_inner().vx()
-                + rhs.vy() * self.as_inner().vy()
-                + rhs.vz() * self.as_inner().vz(),
-            rhs.vx() * self.as_inner().px()
-                + rhs.vy() * self.as_inner().py()
-                + rhs.vz() * self.as_inner().pz(),
-            -(rhs.mx() * self.as_inner().py())
-                + -(rhs.my() * self.as_inner().px())
-                + rhs.vz() * self.as_inner().pw(),
-            -(rhs.mx() * self.as_inner().pz())
-                + -(rhs.vy() * self.as_inner().pw())
-                + rhs.mz() * self.as_inner().px(),
-            rhs.my() * self.as_inner().pz()
-                + rhs.mz() * self.as_inner().py()
-                + rhs.vx() * self.as_inner().pw(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -141889,26 +132348,7 @@ impl<T: Float> WeightExpand<Unit<Line<T>>> for Dipole<T> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Line<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().mx() * self.mz()
-                + rhs.as_inner().my() * self.my()
-                + rhs.as_inner().mz() * self.mx()
-                + rhs.as_inner().vx() * self.vx()
-                + rhs.as_inner().vy() * self.vy()
-                + rhs.as_inner().vz() * self.vz(),
-            rhs.as_inner().vx() * self.px()
-                + rhs.as_inner().vy() * self.py()
-                + rhs.as_inner().vz() * self.pz(),
-            -(rhs.as_inner().mx() * self.py())
-                + -(rhs.as_inner().my() * self.px())
-                + rhs.as_inner().vz() * self.pw(),
-            -(rhs.as_inner().mx() * self.pz())
-                + -(rhs.as_inner().vy() * self.pw())
-                + rhs.as_inner().mz() * self.px(),
-            rhs.as_inner().my() * self.pz()
-                + rhs.as_inner().mz() * self.py()
-                + rhs.as_inner().vx() * self.pw(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -141916,26 +132356,7 @@ impl<T: Float> WeightExpand<Unit<Line<T>>> for Unit<Dipole<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Line<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().mx() * self.as_inner().mz()
-                + rhs.as_inner().my() * self.as_inner().my()
-                + rhs.as_inner().mz() * self.as_inner().mx()
-                + rhs.as_inner().vx() * self.as_inner().vx()
-                + rhs.as_inner().vy() * self.as_inner().vy()
-                + rhs.as_inner().vz() * self.as_inner().vz(),
-            rhs.as_inner().vx() * self.as_inner().px()
-                + rhs.as_inner().vy() * self.as_inner().py()
-                + rhs.as_inner().vz() * self.as_inner().pz(),
-            -(rhs.as_inner().mx() * self.as_inner().py())
-                + -(rhs.as_inner().my() * self.as_inner().px())
-                + rhs.as_inner().vz() * self.as_inner().pw(),
-            -(rhs.as_inner().mx() * self.as_inner().pz())
-                + -(rhs.as_inner().vy() * self.as_inner().pw())
-                + rhs.as_inner().mz() * self.as_inner().px(),
-            rhs.as_inner().my() * self.as_inner().pz()
-                + rhs.as_inner().mz() * self.as_inner().py()
-                + rhs.as_inner().vx() * self.as_inner().pw(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Dipole`] with [`Plane`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -141962,26 +132383,7 @@ impl<T: Float> WeightExpand<Plane<T>> for Unit<Dipole<T>> {
     type Output = Circle<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Plane<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.x() * self.as_inner().mz()
-                + rhs.y() * self.as_inner().my()
-                + rhs.z() * self.as_inner().mx(),
-            -(rhs.w() * self.as_inner().mx())
-                + rhs.x() * self.as_inner().vy()
-                + rhs.y() * self.as_inner().vx(),
-            -(rhs.w() * self.as_inner().my())
-                + -(rhs.z() * self.as_inner().vx())
-                + rhs.x() * self.as_inner().vz(),
-            -(rhs.w() * self.as_inner().mz())
-                + -(rhs.y() * self.as_inner().vz())
-                + -(rhs.z() * self.as_inner().vy()),
-            rhs.x() * self.as_inner().py() + rhs.y() * self.as_inner().px(),
-            -(rhs.z() * self.as_inner().px()) + rhs.x() * self.as_inner().pz(),
-            -(rhs.y() * self.as_inner().pz()) + -(rhs.z() * self.as_inner().py()),
-            rhs.w() * self.as_inner().px() + rhs.x() * self.as_inner().pw(),
-            -(rhs.y() * self.as_inner().pw()) + rhs.w() * self.as_inner().py(),
-            rhs.w() * self.as_inner().pz() + rhs.z() * self.as_inner().pw(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -141989,26 +132391,7 @@ impl<T: Float> WeightExpand<Unit<Plane<T>>> for Dipole<T> {
     type Output = Circle<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Plane<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().x() * self.mz()
-                + rhs.as_inner().y() * self.my()
-                + rhs.as_inner().z() * self.mx(),
-            -(rhs.as_inner().w() * self.mx())
-                + rhs.as_inner().x() * self.vy()
-                + rhs.as_inner().y() * self.vx(),
-            -(rhs.as_inner().w() * self.my())
-                + -(rhs.as_inner().z() * self.vx())
-                + rhs.as_inner().x() * self.vz(),
-            -(rhs.as_inner().w() * self.mz())
-                + -(rhs.as_inner().y() * self.vz())
-                + -(rhs.as_inner().z() * self.vy()),
-            rhs.as_inner().x() * self.py() + rhs.as_inner().y() * self.px(),
-            -(rhs.as_inner().z() * self.px()) + rhs.as_inner().x() * self.pz(),
-            -(rhs.as_inner().y() * self.pz()) + -(rhs.as_inner().z() * self.py()),
-            rhs.as_inner().w() * self.px() + rhs.as_inner().x() * self.pw(),
-            -(rhs.as_inner().y() * self.pw()) + rhs.as_inner().w() * self.py(),
-            rhs.as_inner().w() * self.pz() + rhs.as_inner().z() * self.pw(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -142016,29 +132399,7 @@ impl<T: Float> WeightExpand<Unit<Plane<T>>> for Unit<Dipole<T>> {
     type Output = Circle<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Plane<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().x() * self.as_inner().mz()
-                + rhs.as_inner().y() * self.as_inner().my()
-                + rhs.as_inner().z() * self.as_inner().mx(),
-            -(rhs.as_inner().w() * self.as_inner().mx())
-                + rhs.as_inner().x() * self.as_inner().vy()
-                + rhs.as_inner().y() * self.as_inner().vx(),
-            -(rhs.as_inner().w() * self.as_inner().my())
-                + -(rhs.as_inner().z() * self.as_inner().vx())
-                + rhs.as_inner().x() * self.as_inner().vz(),
-            -(rhs.as_inner().w() * self.as_inner().mz())
-                + -(rhs.as_inner().y() * self.as_inner().vz())
-                + -(rhs.as_inner().z() * self.as_inner().vy()),
-            rhs.as_inner().x() * self.as_inner().py() + rhs.as_inner().y() * self.as_inner().px(),
-            -(rhs.as_inner().z() * self.as_inner().px())
-                + rhs.as_inner().x() * self.as_inner().pz(),
-            -(rhs.as_inner().y() * self.as_inner().pz())
-                + -(rhs.as_inner().z() * self.as_inner().py()),
-            rhs.as_inner().w() * self.as_inner().px() + rhs.as_inner().x() * self.as_inner().pw(),
-            -(rhs.as_inner().y() * self.as_inner().pw())
-                + rhs.as_inner().w() * self.as_inner().py(),
-            rhs.as_inner().w() * self.as_inner().pz() + rhs.as_inner().z() * self.as_inner().pw(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Dipole`] with [`Pseudoscalar`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -142065,18 +132426,7 @@ impl<T: Float> WeightExpand<Pseudoscalar<T>> for Unit<Dipole<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Pseudoscalar<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.xyzwu() * self.as_inner().mx(),
-            rhs.xyzwu() * self.as_inner().my(),
-            rhs.xyzwu() * self.as_inner().mz(),
-            rhs.xyzwu() * self.as_inner().vx(),
-            rhs.xyzwu() * self.as_inner().vy(),
-            rhs.xyzwu() * self.as_inner().vz(),
-            rhs.xyzwu() * self.as_inner().px(),
-            rhs.xyzwu() * self.as_inner().py(),
-            rhs.xyzwu() * self.as_inner().pz(),
-            rhs.xyzwu() * self.as_inner().pw(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -142084,18 +132434,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Dipole<T> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().xyzwu() * self.mx(),
-            rhs.as_inner().xyzwu() * self.my(),
-            rhs.as_inner().xyzwu() * self.mz(),
-            rhs.as_inner().xyzwu() * self.vx(),
-            rhs.as_inner().xyzwu() * self.vy(),
-            rhs.as_inner().xyzwu() * self.vz(),
-            rhs.as_inner().xyzwu() * self.px(),
-            rhs.as_inner().xyzwu() * self.py(),
-            rhs.as_inner().xyzwu() * self.pz(),
-            rhs.as_inner().xyzwu() * self.pw(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -142103,18 +132442,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Unit<Dipole<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().xyzwu() * self.as_inner().mx(),
-            rhs.as_inner().xyzwu() * self.as_inner().my(),
-            rhs.as_inner().xyzwu() * self.as_inner().mz(),
-            rhs.as_inner().xyzwu() * self.as_inner().vx(),
-            rhs.as_inner().xyzwu() * self.as_inner().vy(),
-            rhs.as_inner().xyzwu() * self.as_inner().vz(),
-            rhs.as_inner().xyzwu() * self.as_inner().px(),
-            rhs.as_inner().xyzwu() * self.as_inner().py(),
-            rhs.as_inner().xyzwu() * self.as_inner().pz(),
-            rhs.as_inner().xyzwu() * self.as_inner().pw(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Dipole`] with [`Sphere`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -142141,38 +132469,7 @@ impl<T: Float> WeightExpand<Sphere<T>> for Unit<Dipole<T>> {
     type Output = Circle<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Sphere<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.w() * self.as_inner().mz()
-                + rhs.y() * self.as_inner().mx()
-                + rhs.z() * self.as_inner().my(),
-            -(rhs.x() * self.as_inner().mx())
-                + rhs.w() * self.as_inner().vy()
-                + rhs.z() * self.as_inner().vx(),
-            -(rhs.x() * self.as_inner().my())
-                + -(rhs.y() * self.as_inner().vx())
-                + rhs.w() * self.as_inner().vz(),
-            -(rhs.x() * self.as_inner().mz())
-                + -(rhs.y() * self.as_inner().vy())
-                + -(rhs.z() * self.as_inner().vz()),
-            -(rhs.u() * self.as_inner().mx())
-                + rhs.w() * self.as_inner().py()
-                + rhs.z() * self.as_inner().px(),
-            -(rhs.u() * self.as_inner().my())
-                + -(rhs.y() * self.as_inner().px())
-                + rhs.w() * self.as_inner().pz(),
-            -(rhs.u() * self.as_inner().mz())
-                + -(rhs.y() * self.as_inner().py())
-                + -(rhs.z() * self.as_inner().pz()),
-            -(rhs.u() * self.as_inner().vx())
-                + rhs.w() * self.as_inner().pw()
-                + rhs.x() * self.as_inner().px(),
-            -(rhs.u() * self.as_inner().vy())
-                + -(rhs.z() * self.as_inner().pw())
-                + rhs.x() * self.as_inner().py(),
-            -(rhs.u() * self.as_inner().vz())
-                + rhs.x() * self.as_inner().pz()
-                + rhs.y() * self.as_inner().pw(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -142180,38 +132477,7 @@ impl<T: Float> WeightExpand<Unit<Sphere<T>>> for Dipole<T> {
     type Output = Circle<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Sphere<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().w() * self.mz()
-                + rhs.as_inner().y() * self.mx()
-                + rhs.as_inner().z() * self.my(),
-            -(rhs.as_inner().x() * self.mx())
-                + rhs.as_inner().w() * self.vy()
-                + rhs.as_inner().z() * self.vx(),
-            -(rhs.as_inner().x() * self.my())
-                + -(rhs.as_inner().y() * self.vx())
-                + rhs.as_inner().w() * self.vz(),
-            -(rhs.as_inner().x() * self.mz())
-                + -(rhs.as_inner().y() * self.vy())
-                + -(rhs.as_inner().z() * self.vz()),
-            -(rhs.as_inner().u() * self.mx())
-                + rhs.as_inner().w() * self.py()
-                + rhs.as_inner().z() * self.px(),
-            -(rhs.as_inner().u() * self.my())
-                + -(rhs.as_inner().y() * self.px())
-                + rhs.as_inner().w() * self.pz(),
-            -(rhs.as_inner().u() * self.mz())
-                + -(rhs.as_inner().y() * self.py())
-                + -(rhs.as_inner().z() * self.pz()),
-            -(rhs.as_inner().u() * self.vx())
-                + rhs.as_inner().w() * self.pw()
-                + rhs.as_inner().x() * self.px(),
-            -(rhs.as_inner().u() * self.vy())
-                + -(rhs.as_inner().z() * self.pw())
-                + rhs.as_inner().x() * self.py(),
-            -(rhs.as_inner().u() * self.vz())
-                + rhs.as_inner().x() * self.pz()
-                + rhs.as_inner().y() * self.pw(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -142219,38 +132485,7 @@ impl<T: Float> WeightExpand<Unit<Sphere<T>>> for Unit<Dipole<T>> {
     type Output = Circle<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Sphere<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().w() * self.as_inner().mz()
-                + rhs.as_inner().y() * self.as_inner().mx()
-                + rhs.as_inner().z() * self.as_inner().my(),
-            -(rhs.as_inner().x() * self.as_inner().mx())
-                + rhs.as_inner().w() * self.as_inner().vy()
-                + rhs.as_inner().z() * self.as_inner().vx(),
-            -(rhs.as_inner().x() * self.as_inner().my())
-                + -(rhs.as_inner().y() * self.as_inner().vx())
-                + rhs.as_inner().w() * self.as_inner().vz(),
-            -(rhs.as_inner().x() * self.as_inner().mz())
-                + -(rhs.as_inner().y() * self.as_inner().vy())
-                + -(rhs.as_inner().z() * self.as_inner().vz()),
-            -(rhs.as_inner().u() * self.as_inner().mx())
-                + rhs.as_inner().w() * self.as_inner().py()
-                + rhs.as_inner().z() * self.as_inner().px(),
-            -(rhs.as_inner().u() * self.as_inner().my())
-                + -(rhs.as_inner().y() * self.as_inner().px())
-                + rhs.as_inner().w() * self.as_inner().pz(),
-            -(rhs.as_inner().u() * self.as_inner().mz())
-                + -(rhs.as_inner().y() * self.as_inner().py())
-                + -(rhs.as_inner().z() * self.as_inner().pz()),
-            -(rhs.as_inner().u() * self.as_inner().vx())
-                + rhs.as_inner().w() * self.as_inner().pw()
-                + rhs.as_inner().x() * self.as_inner().px(),
-            -(rhs.as_inner().u() * self.as_inner().vy())
-                + -(rhs.as_inner().z() * self.as_inner().pw())
-                + rhs.as_inner().x() * self.as_inner().py(),
-            -(rhs.as_inner().u() * self.as_inner().vz())
-                + rhs.as_inner().x() * self.as_inner().pz()
-                + rhs.as_inner().y() * self.as_inner().pw(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`FlatPoint`] with [`Circle`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -142271,20 +132506,7 @@ impl<T: Float> WeightExpand<Circle<T>> for Unit<FlatPoint<T>> {
     type Output = Plane<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Circle<T>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.my() * self.as_inner().pz()
-                + rhs.mz() * self.as_inner().py()
-                + rhs.vx() * self.as_inner().pw(),
-            -(rhs.mx() * self.as_inner().pz())
-                + -(rhs.vy() * self.as_inner().pw())
-                + rhs.mz() * self.as_inner().px(),
-            -(rhs.mx() * self.as_inner().py())
-                + -(rhs.my() * self.as_inner().px())
-                + rhs.vz() * self.as_inner().pw(),
-            rhs.vx() * self.as_inner().px()
-                + rhs.vy() * self.as_inner().py()
-                + rhs.vz() * self.as_inner().pz(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -142292,20 +132514,7 @@ impl<T: Float> WeightExpand<Unit<Circle<T>>> for FlatPoint<T> {
     type Output = Plane<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Circle<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().my() * self.pz()
-                + rhs.as_inner().mz() * self.py()
-                + rhs.as_inner().vx() * self.pw(),
-            -(rhs.as_inner().mx() * self.pz())
-                + -(rhs.as_inner().vy() * self.pw())
-                + rhs.as_inner().mz() * self.px(),
-            -(rhs.as_inner().mx() * self.py())
-                + -(rhs.as_inner().my() * self.px())
-                + rhs.as_inner().vz() * self.pw(),
-            rhs.as_inner().vx() * self.px()
-                + rhs.as_inner().vy() * self.py()
-                + rhs.as_inner().vz() * self.pz(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -142313,20 +132522,7 @@ impl<T: Float> WeightExpand<Unit<Circle<T>>> for Unit<FlatPoint<T>> {
     type Output = Plane<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Circle<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().my() * self.as_inner().pz()
-                + rhs.as_inner().mz() * self.as_inner().py()
-                + rhs.as_inner().vx() * self.as_inner().pw(),
-            -(rhs.as_inner().mx() * self.as_inner().pz())
-                + -(rhs.as_inner().vy() * self.as_inner().pw())
-                + rhs.as_inner().mz() * self.as_inner().px(),
-            -(rhs.as_inner().mx() * self.as_inner().py())
-                + -(rhs.as_inner().my() * self.as_inner().px())
-                + rhs.as_inner().vz() * self.as_inner().pw(),
-            rhs.as_inner().vx() * self.as_inner().px()
-                + rhs.as_inner().vy() * self.as_inner().py()
-                + rhs.as_inner().vz() * self.as_inner().pz(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`FlatPoint`] with [`Dipole`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -142347,12 +132543,7 @@ impl<T: Float> WeightExpand<Dipole<T>> for Unit<FlatPoint<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Dipole<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.pw() * self.as_inner().pw()
-                + rhs.px() * self.as_inner().px()
-                + rhs.py() * self.as_inner().py()
-                + rhs.pz() * self.as_inner().pz(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -142360,12 +132551,7 @@ impl<T: Float> WeightExpand<Unit<Dipole<T>>> for FlatPoint<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Dipole<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.as_inner().pw() * self.pw()
-                + rhs.as_inner().px() * self.px()
-                + rhs.as_inner().py() * self.py()
-                + rhs.as_inner().pz() * self.pz(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -142373,12 +132559,7 @@ impl<T: Float> WeightExpand<Unit<Dipole<T>>> for Unit<FlatPoint<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Dipole<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.as_inner().pw() * self.as_inner().pw()
-                + rhs.as_inner().px() * self.as_inner().px()
-                + rhs.as_inner().py() * self.as_inner().py()
-                + rhs.as_inner().pz() * self.as_inner().pz(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`FlatPoint`] with [`FlatPoint`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -142399,12 +132580,7 @@ impl<T: Float> WeightExpand<FlatPoint<T>> for Unit<FlatPoint<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &FlatPoint<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.pw() * self.as_inner().pw()
-                + rhs.px() * self.as_inner().px()
-                + rhs.py() * self.as_inner().py()
-                + rhs.pz() * self.as_inner().pz(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -142412,12 +132588,7 @@ impl<T: Float> WeightExpand<Unit<FlatPoint<T>>> for FlatPoint<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<FlatPoint<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.as_inner().pw() * self.pw()
-                + rhs.as_inner().px() * self.px()
-                + rhs.as_inner().py() * self.py()
-                + rhs.as_inner().pz() * self.pz(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -142425,12 +132596,7 @@ impl<T: Float> WeightExpand<Unit<FlatPoint<T>>> for Unit<FlatPoint<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<FlatPoint<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.as_inner().pw() * self.as_inner().pw()
-                + rhs.as_inner().px() * self.as_inner().px()
-                + rhs.as_inner().py() * self.as_inner().py()
-                + rhs.as_inner().pz() * self.as_inner().pz(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`FlatPoint`] with [`Line`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -142451,20 +132617,7 @@ impl<T: Float> WeightExpand<Line<T>> for Unit<FlatPoint<T>> {
     type Output = Plane<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Line<T>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.my() * self.as_inner().pz()
-                + rhs.mz() * self.as_inner().py()
-                + rhs.vx() * self.as_inner().pw(),
-            -(rhs.mx() * self.as_inner().pz())
-                + -(rhs.vy() * self.as_inner().pw())
-                + rhs.mz() * self.as_inner().px(),
-            -(rhs.mx() * self.as_inner().py())
-                + -(rhs.my() * self.as_inner().px())
-                + rhs.vz() * self.as_inner().pw(),
-            rhs.vx() * self.as_inner().px()
-                + rhs.vy() * self.as_inner().py()
-                + rhs.vz() * self.as_inner().pz(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -142472,20 +132625,7 @@ impl<T: Float> WeightExpand<Unit<Line<T>>> for FlatPoint<T> {
     type Output = Plane<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Line<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().my() * self.pz()
-                + rhs.as_inner().mz() * self.py()
-                + rhs.as_inner().vx() * self.pw(),
-            -(rhs.as_inner().mx() * self.pz())
-                + -(rhs.as_inner().vy() * self.pw())
-                + rhs.as_inner().mz() * self.px(),
-            -(rhs.as_inner().mx() * self.py())
-                + -(rhs.as_inner().my() * self.px())
-                + rhs.as_inner().vz() * self.pw(),
-            rhs.as_inner().vx() * self.px()
-                + rhs.as_inner().vy() * self.py()
-                + rhs.as_inner().vz() * self.pz(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -142493,20 +132633,7 @@ impl<T: Float> WeightExpand<Unit<Line<T>>> for Unit<FlatPoint<T>> {
     type Output = Plane<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Line<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().my() * self.as_inner().pz()
-                + rhs.as_inner().mz() * self.as_inner().py()
-                + rhs.as_inner().vx() * self.as_inner().pw(),
-            -(rhs.as_inner().mx() * self.as_inner().pz())
-                + -(rhs.as_inner().vy() * self.as_inner().pw())
-                + rhs.as_inner().mz() * self.as_inner().px(),
-            -(rhs.as_inner().mx() * self.as_inner().py())
-                + -(rhs.as_inner().my() * self.as_inner().px())
-                + rhs.as_inner().vz() * self.as_inner().pw(),
-            rhs.as_inner().vx() * self.as_inner().px()
-                + rhs.as_inner().vy() * self.as_inner().py()
-                + rhs.as_inner().vz() * self.as_inner().pz(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`FlatPoint`] with [`Plane`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -142529,14 +132656,7 @@ impl<T: Float> WeightExpand<Plane<T>> for Unit<FlatPoint<T>> {
     type Output = Line<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Plane<T>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.w() * self.as_inner().px() + rhs.x() * self.as_inner().pw(),
-            -(rhs.y() * self.as_inner().pw()) + rhs.w() * self.as_inner().py(),
-            rhs.w() * self.as_inner().pz() + rhs.z() * self.as_inner().pw(),
-            -(rhs.y() * self.as_inner().pz()) + -(rhs.z() * self.as_inner().py()),
-            -(rhs.z() * self.as_inner().px()) + rhs.x() * self.as_inner().pz(),
-            rhs.x() * self.as_inner().py() + rhs.y() * self.as_inner().px(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -142544,14 +132664,7 @@ impl<T: Float> WeightExpand<Unit<Plane<T>>> for FlatPoint<T> {
     type Output = Line<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Plane<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().w() * self.px() + rhs.as_inner().x() * self.pw(),
-            -(rhs.as_inner().y() * self.pw()) + rhs.as_inner().w() * self.py(),
-            rhs.as_inner().w() * self.pz() + rhs.as_inner().z() * self.pw(),
-            -(rhs.as_inner().y() * self.pz()) + -(rhs.as_inner().z() * self.py()),
-            -(rhs.as_inner().z() * self.px()) + rhs.as_inner().x() * self.pz(),
-            rhs.as_inner().x() * self.py() + rhs.as_inner().y() * self.px(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -142559,17 +132672,7 @@ impl<T: Float> WeightExpand<Unit<Plane<T>>> for Unit<FlatPoint<T>> {
     type Output = Line<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Plane<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().w() * self.as_inner().px() + rhs.as_inner().x() * self.as_inner().pw(),
-            -(rhs.as_inner().y() * self.as_inner().pw())
-                + rhs.as_inner().w() * self.as_inner().py(),
-            rhs.as_inner().w() * self.as_inner().pz() + rhs.as_inner().z() * self.as_inner().pw(),
-            -(rhs.as_inner().y() * self.as_inner().pz())
-                + -(rhs.as_inner().z() * self.as_inner().py()),
-            -(rhs.as_inner().z() * self.as_inner().px())
-                + rhs.as_inner().x() * self.as_inner().pz(),
-            rhs.as_inner().x() * self.as_inner().py() + rhs.as_inner().y() * self.as_inner().px(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`FlatPoint`] with [`Pseudoscalar`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -142590,12 +132693,7 @@ impl<T: Float> WeightExpand<Pseudoscalar<T>> for Unit<FlatPoint<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Pseudoscalar<T>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.xyzwu() * self.as_inner().px(),
-            rhs.xyzwu() * self.as_inner().py(),
-            rhs.xyzwu() * self.as_inner().pz(),
-            rhs.xyzwu() * self.as_inner().pw(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -142603,12 +132701,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for FlatPoint<T> {
     type Output = FlatPoint<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.as_inner().xyzwu() * self.px(),
-            rhs.as_inner().xyzwu() * self.py(),
-            rhs.as_inner().xyzwu() * self.pz(),
-            rhs.as_inner().xyzwu() * self.pw(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -142616,12 +132709,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Unit<FlatPoint<T>> {
     type Output = FlatPoint<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> FlatPoint<T> {
-        FlatPoint::new_unchecked(
-            rhs.as_inner().xyzwu() * self.as_inner().px(),
-            rhs.as_inner().xyzwu() * self.as_inner().py(),
-            rhs.as_inner().xyzwu() * self.as_inner().pz(),
-            rhs.as_inner().xyzwu() * self.as_inner().pw(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`FlatPoint`] with [`Sphere`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -142644,14 +132732,7 @@ impl<T: Float> WeightExpand<Sphere<T>> for Unit<FlatPoint<T>> {
     type Output = Line<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Sphere<T>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.w() * self.as_inner().pw() + rhs.x() * self.as_inner().px(),
-            -(rhs.z() * self.as_inner().pw()) + rhs.x() * self.as_inner().py(),
-            rhs.x() * self.as_inner().pz() + rhs.y() * self.as_inner().pw(),
-            -(rhs.y() * self.as_inner().py()) + -(rhs.z() * self.as_inner().pz()),
-            -(rhs.y() * self.as_inner().px()) + rhs.w() * self.as_inner().pz(),
-            rhs.w() * self.as_inner().py() + rhs.z() * self.as_inner().px(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -142659,14 +132740,7 @@ impl<T: Float> WeightExpand<Unit<Sphere<T>>> for FlatPoint<T> {
     type Output = Line<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Sphere<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().w() * self.pw() + rhs.as_inner().x() * self.px(),
-            -(rhs.as_inner().z() * self.pw()) + rhs.as_inner().x() * self.py(),
-            rhs.as_inner().x() * self.pz() + rhs.as_inner().y() * self.pw(),
-            -(rhs.as_inner().y() * self.py()) + -(rhs.as_inner().z() * self.pz()),
-            -(rhs.as_inner().y() * self.px()) + rhs.as_inner().w() * self.pz(),
-            rhs.as_inner().w() * self.py() + rhs.as_inner().z() * self.px(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -142674,17 +132748,7 @@ impl<T: Float> WeightExpand<Unit<Sphere<T>>> for Unit<FlatPoint<T>> {
     type Output = Line<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Sphere<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().w() * self.as_inner().pw() + rhs.as_inner().x() * self.as_inner().px(),
-            -(rhs.as_inner().z() * self.as_inner().pw())
-                + rhs.as_inner().x() * self.as_inner().py(),
-            rhs.as_inner().x() * self.as_inner().pz() + rhs.as_inner().y() * self.as_inner().pw(),
-            -(rhs.as_inner().y() * self.as_inner().py())
-                + -(rhs.as_inner().z() * self.as_inner().pz()),
-            -(rhs.as_inner().y() * self.as_inner().px())
-                + rhs.as_inner().w() * self.as_inner().pz(),
-            rhs.as_inner().w() * self.as_inner().py() + rhs.as_inner().z() * self.as_inner().px(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Line`] with [`Circle`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -142707,14 +132771,7 @@ impl<T: Float> WeightExpand<Circle<T>> for Unit<Line<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Circle<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.mx() * self.as_inner().mx()
-                + rhs.my() * self.as_inner().my()
-                + rhs.mz() * self.as_inner().mz()
-                + rhs.vx() * self.as_inner().vx()
-                + rhs.vy() * self.as_inner().vy()
-                + rhs.vz() * self.as_inner().vz(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -142722,14 +132779,7 @@ impl<T: Float> WeightExpand<Unit<Circle<T>>> for Line<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Circle<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.as_inner().mx() * self.mx()
-                + rhs.as_inner().my() * self.my()
-                + rhs.as_inner().mz() * self.mz()
-                + rhs.as_inner().vx() * self.vx()
-                + rhs.as_inner().vy() * self.vy()
-                + rhs.as_inner().vz() * self.vz(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -142737,14 +132787,7 @@ impl<T: Float> WeightExpand<Unit<Circle<T>>> for Unit<Line<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Circle<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.as_inner().mx() * self.as_inner().mx()
-                + rhs.as_inner().my() * self.as_inner().my()
-                + rhs.as_inner().mz() * self.as_inner().mz()
-                + rhs.as_inner().vx() * self.as_inner().vx()
-                + rhs.as_inner().vy() * self.as_inner().vy()
-                + rhs.as_inner().vz() * self.as_inner().vz(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Line`] with [`Line`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -142767,14 +132810,7 @@ impl<T: Float> WeightExpand<Line<T>> for Unit<Line<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Line<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.mx() * self.as_inner().mx()
-                + rhs.my() * self.as_inner().my()
-                + rhs.mz() * self.as_inner().mz()
-                + rhs.vx() * self.as_inner().vx()
-                + rhs.vy() * self.as_inner().vy()
-                + rhs.vz() * self.as_inner().vz(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -142782,14 +132818,7 @@ impl<T: Float> WeightExpand<Unit<Line<T>>> for Line<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Line<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.as_inner().mx() * self.mx()
-                + rhs.as_inner().my() * self.my()
-                + rhs.as_inner().mz() * self.mz()
-                + rhs.as_inner().vx() * self.vx()
-                + rhs.as_inner().vy() * self.vy()
-                + rhs.as_inner().vz() * self.vz(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -142797,14 +132826,7 @@ impl<T: Float> WeightExpand<Unit<Line<T>>> for Unit<Line<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Line<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.as_inner().mx() * self.as_inner().mx()
-                + rhs.as_inner().my() * self.as_inner().my()
-                + rhs.as_inner().mz() * self.as_inner().mz()
-                + rhs.as_inner().vx() * self.as_inner().vx()
-                + rhs.as_inner().vy() * self.as_inner().vy()
-                + rhs.as_inner().vz() * self.as_inner().vz(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Line`] with [`Plane`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -142825,20 +132847,7 @@ impl<T: Float> WeightExpand<Plane<T>> for Unit<Line<T>> {
     type Output = Plane<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Plane<T>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.w() * self.as_inner().mx()
-                + rhs.y() * self.as_inner().vz()
-                + rhs.z() * self.as_inner().vy(),
-            -(rhs.x() * self.as_inner().vz())
-                + rhs.w() * self.as_inner().my()
-                + rhs.z() * self.as_inner().vx(),
-            -(rhs.x() * self.as_inner().vy())
-                + -(rhs.y() * self.as_inner().vx())
-                + rhs.w() * self.as_inner().mz(),
-            -(rhs.x() * self.as_inner().mx())
-                + -(rhs.y() * self.as_inner().my())
-                + -(rhs.z() * self.as_inner().mz()),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -142846,20 +132855,7 @@ impl<T: Float> WeightExpand<Unit<Plane<T>>> for Line<T> {
     type Output = Plane<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Plane<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().w() * self.mx()
-                + rhs.as_inner().y() * self.vz()
-                + rhs.as_inner().z() * self.vy(),
-            -(rhs.as_inner().x() * self.vz())
-                + rhs.as_inner().w() * self.my()
-                + rhs.as_inner().z() * self.vx(),
-            -(rhs.as_inner().x() * self.vy())
-                + -(rhs.as_inner().y() * self.vx())
-                + rhs.as_inner().w() * self.mz(),
-            -(rhs.as_inner().x() * self.mx())
-                + -(rhs.as_inner().y() * self.my())
-                + -(rhs.as_inner().z() * self.mz()),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -142867,20 +132863,7 @@ impl<T: Float> WeightExpand<Unit<Plane<T>>> for Unit<Line<T>> {
     type Output = Plane<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Plane<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().w() * self.as_inner().mx()
-                + rhs.as_inner().y() * self.as_inner().vz()
-                + rhs.as_inner().z() * self.as_inner().vy(),
-            -(rhs.as_inner().x() * self.as_inner().vz())
-                + rhs.as_inner().w() * self.as_inner().my()
-                + rhs.as_inner().z() * self.as_inner().vx(),
-            -(rhs.as_inner().x() * self.as_inner().vy())
-                + -(rhs.as_inner().y() * self.as_inner().vx())
-                + rhs.as_inner().w() * self.as_inner().mz(),
-            -(rhs.as_inner().x() * self.as_inner().mx())
-                + -(rhs.as_inner().y() * self.as_inner().my())
-                + -(rhs.as_inner().z() * self.as_inner().mz()),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Line`] with [`Pseudoscalar`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -142903,14 +132886,7 @@ impl<T: Float> WeightExpand<Pseudoscalar<T>> for Unit<Line<T>> {
     type Output = Line<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Pseudoscalar<T>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.xyzwu() * self.as_inner().vx(),
-            rhs.xyzwu() * self.as_inner().vy(),
-            rhs.xyzwu() * self.as_inner().vz(),
-            rhs.xyzwu() * self.as_inner().mx(),
-            rhs.xyzwu() * self.as_inner().my(),
-            rhs.xyzwu() * self.as_inner().mz(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -142918,14 +132894,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Line<T> {
     type Output = Line<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().xyzwu() * self.vx(),
-            rhs.as_inner().xyzwu() * self.vy(),
-            rhs.as_inner().xyzwu() * self.vz(),
-            rhs.as_inner().xyzwu() * self.mx(),
-            rhs.as_inner().xyzwu() * self.my(),
-            rhs.as_inner().xyzwu() * self.mz(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -142933,14 +132902,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Unit<Line<T>> {
     type Output = Line<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().xyzwu() * self.as_inner().vx(),
-            rhs.as_inner().xyzwu() * self.as_inner().vy(),
-            rhs.as_inner().xyzwu() * self.as_inner().vz(),
-            rhs.as_inner().xyzwu() * self.as_inner().mx(),
-            rhs.as_inner().xyzwu() * self.as_inner().my(),
-            rhs.as_inner().xyzwu() * self.as_inner().mz(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Line`] with [`Sphere`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -142961,20 +132923,7 @@ impl<T: Float> WeightExpand<Sphere<T>> for Unit<Line<T>> {
     type Output = Plane<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Sphere<T>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.x() * self.as_inner().mx()
-                + rhs.y() * self.as_inner().vy()
-                + rhs.z() * self.as_inner().vz(),
-            -(rhs.w() * self.as_inner().vz())
-                + rhs.x() * self.as_inner().my()
-                + rhs.y() * self.as_inner().vx(),
-            -(rhs.w() * self.as_inner().vy())
-                + -(rhs.z() * self.as_inner().vx())
-                + rhs.x() * self.as_inner().mz(),
-            -(rhs.w() * self.as_inner().mx())
-                + -(rhs.y() * self.as_inner().mz())
-                + -(rhs.z() * self.as_inner().my()),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -142982,20 +132931,7 @@ impl<T: Float> WeightExpand<Unit<Sphere<T>>> for Line<T> {
     type Output = Plane<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Sphere<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().x() * self.mx()
-                + rhs.as_inner().y() * self.vy()
-                + rhs.as_inner().z() * self.vz(),
-            -(rhs.as_inner().w() * self.vz())
-                + rhs.as_inner().x() * self.my()
-                + rhs.as_inner().y() * self.vx(),
-            -(rhs.as_inner().w() * self.vy())
-                + -(rhs.as_inner().z() * self.vx())
-                + rhs.as_inner().x() * self.mz(),
-            -(rhs.as_inner().w() * self.mx())
-                + -(rhs.as_inner().y() * self.mz())
-                + -(rhs.as_inner().z() * self.my()),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -143003,20 +132939,7 @@ impl<T: Float> WeightExpand<Unit<Sphere<T>>> for Unit<Line<T>> {
     type Output = Plane<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Sphere<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().x() * self.as_inner().mx()
-                + rhs.as_inner().y() * self.as_inner().vy()
-                + rhs.as_inner().z() * self.as_inner().vz(),
-            -(rhs.as_inner().w() * self.as_inner().vz())
-                + rhs.as_inner().x() * self.as_inner().my()
-                + rhs.as_inner().y() * self.as_inner().vx(),
-            -(rhs.as_inner().w() * self.as_inner().vy())
-                + -(rhs.as_inner().z() * self.as_inner().vx())
-                + rhs.as_inner().x() * self.as_inner().mz(),
-            -(rhs.as_inner().w() * self.as_inner().mx())
-                + -(rhs.as_inner().y() * self.as_inner().mz())
-                + -(rhs.as_inner().z() * self.as_inner().my()),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Plane`] with [`Plane`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -143034,12 +132957,7 @@ impl<T: Float> WeightExpand<Plane<T>> for Unit<Plane<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Plane<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.w() * self.as_inner().w()
-                + rhs.x() * self.as_inner().x()
-                + rhs.y() * self.as_inner().y()
-                + rhs.z() * self.as_inner().z(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -143047,12 +132965,7 @@ impl<T: Float> WeightExpand<Unit<Plane<T>>> for Plane<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Plane<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.as_inner().w() * self.w()
-                + rhs.as_inner().x() * self.x()
-                + rhs.as_inner().y() * self.y()
-                + rhs.as_inner().z() * self.z(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -143060,12 +132973,7 @@ impl<T: Float> WeightExpand<Unit<Plane<T>>> for Unit<Plane<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Plane<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.as_inner().w() * self.as_inner().w()
-                + rhs.as_inner().x() * self.as_inner().x()
-                + rhs.as_inner().y() * self.as_inner().y()
-                + rhs.as_inner().z() * self.as_inner().z(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Plane`] with [`Pseudoscalar`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -143086,12 +132994,7 @@ impl<T: Float> WeightExpand<Pseudoscalar<T>> for Unit<Plane<T>> {
     type Output = Plane<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Pseudoscalar<T>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.xyzwu() * self.as_inner().x(),
-            rhs.xyzwu() * self.as_inner().y(),
-            rhs.xyzwu() * self.as_inner().z(),
-            rhs.xyzwu() * self.as_inner().w(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -143099,12 +133002,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Plane<T> {
     type Output = Plane<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().xyzwu() * self.x(),
-            rhs.as_inner().xyzwu() * self.y(),
-            rhs.as_inner().xyzwu() * self.z(),
-            rhs.as_inner().xyzwu() * self.w(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -143112,12 +133010,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Unit<Plane<T>> {
     type Output = Plane<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Plane<T> {
-        Plane::new_unchecked(
-            rhs.as_inner().xyzwu() * self.as_inner().x(),
-            rhs.as_inner().xyzwu() * self.as_inner().y(),
-            rhs.as_inner().xyzwu() * self.as_inner().z(),
-            rhs.as_inner().xyzwu() * self.as_inner().w(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Plane`] with [`Sphere`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -143135,12 +133028,7 @@ impl<T: Float> WeightExpand<Sphere<T>> for Unit<Plane<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Sphere<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.w() * self.as_inner().x()
-                + rhs.x() * self.as_inner().w()
-                + rhs.y() * self.as_inner().z()
-                + rhs.z() * self.as_inner().y(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -143148,12 +133036,7 @@ impl<T: Float> WeightExpand<Unit<Sphere<T>>> for Plane<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Sphere<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.as_inner().w() * self.x()
-                + rhs.as_inner().x() * self.w()
-                + rhs.as_inner().y() * self.z()
-                + rhs.as_inner().z() * self.y(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -143161,12 +133044,7 @@ impl<T: Float> WeightExpand<Unit<Sphere<T>>> for Unit<Plane<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Sphere<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.as_inner().w() * self.as_inner().x()
-                + rhs.as_inner().x() * self.as_inner().w()
-                + rhs.as_inner().y() * self.as_inner().z()
-                + rhs.as_inner().z() * self.as_inner().y(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Pseudoscalar`] with [`Pseudoscalar`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -143182,7 +133060,7 @@ impl<T: Float> WeightExpand<Pseudoscalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Pseudoscalar<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.xyzwu() * self.as_inner().xyzwu())
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -143190,7 +133068,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Pseudoscalar<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().xyzwu() * self.xyzwu())
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -143198,7 +133076,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().xyzwu() * self.as_inner().xyzwu())
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`RoundPoint`] with [`Circle`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -143225,38 +133103,7 @@ impl<T: Float> WeightExpand<Circle<T>> for Unit<RoundPoint<T>> {
     type Output = Circle<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Circle<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.vx() * self.as_inner().x()
-                + rhs.vy() * self.as_inner().y()
-                + rhs.vz() * self.as_inner().z(),
-            -(rhs.mx() * self.as_inner().y())
-                + -(rhs.my() * self.as_inner().x())
-                + rhs.vz() * self.as_inner().w(),
-            -(rhs.mx() * self.as_inner().z())
-                + -(rhs.vy() * self.as_inner().w())
-                + rhs.mz() * self.as_inner().x(),
-            rhs.my() * self.as_inner().z()
-                + rhs.mz() * self.as_inner().y()
-                + rhs.vx() * self.as_inner().w(),
-            -(rhs.gx() * self.as_inner().y())
-                + -(rhs.gy() * self.as_inner().x())
-                + rhs.vz() * self.as_inner().u(),
-            -(rhs.gx() * self.as_inner().z())
-                + -(rhs.vy() * self.as_inner().u())
-                + rhs.gz() * self.as_inner().x(),
-            rhs.gy() * self.as_inner().z()
-                + rhs.gz() * self.as_inner().y()
-                + rhs.vx() * self.as_inner().u(),
-            -(rhs.gw() * self.as_inner().x())
-                + -(rhs.gx() * self.as_inner().w())
-                + rhs.mx() * self.as_inner().u(),
-            -(rhs.gw() * self.as_inner().y())
-                + -(rhs.my() * self.as_inner().u())
-                + rhs.gy() * self.as_inner().w(),
-            -(rhs.gw() * self.as_inner().z())
-                + -(rhs.gz() * self.as_inner().w())
-                + rhs.mz() * self.as_inner().u(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -143264,38 +133111,7 @@ impl<T: Float> WeightExpand<Unit<Circle<T>>> for RoundPoint<T> {
     type Output = Circle<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Circle<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().vx() * self.x()
-                + rhs.as_inner().vy() * self.y()
-                + rhs.as_inner().vz() * self.z(),
-            -(rhs.as_inner().mx() * self.y())
-                + -(rhs.as_inner().my() * self.x())
-                + rhs.as_inner().vz() * self.w(),
-            -(rhs.as_inner().mx() * self.z())
-                + -(rhs.as_inner().vy() * self.w())
-                + rhs.as_inner().mz() * self.x(),
-            rhs.as_inner().my() * self.z()
-                + rhs.as_inner().mz() * self.y()
-                + rhs.as_inner().vx() * self.w(),
-            -(rhs.as_inner().gx() * self.y())
-                + -(rhs.as_inner().gy() * self.x())
-                + rhs.as_inner().vz() * self.u(),
-            -(rhs.as_inner().gx() * self.z())
-                + -(rhs.as_inner().vy() * self.u())
-                + rhs.as_inner().gz() * self.x(),
-            rhs.as_inner().gy() * self.z()
-                + rhs.as_inner().gz() * self.y()
-                + rhs.as_inner().vx() * self.u(),
-            -(rhs.as_inner().gw() * self.x())
-                + -(rhs.as_inner().gx() * self.w())
-                + rhs.as_inner().mx() * self.u(),
-            -(rhs.as_inner().gw() * self.y())
-                + -(rhs.as_inner().my() * self.u())
-                + rhs.as_inner().gy() * self.w(),
-            -(rhs.as_inner().gw() * self.z())
-                + -(rhs.as_inner().gz() * self.w())
-                + rhs.as_inner().mz() * self.u(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -143303,38 +133119,7 @@ impl<T: Float> WeightExpand<Unit<Circle<T>>> for Unit<RoundPoint<T>> {
     type Output = Circle<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Circle<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().vx() * self.as_inner().x()
-                + rhs.as_inner().vy() * self.as_inner().y()
-                + rhs.as_inner().vz() * self.as_inner().z(),
-            -(rhs.as_inner().mx() * self.as_inner().y())
-                + -(rhs.as_inner().my() * self.as_inner().x())
-                + rhs.as_inner().vz() * self.as_inner().w(),
-            -(rhs.as_inner().mx() * self.as_inner().z())
-                + -(rhs.as_inner().vy() * self.as_inner().w())
-                + rhs.as_inner().mz() * self.as_inner().x(),
-            rhs.as_inner().my() * self.as_inner().z()
-                + rhs.as_inner().mz() * self.as_inner().y()
-                + rhs.as_inner().vx() * self.as_inner().w(),
-            -(rhs.as_inner().gx() * self.as_inner().y())
-                + -(rhs.as_inner().gy() * self.as_inner().x())
-                + rhs.as_inner().vz() * self.as_inner().u(),
-            -(rhs.as_inner().gx() * self.as_inner().z())
-                + -(rhs.as_inner().vy() * self.as_inner().u())
-                + rhs.as_inner().gz() * self.as_inner().x(),
-            rhs.as_inner().gy() * self.as_inner().z()
-                + rhs.as_inner().gz() * self.as_inner().y()
-                + rhs.as_inner().vx() * self.as_inner().u(),
-            -(rhs.as_inner().gw() * self.as_inner().x())
-                + -(rhs.as_inner().gx() * self.as_inner().w())
-                + rhs.as_inner().mx() * self.as_inner().u(),
-            -(rhs.as_inner().gw() * self.as_inner().y())
-                + -(rhs.as_inner().my() * self.as_inner().u())
-                + rhs.as_inner().gy() * self.as_inner().w(),
-            -(rhs.as_inner().gw() * self.as_inner().z())
-                + -(rhs.as_inner().gz() * self.as_inner().w())
-                + rhs.as_inner().mz() * self.as_inner().u(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`RoundPoint`] with [`Dipole`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -143371,28 +133156,7 @@ impl<T: Float> WeightExpand<Dipole<T>> for Unit<RoundPoint<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Dipole<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.pw() * self.as_inner().w())
-                + -(rhs.px() * self.as_inner().x())
-                + -(rhs.py() * self.as_inner().y())
-                + -(rhs.pz() * self.as_inner().z()),
-            -(rhs.pw() * self.as_inner().u())
-                + -(rhs.vx() * self.as_inner().x())
-                + -(rhs.vy() * self.as_inner().y())
-                + -(rhs.vz() * self.as_inner().z()),
-            -(rhs.vz() * self.as_inner().w())
-                + rhs.my() * self.as_inner().x()
-                + rhs.mz() * self.as_inner().y()
-                + rhs.pz() * self.as_inner().u(),
-            -(rhs.mx() * self.as_inner().x())
-                + -(rhs.py() * self.as_inner().u())
-                + rhs.mz() * self.as_inner().z()
-                + rhs.vy() * self.as_inner().w(),
-            -(rhs.mx() * self.as_inner().y())
-                + -(rhs.my() * self.as_inner().z())
-                + -(rhs.vx() * self.as_inner().w())
-                + rhs.px() * self.as_inner().u(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -143400,28 +133164,7 @@ impl<T: Float> WeightExpand<Unit<Dipole<T>>> for RoundPoint<T> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Dipole<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().pw() * self.w())
-                + -(rhs.as_inner().px() * self.x())
-                + -(rhs.as_inner().py() * self.y())
-                + -(rhs.as_inner().pz() * self.z()),
-            -(rhs.as_inner().pw() * self.u())
-                + -(rhs.as_inner().vx() * self.x())
-                + -(rhs.as_inner().vy() * self.y())
-                + -(rhs.as_inner().vz() * self.z()),
-            -(rhs.as_inner().vz() * self.w())
-                + rhs.as_inner().my() * self.x()
-                + rhs.as_inner().mz() * self.y()
-                + rhs.as_inner().pz() * self.u(),
-            -(rhs.as_inner().mx() * self.x())
-                + -(rhs.as_inner().py() * self.u())
-                + rhs.as_inner().mz() * self.z()
-                + rhs.as_inner().vy() * self.w(),
-            -(rhs.as_inner().mx() * self.y())
-                + -(rhs.as_inner().my() * self.z())
-                + -(rhs.as_inner().vx() * self.w())
-                + rhs.as_inner().px() * self.u(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -143429,28 +133172,7 @@ impl<T: Float> WeightExpand<Unit<Dipole<T>>> for Unit<RoundPoint<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Dipole<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().pw() * self.as_inner().w())
-                + -(rhs.as_inner().px() * self.as_inner().x())
-                + -(rhs.as_inner().py() * self.as_inner().y())
-                + -(rhs.as_inner().pz() * self.as_inner().z()),
-            -(rhs.as_inner().pw() * self.as_inner().u())
-                + -(rhs.as_inner().vx() * self.as_inner().x())
-                + -(rhs.as_inner().vy() * self.as_inner().y())
-                + -(rhs.as_inner().vz() * self.as_inner().z()),
-            -(rhs.as_inner().vz() * self.as_inner().w())
-                + rhs.as_inner().my() * self.as_inner().x()
-                + rhs.as_inner().mz() * self.as_inner().y()
-                + rhs.as_inner().pz() * self.as_inner().u(),
-            -(rhs.as_inner().mx() * self.as_inner().x())
-                + -(rhs.as_inner().py() * self.as_inner().u())
-                + rhs.as_inner().mz() * self.as_inner().z()
-                + rhs.as_inner().vy() * self.as_inner().w(),
-            -(rhs.as_inner().mx() * self.as_inner().y())
-                + -(rhs.as_inner().my() * self.as_inner().z())
-                + -(rhs.as_inner().vx() * self.as_inner().w())
-                + rhs.as_inner().px() * self.as_inner().u(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`RoundPoint`] with [`FlatPoint`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -143475,16 +133197,7 @@ impl<T: Float> WeightExpand<FlatPoint<T>> for Unit<RoundPoint<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &FlatPoint<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.pw() * self.as_inner().w())
-                + -(rhs.px() * self.as_inner().x())
-                + -(rhs.py() * self.as_inner().y())
-                + -(rhs.pz() * self.as_inner().z()),
-            -(rhs.pw() * self.as_inner().u()),
-            rhs.pz() * self.as_inner().u(),
-            -(rhs.py() * self.as_inner().u()),
-            rhs.px() * self.as_inner().u(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -143492,16 +133205,7 @@ impl<T: Float> WeightExpand<Unit<FlatPoint<T>>> for RoundPoint<T> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<FlatPoint<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().pw() * self.w())
-                + -(rhs.as_inner().px() * self.x())
-                + -(rhs.as_inner().py() * self.y())
-                + -(rhs.as_inner().pz() * self.z()),
-            -(rhs.as_inner().pw() * self.u()),
-            rhs.as_inner().pz() * self.u(),
-            -(rhs.as_inner().py() * self.u()),
-            rhs.as_inner().px() * self.u(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -143509,16 +133213,7 @@ impl<T: Float> WeightExpand<Unit<FlatPoint<T>>> for Unit<RoundPoint<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<FlatPoint<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            -(rhs.as_inner().pw() * self.as_inner().w())
-                + -(rhs.as_inner().px() * self.as_inner().x())
-                + -(rhs.as_inner().py() * self.as_inner().y())
-                + -(rhs.as_inner().pz() * self.as_inner().z()),
-            -(rhs.as_inner().pw() * self.as_inner().u()),
-            rhs.as_inner().pz() * self.as_inner().u(),
-            -(rhs.as_inner().py() * self.as_inner().u()),
-            rhs.as_inner().px() * self.as_inner().u(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`RoundPoint`] with [`Line`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -143545,26 +133240,7 @@ impl<T: Float> WeightExpand<Line<T>> for Unit<RoundPoint<T>> {
     type Output = Circle<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Line<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.vx() * self.as_inner().x()
-                + rhs.vy() * self.as_inner().y()
-                + rhs.vz() * self.as_inner().z(),
-            -(rhs.mx() * self.as_inner().y())
-                + -(rhs.my() * self.as_inner().x())
-                + rhs.vz() * self.as_inner().w(),
-            -(rhs.mx() * self.as_inner().z())
-                + -(rhs.vy() * self.as_inner().w())
-                + rhs.mz() * self.as_inner().x(),
-            rhs.my() * self.as_inner().z()
-                + rhs.mz() * self.as_inner().y()
-                + rhs.vx() * self.as_inner().w(),
-            rhs.vz() * self.as_inner().u(),
-            -(rhs.vy() * self.as_inner().u()),
-            rhs.vx() * self.as_inner().u(),
-            rhs.mx() * self.as_inner().u(),
-            -(rhs.my() * self.as_inner().u()),
-            rhs.mz() * self.as_inner().u(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -143572,26 +133248,7 @@ impl<T: Float> WeightExpand<Unit<Line<T>>> for RoundPoint<T> {
     type Output = Circle<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Line<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().vx() * self.x()
-                + rhs.as_inner().vy() * self.y()
-                + rhs.as_inner().vz() * self.z(),
-            -(rhs.as_inner().mx() * self.y())
-                + -(rhs.as_inner().my() * self.x())
-                + rhs.as_inner().vz() * self.w(),
-            -(rhs.as_inner().mx() * self.z())
-                + -(rhs.as_inner().vy() * self.w())
-                + rhs.as_inner().mz() * self.x(),
-            rhs.as_inner().my() * self.z()
-                + rhs.as_inner().mz() * self.y()
-                + rhs.as_inner().vx() * self.w(),
-            rhs.as_inner().vz() * self.u(),
-            -(rhs.as_inner().vy() * self.u()),
-            rhs.as_inner().vx() * self.u(),
-            rhs.as_inner().mx() * self.u(),
-            -(rhs.as_inner().my() * self.u()),
-            rhs.as_inner().mz() * self.u(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -143599,26 +133256,7 @@ impl<T: Float> WeightExpand<Unit<Line<T>>> for Unit<RoundPoint<T>> {
     type Output = Circle<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Line<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().vx() * self.as_inner().x()
-                + rhs.as_inner().vy() * self.as_inner().y()
-                + rhs.as_inner().vz() * self.as_inner().z(),
-            -(rhs.as_inner().mx() * self.as_inner().y())
-                + -(rhs.as_inner().my() * self.as_inner().x())
-                + rhs.as_inner().vz() * self.as_inner().w(),
-            -(rhs.as_inner().mx() * self.as_inner().z())
-                + -(rhs.as_inner().vy() * self.as_inner().w())
-                + rhs.as_inner().mz() * self.as_inner().x(),
-            rhs.as_inner().my() * self.as_inner().z()
-                + rhs.as_inner().mz() * self.as_inner().y()
-                + rhs.as_inner().vx() * self.as_inner().w(),
-            rhs.as_inner().vz() * self.as_inner().u(),
-            -(rhs.as_inner().vy() * self.as_inner().u()),
-            rhs.as_inner().vx() * self.as_inner().u(),
-            rhs.as_inner().mx() * self.as_inner().u(),
-            -(rhs.as_inner().my() * self.as_inner().u()),
-            rhs.as_inner().mz() * self.as_inner().u(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`RoundPoint`] with [`Plane`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -143645,18 +133283,7 @@ impl<T: Float> WeightExpand<Plane<T>> for Unit<RoundPoint<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Plane<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.x() * self.as_inner().y()) + -(rhs.y() * self.as_inner().x()),
-            -(rhs.x() * self.as_inner().z()) + rhs.z() * self.as_inner().x(),
-            rhs.y() * self.as_inner().z() + rhs.z() * self.as_inner().y(),
-            -(rhs.w() * self.as_inner().x()) + -(rhs.x() * self.as_inner().w()),
-            -(rhs.w() * self.as_inner().y()) + rhs.y() * self.as_inner().w(),
-            -(rhs.w() * self.as_inner().z()) + -(rhs.z() * self.as_inner().w()),
-            -(rhs.x() * self.as_inner().u()),
-            rhs.y() * self.as_inner().u(),
-            -(rhs.z() * self.as_inner().u()),
-            rhs.w() * self.as_inner().u(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -143664,18 +133291,7 @@ impl<T: Float> WeightExpand<Unit<Plane<T>>> for RoundPoint<T> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Plane<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().x() * self.y()) + -(rhs.as_inner().y() * self.x()),
-            -(rhs.as_inner().x() * self.z()) + rhs.as_inner().z() * self.x(),
-            rhs.as_inner().y() * self.z() + rhs.as_inner().z() * self.y(),
-            -(rhs.as_inner().w() * self.x()) + -(rhs.as_inner().x() * self.w()),
-            -(rhs.as_inner().w() * self.y()) + rhs.as_inner().y() * self.w(),
-            -(rhs.as_inner().w() * self.z()) + -(rhs.as_inner().z() * self.w()),
-            -(rhs.as_inner().x() * self.u()),
-            rhs.as_inner().y() * self.u(),
-            -(rhs.as_inner().z() * self.u()),
-            rhs.as_inner().w() * self.u(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -143683,21 +133299,7 @@ impl<T: Float> WeightExpand<Unit<Plane<T>>> for Unit<RoundPoint<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Plane<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().x() * self.as_inner().y())
-                + -(rhs.as_inner().y() * self.as_inner().x()),
-            -(rhs.as_inner().x() * self.as_inner().z()) + rhs.as_inner().z() * self.as_inner().x(),
-            rhs.as_inner().y() * self.as_inner().z() + rhs.as_inner().z() * self.as_inner().y(),
-            -(rhs.as_inner().w() * self.as_inner().x())
-                + -(rhs.as_inner().x() * self.as_inner().w()),
-            -(rhs.as_inner().w() * self.as_inner().y()) + rhs.as_inner().y() * self.as_inner().w(),
-            -(rhs.as_inner().w() * self.as_inner().z())
-                + -(rhs.as_inner().z() * self.as_inner().w()),
-            -(rhs.as_inner().x() * self.as_inner().u()),
-            rhs.as_inner().y() * self.as_inner().u(),
-            -(rhs.as_inner().z() * self.as_inner().u()),
-            rhs.as_inner().w() * self.as_inner().u(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`RoundPoint`] with [`Pseudoscalar`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -143719,13 +133321,7 @@ impl<T: Float> WeightExpand<Pseudoscalar<T>> for Unit<RoundPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Pseudoscalar<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.xyzwu() * self.as_inner().x(),
-            rhs.xyzwu() * self.as_inner().y(),
-            rhs.xyzwu() * self.as_inner().z(),
-            rhs.xyzwu() * self.as_inner().w(),
-            rhs.xyzwu() * self.as_inner().u(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -143733,13 +133329,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for RoundPoint<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().xyzwu() * self.x(),
-            rhs.as_inner().xyzwu() * self.y(),
-            rhs.as_inner().xyzwu() * self.z(),
-            rhs.as_inner().xyzwu() * self.w(),
-            rhs.as_inner().xyzwu() * self.u(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -143747,13 +133337,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Unit<RoundPoint<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().xyzwu() * self.as_inner().x(),
-            rhs.as_inner().xyzwu() * self.as_inner().y(),
-            rhs.as_inner().xyzwu() * self.as_inner().z(),
-            rhs.as_inner().xyzwu() * self.as_inner().w(),
-            rhs.as_inner().xyzwu() * self.as_inner().u(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`RoundPoint`] with [`RoundPoint`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -143775,13 +133359,7 @@ impl<T: Float> WeightExpand<RoundPoint<T>> for Unit<RoundPoint<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &RoundPoint<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.w() * self.as_inner().w())
-                + -(rhs.x() * self.as_inner().x())
-                + -(rhs.y() * self.as_inner().y())
-                + -(rhs.z() * self.as_inner().z())
-                + rhs.u() * self.as_inner().u(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -143789,13 +133367,7 @@ impl<T: Float> WeightExpand<Unit<RoundPoint<T>>> for RoundPoint<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<RoundPoint<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().w() * self.w())
-                + -(rhs.as_inner().x() * self.x())
-                + -(rhs.as_inner().y() * self.y())
-                + -(rhs.as_inner().z() * self.z())
-                + rhs.as_inner().u() * self.u(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -143803,13 +133375,7 @@ impl<T: Float> WeightExpand<Unit<RoundPoint<T>>> for Unit<RoundPoint<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<RoundPoint<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().w())
-                + -(rhs.as_inner().x() * self.as_inner().x())
-                + -(rhs.as_inner().y() * self.as_inner().y())
-                + -(rhs.as_inner().z() * self.as_inner().z())
-                + rhs.as_inner().u() * self.as_inner().u(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`RoundPoint`] with [`Sphere`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -143836,18 +133402,7 @@ impl<T: Float> WeightExpand<Sphere<T>> for Unit<RoundPoint<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Sphere<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.w() * self.as_inner().y()) + -(rhs.z() * self.as_inner().x()),
-            -(rhs.w() * self.as_inner().z()) + rhs.y() * self.as_inner().x(),
-            rhs.y() * self.as_inner().y() + rhs.z() * self.as_inner().z(),
-            -(rhs.w() * self.as_inner().w()) + -(rhs.x() * self.as_inner().x()),
-            -(rhs.x() * self.as_inner().y()) + rhs.z() * self.as_inner().w(),
-            -(rhs.x() * self.as_inner().z()) + -(rhs.y() * self.as_inner().w()),
-            -(rhs.u() * self.as_inner().x()) + -(rhs.w() * self.as_inner().u()),
-            -(rhs.u() * self.as_inner().y()) + rhs.z() * self.as_inner().u(),
-            -(rhs.u() * self.as_inner().z()) + -(rhs.y() * self.as_inner().u()),
-            -(rhs.u() * self.as_inner().w()) + rhs.x() * self.as_inner().u(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -143855,18 +133410,7 @@ impl<T: Float> WeightExpand<Unit<Sphere<T>>> for RoundPoint<T> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Sphere<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().w() * self.y()) + -(rhs.as_inner().z() * self.x()),
-            -(rhs.as_inner().w() * self.z()) + rhs.as_inner().y() * self.x(),
-            rhs.as_inner().y() * self.y() + rhs.as_inner().z() * self.z(),
-            -(rhs.as_inner().w() * self.w()) + -(rhs.as_inner().x() * self.x()),
-            -(rhs.as_inner().x() * self.y()) + rhs.as_inner().z() * self.w(),
-            -(rhs.as_inner().x() * self.z()) + -(rhs.as_inner().y() * self.w()),
-            -(rhs.as_inner().u() * self.x()) + -(rhs.as_inner().w() * self.u()),
-            -(rhs.as_inner().u() * self.y()) + rhs.as_inner().z() * self.u(),
-            -(rhs.as_inner().u() * self.z()) + -(rhs.as_inner().y() * self.u()),
-            -(rhs.as_inner().u() * self.w()) + rhs.as_inner().x() * self.u(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -143874,23 +133418,7 @@ impl<T: Float> WeightExpand<Unit<Sphere<T>>> for Unit<RoundPoint<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Sphere<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().y())
-                + -(rhs.as_inner().z() * self.as_inner().x()),
-            -(rhs.as_inner().w() * self.as_inner().z()) + rhs.as_inner().y() * self.as_inner().x(),
-            rhs.as_inner().y() * self.as_inner().y() + rhs.as_inner().z() * self.as_inner().z(),
-            -(rhs.as_inner().w() * self.as_inner().w())
-                + -(rhs.as_inner().x() * self.as_inner().x()),
-            -(rhs.as_inner().x() * self.as_inner().y()) + rhs.as_inner().z() * self.as_inner().w(),
-            -(rhs.as_inner().x() * self.as_inner().z())
-                + -(rhs.as_inner().y() * self.as_inner().w()),
-            -(rhs.as_inner().u() * self.as_inner().x())
-                + -(rhs.as_inner().w() * self.as_inner().u()),
-            -(rhs.as_inner().u() * self.as_inner().y()) + rhs.as_inner().z() * self.as_inner().u(),
-            -(rhs.as_inner().u() * self.as_inner().z())
-                + -(rhs.as_inner().y() * self.as_inner().u()),
-            -(rhs.as_inner().u() * self.as_inner().w()) + rhs.as_inner().x() * self.as_inner().u(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Scalar`] with [`Circle`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -143917,18 +133445,7 @@ impl<T: Float> WeightExpand<Circle<T>> for Unit<Scalar<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Circle<T>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.vz() * self.as_inner().s(),
-            -(rhs.vy() * self.as_inner().s()),
-            rhs.vx() * self.as_inner().s(),
-            rhs.mx() * self.as_inner().s(),
-            -(rhs.my() * self.as_inner().s()),
-            rhs.mz() * self.as_inner().s(),
-            rhs.gx() * self.as_inner().s(),
-            -(rhs.gy() * self.as_inner().s()),
-            rhs.gz() * self.as_inner().s(),
-            -(rhs.gw() * self.as_inner().s()),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -143936,18 +133453,7 @@ impl<T: Float> WeightExpand<Unit<Circle<T>>> for Scalar<T> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Circle<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().vz() * self.s(),
-            -(rhs.as_inner().vy() * self.s()),
-            rhs.as_inner().vx() * self.s(),
-            rhs.as_inner().mx() * self.s(),
-            -(rhs.as_inner().my() * self.s()),
-            rhs.as_inner().mz() * self.s(),
-            rhs.as_inner().gx() * self.s(),
-            -(rhs.as_inner().gy() * self.s()),
-            rhs.as_inner().gz() * self.s(),
-            -(rhs.as_inner().gw() * self.s()),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -143955,18 +133461,7 @@ impl<T: Float> WeightExpand<Unit<Circle<T>>> for Unit<Scalar<T>> {
     type Output = Dipole<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Circle<T>>) -> Dipole<T> {
-        Dipole::new_unchecked(
-            rhs.as_inner().vz() * self.as_inner().s(),
-            -(rhs.as_inner().vy() * self.as_inner().s()),
-            rhs.as_inner().vx() * self.as_inner().s(),
-            rhs.as_inner().mx() * self.as_inner().s(),
-            -(rhs.as_inner().my() * self.as_inner().s()),
-            rhs.as_inner().mz() * self.as_inner().s(),
-            rhs.as_inner().gx() * self.as_inner().s(),
-            -(rhs.as_inner().gy() * self.as_inner().s()),
-            rhs.as_inner().gz() * self.as_inner().s(),
-            -(rhs.as_inner().gw() * self.as_inner().s()),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Scalar`] with [`Dipole`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -143993,18 +133488,7 @@ impl<T: Float> WeightExpand<Dipole<T>> for Unit<Scalar<T>> {
     type Output = Circle<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Dipole<T>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.pw() * self.as_inner().s(),
-            -(rhs.pz() * self.as_inner().s()),
-            rhs.py() * self.as_inner().s(),
-            -(rhs.px() * self.as_inner().s()),
-            -(rhs.vz() * self.as_inner().s()),
-            rhs.vy() * self.as_inner().s(),
-            -(rhs.vx() * self.as_inner().s()),
-            -(rhs.mz() * self.as_inner().s()),
-            rhs.my() * self.as_inner().s(),
-            -(rhs.mx() * self.as_inner().s()),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -144012,18 +133496,7 @@ impl<T: Float> WeightExpand<Unit<Dipole<T>>> for Scalar<T> {
     type Output = Circle<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Dipole<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().pw() * self.s(),
-            -(rhs.as_inner().pz() * self.s()),
-            rhs.as_inner().py() * self.s(),
-            -(rhs.as_inner().px() * self.s()),
-            -(rhs.as_inner().vz() * self.s()),
-            rhs.as_inner().vy() * self.s(),
-            -(rhs.as_inner().vx() * self.s()),
-            -(rhs.as_inner().mz() * self.s()),
-            rhs.as_inner().my() * self.s(),
-            -(rhs.as_inner().mx() * self.s()),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -144031,18 +133504,7 @@ impl<T: Float> WeightExpand<Unit<Dipole<T>>> for Unit<Scalar<T>> {
     type Output = Circle<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Dipole<T>>) -> Circle<T> {
-        Circle::new_unchecked(
-            rhs.as_inner().pw() * self.as_inner().s(),
-            -(rhs.as_inner().pz() * self.as_inner().s()),
-            rhs.as_inner().py() * self.as_inner().s(),
-            -(rhs.as_inner().px() * self.as_inner().s()),
-            -(rhs.as_inner().vz() * self.as_inner().s()),
-            rhs.as_inner().vy() * self.as_inner().s(),
-            -(rhs.as_inner().vx() * self.as_inner().s()),
-            -(rhs.as_inner().mz() * self.as_inner().s()),
-            rhs.as_inner().my() * self.as_inner().s(),
-            -(rhs.as_inner().mx() * self.as_inner().s()),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Scalar`] with [`Pseudoscalar`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -144058,7 +133520,7 @@ impl<T: Float> WeightExpand<Pseudoscalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Pseudoscalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.xyzwu() * self.as_inner().s())
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -144066,7 +133528,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().xyzwu() * self.s())
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -144074,7 +133536,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().xyzwu() * self.as_inner().s())
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Scalar`] with [`RoundPoint`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -144096,13 +133558,7 @@ impl<T: Float> WeightExpand<RoundPoint<T>> for Unit<Scalar<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &RoundPoint<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.u() * self.as_inner().s(),
-            rhs.w() * self.as_inner().s(),
-            -(rhs.z() * self.as_inner().s()),
-            rhs.y() * self.as_inner().s(),
-            -(rhs.x() * self.as_inner().s()),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -144110,13 +133566,7 @@ impl<T: Float> WeightExpand<Unit<RoundPoint<T>>> for Scalar<T> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<RoundPoint<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().u() * self.s(),
-            rhs.as_inner().w() * self.s(),
-            -(rhs.as_inner().z() * self.s()),
-            rhs.as_inner().y() * self.s(),
-            -(rhs.as_inner().x() * self.s()),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -144124,13 +133574,7 @@ impl<T: Float> WeightExpand<Unit<RoundPoint<T>>> for Unit<Scalar<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<RoundPoint<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().u() * self.as_inner().s(),
-            rhs.as_inner().w() * self.as_inner().s(),
-            -(rhs.as_inner().z() * self.as_inner().s()),
-            rhs.as_inner().y() * self.as_inner().s(),
-            -(rhs.as_inner().x() * self.as_inner().s()),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Scalar`] with [`Scalar`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -144146,7 +133590,7 @@ impl<T: Float> WeightExpand<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Scalar<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(-(rhs.s() * self.as_inner().s()))
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -144154,7 +133598,7 @@ impl<T: Float> WeightExpand<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(-(rhs.as_inner().s() * self.s()))
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -144162,7 +133606,7 @@ impl<T: Float> WeightExpand<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(-(rhs.as_inner().s() * self.as_inner().s()))
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Scalar`] with [`Sphere`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -144184,13 +133628,7 @@ impl<T: Float> WeightExpand<Sphere<T>> for Unit<Scalar<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Sphere<T>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.w() * self.as_inner().s(),
-            -(rhs.z() * self.as_inner().s()),
-            rhs.y() * self.as_inner().s(),
-            -(rhs.x() * self.as_inner().s()),
-            -(rhs.u() * self.as_inner().s()),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -144198,13 +133636,7 @@ impl<T: Float> WeightExpand<Unit<Sphere<T>>> for Scalar<T> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Sphere<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().w() * self.s(),
-            -(rhs.as_inner().z() * self.s()),
-            rhs.as_inner().y() * self.s(),
-            -(rhs.as_inner().x() * self.s()),
-            -(rhs.as_inner().u() * self.s()),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -144212,13 +133644,7 @@ impl<T: Float> WeightExpand<Unit<Sphere<T>>> for Unit<Scalar<T>> {
     type Output = RoundPoint<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Sphere<T>>) -> RoundPoint<T> {
-        RoundPoint::new_unchecked(
-            rhs.as_inner().w() * self.as_inner().s(),
-            -(rhs.as_inner().z() * self.as_inner().s()),
-            rhs.as_inner().y() * self.as_inner().s(),
-            -(rhs.as_inner().x() * self.as_inner().s()),
-            -(rhs.as_inner().u() * self.as_inner().s()),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Sphere`] with [`Plane`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -144236,12 +133662,7 @@ impl<T: Float> WeightExpand<Plane<T>> for Unit<Sphere<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Plane<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.w() * self.as_inner().x()
-                + rhs.x() * self.as_inner().w()
-                + rhs.y() * self.as_inner().z()
-                + rhs.z() * self.as_inner().y(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -144249,12 +133670,7 @@ impl<T: Float> WeightExpand<Unit<Plane<T>>> for Sphere<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Plane<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.as_inner().w() * self.x()
-                + rhs.as_inner().x() * self.w()
-                + rhs.as_inner().y() * self.z()
-                + rhs.as_inner().z() * self.y(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -144262,12 +133678,7 @@ impl<T: Float> WeightExpand<Unit<Plane<T>>> for Unit<Sphere<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Plane<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            rhs.as_inner().w() * self.as_inner().x()
-                + rhs.as_inner().x() * self.as_inner().w()
-                + rhs.as_inner().y() * self.as_inner().z()
-                + rhs.as_inner().z() * self.as_inner().y(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Sphere`] with [`Pseudoscalar`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -144289,13 +133700,7 @@ impl<T: Float> WeightExpand<Pseudoscalar<T>> for Unit<Sphere<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Pseudoscalar<T>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.xyzwu() * self.as_inner().u(),
-            rhs.xyzwu() * self.as_inner().x(),
-            rhs.xyzwu() * self.as_inner().y(),
-            rhs.xyzwu() * self.as_inner().z(),
-            rhs.xyzwu() * self.as_inner().w(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -144303,13 +133708,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Sphere<T> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().xyzwu() * self.u(),
-            rhs.as_inner().xyzwu() * self.x(),
-            rhs.as_inner().xyzwu() * self.y(),
-            rhs.as_inner().xyzwu() * self.z(),
-            rhs.as_inner().xyzwu() * self.w(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -144317,13 +133716,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Unit<Sphere<T>> {
     type Output = Sphere<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Sphere<T> {
-        Sphere::new_unchecked(
-            rhs.as_inner().xyzwu() * self.as_inner().u(),
-            rhs.as_inner().xyzwu() * self.as_inner().x(),
-            rhs.as_inner().xyzwu() * self.as_inner().y(),
-            rhs.as_inner().xyzwu() * self.as_inner().z(),
-            rhs.as_inner().xyzwu() * self.as_inner().w(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Sphere`] with [`Sphere`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -144345,13 +133738,7 @@ impl<T: Float> WeightExpand<Sphere<T>> for Unit<Sphere<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Sphere<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.u() * self.as_inner().u())
-                + rhs.w() * self.as_inner().w()
-                + rhs.x() * self.as_inner().x()
-                + rhs.y() * self.as_inner().y()
-                + rhs.z() * self.as_inner().z(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -144359,13 +133746,7 @@ impl<T: Float> WeightExpand<Unit<Sphere<T>>> for Sphere<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Sphere<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().u() * self.u())
-                + rhs.as_inner().w() * self.w()
-                + rhs.as_inner().x() * self.x()
-                + rhs.as_inner().y() * self.y()
-                + rhs.as_inner().z() * self.z(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -144373,13 +133754,7 @@ impl<T: Float> WeightExpand<Unit<Sphere<T>>> for Unit<Sphere<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Sphere<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().u() * self.as_inner().u())
-                + rhs.as_inner().w() * self.as_inner().w()
-                + rhs.as_inner().x() * self.as_inner().x()
-                + rhs.as_inner().y() * self.as_inner().y()
-                + rhs.as_inner().z() * self.as_inner().z(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 impl<T: Float> Dot<Circle<T>> for Circle<T> {

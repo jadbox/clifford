@@ -2389,6 +2389,34 @@ impl<'a> TraitsGenerator<'a> {
         // simplify products to constants, making some parameters unused.
         let trait_type = Self::product_trait_type_name(kind);
         let trait_method = Self::product_trait_method_name(kind);
+
+        // A wrapper specialization that removes no term is the inner product
+        // with `as_inner()` access: delegate instead of re-emitting the body.
+        // The comparison normalizes the accessor, so an identical term set is
+        // the same operation, not a second implementation.
+        let inner_exprs = self.compute_product_expressions(a, b, output, kind);
+        let normalize = |tokens: &proc_macro2::TokenStream| {
+            tokens
+                .to_string()
+                .replace(' ', "")
+                .replace(".as_inner()", "")
+        };
+        let delegates = inner_exprs.len() == field_exprs.len()
+            && inner_exprs
+                .iter()
+                .zip(&field_exprs)
+                .all(|(inner, wrapped)| normalize(inner) == normalize(wrapped));
+        let call = if delegates {
+            match wrapper_pos {
+                WrapperPosition::Lhs => quote! { self.as_inner().#trait_method(rhs) },
+                WrapperPosition::Rhs => quote! { self.#trait_method(rhs.as_inner()) },
+                WrapperPosition::Both => {
+                    quote! { self.as_inner().#trait_method(rhs.as_inner()) }
+                }
+            }
+        } else {
+            quote! { #constructor_call }
+        };
         match wrapper_pos {
             WrapperPosition::Lhs => {
                 quote! {
@@ -2398,7 +2426,7 @@ impl<'a> TraitsGenerator<'a> {
 
                         #[inline]
                         fn #trait_method(&self, rhs: &#b_name<T>) -> #out_name<T> {
-                            #constructor_call
+                            #call
                         }
                     }
                 }
@@ -2411,7 +2439,7 @@ impl<'a> TraitsGenerator<'a> {
 
                         #[inline]
                         fn #trait_method(&self, rhs: &#wrapper_name<#b_name<T>>) -> #out_name<T> {
-                            #constructor_call
+                            #call
                         }
                     }
                 }
@@ -2424,7 +2452,7 @@ impl<'a> TraitsGenerator<'a> {
 
                         #[inline]
                         fn #trait_method(&self, rhs: &#wrapper_name<#b_name<T>>) -> #out_name<T> {
-                            #constructor_call
+                            #call
                         }
                     }
                 }

@@ -220,7 +220,7 @@ impl<T: Float> Wedge<Scalar<T>> for Unit<HypUnit<T>> {
     type Output = HypUnit<T>;
     #[inline]
     fn wedge(&self, rhs: &Scalar<T>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.s() * self.as_inner().j())
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -228,7 +228,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for HypUnit<T> {
     type Output = HypUnit<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.as_inner().s() * self.j())
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -236,7 +236,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Unit<HypUnit<T>> {
     type Output = HypUnit<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.as_inner().s() * self.as_inner().j())
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Scalar`] and [`HypUnit`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -252,7 +252,7 @@ impl<T: Float> Wedge<HypUnit<T>> for Unit<Scalar<T>> {
     type Output = HypUnit<T>;
     #[inline]
     fn wedge(&self, rhs: &HypUnit<T>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.j() * self.as_inner().s())
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -260,7 +260,7 @@ impl<T: Float> Wedge<Unit<HypUnit<T>>> for Scalar<T> {
     type Output = HypUnit<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<HypUnit<T>>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.as_inner().j() * self.s())
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -268,7 +268,7 @@ impl<T: Float> Wedge<Unit<HypUnit<T>>> for Unit<Scalar<T>> {
     type Output = HypUnit<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<HypUnit<T>>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.as_inner().j() * self.as_inner().s())
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Scalar`] and [`Scalar`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -284,7 +284,7 @@ impl<T: Float> Wedge<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.s() * self.as_inner().s())
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -292,7 +292,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.s())
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -300,7 +300,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.as_inner().s())
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`HypUnit`] and [`HypUnit`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -316,7 +316,7 @@ impl<T: Float> Antiwedge<HypUnit<T>> for Unit<HypUnit<T>> {
     type Output = HypUnit<T>;
     #[inline]
     fn antiwedge(&self, rhs: &HypUnit<T>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.j() * self.as_inner().j())
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -324,7 +324,7 @@ impl<T: Float> Antiwedge<Unit<HypUnit<T>>> for HypUnit<T> {
     type Output = HypUnit<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<HypUnit<T>>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.as_inner().j() * self.j())
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -332,7 +332,7 @@ impl<T: Float> Antiwedge<Unit<HypUnit<T>>> for Unit<HypUnit<T>> {
     type Output = HypUnit<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<HypUnit<T>>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.as_inner().j() * self.as_inner().j())
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`HypUnit`] and [`Scalar`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -348,7 +348,7 @@ impl<T: Float> Antiwedge<Scalar<T>> for Unit<HypUnit<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.s() * self.as_inner().j())
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -356,7 +356,7 @@ impl<T: Float> Antiwedge<Unit<Scalar<T>>> for HypUnit<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.j())
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -364,7 +364,7 @@ impl<T: Float> Antiwedge<Unit<Scalar<T>>> for Unit<HypUnit<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.as_inner().j())
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Scalar`] and [`HypUnit`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -380,7 +380,7 @@ impl<T: Float> Antiwedge<HypUnit<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &HypUnit<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.j() * self.as_inner().s())
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -388,7 +388,7 @@ impl<T: Float> Antiwedge<Unit<HypUnit<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<HypUnit<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().j() * self.s())
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -396,7 +396,7 @@ impl<T: Float> Antiwedge<Unit<HypUnit<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<HypUnit<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().j() * self.as_inner().s())
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`HypUnit`] into [`HypUnit`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -412,7 +412,7 @@ impl<T: Float> LeftContract<HypUnit<T>> for Unit<HypUnit<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &HypUnit<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.j() * self.as_inner().j())
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -420,7 +420,7 @@ impl<T: Float> LeftContract<Unit<HypUnit<T>>> for HypUnit<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<HypUnit<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().j() * self.j())
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -428,7 +428,7 @@ impl<T: Float> LeftContract<Unit<HypUnit<T>>> for Unit<HypUnit<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<HypUnit<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().j() * self.as_inner().j())
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Scalar`] into [`HypUnit`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -444,7 +444,7 @@ impl<T: Float> LeftContract<HypUnit<T>> for Unit<Scalar<T>> {
     type Output = HypUnit<T>;
     #[inline]
     fn left_contract(&self, rhs: &HypUnit<T>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.j() * self.as_inner().s())
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -452,7 +452,7 @@ impl<T: Float> LeftContract<Unit<HypUnit<T>>> for Scalar<T> {
     type Output = HypUnit<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<HypUnit<T>>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.as_inner().j() * self.s())
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -460,7 +460,7 @@ impl<T: Float> LeftContract<Unit<HypUnit<T>>> for Unit<Scalar<T>> {
     type Output = HypUnit<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<HypUnit<T>>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.as_inner().j() * self.as_inner().s())
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Scalar`] into [`Scalar`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -476,7 +476,7 @@ impl<T: Float> LeftContract<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.s() * self.as_inner().s())
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -484,7 +484,7 @@ impl<T: Float> LeftContract<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.s())
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -492,7 +492,7 @@ impl<T: Float> LeftContract<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.as_inner().s())
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`HypUnit`] by [`HypUnit`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -508,7 +508,7 @@ impl<T: Float> RightContract<HypUnit<T>> for Unit<HypUnit<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &HypUnit<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.j() * self.as_inner().j())
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -516,7 +516,7 @@ impl<T: Float> RightContract<Unit<HypUnit<T>>> for HypUnit<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<HypUnit<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().j() * self.j())
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -524,7 +524,7 @@ impl<T: Float> RightContract<Unit<HypUnit<T>>> for Unit<HypUnit<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<HypUnit<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().j() * self.as_inner().j())
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`HypUnit`] by [`Scalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -540,7 +540,7 @@ impl<T: Float> RightContract<Scalar<T>> for Unit<HypUnit<T>> {
     type Output = HypUnit<T>;
     #[inline]
     fn right_contract(&self, rhs: &Scalar<T>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.s() * self.as_inner().j())
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -548,7 +548,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for HypUnit<T> {
     type Output = HypUnit<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.as_inner().s() * self.j())
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -556,7 +556,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Unit<HypUnit<T>> {
     type Output = HypUnit<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.as_inner().s() * self.as_inner().j())
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Scalar`] by [`Scalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -572,7 +572,7 @@ impl<T: Float> RightContract<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.s() * self.as_inner().s())
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -580,7 +580,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.s())
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -588,7 +588,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.as_inner().s())
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Sandwich product: [`HypUnit`] x [`HypUnit`] x rev([`HypUnit`]).\n\nThe sandwich product `v x a x rev(v)` applies the transformation\nrepresented by the versor `v` to the operand `a`. For rotors, this\nperforms rotation; for motors, it performs rigid body transformation."]
@@ -1472,7 +1472,7 @@ impl<T: Float> BulkContract<HypUnit<T>> for Unit<HypUnit<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &HypUnit<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.j() * self.as_inner().j())
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1480,7 +1480,7 @@ impl<T: Float> BulkContract<Unit<HypUnit<T>>> for HypUnit<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<HypUnit<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().j() * self.j())
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1488,7 +1488,7 @@ impl<T: Float> BulkContract<Unit<HypUnit<T>>> for Unit<HypUnit<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<HypUnit<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().j() * self.as_inner().j())
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`HypUnit`] with [`Scalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -1504,7 +1504,7 @@ impl<T: Float> BulkContract<Scalar<T>> for Unit<HypUnit<T>> {
     type Output = HypUnit<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Scalar<T>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.s() * self.as_inner().j())
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1512,7 +1512,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for HypUnit<T> {
     type Output = HypUnit<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.as_inner().s() * self.j())
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1520,7 +1520,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Unit<HypUnit<T>> {
     type Output = HypUnit<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.as_inner().s() * self.as_inner().j())
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Scalar`] with [`Scalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -1536,7 +1536,7 @@ impl<T: Float> BulkContract<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.s() * self.as_inner().s())
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1544,7 +1544,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.s())
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1552,7 +1552,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.as_inner().s())
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`HypUnit`] with [`HypUnit`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -1568,7 +1568,7 @@ impl<T: Float> WeightContract<HypUnit<T>> for Unit<HypUnit<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &HypUnit<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.j() * self.as_inner().j())
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1576,7 +1576,7 @@ impl<T: Float> WeightContract<Unit<HypUnit<T>>> for HypUnit<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<HypUnit<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().j() * self.j())
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1584,7 +1584,7 @@ impl<T: Float> WeightContract<Unit<HypUnit<T>>> for Unit<HypUnit<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<HypUnit<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().j() * self.as_inner().j())
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`HypUnit`] with [`Scalar`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -1600,7 +1600,7 @@ impl<T: Float> WeightContract<Scalar<T>> for Unit<HypUnit<T>> {
     type Output = HypUnit<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Scalar<T>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.s() * self.as_inner().j())
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1608,7 +1608,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for HypUnit<T> {
     type Output = HypUnit<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.as_inner().s() * self.j())
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1616,7 +1616,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Unit<HypUnit<T>> {
     type Output = HypUnit<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.as_inner().s() * self.as_inner().j())
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Scalar`] with [`Scalar`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -1632,7 +1632,7 @@ impl<T: Float> WeightContract<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.s() * self.as_inner().s())
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1640,7 +1640,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.s())
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1648,7 +1648,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.as_inner().s())
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`HypUnit`] with [`HypUnit`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -1664,7 +1664,7 @@ impl<T: Float> BulkExpand<HypUnit<T>> for Unit<HypUnit<T>> {
     type Output = HypUnit<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &HypUnit<T>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.j() * self.as_inner().j())
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1672,7 +1672,7 @@ impl<T: Float> BulkExpand<Unit<HypUnit<T>>> for HypUnit<T> {
     type Output = HypUnit<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<HypUnit<T>>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.as_inner().j() * self.j())
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1680,7 +1680,7 @@ impl<T: Float> BulkExpand<Unit<HypUnit<T>>> for Unit<HypUnit<T>> {
     type Output = HypUnit<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<HypUnit<T>>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.as_inner().j() * self.as_inner().j())
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Scalar`] with [`HypUnit`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -1696,7 +1696,7 @@ impl<T: Float> BulkExpand<HypUnit<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &HypUnit<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.j() * self.as_inner().s())
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1704,7 +1704,7 @@ impl<T: Float> BulkExpand<Unit<HypUnit<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<HypUnit<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().j() * self.s())
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1712,7 +1712,7 @@ impl<T: Float> BulkExpand<Unit<HypUnit<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<HypUnit<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().j() * self.as_inner().s())
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Scalar`] with [`Scalar`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -1728,7 +1728,7 @@ impl<T: Float> BulkExpand<Scalar<T>> for Unit<Scalar<T>> {
     type Output = HypUnit<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Scalar<T>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.s() * self.as_inner().s())
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1736,7 +1736,7 @@ impl<T: Float> BulkExpand<Unit<Scalar<T>>> for Scalar<T> {
     type Output = HypUnit<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Scalar<T>>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.as_inner().s() * self.s())
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1744,7 +1744,7 @@ impl<T: Float> BulkExpand<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = HypUnit<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Scalar<T>>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.as_inner().s() * self.as_inner().s())
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`HypUnit`] with [`HypUnit`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -1760,7 +1760,7 @@ impl<T: Float> WeightExpand<HypUnit<T>> for Unit<HypUnit<T>> {
     type Output = HypUnit<T>;
     #[inline]
     fn weight_expand(&self, rhs: &HypUnit<T>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.j() * self.as_inner().j())
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1768,7 +1768,7 @@ impl<T: Float> WeightExpand<Unit<HypUnit<T>>> for HypUnit<T> {
     type Output = HypUnit<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<HypUnit<T>>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.as_inner().j() * self.j())
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1776,7 +1776,7 @@ impl<T: Float> WeightExpand<Unit<HypUnit<T>>> for Unit<HypUnit<T>> {
     type Output = HypUnit<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<HypUnit<T>>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.as_inner().j() * self.as_inner().j())
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Scalar`] with [`HypUnit`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -1792,7 +1792,7 @@ impl<T: Float> WeightExpand<HypUnit<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &HypUnit<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.j() * self.as_inner().s())
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1800,7 +1800,7 @@ impl<T: Float> WeightExpand<Unit<HypUnit<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<HypUnit<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().j() * self.s())
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1808,7 +1808,7 @@ impl<T: Float> WeightExpand<Unit<HypUnit<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<HypUnit<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().j() * self.as_inner().s())
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Scalar`] with [`Scalar`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -1824,7 +1824,7 @@ impl<T: Float> WeightExpand<Scalar<T>> for Unit<Scalar<T>> {
     type Output = HypUnit<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Scalar<T>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.s() * self.as_inner().s())
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1832,7 +1832,7 @@ impl<T: Float> WeightExpand<Unit<Scalar<T>>> for Scalar<T> {
     type Output = HypUnit<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Scalar<T>>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.as_inner().s() * self.s())
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1840,7 +1840,7 @@ impl<T: Float> WeightExpand<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = HypUnit<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Scalar<T>>) -> HypUnit<T> {
-        HypUnit::new_unchecked(rhs.as_inner().s() * self.as_inner().s())
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 impl<T: Float> Dot<HypUnit<T>> for HypUnit<T> {

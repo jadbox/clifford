@@ -827,14 +827,7 @@ impl<T: Float> Wedge<Bivector<T>> for Unit<Bivector<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Bivector<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.xz() * self.as_inner().yt())
-                + -(rhs.yt() * self.as_inner().xz())
-                + rhs.xt() * self.as_inner().yz()
-                + rhs.xy() * self.as_inner().zt()
-                + rhs.yz() * self.as_inner().xt()
-                + rhs.zt() * self.as_inner().xy(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -842,14 +835,7 @@ impl<T: Float> Wedge<Unit<Bivector<T>>> for Bivector<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Bivector<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().xz() * self.yt())
-                + -(rhs.as_inner().yt() * self.xz())
-                + rhs.as_inner().xt() * self.yz()
-                + rhs.as_inner().xy() * self.zt()
-                + rhs.as_inner().yz() * self.xt()
-                + rhs.as_inner().zt() * self.xy(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -857,14 +843,7 @@ impl<T: Float> Wedge<Unit<Bivector<T>>> for Unit<Bivector<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Bivector<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().xz() * self.as_inner().yt())
-                + -(rhs.as_inner().yt() * self.as_inner().xz())
-                + rhs.as_inner().xt() * self.as_inner().yz()
-                + rhs.as_inner().xy() * self.as_inner().zt()
-                + rhs.as_inner().yz() * self.as_inner().xt()
-                + rhs.as_inner().zt() * self.as_inner().xy(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Bivector`] and [`Scalar`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -887,14 +866,7 @@ impl<T: Float> Wedge<Scalar<T>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Scalar<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.s() * self.as_inner().xy(),
-            rhs.s() * self.as_inner().xz(),
-            rhs.s() * self.as_inner().xt(),
-            rhs.s() * self.as_inner().yz(),
-            rhs.s() * self.as_inner().yt(),
-            rhs.s() * self.as_inner().zt(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -902,14 +874,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Bivector<T> {
     type Output = Bivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().s() * self.xy(),
-            rhs.as_inner().s() * self.xz(),
-            rhs.as_inner().s() * self.xt(),
-            rhs.as_inner().s() * self.yz(),
-            rhs.as_inner().s() * self.yt(),
-            rhs.as_inner().s() * self.zt(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -917,14 +882,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().xy(),
-            rhs.as_inner().s() * self.as_inner().xz(),
-            rhs.as_inner().s() * self.as_inner().xt(),
-            rhs.as_inner().s() * self.as_inner().yz(),
-            rhs.as_inner().s() * self.as_inner().yt(),
-            rhs.as_inner().s() * self.as_inner().zt(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Bivector`] and [`Vector`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -945,20 +903,7 @@ impl<T: Float> Wedge<Vector<T>> for Unit<Bivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Vector<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.y() * self.as_inner().xz())
-                + rhs.x() * self.as_inner().yz()
-                + rhs.z() * self.as_inner().xy(),
-            -(rhs.y() * self.as_inner().xt())
-                + rhs.t() * self.as_inner().xy()
-                + rhs.x() * self.as_inner().yt(),
-            -(rhs.z() * self.as_inner().xt())
-                + rhs.t() * self.as_inner().xz()
-                + rhs.x() * self.as_inner().zt(),
-            -(rhs.z() * self.as_inner().yt())
-                + rhs.t() * self.as_inner().yz()
-                + rhs.y() * self.as_inner().zt(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -966,20 +911,7 @@ impl<T: Float> Wedge<Unit<Vector<T>>> for Bivector<T> {
     type Output = Trivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Vector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().y() * self.xz())
-                + rhs.as_inner().x() * self.yz()
-                + rhs.as_inner().z() * self.xy(),
-            -(rhs.as_inner().y() * self.xt())
-                + rhs.as_inner().t() * self.xy()
-                + rhs.as_inner().x() * self.yt(),
-            -(rhs.as_inner().z() * self.xt())
-                + rhs.as_inner().t() * self.xz()
-                + rhs.as_inner().x() * self.zt(),
-            -(rhs.as_inner().z() * self.yt())
-                + rhs.as_inner().t() * self.yz()
-                + rhs.as_inner().y() * self.zt(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -987,20 +919,7 @@ impl<T: Float> Wedge<Unit<Vector<T>>> for Unit<Bivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Vector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().y() * self.as_inner().xz())
-                + rhs.as_inner().x() * self.as_inner().yz()
-                + rhs.as_inner().z() * self.as_inner().xy(),
-            -(rhs.as_inner().y() * self.as_inner().xt())
-                + rhs.as_inner().t() * self.as_inner().xy()
-                + rhs.as_inner().x() * self.as_inner().yt(),
-            -(rhs.as_inner().z() * self.as_inner().xt())
-                + rhs.as_inner().t() * self.as_inner().xz()
-                + rhs.as_inner().x() * self.as_inner().zt(),
-            -(rhs.as_inner().z() * self.as_inner().yt())
-                + rhs.as_inner().t() * self.as_inner().yz()
-                + rhs.as_inner().y() * self.as_inner().zt(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Pseudoscalar`] and [`Scalar`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -1016,7 +935,7 @@ impl<T: Float> Wedge<Scalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Scalar<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.s() * self.as_inner().xyzt())
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1024,7 +943,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Pseudoscalar<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().s() * self.xyzt())
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1032,7 +951,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().s() * self.as_inner().xyzt())
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Scalar`] and [`Bivector`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -1055,14 +974,7 @@ impl<T: Float> Wedge<Bivector<T>> for Unit<Scalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Bivector<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.xy() * self.as_inner().s(),
-            rhs.xz() * self.as_inner().s(),
-            rhs.xt() * self.as_inner().s(),
-            rhs.yz() * self.as_inner().s(),
-            rhs.yt() * self.as_inner().s(),
-            rhs.zt() * self.as_inner().s(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1070,14 +982,7 @@ impl<T: Float> Wedge<Unit<Bivector<T>>> for Scalar<T> {
     type Output = Bivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().xy() * self.s(),
-            rhs.as_inner().xz() * self.s(),
-            rhs.as_inner().xt() * self.s(),
-            rhs.as_inner().yz() * self.s(),
-            rhs.as_inner().yt() * self.s(),
-            rhs.as_inner().zt() * self.s(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1085,14 +990,7 @@ impl<T: Float> Wedge<Unit<Bivector<T>>> for Unit<Scalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().xy() * self.as_inner().s(),
-            rhs.as_inner().xz() * self.as_inner().s(),
-            rhs.as_inner().xt() * self.as_inner().s(),
-            rhs.as_inner().yz() * self.as_inner().s(),
-            rhs.as_inner().yt() * self.as_inner().s(),
-            rhs.as_inner().zt() * self.as_inner().s(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Scalar`] and [`Pseudoscalar`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -1108,7 +1006,7 @@ impl<T: Float> Wedge<Pseudoscalar<T>> for Unit<Scalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Pseudoscalar<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.xyzt() * self.as_inner().s())
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1116,7 +1014,7 @@ impl<T: Float> Wedge<Unit<Pseudoscalar<T>>> for Scalar<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().xyzt() * self.s())
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1124,7 +1022,7 @@ impl<T: Float> Wedge<Unit<Pseudoscalar<T>>> for Unit<Scalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().xyzt() * self.as_inner().s())
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Scalar`] and [`Scalar`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -1140,7 +1038,7 @@ impl<T: Float> Wedge<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.s() * self.as_inner().s())
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1148,7 +1046,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.s())
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1156,7 +1054,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.as_inner().s())
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Scalar`] and [`Trivector`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -1177,12 +1075,7 @@ impl<T: Float> Wedge<Trivector<T>> for Unit<Scalar<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Trivector<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.xyz() * self.as_inner().s(),
-            rhs.xyt() * self.as_inner().s(),
-            rhs.xzt() * self.as_inner().s(),
-            rhs.yzt() * self.as_inner().s(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1190,12 +1083,7 @@ impl<T: Float> Wedge<Unit<Trivector<T>>> for Scalar<T> {
     type Output = Trivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Trivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().xyz() * self.s(),
-            rhs.as_inner().xyt() * self.s(),
-            rhs.as_inner().xzt() * self.s(),
-            rhs.as_inner().yzt() * self.s(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1203,12 +1091,7 @@ impl<T: Float> Wedge<Unit<Trivector<T>>> for Unit<Scalar<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Trivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().xyz() * self.as_inner().s(),
-            rhs.as_inner().xyt() * self.as_inner().s(),
-            rhs.as_inner().xzt() * self.as_inner().s(),
-            rhs.as_inner().yzt() * self.as_inner().s(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Scalar`] and [`Vector`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -1229,12 +1112,7 @@ impl<T: Float> Wedge<Vector<T>> for Unit<Scalar<T>> {
     type Output = Vector<T>;
     #[inline]
     fn wedge(&self, rhs: &Vector<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.x() * self.as_inner().s(),
-            rhs.y() * self.as_inner().s(),
-            rhs.z() * self.as_inner().s(),
-            rhs.t() * self.as_inner().s(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1242,12 +1120,7 @@ impl<T: Float> Wedge<Unit<Vector<T>>> for Scalar<T> {
     type Output = Vector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Vector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.as_inner().x() * self.s(),
-            rhs.as_inner().y() * self.s(),
-            rhs.as_inner().z() * self.s(),
-            rhs.as_inner().t() * self.s(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1255,12 +1128,7 @@ impl<T: Float> Wedge<Unit<Vector<T>>> for Unit<Scalar<T>> {
     type Output = Vector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Vector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.as_inner().x() * self.as_inner().s(),
-            rhs.as_inner().y() * self.as_inner().s(),
-            rhs.as_inner().z() * self.as_inner().s(),
-            rhs.as_inner().t() * self.as_inner().s(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Trivector`] and [`Scalar`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -1281,12 +1149,7 @@ impl<T: Float> Wedge<Scalar<T>> for Unit<Trivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Scalar<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.s() * self.as_inner().xyz(),
-            rhs.s() * self.as_inner().xyt(),
-            rhs.s() * self.as_inner().xzt(),
-            rhs.s() * self.as_inner().yzt(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1294,12 +1157,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Trivector<T> {
     type Output = Trivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().s() * self.xyz(),
-            rhs.as_inner().s() * self.xyt(),
-            rhs.as_inner().s() * self.xzt(),
-            rhs.as_inner().s() * self.yzt(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1307,12 +1165,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Unit<Trivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().xyz(),
-            rhs.as_inner().s() * self.as_inner().xyt(),
-            rhs.as_inner().s() * self.as_inner().xzt(),
-            rhs.as_inner().s() * self.as_inner().yzt(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Trivector`] and [`Vector`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -1333,12 +1186,7 @@ impl<T: Float> Wedge<Vector<T>> for Unit<Trivector<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Vector<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.x() * self.as_inner().yzt())
-                + -(rhs.z() * self.as_inner().xyt())
-                + rhs.t() * self.as_inner().xyz()
-                + rhs.y() * self.as_inner().xzt(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1346,12 +1194,7 @@ impl<T: Float> Wedge<Unit<Vector<T>>> for Trivector<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Vector<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().x() * self.yzt())
-                + -(rhs.as_inner().z() * self.xyt())
-                + rhs.as_inner().t() * self.xyz()
-                + rhs.as_inner().y() * self.xzt(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1359,12 +1202,7 @@ impl<T: Float> Wedge<Unit<Vector<T>>> for Unit<Trivector<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Vector<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().x() * self.as_inner().yzt())
-                + -(rhs.as_inner().z() * self.as_inner().xyt())
-                + rhs.as_inner().t() * self.as_inner().xyz()
-                + rhs.as_inner().y() * self.as_inner().xzt(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Vector`] and [`Bivector`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -1385,20 +1223,7 @@ impl<T: Float> Wedge<Bivector<T>> for Unit<Vector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Bivector<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.xz() * self.as_inner().y())
-                + rhs.xy() * self.as_inner().z()
-                + rhs.yz() * self.as_inner().x(),
-            -(rhs.xt() * self.as_inner().y())
-                + rhs.xy() * self.as_inner().t()
-                + rhs.yt() * self.as_inner().x(),
-            -(rhs.xt() * self.as_inner().z())
-                + rhs.xz() * self.as_inner().t()
-                + rhs.zt() * self.as_inner().x(),
-            -(rhs.yt() * self.as_inner().z())
-                + rhs.yz() * self.as_inner().t()
-                + rhs.zt() * self.as_inner().y(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1406,20 +1231,7 @@ impl<T: Float> Wedge<Unit<Bivector<T>>> for Vector<T> {
     type Output = Trivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Bivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().xz() * self.y())
-                + rhs.as_inner().xy() * self.z()
-                + rhs.as_inner().yz() * self.x(),
-            -(rhs.as_inner().xt() * self.y())
-                + rhs.as_inner().xy() * self.t()
-                + rhs.as_inner().yt() * self.x(),
-            -(rhs.as_inner().xt() * self.z())
-                + rhs.as_inner().xz() * self.t()
-                + rhs.as_inner().zt() * self.x(),
-            -(rhs.as_inner().yt() * self.z())
-                + rhs.as_inner().yz() * self.t()
-                + rhs.as_inner().zt() * self.y(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1427,20 +1239,7 @@ impl<T: Float> Wedge<Unit<Bivector<T>>> for Unit<Vector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Bivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().xz() * self.as_inner().y())
-                + rhs.as_inner().xy() * self.as_inner().z()
-                + rhs.as_inner().yz() * self.as_inner().x(),
-            -(rhs.as_inner().xt() * self.as_inner().y())
-                + rhs.as_inner().xy() * self.as_inner().t()
-                + rhs.as_inner().yt() * self.as_inner().x(),
-            -(rhs.as_inner().xt() * self.as_inner().z())
-                + rhs.as_inner().xz() * self.as_inner().t()
-                + rhs.as_inner().zt() * self.as_inner().x(),
-            -(rhs.as_inner().yt() * self.as_inner().z())
-                + rhs.as_inner().yz() * self.as_inner().t()
-                + rhs.as_inner().zt() * self.as_inner().y(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Vector`] and [`Scalar`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -1461,12 +1260,7 @@ impl<T: Float> Wedge<Scalar<T>> for Unit<Vector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn wedge(&self, rhs: &Scalar<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.s() * self.as_inner().x(),
-            rhs.s() * self.as_inner().y(),
-            rhs.s() * self.as_inner().z(),
-            rhs.s() * self.as_inner().t(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1474,12 +1268,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Vector<T> {
     type Output = Vector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.as_inner().s() * self.x(),
-            rhs.as_inner().s() * self.y(),
-            rhs.as_inner().s() * self.z(),
-            rhs.as_inner().s() * self.t(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1487,12 +1276,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Unit<Vector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().x(),
-            rhs.as_inner().s() * self.as_inner().y(),
-            rhs.as_inner().s() * self.as_inner().z(),
-            rhs.as_inner().s() * self.as_inner().t(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Vector`] and [`Trivector`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -1513,12 +1297,7 @@ impl<T: Float> Wedge<Trivector<T>> for Unit<Vector<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Trivector<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.xyz() * self.as_inner().t())
-                + -(rhs.xzt() * self.as_inner().y())
-                + rhs.xyt() * self.as_inner().z()
-                + rhs.yzt() * self.as_inner().x(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1526,12 +1305,7 @@ impl<T: Float> Wedge<Unit<Trivector<T>>> for Vector<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Trivector<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().xyz() * self.t())
-                + -(rhs.as_inner().xzt() * self.y())
-                + rhs.as_inner().xyt() * self.z()
-                + rhs.as_inner().yzt() * self.x(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1539,12 +1313,7 @@ impl<T: Float> Wedge<Unit<Trivector<T>>> for Unit<Vector<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Trivector<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().xyz() * self.as_inner().t())
-                + -(rhs.as_inner().xzt() * self.as_inner().y())
-                + rhs.as_inner().xyt() * self.as_inner().z()
-                + rhs.as_inner().yzt() * self.as_inner().x(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Vector`] and [`Vector`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -1567,14 +1336,7 @@ impl<T: Float> Wedge<Vector<T>> for Unit<Vector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Vector<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.x() * self.as_inner().y()) + rhs.y() * self.as_inner().x(),
-            -(rhs.x() * self.as_inner().z()) + rhs.z() * self.as_inner().x(),
-            -(rhs.x() * self.as_inner().t()) + rhs.t() * self.as_inner().x(),
-            -(rhs.y() * self.as_inner().z()) + rhs.z() * self.as_inner().y(),
-            -(rhs.y() * self.as_inner().t()) + rhs.t() * self.as_inner().y(),
-            -(rhs.z() * self.as_inner().t()) + rhs.t() * self.as_inner().z(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1582,14 +1344,7 @@ impl<T: Float> Wedge<Unit<Vector<T>>> for Vector<T> {
     type Output = Bivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Vector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().x() * self.y()) + rhs.as_inner().y() * self.x(),
-            -(rhs.as_inner().x() * self.z()) + rhs.as_inner().z() * self.x(),
-            -(rhs.as_inner().x() * self.t()) + rhs.as_inner().t() * self.x(),
-            -(rhs.as_inner().y() * self.z()) + rhs.as_inner().z() * self.y(),
-            -(rhs.as_inner().y() * self.t()) + rhs.as_inner().t() * self.y(),
-            -(rhs.as_inner().z() * self.t()) + rhs.as_inner().t() * self.z(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1597,14 +1352,7 @@ impl<T: Float> Wedge<Unit<Vector<T>>> for Unit<Vector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Vector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().x() * self.as_inner().y()) + rhs.as_inner().y() * self.as_inner().x(),
-            -(rhs.as_inner().x() * self.as_inner().z()) + rhs.as_inner().z() * self.as_inner().x(),
-            -(rhs.as_inner().x() * self.as_inner().t()) + rhs.as_inner().t() * self.as_inner().x(),
-            -(rhs.as_inner().y() * self.as_inner().z()) + rhs.as_inner().z() * self.as_inner().y(),
-            -(rhs.as_inner().y() * self.as_inner().t()) + rhs.as_inner().t() * self.as_inner().y(),
-            -(rhs.as_inner().z() * self.as_inner().t()) + rhs.as_inner().t() * self.as_inner().z(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Bivector`] and [`Bivector`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -1627,14 +1375,7 @@ impl<T: Float> Antiwedge<Bivector<T>> for Unit<Bivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Bivector<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.xz() * self.as_inner().yt())
-                + -(rhs.yt() * self.as_inner().xz())
-                + rhs.xt() * self.as_inner().yz()
-                + rhs.xy() * self.as_inner().zt()
-                + rhs.yz() * self.as_inner().xt()
-                + rhs.zt() * self.as_inner().xy(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1642,14 +1383,7 @@ impl<T: Float> Antiwedge<Unit<Bivector<T>>> for Bivector<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().xz() * self.yt())
-                + -(rhs.as_inner().yt() * self.xz())
-                + rhs.as_inner().xt() * self.yz()
-                + rhs.as_inner().xy() * self.zt()
-                + rhs.as_inner().yz() * self.xt()
-                + rhs.as_inner().zt() * self.xy(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1657,14 +1391,7 @@ impl<T: Float> Antiwedge<Unit<Bivector<T>>> for Unit<Bivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().xz() * self.as_inner().yt())
-                + -(rhs.as_inner().yt() * self.as_inner().xz())
-                + rhs.as_inner().xt() * self.as_inner().yz()
-                + rhs.as_inner().xy() * self.as_inner().zt()
-                + rhs.as_inner().yz() * self.as_inner().xt()
-                + rhs.as_inner().zt() * self.as_inner().xy(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Bivector`] and [`Pseudoscalar`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -1687,14 +1414,7 @@ impl<T: Float> Antiwedge<Pseudoscalar<T>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Pseudoscalar<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.xyzt() * self.as_inner().xy(),
-            rhs.xyzt() * self.as_inner().xz(),
-            rhs.xyzt() * self.as_inner().xt(),
-            rhs.xyzt() * self.as_inner().yz(),
-            rhs.xyzt() * self.as_inner().yt(),
-            rhs.xyzt() * self.as_inner().zt(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1702,14 +1422,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Bivector<T> {
     type Output = Bivector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().xyzt() * self.xy(),
-            rhs.as_inner().xyzt() * self.xz(),
-            rhs.as_inner().xyzt() * self.xt(),
-            rhs.as_inner().xyzt() * self.yz(),
-            rhs.as_inner().xyzt() * self.yt(),
-            rhs.as_inner().xyzt() * self.zt(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1717,14 +1430,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().xyzt() * self.as_inner().xy(),
-            rhs.as_inner().xyzt() * self.as_inner().xz(),
-            rhs.as_inner().xyzt() * self.as_inner().xt(),
-            rhs.as_inner().xyzt() * self.as_inner().yz(),
-            rhs.as_inner().xyzt() * self.as_inner().yt(),
-            rhs.as_inner().xyzt() * self.as_inner().zt(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Bivector`] and [`Trivector`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -1745,20 +1451,7 @@ impl<T: Float> Antiwedge<Trivector<T>> for Unit<Bivector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Trivector<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.xyz() * self.as_inner().xt())
-                + -(rhs.xzt() * self.as_inner().xy())
-                + rhs.xyt() * self.as_inner().xz(),
-            -(rhs.xyz() * self.as_inner().yt())
-                + -(rhs.yzt() * self.as_inner().xy())
-                + rhs.xyt() * self.as_inner().yz(),
-            -(rhs.xyz() * self.as_inner().zt())
-                + -(rhs.yzt() * self.as_inner().xz())
-                + rhs.xzt() * self.as_inner().yz(),
-            -(rhs.xyt() * self.as_inner().zt())
-                + -(rhs.yzt() * self.as_inner().xt())
-                + rhs.xzt() * self.as_inner().yt(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1766,20 +1459,7 @@ impl<T: Float> Antiwedge<Unit<Trivector<T>>> for Bivector<T> {
     type Output = Vector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Trivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().xyz() * self.xt())
-                + -(rhs.as_inner().xzt() * self.xy())
-                + rhs.as_inner().xyt() * self.xz(),
-            -(rhs.as_inner().xyz() * self.yt())
-                + -(rhs.as_inner().yzt() * self.xy())
-                + rhs.as_inner().xyt() * self.yz(),
-            -(rhs.as_inner().xyz() * self.zt())
-                + -(rhs.as_inner().yzt() * self.xz())
-                + rhs.as_inner().xzt() * self.yz(),
-            -(rhs.as_inner().xyt() * self.zt())
-                + -(rhs.as_inner().yzt() * self.xt())
-                + rhs.as_inner().xzt() * self.yt(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1787,20 +1467,7 @@ impl<T: Float> Antiwedge<Unit<Trivector<T>>> for Unit<Bivector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Trivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().xyz() * self.as_inner().xt())
-                + -(rhs.as_inner().xzt() * self.as_inner().xy())
-                + rhs.as_inner().xyt() * self.as_inner().xz(),
-            -(rhs.as_inner().xyz() * self.as_inner().yt())
-                + -(rhs.as_inner().yzt() * self.as_inner().xy())
-                + rhs.as_inner().xyt() * self.as_inner().yz(),
-            -(rhs.as_inner().xyz() * self.as_inner().zt())
-                + -(rhs.as_inner().yzt() * self.as_inner().xz())
-                + rhs.as_inner().xzt() * self.as_inner().yz(),
-            -(rhs.as_inner().xyt() * self.as_inner().zt())
-                + -(rhs.as_inner().yzt() * self.as_inner().xt())
-                + rhs.as_inner().xzt() * self.as_inner().yt(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Pseudoscalar`] and [`Bivector`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -1823,14 +1490,7 @@ impl<T: Float> Antiwedge<Bivector<T>> for Unit<Pseudoscalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Bivector<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.xy() * self.as_inner().xyzt(),
-            rhs.xz() * self.as_inner().xyzt(),
-            rhs.xt() * self.as_inner().xyzt(),
-            rhs.yz() * self.as_inner().xyzt(),
-            rhs.yt() * self.as_inner().xyzt(),
-            rhs.zt() * self.as_inner().xyzt(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1838,14 +1498,7 @@ impl<T: Float> Antiwedge<Unit<Bivector<T>>> for Pseudoscalar<T> {
     type Output = Bivector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().xy() * self.xyzt(),
-            rhs.as_inner().xz() * self.xyzt(),
-            rhs.as_inner().xt() * self.xyzt(),
-            rhs.as_inner().yz() * self.xyzt(),
-            rhs.as_inner().yt() * self.xyzt(),
-            rhs.as_inner().zt() * self.xyzt(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1853,14 +1506,7 @@ impl<T: Float> Antiwedge<Unit<Bivector<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().xy() * self.as_inner().xyzt(),
-            rhs.as_inner().xz() * self.as_inner().xyzt(),
-            rhs.as_inner().xt() * self.as_inner().xyzt(),
-            rhs.as_inner().yz() * self.as_inner().xyzt(),
-            rhs.as_inner().yt() * self.as_inner().xyzt(),
-            rhs.as_inner().zt() * self.as_inner().xyzt(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Pseudoscalar`] and [`Pseudoscalar`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -1876,7 +1522,7 @@ impl<T: Float> Antiwedge<Pseudoscalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Pseudoscalar<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.xyzt() * self.as_inner().xyzt())
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1884,7 +1530,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Pseudoscalar<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().xyzt() * self.xyzt())
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1892,7 +1538,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().xyzt() * self.as_inner().xyzt())
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Pseudoscalar`] and [`Scalar`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -1908,7 +1554,7 @@ impl<T: Float> Antiwedge<Scalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.s() * self.as_inner().xyzt())
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1916,7 +1562,7 @@ impl<T: Float> Antiwedge<Unit<Scalar<T>>> for Pseudoscalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.xyzt())
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1924,7 +1570,7 @@ impl<T: Float> Antiwedge<Unit<Scalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.as_inner().xyzt())
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Pseudoscalar`] and [`Trivector`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -1945,12 +1591,7 @@ impl<T: Float> Antiwedge<Trivector<T>> for Unit<Pseudoscalar<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Trivector<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.xyz() * self.as_inner().xyzt()),
-            -(rhs.xyt() * self.as_inner().xyzt()),
-            -(rhs.xzt() * self.as_inner().xyzt()),
-            -(rhs.yzt() * self.as_inner().xyzt()),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1958,12 +1599,7 @@ impl<T: Float> Antiwedge<Unit<Trivector<T>>> for Pseudoscalar<T> {
     type Output = Trivector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Trivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().xyz() * self.xyzt()),
-            -(rhs.as_inner().xyt() * self.xyzt()),
-            -(rhs.as_inner().xzt() * self.xyzt()),
-            -(rhs.as_inner().yzt() * self.xyzt()),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1971,12 +1607,7 @@ impl<T: Float> Antiwedge<Unit<Trivector<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Trivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().xyz() * self.as_inner().xyzt()),
-            -(rhs.as_inner().xyt() * self.as_inner().xyzt()),
-            -(rhs.as_inner().xzt() * self.as_inner().xyzt()),
-            -(rhs.as_inner().yzt() * self.as_inner().xyzt()),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Pseudoscalar`] and [`Vector`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -1997,12 +1628,7 @@ impl<T: Float> Antiwedge<Vector<T>> for Unit<Pseudoscalar<T>> {
     type Output = Vector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Vector<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.x() * self.as_inner().xyzt()),
-            -(rhs.y() * self.as_inner().xyzt()),
-            -(rhs.z() * self.as_inner().xyzt()),
-            -(rhs.t() * self.as_inner().xyzt()),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2010,12 +1636,7 @@ impl<T: Float> Antiwedge<Unit<Vector<T>>> for Pseudoscalar<T> {
     type Output = Vector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Vector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().x() * self.xyzt()),
-            -(rhs.as_inner().y() * self.xyzt()),
-            -(rhs.as_inner().z() * self.xyzt()),
-            -(rhs.as_inner().t() * self.xyzt()),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2023,12 +1644,7 @@ impl<T: Float> Antiwedge<Unit<Vector<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Vector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Vector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().x() * self.as_inner().xyzt()),
-            -(rhs.as_inner().y() * self.as_inner().xyzt()),
-            -(rhs.as_inner().z() * self.as_inner().xyzt()),
-            -(rhs.as_inner().t() * self.as_inner().xyzt()),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Scalar`] and [`Pseudoscalar`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -2044,7 +1660,7 @@ impl<T: Float> Antiwedge<Pseudoscalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Pseudoscalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.xyzt() * self.as_inner().s())
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2052,7 +1668,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().xyzt() * self.s())
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2060,7 +1676,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().xyzt() * self.as_inner().s())
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Trivector`] and [`Bivector`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -2081,20 +1697,7 @@ impl<T: Float> Antiwedge<Bivector<T>> for Unit<Trivector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Bivector<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.xt() * self.as_inner().xyz())
-                + -(rhs.xy() * self.as_inner().xzt())
-                + rhs.xz() * self.as_inner().xyt(),
-            -(rhs.xy() * self.as_inner().yzt())
-                + -(rhs.yt() * self.as_inner().xyz())
-                + rhs.yz() * self.as_inner().xyt(),
-            -(rhs.xz() * self.as_inner().yzt())
-                + -(rhs.zt() * self.as_inner().xyz())
-                + rhs.yz() * self.as_inner().xzt(),
-            -(rhs.xt() * self.as_inner().yzt())
-                + -(rhs.zt() * self.as_inner().xyt())
-                + rhs.yt() * self.as_inner().xzt(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2102,20 +1705,7 @@ impl<T: Float> Antiwedge<Unit<Bivector<T>>> for Trivector<T> {
     type Output = Vector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Bivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().xt() * self.xyz())
-                + -(rhs.as_inner().xy() * self.xzt())
-                + rhs.as_inner().xz() * self.xyt(),
-            -(rhs.as_inner().xy() * self.yzt())
-                + -(rhs.as_inner().yt() * self.xyz())
-                + rhs.as_inner().yz() * self.xyt(),
-            -(rhs.as_inner().xz() * self.yzt())
-                + -(rhs.as_inner().zt() * self.xyz())
-                + rhs.as_inner().yz() * self.xzt(),
-            -(rhs.as_inner().xt() * self.yzt())
-                + -(rhs.as_inner().zt() * self.xyt())
-                + rhs.as_inner().yt() * self.xzt(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2123,20 +1713,7 @@ impl<T: Float> Antiwedge<Unit<Bivector<T>>> for Unit<Trivector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Bivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().xt() * self.as_inner().xyz())
-                + -(rhs.as_inner().xy() * self.as_inner().xzt())
-                + rhs.as_inner().xz() * self.as_inner().xyt(),
-            -(rhs.as_inner().xy() * self.as_inner().yzt())
-                + -(rhs.as_inner().yt() * self.as_inner().xyz())
-                + rhs.as_inner().yz() * self.as_inner().xyt(),
-            -(rhs.as_inner().xz() * self.as_inner().yzt())
-                + -(rhs.as_inner().zt() * self.as_inner().xyz())
-                + rhs.as_inner().yz() * self.as_inner().xzt(),
-            -(rhs.as_inner().xt() * self.as_inner().yzt())
-                + -(rhs.as_inner().zt() * self.as_inner().xyt())
-                + rhs.as_inner().yt() * self.as_inner().xzt(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Trivector`] and [`Pseudoscalar`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -2157,12 +1734,7 @@ impl<T: Float> Antiwedge<Pseudoscalar<T>> for Unit<Trivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Pseudoscalar<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.xyzt() * self.as_inner().xyz()),
-            -(rhs.xyzt() * self.as_inner().xyt()),
-            -(rhs.xyzt() * self.as_inner().xzt()),
-            -(rhs.xyzt() * self.as_inner().yzt()),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2170,12 +1742,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Trivector<T> {
     type Output = Trivector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().xyzt() * self.xyz()),
-            -(rhs.as_inner().xyzt() * self.xyt()),
-            -(rhs.as_inner().xyzt() * self.xzt()),
-            -(rhs.as_inner().xyzt() * self.yzt()),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2183,12 +1750,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Unit<Trivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().xyzt() * self.as_inner().xyz()),
-            -(rhs.as_inner().xyzt() * self.as_inner().xyt()),
-            -(rhs.as_inner().xyzt() * self.as_inner().xzt()),
-            -(rhs.as_inner().xyzt() * self.as_inner().yzt()),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Trivector`] and [`Trivector`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -2211,14 +1773,7 @@ impl<T: Float> Antiwedge<Trivector<T>> for Unit<Trivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Trivector<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.xyz() * self.as_inner().xyt()) + rhs.xyt() * self.as_inner().xyz(),
-            -(rhs.xyz() * self.as_inner().xzt()) + rhs.xzt() * self.as_inner().xyz(),
-            -(rhs.xyt() * self.as_inner().xzt()) + rhs.xzt() * self.as_inner().xyt(),
-            -(rhs.xyz() * self.as_inner().yzt()) + rhs.yzt() * self.as_inner().xyz(),
-            -(rhs.xyt() * self.as_inner().yzt()) + rhs.yzt() * self.as_inner().xyt(),
-            -(rhs.xzt() * self.as_inner().yzt()) + rhs.yzt() * self.as_inner().xzt(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2226,14 +1781,7 @@ impl<T: Float> Antiwedge<Unit<Trivector<T>>> for Trivector<T> {
     type Output = Bivector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Trivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().xyz() * self.xyt()) + rhs.as_inner().xyt() * self.xyz(),
-            -(rhs.as_inner().xyz() * self.xzt()) + rhs.as_inner().xzt() * self.xyz(),
-            -(rhs.as_inner().xyt() * self.xzt()) + rhs.as_inner().xzt() * self.xyt(),
-            -(rhs.as_inner().xyz() * self.yzt()) + rhs.as_inner().yzt() * self.xyz(),
-            -(rhs.as_inner().xyt() * self.yzt()) + rhs.as_inner().yzt() * self.xyt(),
-            -(rhs.as_inner().xzt() * self.yzt()) + rhs.as_inner().yzt() * self.xzt(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2241,20 +1789,7 @@ impl<T: Float> Antiwedge<Unit<Trivector<T>>> for Unit<Trivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Trivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().xyz() * self.as_inner().xyt())
-                + rhs.as_inner().xyt() * self.as_inner().xyz(),
-            -(rhs.as_inner().xyz() * self.as_inner().xzt())
-                + rhs.as_inner().xzt() * self.as_inner().xyz(),
-            -(rhs.as_inner().xyt() * self.as_inner().xzt())
-                + rhs.as_inner().xzt() * self.as_inner().xyt(),
-            -(rhs.as_inner().xyz() * self.as_inner().yzt())
-                + rhs.as_inner().yzt() * self.as_inner().xyz(),
-            -(rhs.as_inner().xyt() * self.as_inner().yzt())
-                + rhs.as_inner().yzt() * self.as_inner().xyt(),
-            -(rhs.as_inner().xzt() * self.as_inner().yzt())
-                + rhs.as_inner().yzt() * self.as_inner().xzt(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Trivector`] and [`Vector`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -2275,12 +1810,7 @@ impl<T: Float> Antiwedge<Vector<T>> for Unit<Trivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Vector<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.x() * self.as_inner().yzt())
-                + -(rhs.z() * self.as_inner().xyt())
-                + rhs.t() * self.as_inner().xyz()
-                + rhs.y() * self.as_inner().xzt(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2288,12 +1818,7 @@ impl<T: Float> Antiwedge<Unit<Vector<T>>> for Trivector<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Vector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().x() * self.yzt())
-                + -(rhs.as_inner().z() * self.xyt())
-                + rhs.as_inner().t() * self.xyz()
-                + rhs.as_inner().y() * self.xzt(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2301,12 +1826,7 @@ impl<T: Float> Antiwedge<Unit<Vector<T>>> for Unit<Trivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Vector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().x() * self.as_inner().yzt())
-                + -(rhs.as_inner().z() * self.as_inner().xyt())
-                + rhs.as_inner().t() * self.as_inner().xyz()
-                + rhs.as_inner().y() * self.as_inner().xzt(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Vector`] and [`Pseudoscalar`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -2327,12 +1847,7 @@ impl<T: Float> Antiwedge<Pseudoscalar<T>> for Unit<Vector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Pseudoscalar<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.xyzt() * self.as_inner().x()),
-            -(rhs.xyzt() * self.as_inner().y()),
-            -(rhs.xyzt() * self.as_inner().z()),
-            -(rhs.xyzt() * self.as_inner().t()),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2340,12 +1855,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Vector<T> {
     type Output = Vector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().xyzt() * self.x()),
-            -(rhs.as_inner().xyzt() * self.y()),
-            -(rhs.as_inner().xyzt() * self.z()),
-            -(rhs.as_inner().xyzt() * self.t()),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2353,12 +1863,7 @@ impl<T: Float> Antiwedge<Unit<Pseudoscalar<T>>> for Unit<Vector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Pseudoscalar<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().xyzt() * self.as_inner().x()),
-            -(rhs.as_inner().xyzt() * self.as_inner().y()),
-            -(rhs.as_inner().xyzt() * self.as_inner().z()),
-            -(rhs.as_inner().xyzt() * self.as_inner().t()),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Vector`] and [`Trivector`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -2379,12 +1884,7 @@ impl<T: Float> Antiwedge<Trivector<T>> for Unit<Vector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Trivector<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.xyz() * self.as_inner().t())
-                + -(rhs.xzt() * self.as_inner().y())
-                + rhs.xyt() * self.as_inner().z()
-                + rhs.yzt() * self.as_inner().x(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2392,12 +1892,7 @@ impl<T: Float> Antiwedge<Unit<Trivector<T>>> for Vector<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Trivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().xyz() * self.t())
-                + -(rhs.as_inner().xzt() * self.y())
-                + rhs.as_inner().xyt() * self.z()
-                + rhs.as_inner().yzt() * self.x(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2405,12 +1900,7 @@ impl<T: Float> Antiwedge<Unit<Trivector<T>>> for Unit<Vector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Trivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().xyz() * self.as_inner().t())
-                + -(rhs.as_inner().xzt() * self.as_inner().y())
-                + rhs.as_inner().xyt() * self.as_inner().z()
-                + rhs.as_inner().yzt() * self.as_inner().x(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Bivector`] into [`Bivector`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -2433,14 +1923,7 @@ impl<T: Float> LeftContract<Bivector<T>> for Unit<Bivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Bivector<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.xy() * self.as_inner().xy())
-                + -(rhs.xz() * self.as_inner().xz())
-                + -(rhs.yz() * self.as_inner().yz())
-                + rhs.xt() * self.as_inner().xt()
-                + rhs.yt() * self.as_inner().yt()
-                + rhs.zt() * self.as_inner().zt(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2448,14 +1931,7 @@ impl<T: Float> LeftContract<Unit<Bivector<T>>> for Bivector<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().xy() * self.xy())
-                + -(rhs.as_inner().xz() * self.xz())
-                + -(rhs.as_inner().yz() * self.yz())
-                + rhs.as_inner().xt() * self.xt()
-                + rhs.as_inner().yt() * self.yt()
-                + rhs.as_inner().zt() * self.zt(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2463,14 +1939,7 @@ impl<T: Float> LeftContract<Unit<Bivector<T>>> for Unit<Bivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().xy() * self.as_inner().xy())
-                + -(rhs.as_inner().xz() * self.as_inner().xz())
-                + -(rhs.as_inner().yz() * self.as_inner().yz())
-                + rhs.as_inner().xt() * self.as_inner().xt()
-                + rhs.as_inner().yt() * self.as_inner().yt()
-                + rhs.as_inner().zt() * self.as_inner().zt(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Bivector`] into [`Pseudoscalar`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -2493,14 +1962,7 @@ impl<T: Float> LeftContract<Pseudoscalar<T>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Pseudoscalar<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.xyzt() * self.as_inner().zt(),
-            -(rhs.xyzt() * self.as_inner().yt()),
-            -(rhs.xyzt() * self.as_inner().yz()),
-            rhs.xyzt() * self.as_inner().xt(),
-            rhs.xyzt() * self.as_inner().xz(),
-            -(rhs.xyzt() * self.as_inner().xy()),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2508,14 +1970,7 @@ impl<T: Float> LeftContract<Unit<Pseudoscalar<T>>> for Bivector<T> {
     type Output = Bivector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().xyzt() * self.zt(),
-            -(rhs.as_inner().xyzt() * self.yt()),
-            -(rhs.as_inner().xyzt() * self.yz()),
-            rhs.as_inner().xyzt() * self.xt(),
-            rhs.as_inner().xyzt() * self.xz(),
-            -(rhs.as_inner().xyzt() * self.xy()),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2523,14 +1978,7 @@ impl<T: Float> LeftContract<Unit<Pseudoscalar<T>>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().xyzt() * self.as_inner().zt(),
-            -(rhs.as_inner().xyzt() * self.as_inner().yt()),
-            -(rhs.as_inner().xyzt() * self.as_inner().yz()),
-            rhs.as_inner().xyzt() * self.as_inner().xt(),
-            rhs.as_inner().xyzt() * self.as_inner().xz(),
-            -(rhs.as_inner().xyzt() * self.as_inner().xy()),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Bivector`] into [`Trivector`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -2551,20 +1999,7 @@ impl<T: Float> LeftContract<Trivector<T>> for Unit<Bivector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Trivector<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.xyz() * self.as_inner().yz())
-                + rhs.xyt() * self.as_inner().yt()
-                + rhs.xzt() * self.as_inner().zt(),
-            -(rhs.xyt() * self.as_inner().xt())
-                + rhs.xyz() * self.as_inner().xz()
-                + rhs.yzt() * self.as_inner().zt(),
-            -(rhs.xyz() * self.as_inner().xy())
-                + -(rhs.xzt() * self.as_inner().xt())
-                + -(rhs.yzt() * self.as_inner().yt()),
-            -(rhs.xyt() * self.as_inner().xy())
-                + -(rhs.xzt() * self.as_inner().xz())
-                + -(rhs.yzt() * self.as_inner().yz()),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2572,20 +2007,7 @@ impl<T: Float> LeftContract<Unit<Trivector<T>>> for Bivector<T> {
     type Output = Vector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Trivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().xyz() * self.yz())
-                + rhs.as_inner().xyt() * self.yt()
-                + rhs.as_inner().xzt() * self.zt(),
-            -(rhs.as_inner().xyt() * self.xt())
-                + rhs.as_inner().xyz() * self.xz()
-                + rhs.as_inner().yzt() * self.zt(),
-            -(rhs.as_inner().xyz() * self.xy())
-                + -(rhs.as_inner().xzt() * self.xt())
-                + -(rhs.as_inner().yzt() * self.yt()),
-            -(rhs.as_inner().xyt() * self.xy())
-                + -(rhs.as_inner().xzt() * self.xz())
-                + -(rhs.as_inner().yzt() * self.yz()),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2593,20 +2015,7 @@ impl<T: Float> LeftContract<Unit<Trivector<T>>> for Unit<Bivector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Trivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().xyz() * self.as_inner().yz())
-                + rhs.as_inner().xyt() * self.as_inner().yt()
-                + rhs.as_inner().xzt() * self.as_inner().zt(),
-            -(rhs.as_inner().xyt() * self.as_inner().xt())
-                + rhs.as_inner().xyz() * self.as_inner().xz()
-                + rhs.as_inner().yzt() * self.as_inner().zt(),
-            -(rhs.as_inner().xyz() * self.as_inner().xy())
-                + -(rhs.as_inner().xzt() * self.as_inner().xt())
-                + -(rhs.as_inner().yzt() * self.as_inner().yt()),
-            -(rhs.as_inner().xyt() * self.as_inner().xy())
-                + -(rhs.as_inner().xzt() * self.as_inner().xz())
-                + -(rhs.as_inner().yzt() * self.as_inner().yz()),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Pseudoscalar`] into [`Pseudoscalar`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -2622,7 +2031,7 @@ impl<T: Float> LeftContract<Pseudoscalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Pseudoscalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.xyzt() * self.as_inner().xyzt()))
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2630,7 +2039,7 @@ impl<T: Float> LeftContract<Unit<Pseudoscalar<T>>> for Pseudoscalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().xyzt() * self.xyzt()))
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2638,7 +2047,7 @@ impl<T: Float> LeftContract<Unit<Pseudoscalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().xyzt() * self.as_inner().xyzt()))
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Scalar`] into [`Bivector`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -2661,14 +2070,7 @@ impl<T: Float> LeftContract<Bivector<T>> for Unit<Scalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Bivector<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.xy() * self.as_inner().s(),
-            rhs.xz() * self.as_inner().s(),
-            rhs.xt() * self.as_inner().s(),
-            rhs.yz() * self.as_inner().s(),
-            rhs.yt() * self.as_inner().s(),
-            rhs.zt() * self.as_inner().s(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2676,14 +2078,7 @@ impl<T: Float> LeftContract<Unit<Bivector<T>>> for Scalar<T> {
     type Output = Bivector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().xy() * self.s(),
-            rhs.as_inner().xz() * self.s(),
-            rhs.as_inner().xt() * self.s(),
-            rhs.as_inner().yz() * self.s(),
-            rhs.as_inner().yt() * self.s(),
-            rhs.as_inner().zt() * self.s(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2691,14 +2086,7 @@ impl<T: Float> LeftContract<Unit<Bivector<T>>> for Unit<Scalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().xy() * self.as_inner().s(),
-            rhs.as_inner().xz() * self.as_inner().s(),
-            rhs.as_inner().xt() * self.as_inner().s(),
-            rhs.as_inner().yz() * self.as_inner().s(),
-            rhs.as_inner().yt() * self.as_inner().s(),
-            rhs.as_inner().zt() * self.as_inner().s(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Scalar`] into [`Pseudoscalar`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -2714,7 +2102,7 @@ impl<T: Float> LeftContract<Pseudoscalar<T>> for Unit<Scalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Pseudoscalar<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.xyzt() * self.as_inner().s())
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2722,7 +2110,7 @@ impl<T: Float> LeftContract<Unit<Pseudoscalar<T>>> for Scalar<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().xyzt() * self.s())
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2730,7 +2118,7 @@ impl<T: Float> LeftContract<Unit<Pseudoscalar<T>>> for Unit<Scalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().xyzt() * self.as_inner().s())
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Scalar`] into [`Scalar`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -2746,7 +2134,7 @@ impl<T: Float> LeftContract<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.s() * self.as_inner().s())
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2754,7 +2142,7 @@ impl<T: Float> LeftContract<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.s())
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2762,7 +2150,7 @@ impl<T: Float> LeftContract<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.as_inner().s())
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Scalar`] into [`Trivector`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -2783,12 +2171,7 @@ impl<T: Float> LeftContract<Trivector<T>> for Unit<Scalar<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Trivector<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.xyz() * self.as_inner().s(),
-            rhs.xyt() * self.as_inner().s(),
-            rhs.xzt() * self.as_inner().s(),
-            rhs.yzt() * self.as_inner().s(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2796,12 +2179,7 @@ impl<T: Float> LeftContract<Unit<Trivector<T>>> for Scalar<T> {
     type Output = Trivector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Trivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().xyz() * self.s(),
-            rhs.as_inner().xyt() * self.s(),
-            rhs.as_inner().xzt() * self.s(),
-            rhs.as_inner().yzt() * self.s(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2809,12 +2187,7 @@ impl<T: Float> LeftContract<Unit<Trivector<T>>> for Unit<Scalar<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Trivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().xyz() * self.as_inner().s(),
-            rhs.as_inner().xyt() * self.as_inner().s(),
-            rhs.as_inner().xzt() * self.as_inner().s(),
-            rhs.as_inner().yzt() * self.as_inner().s(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Scalar`] into [`Vector`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -2835,12 +2208,7 @@ impl<T: Float> LeftContract<Vector<T>> for Unit<Scalar<T>> {
     type Output = Vector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Vector<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.x() * self.as_inner().s(),
-            rhs.y() * self.as_inner().s(),
-            rhs.z() * self.as_inner().s(),
-            rhs.t() * self.as_inner().s(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2848,12 +2216,7 @@ impl<T: Float> LeftContract<Unit<Vector<T>>> for Scalar<T> {
     type Output = Vector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Vector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.as_inner().x() * self.s(),
-            rhs.as_inner().y() * self.s(),
-            rhs.as_inner().z() * self.s(),
-            rhs.as_inner().t() * self.s(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2861,12 +2224,7 @@ impl<T: Float> LeftContract<Unit<Vector<T>>> for Unit<Scalar<T>> {
     type Output = Vector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Vector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.as_inner().x() * self.as_inner().s(),
-            rhs.as_inner().y() * self.as_inner().s(),
-            rhs.as_inner().z() * self.as_inner().s(),
-            rhs.as_inner().t() * self.as_inner().s(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Trivector`] into [`Pseudoscalar`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -2887,12 +2245,7 @@ impl<T: Float> LeftContract<Pseudoscalar<T>> for Unit<Trivector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Pseudoscalar<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.xyzt() * self.as_inner().yzt()),
-            rhs.xyzt() * self.as_inner().xzt(),
-            -(rhs.xyzt() * self.as_inner().xyt()),
-            -(rhs.xyzt() * self.as_inner().xyz()),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2900,12 +2253,7 @@ impl<T: Float> LeftContract<Unit<Pseudoscalar<T>>> for Trivector<T> {
     type Output = Vector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().xyzt() * self.yzt()),
-            rhs.as_inner().xyzt() * self.xzt(),
-            -(rhs.as_inner().xyzt() * self.xyt()),
-            -(rhs.as_inner().xyzt() * self.xyz()),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2913,12 +2261,7 @@ impl<T: Float> LeftContract<Unit<Pseudoscalar<T>>> for Unit<Trivector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().xyzt() * self.as_inner().yzt()),
-            rhs.as_inner().xyzt() * self.as_inner().xzt(),
-            -(rhs.as_inner().xyzt() * self.as_inner().xyt()),
-            -(rhs.as_inner().xyzt() * self.as_inner().xyz()),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Trivector`] into [`Trivector`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -2939,12 +2282,7 @@ impl<T: Float> LeftContract<Trivector<T>> for Unit<Trivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Trivector<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.xyz() * self.as_inner().xyz())
-                + rhs.xyt() * self.as_inner().xyt()
-                + rhs.xzt() * self.as_inner().xzt()
-                + rhs.yzt() * self.as_inner().yzt(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2952,12 +2290,7 @@ impl<T: Float> LeftContract<Unit<Trivector<T>>> for Trivector<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Trivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().xyz() * self.xyz())
-                + rhs.as_inner().xyt() * self.xyt()
-                + rhs.as_inner().xzt() * self.xzt()
-                + rhs.as_inner().yzt() * self.yzt(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2965,12 +2298,7 @@ impl<T: Float> LeftContract<Unit<Trivector<T>>> for Unit<Trivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Trivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().xyz() * self.as_inner().xyz())
-                + rhs.as_inner().xyt() * self.as_inner().xyt()
-                + rhs.as_inner().xzt() * self.as_inner().xzt()
-                + rhs.as_inner().yzt() * self.as_inner().yzt(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Vector`] into [`Bivector`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -2991,20 +2319,7 @@ impl<T: Float> LeftContract<Bivector<T>> for Unit<Vector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Bivector<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.xy() * self.as_inner().y())
-                + -(rhs.xz() * self.as_inner().z())
-                + rhs.xt() * self.as_inner().t(),
-            -(rhs.yz() * self.as_inner().z())
-                + rhs.xy() * self.as_inner().x()
-                + rhs.yt() * self.as_inner().t(),
-            rhs.xz() * self.as_inner().x()
-                + rhs.yz() * self.as_inner().y()
-                + rhs.zt() * self.as_inner().t(),
-            rhs.xt() * self.as_inner().x()
-                + rhs.yt() * self.as_inner().y()
-                + rhs.zt() * self.as_inner().z(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3012,20 +2327,7 @@ impl<T: Float> LeftContract<Unit<Bivector<T>>> for Vector<T> {
     type Output = Vector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Bivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().xy() * self.y())
-                + -(rhs.as_inner().xz() * self.z())
-                + rhs.as_inner().xt() * self.t(),
-            -(rhs.as_inner().yz() * self.z())
-                + rhs.as_inner().xy() * self.x()
-                + rhs.as_inner().yt() * self.t(),
-            rhs.as_inner().xz() * self.x()
-                + rhs.as_inner().yz() * self.y()
-                + rhs.as_inner().zt() * self.t(),
-            rhs.as_inner().xt() * self.x()
-                + rhs.as_inner().yt() * self.y()
-                + rhs.as_inner().zt() * self.z(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3033,20 +2335,7 @@ impl<T: Float> LeftContract<Unit<Bivector<T>>> for Unit<Vector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Bivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().xy() * self.as_inner().y())
-                + -(rhs.as_inner().xz() * self.as_inner().z())
-                + rhs.as_inner().xt() * self.as_inner().t(),
-            -(rhs.as_inner().yz() * self.as_inner().z())
-                + rhs.as_inner().xy() * self.as_inner().x()
-                + rhs.as_inner().yt() * self.as_inner().t(),
-            rhs.as_inner().xz() * self.as_inner().x()
-                + rhs.as_inner().yz() * self.as_inner().y()
-                + rhs.as_inner().zt() * self.as_inner().t(),
-            rhs.as_inner().xt() * self.as_inner().x()
-                + rhs.as_inner().yt() * self.as_inner().y()
-                + rhs.as_inner().zt() * self.as_inner().z(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Vector`] into [`Pseudoscalar`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -3067,12 +2356,7 @@ impl<T: Float> LeftContract<Pseudoscalar<T>> for Unit<Vector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Pseudoscalar<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.xyzt() * self.as_inner().t(),
-            rhs.xyzt() * self.as_inner().z(),
-            -(rhs.xyzt() * self.as_inner().y()),
-            rhs.xyzt() * self.as_inner().x(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3080,12 +2364,7 @@ impl<T: Float> LeftContract<Unit<Pseudoscalar<T>>> for Vector<T> {
     type Output = Trivector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().xyzt() * self.t(),
-            rhs.as_inner().xyzt() * self.z(),
-            -(rhs.as_inner().xyzt() * self.y()),
-            rhs.as_inner().xyzt() * self.x(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3093,12 +2372,7 @@ impl<T: Float> LeftContract<Unit<Pseudoscalar<T>>> for Unit<Vector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().xyzt() * self.as_inner().t(),
-            rhs.as_inner().xyzt() * self.as_inner().z(),
-            -(rhs.as_inner().xyzt() * self.as_inner().y()),
-            rhs.as_inner().xyzt() * self.as_inner().x(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Vector`] into [`Trivector`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -3121,14 +2395,7 @@ impl<T: Float> LeftContract<Trivector<T>> for Unit<Vector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Trivector<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.xyt() * self.as_inner().t()) + rhs.xyz() * self.as_inner().z(),
-            -(rhs.xyz() * self.as_inner().y()) + -(rhs.xzt() * self.as_inner().t()),
-            -(rhs.xyt() * self.as_inner().y()) + -(rhs.xzt() * self.as_inner().z()),
-            -(rhs.yzt() * self.as_inner().t()) + rhs.xyz() * self.as_inner().x(),
-            -(rhs.yzt() * self.as_inner().z()) + rhs.xyt() * self.as_inner().x(),
-            rhs.xzt() * self.as_inner().x() + rhs.yzt() * self.as_inner().y(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3136,14 +2403,7 @@ impl<T: Float> LeftContract<Unit<Trivector<T>>> for Vector<T> {
     type Output = Bivector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Trivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().xyt() * self.t()) + rhs.as_inner().xyz() * self.z(),
-            -(rhs.as_inner().xyz() * self.y()) + -(rhs.as_inner().xzt() * self.t()),
-            -(rhs.as_inner().xyt() * self.y()) + -(rhs.as_inner().xzt() * self.z()),
-            -(rhs.as_inner().yzt() * self.t()) + rhs.as_inner().xyz() * self.x(),
-            -(rhs.as_inner().yzt() * self.z()) + rhs.as_inner().xyt() * self.x(),
-            rhs.as_inner().xzt() * self.x() + rhs.as_inner().yzt() * self.y(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3151,19 +2411,7 @@ impl<T: Float> LeftContract<Unit<Trivector<T>>> for Unit<Vector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Trivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().xyt() * self.as_inner().t())
-                + rhs.as_inner().xyz() * self.as_inner().z(),
-            -(rhs.as_inner().xyz() * self.as_inner().y())
-                + -(rhs.as_inner().xzt() * self.as_inner().t()),
-            -(rhs.as_inner().xyt() * self.as_inner().y())
-                + -(rhs.as_inner().xzt() * self.as_inner().z()),
-            -(rhs.as_inner().yzt() * self.as_inner().t())
-                + rhs.as_inner().xyz() * self.as_inner().x(),
-            -(rhs.as_inner().yzt() * self.as_inner().z())
-                + rhs.as_inner().xyt() * self.as_inner().x(),
-            rhs.as_inner().xzt() * self.as_inner().x() + rhs.as_inner().yzt() * self.as_inner().y(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Vector`] into [`Vector`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -3181,12 +2429,7 @@ impl<T: Float> LeftContract<Vector<T>> for Unit<Vector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Vector<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.t() * self.as_inner().t())
-                + rhs.x() * self.as_inner().x()
-                + rhs.y() * self.as_inner().y()
-                + rhs.z() * self.as_inner().z(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3194,12 +2437,7 @@ impl<T: Float> LeftContract<Unit<Vector<T>>> for Vector<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Vector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().t() * self.t())
-                + rhs.as_inner().x() * self.x()
-                + rhs.as_inner().y() * self.y()
-                + rhs.as_inner().z() * self.z(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3207,12 +2445,7 @@ impl<T: Float> LeftContract<Unit<Vector<T>>> for Unit<Vector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Vector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().t() * self.as_inner().t())
-                + rhs.as_inner().x() * self.as_inner().x()
-                + rhs.as_inner().y() * self.as_inner().y()
-                + rhs.as_inner().z() * self.as_inner().z(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Bivector`] by [`Bivector`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -3235,14 +2468,7 @@ impl<T: Float> RightContract<Bivector<T>> for Unit<Bivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Bivector<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.xy() * self.as_inner().xy())
-                + -(rhs.xz() * self.as_inner().xz())
-                + -(rhs.yz() * self.as_inner().yz())
-                + rhs.xt() * self.as_inner().xt()
-                + rhs.yt() * self.as_inner().yt()
-                + rhs.zt() * self.as_inner().zt(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3250,14 +2476,7 @@ impl<T: Float> RightContract<Unit<Bivector<T>>> for Bivector<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().xy() * self.xy())
-                + -(rhs.as_inner().xz() * self.xz())
-                + -(rhs.as_inner().yz() * self.yz())
-                + rhs.as_inner().xt() * self.xt()
-                + rhs.as_inner().yt() * self.yt()
-                + rhs.as_inner().zt() * self.zt(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3265,14 +2484,7 @@ impl<T: Float> RightContract<Unit<Bivector<T>>> for Unit<Bivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().xy() * self.as_inner().xy())
-                + -(rhs.as_inner().xz() * self.as_inner().xz())
-                + -(rhs.as_inner().yz() * self.as_inner().yz())
-                + rhs.as_inner().xt() * self.as_inner().xt()
-                + rhs.as_inner().yt() * self.as_inner().yt()
-                + rhs.as_inner().zt() * self.as_inner().zt(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Bivector`] by [`Scalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -3295,14 +2507,7 @@ impl<T: Float> RightContract<Scalar<T>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Scalar<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.s() * self.as_inner().xy(),
-            rhs.s() * self.as_inner().xz(),
-            rhs.s() * self.as_inner().xt(),
-            rhs.s() * self.as_inner().yz(),
-            rhs.s() * self.as_inner().yt(),
-            rhs.s() * self.as_inner().zt(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3310,14 +2515,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Bivector<T> {
     type Output = Bivector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().s() * self.xy(),
-            rhs.as_inner().s() * self.xz(),
-            rhs.as_inner().s() * self.xt(),
-            rhs.as_inner().s() * self.yz(),
-            rhs.as_inner().s() * self.yt(),
-            rhs.as_inner().s() * self.zt(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3325,14 +2523,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().xy(),
-            rhs.as_inner().s() * self.as_inner().xz(),
-            rhs.as_inner().s() * self.as_inner().xt(),
-            rhs.as_inner().s() * self.as_inner().yz(),
-            rhs.as_inner().s() * self.as_inner().yt(),
-            rhs.as_inner().s() * self.as_inner().zt(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Bivector`] by [`Vector`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -3353,20 +2544,7 @@ impl<T: Float> RightContract<Vector<T>> for Unit<Bivector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Vector<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.t() * self.as_inner().xt())
-                + rhs.y() * self.as_inner().xy()
-                + rhs.z() * self.as_inner().xz(),
-            -(rhs.t() * self.as_inner().yt())
-                + -(rhs.x() * self.as_inner().xy())
-                + rhs.z() * self.as_inner().yz(),
-            -(rhs.t() * self.as_inner().zt())
-                + -(rhs.x() * self.as_inner().xz())
-                + -(rhs.y() * self.as_inner().yz()),
-            -(rhs.x() * self.as_inner().xt())
-                + -(rhs.y() * self.as_inner().yt())
-                + -(rhs.z() * self.as_inner().zt()),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3374,20 +2552,7 @@ impl<T: Float> RightContract<Unit<Vector<T>>> for Bivector<T> {
     type Output = Vector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Vector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().t() * self.xt())
-                + rhs.as_inner().y() * self.xy()
-                + rhs.as_inner().z() * self.xz(),
-            -(rhs.as_inner().t() * self.yt())
-                + -(rhs.as_inner().x() * self.xy())
-                + rhs.as_inner().z() * self.yz(),
-            -(rhs.as_inner().t() * self.zt())
-                + -(rhs.as_inner().x() * self.xz())
-                + -(rhs.as_inner().y() * self.yz()),
-            -(rhs.as_inner().x() * self.xt())
-                + -(rhs.as_inner().y() * self.yt())
-                + -(rhs.as_inner().z() * self.zt()),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3395,20 +2560,7 @@ impl<T: Float> RightContract<Unit<Vector<T>>> for Unit<Bivector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Vector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().t() * self.as_inner().xt())
-                + rhs.as_inner().y() * self.as_inner().xy()
-                + rhs.as_inner().z() * self.as_inner().xz(),
-            -(rhs.as_inner().t() * self.as_inner().yt())
-                + -(rhs.as_inner().x() * self.as_inner().xy())
-                + rhs.as_inner().z() * self.as_inner().yz(),
-            -(rhs.as_inner().t() * self.as_inner().zt())
-                + -(rhs.as_inner().x() * self.as_inner().xz())
-                + -(rhs.as_inner().y() * self.as_inner().yz()),
-            -(rhs.as_inner().x() * self.as_inner().xt())
-                + -(rhs.as_inner().y() * self.as_inner().yt())
-                + -(rhs.as_inner().z() * self.as_inner().zt()),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Pseudoscalar`] by [`Bivector`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -3431,14 +2583,7 @@ impl<T: Float> RightContract<Bivector<T>> for Unit<Pseudoscalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Bivector<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.zt() * self.as_inner().xyzt(),
-            -(rhs.yt() * self.as_inner().xyzt()),
-            -(rhs.yz() * self.as_inner().xyzt()),
-            rhs.xt() * self.as_inner().xyzt(),
-            rhs.xz() * self.as_inner().xyzt(),
-            -(rhs.xy() * self.as_inner().xyzt()),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3446,14 +2591,7 @@ impl<T: Float> RightContract<Unit<Bivector<T>>> for Pseudoscalar<T> {
     type Output = Bivector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().zt() * self.xyzt(),
-            -(rhs.as_inner().yt() * self.xyzt()),
-            -(rhs.as_inner().yz() * self.xyzt()),
-            rhs.as_inner().xt() * self.xyzt(),
-            rhs.as_inner().xz() * self.xyzt(),
-            -(rhs.as_inner().xy() * self.xyzt()),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3461,14 +2599,7 @@ impl<T: Float> RightContract<Unit<Bivector<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().zt() * self.as_inner().xyzt(),
-            -(rhs.as_inner().yt() * self.as_inner().xyzt()),
-            -(rhs.as_inner().yz() * self.as_inner().xyzt()),
-            rhs.as_inner().xt() * self.as_inner().xyzt(),
-            rhs.as_inner().xz() * self.as_inner().xyzt(),
-            -(rhs.as_inner().xy() * self.as_inner().xyzt()),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Pseudoscalar`] by [`Pseudoscalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -3484,7 +2615,7 @@ impl<T: Float> RightContract<Pseudoscalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Pseudoscalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.xyzt() * self.as_inner().xyzt()))
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3492,7 +2623,7 @@ impl<T: Float> RightContract<Unit<Pseudoscalar<T>>> for Pseudoscalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().xyzt() * self.xyzt()))
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3500,7 +2631,7 @@ impl<T: Float> RightContract<Unit<Pseudoscalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().xyzt() * self.as_inner().xyzt()))
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Pseudoscalar`] by [`Scalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -3516,7 +2647,7 @@ impl<T: Float> RightContract<Scalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Scalar<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.s() * self.as_inner().xyzt())
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3524,7 +2655,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Pseudoscalar<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().s() * self.xyzt())
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3532,7 +2663,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().s() * self.as_inner().xyzt())
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Pseudoscalar`] by [`Trivector`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -3553,12 +2684,7 @@ impl<T: Float> RightContract<Trivector<T>> for Unit<Pseudoscalar<T>> {
     type Output = Vector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Trivector<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.yzt() * self.as_inner().xyzt(),
-            -(rhs.xzt() * self.as_inner().xyzt()),
-            rhs.xyt() * self.as_inner().xyzt(),
-            rhs.xyz() * self.as_inner().xyzt(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3566,12 +2692,7 @@ impl<T: Float> RightContract<Unit<Trivector<T>>> for Pseudoscalar<T> {
     type Output = Vector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Trivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.as_inner().yzt() * self.xyzt(),
-            -(rhs.as_inner().xzt() * self.xyzt()),
-            rhs.as_inner().xyt() * self.xyzt(),
-            rhs.as_inner().xyz() * self.xyzt(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3579,12 +2700,7 @@ impl<T: Float> RightContract<Unit<Trivector<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Vector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Trivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.as_inner().yzt() * self.as_inner().xyzt(),
-            -(rhs.as_inner().xzt() * self.as_inner().xyzt()),
-            rhs.as_inner().xyt() * self.as_inner().xyzt(),
-            rhs.as_inner().xyz() * self.as_inner().xyzt(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Pseudoscalar`] by [`Vector`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -3605,12 +2721,7 @@ impl<T: Float> RightContract<Vector<T>> for Unit<Pseudoscalar<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Vector<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.t() * self.as_inner().xyzt()),
-            -(rhs.z() * self.as_inner().xyzt()),
-            rhs.y() * self.as_inner().xyzt(),
-            -(rhs.x() * self.as_inner().xyzt()),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3618,12 +2729,7 @@ impl<T: Float> RightContract<Unit<Vector<T>>> for Pseudoscalar<T> {
     type Output = Trivector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Vector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().t() * self.xyzt()),
-            -(rhs.as_inner().z() * self.xyzt()),
-            rhs.as_inner().y() * self.xyzt(),
-            -(rhs.as_inner().x() * self.xyzt()),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3631,12 +2737,7 @@ impl<T: Float> RightContract<Unit<Vector<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Vector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().t() * self.as_inner().xyzt()),
-            -(rhs.as_inner().z() * self.as_inner().xyzt()),
-            rhs.as_inner().y() * self.as_inner().xyzt(),
-            -(rhs.as_inner().x() * self.as_inner().xyzt()),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Scalar`] by [`Scalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -3652,7 +2753,7 @@ impl<T: Float> RightContract<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.s() * self.as_inner().s())
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3660,7 +2761,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.s())
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3668,7 +2769,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.as_inner().s())
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Trivector`] by [`Bivector`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -3689,20 +2790,7 @@ impl<T: Float> RightContract<Bivector<T>> for Unit<Trivector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Bivector<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.yz() * self.as_inner().xyz())
-                + rhs.yt() * self.as_inner().xyt()
-                + rhs.zt() * self.as_inner().xzt(),
-            -(rhs.xt() * self.as_inner().xyt())
-                + rhs.xz() * self.as_inner().xyz()
-                + rhs.zt() * self.as_inner().yzt(),
-            -(rhs.xt() * self.as_inner().xzt())
-                + -(rhs.xy() * self.as_inner().xyz())
-                + -(rhs.yt() * self.as_inner().yzt()),
-            -(rhs.xy() * self.as_inner().xyt())
-                + -(rhs.xz() * self.as_inner().xzt())
-                + -(rhs.yz() * self.as_inner().yzt()),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3710,20 +2798,7 @@ impl<T: Float> RightContract<Unit<Bivector<T>>> for Trivector<T> {
     type Output = Vector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Bivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().yz() * self.xyz())
-                + rhs.as_inner().yt() * self.xyt()
-                + rhs.as_inner().zt() * self.xzt(),
-            -(rhs.as_inner().xt() * self.xyt())
-                + rhs.as_inner().xz() * self.xyz()
-                + rhs.as_inner().zt() * self.yzt(),
-            -(rhs.as_inner().xt() * self.xzt())
-                + -(rhs.as_inner().xy() * self.xyz())
-                + -(rhs.as_inner().yt() * self.yzt()),
-            -(rhs.as_inner().xy() * self.xyt())
-                + -(rhs.as_inner().xz() * self.xzt())
-                + -(rhs.as_inner().yz() * self.yzt()),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3731,20 +2806,7 @@ impl<T: Float> RightContract<Unit<Bivector<T>>> for Unit<Trivector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Bivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().yz() * self.as_inner().xyz())
-                + rhs.as_inner().yt() * self.as_inner().xyt()
-                + rhs.as_inner().zt() * self.as_inner().xzt(),
-            -(rhs.as_inner().xt() * self.as_inner().xyt())
-                + rhs.as_inner().xz() * self.as_inner().xyz()
-                + rhs.as_inner().zt() * self.as_inner().yzt(),
-            -(rhs.as_inner().xt() * self.as_inner().xzt())
-                + -(rhs.as_inner().xy() * self.as_inner().xyz())
-                + -(rhs.as_inner().yt() * self.as_inner().yzt()),
-            -(rhs.as_inner().xy() * self.as_inner().xyt())
-                + -(rhs.as_inner().xz() * self.as_inner().xzt())
-                + -(rhs.as_inner().yz() * self.as_inner().yzt()),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Trivector`] by [`Scalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -3765,12 +2827,7 @@ impl<T: Float> RightContract<Scalar<T>> for Unit<Trivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Scalar<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.s() * self.as_inner().xyz(),
-            rhs.s() * self.as_inner().xyt(),
-            rhs.s() * self.as_inner().xzt(),
-            rhs.s() * self.as_inner().yzt(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3778,12 +2835,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Trivector<T> {
     type Output = Trivector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().s() * self.xyz(),
-            rhs.as_inner().s() * self.xyt(),
-            rhs.as_inner().s() * self.xzt(),
-            rhs.as_inner().s() * self.yzt(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3791,12 +2843,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Unit<Trivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().xyz(),
-            rhs.as_inner().s() * self.as_inner().xyt(),
-            rhs.as_inner().s() * self.as_inner().xzt(),
-            rhs.as_inner().s() * self.as_inner().yzt(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Trivector`] by [`Trivector`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -3817,12 +2864,7 @@ impl<T: Float> RightContract<Trivector<T>> for Unit<Trivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Trivector<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.xyz() * self.as_inner().xyz())
-                + rhs.xyt() * self.as_inner().xyt()
-                + rhs.xzt() * self.as_inner().xzt()
-                + rhs.yzt() * self.as_inner().yzt(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3830,12 +2872,7 @@ impl<T: Float> RightContract<Unit<Trivector<T>>> for Trivector<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Trivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().xyz() * self.xyz())
-                + rhs.as_inner().xyt() * self.xyt()
-                + rhs.as_inner().xzt() * self.xzt()
-                + rhs.as_inner().yzt() * self.yzt(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3843,12 +2880,7 @@ impl<T: Float> RightContract<Unit<Trivector<T>>> for Unit<Trivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Trivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().xyz() * self.as_inner().xyz())
-                + rhs.as_inner().xyt() * self.as_inner().xyt()
-                + rhs.as_inner().xzt() * self.as_inner().xzt()
-                + rhs.as_inner().yzt() * self.as_inner().yzt(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Trivector`] by [`Vector`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -3871,14 +2903,7 @@ impl<T: Float> RightContract<Vector<T>> for Unit<Trivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Vector<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.t() * self.as_inner().xyt()) + rhs.z() * self.as_inner().xyz(),
-            -(rhs.t() * self.as_inner().xzt()) + -(rhs.y() * self.as_inner().xyz()),
-            -(rhs.y() * self.as_inner().xyt()) + -(rhs.z() * self.as_inner().xzt()),
-            -(rhs.t() * self.as_inner().yzt()) + rhs.x() * self.as_inner().xyz(),
-            -(rhs.z() * self.as_inner().yzt()) + rhs.x() * self.as_inner().xyt(),
-            rhs.x() * self.as_inner().xzt() + rhs.y() * self.as_inner().yzt(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3886,14 +2911,7 @@ impl<T: Float> RightContract<Unit<Vector<T>>> for Trivector<T> {
     type Output = Bivector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Vector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().t() * self.xyt()) + rhs.as_inner().z() * self.xyz(),
-            -(rhs.as_inner().t() * self.xzt()) + -(rhs.as_inner().y() * self.xyz()),
-            -(rhs.as_inner().y() * self.xyt()) + -(rhs.as_inner().z() * self.xzt()),
-            -(rhs.as_inner().t() * self.yzt()) + rhs.as_inner().x() * self.xyz(),
-            -(rhs.as_inner().z() * self.yzt()) + rhs.as_inner().x() * self.xyt(),
-            rhs.as_inner().x() * self.xzt() + rhs.as_inner().y() * self.yzt(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3901,19 +2919,7 @@ impl<T: Float> RightContract<Unit<Vector<T>>> for Unit<Trivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Vector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().t() * self.as_inner().xyt())
-                + rhs.as_inner().z() * self.as_inner().xyz(),
-            -(rhs.as_inner().t() * self.as_inner().xzt())
-                + -(rhs.as_inner().y() * self.as_inner().xyz()),
-            -(rhs.as_inner().y() * self.as_inner().xyt())
-                + -(rhs.as_inner().z() * self.as_inner().xzt()),
-            -(rhs.as_inner().t() * self.as_inner().yzt())
-                + rhs.as_inner().x() * self.as_inner().xyz(),
-            -(rhs.as_inner().z() * self.as_inner().yzt())
-                + rhs.as_inner().x() * self.as_inner().xyt(),
-            rhs.as_inner().x() * self.as_inner().xzt() + rhs.as_inner().y() * self.as_inner().yzt(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Vector`] by [`Scalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -3934,12 +2940,7 @@ impl<T: Float> RightContract<Scalar<T>> for Unit<Vector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Scalar<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.s() * self.as_inner().x(),
-            rhs.s() * self.as_inner().y(),
-            rhs.s() * self.as_inner().z(),
-            rhs.s() * self.as_inner().t(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3947,12 +2948,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Vector<T> {
     type Output = Vector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.as_inner().s() * self.x(),
-            rhs.as_inner().s() * self.y(),
-            rhs.as_inner().s() * self.z(),
-            rhs.as_inner().s() * self.t(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3960,12 +2956,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Unit<Vector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().x(),
-            rhs.as_inner().s() * self.as_inner().y(),
-            rhs.as_inner().s() * self.as_inner().z(),
-            rhs.as_inner().s() * self.as_inner().t(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Vector`] by [`Vector`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -3983,12 +2974,7 @@ impl<T: Float> RightContract<Vector<T>> for Unit<Vector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Vector<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.t() * self.as_inner().t())
-                + rhs.x() * self.as_inner().x()
-                + rhs.y() * self.as_inner().y()
-                + rhs.z() * self.as_inner().z(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3996,12 +2982,7 @@ impl<T: Float> RightContract<Unit<Vector<T>>> for Vector<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Vector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().t() * self.t())
-                + rhs.as_inner().x() * self.x()
-                + rhs.as_inner().y() * self.y()
-                + rhs.as_inner().z() * self.z(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -4009,12 +2990,7 @@ impl<T: Float> RightContract<Unit<Vector<T>>> for Unit<Vector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Vector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().t() * self.as_inner().t())
-                + rhs.as_inner().x() * self.as_inner().x()
-                + rhs.as_inner().y() * self.as_inner().y()
-                + rhs.as_inner().z() * self.as_inner().z(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Sandwich product: [`Bivector`] x [`Bivector`] x rev([`Bivector`]).\n\nThe sandwich product `v x a x rev(v)` applies the transformation\nrepresented by the versor `v` to the operand `a`. For rotors, this\nperforms rotation; for motors, it performs rigid body transformation."]
@@ -20755,14 +19731,7 @@ impl<T: Float> BulkContract<Bivector<T>> for Unit<Bivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Bivector<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.xt() * self.as_inner().xt())
-                + -(rhs.yt() * self.as_inner().yt())
-                + -(rhs.zt() * self.as_inner().zt())
-                + rhs.xy() * self.as_inner().xy()
-                + rhs.xz() * self.as_inner().xz()
-                + rhs.yz() * self.as_inner().yz(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -20770,14 +19739,7 @@ impl<T: Float> BulkContract<Unit<Bivector<T>>> for Bivector<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().xt() * self.xt())
-                + -(rhs.as_inner().yt() * self.yt())
-                + -(rhs.as_inner().zt() * self.zt())
-                + rhs.as_inner().xy() * self.xy()
-                + rhs.as_inner().xz() * self.xz()
-                + rhs.as_inner().yz() * self.yz(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -20785,14 +19747,7 @@ impl<T: Float> BulkContract<Unit<Bivector<T>>> for Unit<Bivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().xt() * self.as_inner().xt())
-                + -(rhs.as_inner().yt() * self.as_inner().yt())
-                + -(rhs.as_inner().zt() * self.as_inner().zt())
-                + rhs.as_inner().xy() * self.as_inner().xy()
-                + rhs.as_inner().xz() * self.as_inner().xz()
-                + rhs.as_inner().yz() * self.as_inner().yz(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Bivector`] with [`Scalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -20815,14 +19770,7 @@ impl<T: Float> BulkContract<Scalar<T>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Scalar<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.s() * self.as_inner().xy(),
-            rhs.s() * self.as_inner().xz(),
-            rhs.s() * self.as_inner().xt(),
-            rhs.s() * self.as_inner().yz(),
-            rhs.s() * self.as_inner().yt(),
-            rhs.s() * self.as_inner().zt(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -20830,14 +19778,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Bivector<T> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().s() * self.xy(),
-            rhs.as_inner().s() * self.xz(),
-            rhs.as_inner().s() * self.xt(),
-            rhs.as_inner().s() * self.yz(),
-            rhs.as_inner().s() * self.yt(),
-            rhs.as_inner().s() * self.zt(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -20845,14 +19786,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().xy(),
-            rhs.as_inner().s() * self.as_inner().xz(),
-            rhs.as_inner().s() * self.as_inner().xt(),
-            rhs.as_inner().s() * self.as_inner().yz(),
-            rhs.as_inner().s() * self.as_inner().yt(),
-            rhs.as_inner().s() * self.as_inner().zt(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Bivector`] with [`Vector`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -20873,20 +19807,7 @@ impl<T: Float> BulkContract<Vector<T>> for Unit<Bivector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Vector<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.t() * self.as_inner().xt())
-                + rhs.y() * self.as_inner().xy()
-                + rhs.z() * self.as_inner().xz(),
-            -(rhs.t() * self.as_inner().yt())
-                + -(rhs.x() * self.as_inner().xy())
-                + rhs.z() * self.as_inner().yz(),
-            -(rhs.t() * self.as_inner().zt())
-                + -(rhs.x() * self.as_inner().xz())
-                + -(rhs.y() * self.as_inner().yz()),
-            -(rhs.x() * self.as_inner().xt())
-                + -(rhs.y() * self.as_inner().yt())
-                + -(rhs.z() * self.as_inner().zt()),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -20894,20 +19815,7 @@ impl<T: Float> BulkContract<Unit<Vector<T>>> for Bivector<T> {
     type Output = Vector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Vector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().t() * self.xt())
-                + rhs.as_inner().y() * self.xy()
-                + rhs.as_inner().z() * self.xz(),
-            -(rhs.as_inner().t() * self.yt())
-                + -(rhs.as_inner().x() * self.xy())
-                + rhs.as_inner().z() * self.yz(),
-            -(rhs.as_inner().t() * self.zt())
-                + -(rhs.as_inner().x() * self.xz())
-                + -(rhs.as_inner().y() * self.yz()),
-            -(rhs.as_inner().x() * self.xt())
-                + -(rhs.as_inner().y() * self.yt())
-                + -(rhs.as_inner().z() * self.zt()),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -20915,20 +19823,7 @@ impl<T: Float> BulkContract<Unit<Vector<T>>> for Unit<Bivector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Vector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().t() * self.as_inner().xt())
-                + rhs.as_inner().y() * self.as_inner().xy()
-                + rhs.as_inner().z() * self.as_inner().xz(),
-            -(rhs.as_inner().t() * self.as_inner().yt())
-                + -(rhs.as_inner().x() * self.as_inner().xy())
-                + rhs.as_inner().z() * self.as_inner().yz(),
-            -(rhs.as_inner().t() * self.as_inner().zt())
-                + -(rhs.as_inner().x() * self.as_inner().xz())
-                + -(rhs.as_inner().y() * self.as_inner().yz()),
-            -(rhs.as_inner().x() * self.as_inner().xt())
-                + -(rhs.as_inner().y() * self.as_inner().yt())
-                + -(rhs.as_inner().z() * self.as_inner().zt()),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Pseudoscalar`] with [`Bivector`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -20951,14 +19846,7 @@ impl<T: Float> BulkContract<Bivector<T>> for Unit<Pseudoscalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Bivector<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.zt() * self.as_inner().xyzt()),
-            rhs.yt() * self.as_inner().xyzt(),
-            rhs.yz() * self.as_inner().xyzt(),
-            -(rhs.xt() * self.as_inner().xyzt()),
-            -(rhs.xz() * self.as_inner().xyzt()),
-            rhs.xy() * self.as_inner().xyzt(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -20966,14 +19854,7 @@ impl<T: Float> BulkContract<Unit<Bivector<T>>> for Pseudoscalar<T> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().zt() * self.xyzt()),
-            rhs.as_inner().yt() * self.xyzt(),
-            rhs.as_inner().yz() * self.xyzt(),
-            -(rhs.as_inner().xt() * self.xyzt()),
-            -(rhs.as_inner().xz() * self.xyzt()),
-            rhs.as_inner().xy() * self.xyzt(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -20981,14 +19862,7 @@ impl<T: Float> BulkContract<Unit<Bivector<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().zt() * self.as_inner().xyzt()),
-            rhs.as_inner().yt() * self.as_inner().xyzt(),
-            rhs.as_inner().yz() * self.as_inner().xyzt(),
-            -(rhs.as_inner().xt() * self.as_inner().xyzt()),
-            -(rhs.as_inner().xz() * self.as_inner().xyzt()),
-            rhs.as_inner().xy() * self.as_inner().xyzt(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Pseudoscalar`] with [`Pseudoscalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -21004,7 +19878,7 @@ impl<T: Float> BulkContract<Pseudoscalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Pseudoscalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.xyzt() * self.as_inner().xyzt()))
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -21012,7 +19886,7 @@ impl<T: Float> BulkContract<Unit<Pseudoscalar<T>>> for Pseudoscalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().xyzt() * self.xyzt()))
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -21020,7 +19894,7 @@ impl<T: Float> BulkContract<Unit<Pseudoscalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().xyzt() * self.as_inner().xyzt()))
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Pseudoscalar`] with [`Scalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -21036,7 +19910,7 @@ impl<T: Float> BulkContract<Scalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Scalar<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.s() * self.as_inner().xyzt())
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -21044,7 +19918,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Pseudoscalar<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().s() * self.xyzt())
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -21052,7 +19926,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().s() * self.as_inner().xyzt())
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Pseudoscalar`] with [`Trivector`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -21073,12 +19947,7 @@ impl<T: Float> BulkContract<Trivector<T>> for Unit<Pseudoscalar<T>> {
     type Output = Vector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Trivector<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.yzt() * self.as_inner().xyzt()),
-            rhs.xzt() * self.as_inner().xyzt(),
-            -(rhs.xyt() * self.as_inner().xyzt()),
-            -(rhs.xyz() * self.as_inner().xyzt()),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -21086,12 +19955,7 @@ impl<T: Float> BulkContract<Unit<Trivector<T>>> for Pseudoscalar<T> {
     type Output = Vector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Trivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().yzt() * self.xyzt()),
-            rhs.as_inner().xzt() * self.xyzt(),
-            -(rhs.as_inner().xyt() * self.xyzt()),
-            -(rhs.as_inner().xyz() * self.xyzt()),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -21099,12 +19963,7 @@ impl<T: Float> BulkContract<Unit<Trivector<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Vector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Trivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().yzt() * self.as_inner().xyzt()),
-            rhs.as_inner().xzt() * self.as_inner().xyzt(),
-            -(rhs.as_inner().xyt() * self.as_inner().xyzt()),
-            -(rhs.as_inner().xyz() * self.as_inner().xyzt()),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Pseudoscalar`] with [`Vector`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -21125,12 +19984,7 @@ impl<T: Float> BulkContract<Vector<T>> for Unit<Pseudoscalar<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Vector<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.t() * self.as_inner().xyzt()),
-            -(rhs.z() * self.as_inner().xyzt()),
-            rhs.y() * self.as_inner().xyzt(),
-            -(rhs.x() * self.as_inner().xyzt()),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -21138,12 +19992,7 @@ impl<T: Float> BulkContract<Unit<Vector<T>>> for Pseudoscalar<T> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Vector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().t() * self.xyzt()),
-            -(rhs.as_inner().z() * self.xyzt()),
-            rhs.as_inner().y() * self.xyzt(),
-            -(rhs.as_inner().x() * self.xyzt()),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -21151,12 +20000,7 @@ impl<T: Float> BulkContract<Unit<Vector<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Vector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().t() * self.as_inner().xyzt()),
-            -(rhs.as_inner().z() * self.as_inner().xyzt()),
-            rhs.as_inner().y() * self.as_inner().xyzt(),
-            -(rhs.as_inner().x() * self.as_inner().xyzt()),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Scalar`] with [`Scalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -21172,7 +20016,7 @@ impl<T: Float> BulkContract<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.s() * self.as_inner().s())
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -21180,7 +20024,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.s())
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -21188,7 +20032,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.as_inner().s())
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Trivector`] with [`Bivector`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -21209,20 +20053,7 @@ impl<T: Float> BulkContract<Bivector<T>> for Unit<Trivector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Bivector<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.yz() * self.as_inner().xyz())
-                + rhs.yt() * self.as_inner().xyt()
-                + rhs.zt() * self.as_inner().xzt(),
-            -(rhs.xt() * self.as_inner().xyt())
-                + rhs.xz() * self.as_inner().xyz()
-                + rhs.zt() * self.as_inner().yzt(),
-            -(rhs.xt() * self.as_inner().xzt())
-                + -(rhs.xy() * self.as_inner().xyz())
-                + -(rhs.yt() * self.as_inner().yzt()),
-            -(rhs.xy() * self.as_inner().xyt())
-                + -(rhs.xz() * self.as_inner().xzt())
-                + -(rhs.yz() * self.as_inner().yzt()),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -21230,20 +20061,7 @@ impl<T: Float> BulkContract<Unit<Bivector<T>>> for Trivector<T> {
     type Output = Vector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Bivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().yz() * self.xyz())
-                + rhs.as_inner().yt() * self.xyt()
-                + rhs.as_inner().zt() * self.xzt(),
-            -(rhs.as_inner().xt() * self.xyt())
-                + rhs.as_inner().xz() * self.xyz()
-                + rhs.as_inner().zt() * self.yzt(),
-            -(rhs.as_inner().xt() * self.xzt())
-                + -(rhs.as_inner().xy() * self.xyz())
-                + -(rhs.as_inner().yt() * self.yzt()),
-            -(rhs.as_inner().xy() * self.xyt())
-                + -(rhs.as_inner().xz() * self.xzt())
-                + -(rhs.as_inner().yz() * self.yzt()),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -21251,20 +20069,7 @@ impl<T: Float> BulkContract<Unit<Bivector<T>>> for Unit<Trivector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Bivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().yz() * self.as_inner().xyz())
-                + rhs.as_inner().yt() * self.as_inner().xyt()
-                + rhs.as_inner().zt() * self.as_inner().xzt(),
-            -(rhs.as_inner().xt() * self.as_inner().xyt())
-                + rhs.as_inner().xz() * self.as_inner().xyz()
-                + rhs.as_inner().zt() * self.as_inner().yzt(),
-            -(rhs.as_inner().xt() * self.as_inner().xzt())
-                + -(rhs.as_inner().xy() * self.as_inner().xyz())
-                + -(rhs.as_inner().yt() * self.as_inner().yzt()),
-            -(rhs.as_inner().xy() * self.as_inner().xyt())
-                + -(rhs.as_inner().xz() * self.as_inner().xzt())
-                + -(rhs.as_inner().yz() * self.as_inner().yzt()),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Trivector`] with [`Scalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -21285,12 +20090,7 @@ impl<T: Float> BulkContract<Scalar<T>> for Unit<Trivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Scalar<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.s() * self.as_inner().xyz()),
-            -(rhs.s() * self.as_inner().xyt()),
-            -(rhs.s() * self.as_inner().xzt()),
-            -(rhs.s() * self.as_inner().yzt()),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -21298,12 +20098,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Trivector<T> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().s() * self.xyz()),
-            -(rhs.as_inner().s() * self.xyt()),
-            -(rhs.as_inner().s() * self.xzt()),
-            -(rhs.as_inner().s() * self.yzt()),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -21311,12 +20106,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Unit<Trivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().s() * self.as_inner().xyz()),
-            -(rhs.as_inner().s() * self.as_inner().xyt()),
-            -(rhs.as_inner().s() * self.as_inner().xzt()),
-            -(rhs.as_inner().s() * self.as_inner().yzt()),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Trivector`] with [`Trivector`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -21337,12 +20127,7 @@ impl<T: Float> BulkContract<Trivector<T>> for Unit<Trivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Trivector<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.xyt() * self.as_inner().xyt())
-                + -(rhs.xzt() * self.as_inner().xzt())
-                + -(rhs.yzt() * self.as_inner().yzt())
-                + rhs.xyz() * self.as_inner().xyz(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -21350,12 +20135,7 @@ impl<T: Float> BulkContract<Unit<Trivector<T>>> for Trivector<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Trivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().xyt() * self.xyt())
-                + -(rhs.as_inner().xzt() * self.xzt())
-                + -(rhs.as_inner().yzt() * self.yzt())
-                + rhs.as_inner().xyz() * self.xyz(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -21363,12 +20143,7 @@ impl<T: Float> BulkContract<Unit<Trivector<T>>> for Unit<Trivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Trivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().xyt() * self.as_inner().xyt())
-                + -(rhs.as_inner().xzt() * self.as_inner().xzt())
-                + -(rhs.as_inner().yzt() * self.as_inner().yzt())
-                + rhs.as_inner().xyz() * self.as_inner().xyz(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Trivector`] with [`Vector`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -21391,14 +20166,7 @@ impl<T: Float> BulkContract<Vector<T>> for Unit<Trivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Vector<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.t() * self.as_inner().xyt()) + rhs.z() * self.as_inner().xyz(),
-            -(rhs.t() * self.as_inner().xzt()) + -(rhs.y() * self.as_inner().xyz()),
-            -(rhs.y() * self.as_inner().xyt()) + -(rhs.z() * self.as_inner().xzt()),
-            -(rhs.t() * self.as_inner().yzt()) + rhs.x() * self.as_inner().xyz(),
-            -(rhs.z() * self.as_inner().yzt()) + rhs.x() * self.as_inner().xyt(),
-            rhs.x() * self.as_inner().xzt() + rhs.y() * self.as_inner().yzt(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -21406,14 +20174,7 @@ impl<T: Float> BulkContract<Unit<Vector<T>>> for Trivector<T> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Vector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().t() * self.xyt()) + rhs.as_inner().z() * self.xyz(),
-            -(rhs.as_inner().t() * self.xzt()) + -(rhs.as_inner().y() * self.xyz()),
-            -(rhs.as_inner().y() * self.xyt()) + -(rhs.as_inner().z() * self.xzt()),
-            -(rhs.as_inner().t() * self.yzt()) + rhs.as_inner().x() * self.xyz(),
-            -(rhs.as_inner().z() * self.yzt()) + rhs.as_inner().x() * self.xyt(),
-            rhs.as_inner().x() * self.xzt() + rhs.as_inner().y() * self.yzt(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -21421,19 +20182,7 @@ impl<T: Float> BulkContract<Unit<Vector<T>>> for Unit<Trivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Vector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().t() * self.as_inner().xyt())
-                + rhs.as_inner().z() * self.as_inner().xyz(),
-            -(rhs.as_inner().t() * self.as_inner().xzt())
-                + -(rhs.as_inner().y() * self.as_inner().xyz()),
-            -(rhs.as_inner().y() * self.as_inner().xyt())
-                + -(rhs.as_inner().z() * self.as_inner().xzt()),
-            -(rhs.as_inner().t() * self.as_inner().yzt())
-                + rhs.as_inner().x() * self.as_inner().xyz(),
-            -(rhs.as_inner().z() * self.as_inner().yzt())
-                + rhs.as_inner().x() * self.as_inner().xyt(),
-            rhs.as_inner().x() * self.as_inner().xzt() + rhs.as_inner().y() * self.as_inner().yzt(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Vector`] with [`Scalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -21454,12 +20203,7 @@ impl<T: Float> BulkContract<Scalar<T>> for Unit<Vector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Scalar<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.s() * self.as_inner().x()),
-            -(rhs.s() * self.as_inner().y()),
-            -(rhs.s() * self.as_inner().z()),
-            -(rhs.s() * self.as_inner().t()),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -21467,12 +20211,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Vector<T> {
     type Output = Vector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().s() * self.x()),
-            -(rhs.as_inner().s() * self.y()),
-            -(rhs.as_inner().s() * self.z()),
-            -(rhs.as_inner().s() * self.t()),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -21480,12 +20219,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Unit<Vector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().s() * self.as_inner().x()),
-            -(rhs.as_inner().s() * self.as_inner().y()),
-            -(rhs.as_inner().s() * self.as_inner().z()),
-            -(rhs.as_inner().s() * self.as_inner().t()),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Vector`] with [`Vector`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -21503,12 +20237,7 @@ impl<T: Float> BulkContract<Vector<T>> for Unit<Vector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Vector<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.t() * self.as_inner().t())
-                + rhs.x() * self.as_inner().x()
-                + rhs.y() * self.as_inner().y()
-                + rhs.z() * self.as_inner().z(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -21516,12 +20245,7 @@ impl<T: Float> BulkContract<Unit<Vector<T>>> for Vector<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Vector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().t() * self.t())
-                + rhs.as_inner().x() * self.x()
-                + rhs.as_inner().y() * self.y()
-                + rhs.as_inner().z() * self.z(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -21529,12 +20253,7 @@ impl<T: Float> BulkContract<Unit<Vector<T>>> for Unit<Vector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Vector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().t() * self.as_inner().t())
-                + rhs.as_inner().x() * self.as_inner().x()
-                + rhs.as_inner().y() * self.as_inner().y()
-                + rhs.as_inner().z() * self.as_inner().z(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Bivector`] with [`Bivector`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -21557,14 +20276,7 @@ impl<T: Float> WeightContract<Bivector<T>> for Unit<Bivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Bivector<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.xy() * self.as_inner().xy())
-                + -(rhs.xz() * self.as_inner().xz())
-                + -(rhs.yz() * self.as_inner().yz())
-                + rhs.xt() * self.as_inner().xt()
-                + rhs.yt() * self.as_inner().yt()
-                + rhs.zt() * self.as_inner().zt(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -21572,14 +20284,7 @@ impl<T: Float> WeightContract<Unit<Bivector<T>>> for Bivector<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().xy() * self.xy())
-                + -(rhs.as_inner().xz() * self.xz())
-                + -(rhs.as_inner().yz() * self.yz())
-                + rhs.as_inner().xt() * self.xt()
-                + rhs.as_inner().yt() * self.yt()
-                + rhs.as_inner().zt() * self.zt(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -21587,14 +20292,7 @@ impl<T: Float> WeightContract<Unit<Bivector<T>>> for Unit<Bivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().xy() * self.as_inner().xy())
-                + -(rhs.as_inner().xz() * self.as_inner().xz())
-                + -(rhs.as_inner().yz() * self.as_inner().yz())
-                + rhs.as_inner().xt() * self.as_inner().xt()
-                + rhs.as_inner().yt() * self.as_inner().yt()
-                + rhs.as_inner().zt() * self.as_inner().zt(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Bivector`] with [`Scalar`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -21617,14 +20315,7 @@ impl<T: Float> WeightContract<Scalar<T>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Scalar<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.s() * self.as_inner().xy()),
-            -(rhs.s() * self.as_inner().xz()),
-            -(rhs.s() * self.as_inner().xt()),
-            -(rhs.s() * self.as_inner().yz()),
-            -(rhs.s() * self.as_inner().yt()),
-            -(rhs.s() * self.as_inner().zt()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -21632,14 +20323,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Bivector<T> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().s() * self.xy()),
-            -(rhs.as_inner().s() * self.xz()),
-            -(rhs.as_inner().s() * self.xt()),
-            -(rhs.as_inner().s() * self.yz()),
-            -(rhs.as_inner().s() * self.yt()),
-            -(rhs.as_inner().s() * self.zt()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -21647,14 +20331,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().s() * self.as_inner().xy()),
-            -(rhs.as_inner().s() * self.as_inner().xz()),
-            -(rhs.as_inner().s() * self.as_inner().xt()),
-            -(rhs.as_inner().s() * self.as_inner().yz()),
-            -(rhs.as_inner().s() * self.as_inner().yt()),
-            -(rhs.as_inner().s() * self.as_inner().zt()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Bivector`] with [`Vector`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -21675,20 +20352,7 @@ impl<T: Float> WeightContract<Vector<T>> for Unit<Bivector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Vector<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.y() * self.as_inner().xy())
-                + -(rhs.z() * self.as_inner().xz())
-                + rhs.t() * self.as_inner().xt(),
-            -(rhs.z() * self.as_inner().yz())
-                + rhs.t() * self.as_inner().yt()
-                + rhs.x() * self.as_inner().xy(),
-            rhs.t() * self.as_inner().zt()
-                + rhs.x() * self.as_inner().xz()
-                + rhs.y() * self.as_inner().yz(),
-            rhs.x() * self.as_inner().xt()
-                + rhs.y() * self.as_inner().yt()
-                + rhs.z() * self.as_inner().zt(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -21696,20 +20360,7 @@ impl<T: Float> WeightContract<Unit<Vector<T>>> for Bivector<T> {
     type Output = Vector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Vector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().y() * self.xy())
-                + -(rhs.as_inner().z() * self.xz())
-                + rhs.as_inner().t() * self.xt(),
-            -(rhs.as_inner().z() * self.yz())
-                + rhs.as_inner().t() * self.yt()
-                + rhs.as_inner().x() * self.xy(),
-            rhs.as_inner().t() * self.zt()
-                + rhs.as_inner().x() * self.xz()
-                + rhs.as_inner().y() * self.yz(),
-            rhs.as_inner().x() * self.xt()
-                + rhs.as_inner().y() * self.yt()
-                + rhs.as_inner().z() * self.zt(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -21717,20 +20368,7 @@ impl<T: Float> WeightContract<Unit<Vector<T>>> for Unit<Bivector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Vector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().y() * self.as_inner().xy())
-                + -(rhs.as_inner().z() * self.as_inner().xz())
-                + rhs.as_inner().t() * self.as_inner().xt(),
-            -(rhs.as_inner().z() * self.as_inner().yz())
-                + rhs.as_inner().t() * self.as_inner().yt()
-                + rhs.as_inner().x() * self.as_inner().xy(),
-            rhs.as_inner().t() * self.as_inner().zt()
-                + rhs.as_inner().x() * self.as_inner().xz()
-                + rhs.as_inner().y() * self.as_inner().yz(),
-            rhs.as_inner().x() * self.as_inner().xt()
-                + rhs.as_inner().y() * self.as_inner().yt()
-                + rhs.as_inner().z() * self.as_inner().zt(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Pseudoscalar`] with [`Bivector`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -21753,14 +20391,7 @@ impl<T: Float> WeightContract<Bivector<T>> for Unit<Pseudoscalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Bivector<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.zt() * self.as_inner().xyzt(),
-            -(rhs.yt() * self.as_inner().xyzt()),
-            -(rhs.yz() * self.as_inner().xyzt()),
-            rhs.xt() * self.as_inner().xyzt(),
-            rhs.xz() * self.as_inner().xyzt(),
-            -(rhs.xy() * self.as_inner().xyzt()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -21768,14 +20399,7 @@ impl<T: Float> WeightContract<Unit<Bivector<T>>> for Pseudoscalar<T> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().zt() * self.xyzt(),
-            -(rhs.as_inner().yt() * self.xyzt()),
-            -(rhs.as_inner().yz() * self.xyzt()),
-            rhs.as_inner().xt() * self.xyzt(),
-            rhs.as_inner().xz() * self.xyzt(),
-            -(rhs.as_inner().xy() * self.xyzt()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -21783,14 +20407,7 @@ impl<T: Float> WeightContract<Unit<Bivector<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().zt() * self.as_inner().xyzt(),
-            -(rhs.as_inner().yt() * self.as_inner().xyzt()),
-            -(rhs.as_inner().yz() * self.as_inner().xyzt()),
-            rhs.as_inner().xt() * self.as_inner().xyzt(),
-            rhs.as_inner().xz() * self.as_inner().xyzt(),
-            -(rhs.as_inner().xy() * self.as_inner().xyzt()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Pseudoscalar`] with [`Pseudoscalar`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -21806,7 +20423,7 @@ impl<T: Float> WeightContract<Pseudoscalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Pseudoscalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.xyzt() * self.as_inner().xyzt())
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -21814,7 +20431,7 @@ impl<T: Float> WeightContract<Unit<Pseudoscalar<T>>> for Pseudoscalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().xyzt() * self.xyzt())
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -21822,7 +20439,7 @@ impl<T: Float> WeightContract<Unit<Pseudoscalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().xyzt() * self.as_inner().xyzt())
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Pseudoscalar`] with [`Scalar`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -21838,7 +20455,7 @@ impl<T: Float> WeightContract<Scalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Scalar<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(-(rhs.s() * self.as_inner().xyzt()))
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -21846,7 +20463,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Pseudoscalar<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(-(rhs.as_inner().s() * self.xyzt()))
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -21854,7 +20471,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(-(rhs.as_inner().s() * self.as_inner().xyzt()))
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Pseudoscalar`] with [`Trivector`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -21875,12 +20492,7 @@ impl<T: Float> WeightContract<Trivector<T>> for Unit<Pseudoscalar<T>> {
     type Output = Vector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Trivector<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.yzt() * self.as_inner().xyzt(),
-            -(rhs.xzt() * self.as_inner().xyzt()),
-            rhs.xyt() * self.as_inner().xyzt(),
-            rhs.xyz() * self.as_inner().xyzt(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -21888,12 +20500,7 @@ impl<T: Float> WeightContract<Unit<Trivector<T>>> for Pseudoscalar<T> {
     type Output = Vector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Trivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.as_inner().yzt() * self.xyzt(),
-            -(rhs.as_inner().xzt() * self.xyzt()),
-            rhs.as_inner().xyt() * self.xyzt(),
-            rhs.as_inner().xyz() * self.xyzt(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -21901,12 +20508,7 @@ impl<T: Float> WeightContract<Unit<Trivector<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Vector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Trivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.as_inner().yzt() * self.as_inner().xyzt(),
-            -(rhs.as_inner().xzt() * self.as_inner().xyzt()),
-            rhs.as_inner().xyt() * self.as_inner().xyzt(),
-            rhs.as_inner().xyz() * self.as_inner().xyzt(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Pseudoscalar`] with [`Vector`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -21927,12 +20529,7 @@ impl<T: Float> WeightContract<Vector<T>> for Unit<Pseudoscalar<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Vector<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.t() * self.as_inner().xyzt(),
-            rhs.z() * self.as_inner().xyzt(),
-            -(rhs.y() * self.as_inner().xyzt()),
-            rhs.x() * self.as_inner().xyzt(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -21940,12 +20537,7 @@ impl<T: Float> WeightContract<Unit<Vector<T>>> for Pseudoscalar<T> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Vector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().t() * self.xyzt(),
-            rhs.as_inner().z() * self.xyzt(),
-            -(rhs.as_inner().y() * self.xyzt()),
-            rhs.as_inner().x() * self.xyzt(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -21953,12 +20545,7 @@ impl<T: Float> WeightContract<Unit<Vector<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Vector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().t() * self.as_inner().xyzt(),
-            rhs.as_inner().z() * self.as_inner().xyzt(),
-            -(rhs.as_inner().y() * self.as_inner().xyzt()),
-            rhs.as_inner().x() * self.as_inner().xyzt(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Scalar`] with [`Scalar`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -21974,7 +20561,7 @@ impl<T: Float> WeightContract<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.s() * self.as_inner().s()))
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -21982,7 +20569,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().s() * self.s()))
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -21990,7 +20577,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().s() * self.as_inner().s()))
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Trivector`] with [`Bivector`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -22011,20 +20598,7 @@ impl<T: Float> WeightContract<Bivector<T>> for Unit<Trivector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Bivector<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.yt() * self.as_inner().xyt())
-                + -(rhs.zt() * self.as_inner().xzt())
-                + rhs.yz() * self.as_inner().xyz(),
-            -(rhs.xz() * self.as_inner().xyz())
-                + -(rhs.zt() * self.as_inner().yzt())
-                + rhs.xt() * self.as_inner().xyt(),
-            rhs.xt() * self.as_inner().xzt()
-                + rhs.xy() * self.as_inner().xyz()
-                + rhs.yt() * self.as_inner().yzt(),
-            rhs.xy() * self.as_inner().xyt()
-                + rhs.xz() * self.as_inner().xzt()
-                + rhs.yz() * self.as_inner().yzt(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -22032,20 +20606,7 @@ impl<T: Float> WeightContract<Unit<Bivector<T>>> for Trivector<T> {
     type Output = Vector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Bivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().yt() * self.xyt())
-                + -(rhs.as_inner().zt() * self.xzt())
-                + rhs.as_inner().yz() * self.xyz(),
-            -(rhs.as_inner().xz() * self.xyz())
-                + -(rhs.as_inner().zt() * self.yzt())
-                + rhs.as_inner().xt() * self.xyt(),
-            rhs.as_inner().xt() * self.xzt()
-                + rhs.as_inner().xy() * self.xyz()
-                + rhs.as_inner().yt() * self.yzt(),
-            rhs.as_inner().xy() * self.xyt()
-                + rhs.as_inner().xz() * self.xzt()
-                + rhs.as_inner().yz() * self.yzt(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -22053,20 +20614,7 @@ impl<T: Float> WeightContract<Unit<Bivector<T>>> for Unit<Trivector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Bivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().yt() * self.as_inner().xyt())
-                + -(rhs.as_inner().zt() * self.as_inner().xzt())
-                + rhs.as_inner().yz() * self.as_inner().xyz(),
-            -(rhs.as_inner().xz() * self.as_inner().xyz())
-                + -(rhs.as_inner().zt() * self.as_inner().yzt())
-                + rhs.as_inner().xt() * self.as_inner().xyt(),
-            rhs.as_inner().xt() * self.as_inner().xzt()
-                + rhs.as_inner().xy() * self.as_inner().xyz()
-                + rhs.as_inner().yt() * self.as_inner().yzt(),
-            rhs.as_inner().xy() * self.as_inner().xyt()
-                + rhs.as_inner().xz() * self.as_inner().xzt()
-                + rhs.as_inner().yz() * self.as_inner().yzt(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Trivector`] with [`Scalar`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -22087,12 +20635,7 @@ impl<T: Float> WeightContract<Scalar<T>> for Unit<Trivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Scalar<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.s() * self.as_inner().xyz(),
-            rhs.s() * self.as_inner().xyt(),
-            rhs.s() * self.as_inner().xzt(),
-            rhs.s() * self.as_inner().yzt(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -22100,12 +20643,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Trivector<T> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().s() * self.xyz(),
-            rhs.as_inner().s() * self.xyt(),
-            rhs.as_inner().s() * self.xzt(),
-            rhs.as_inner().s() * self.yzt(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -22113,12 +20651,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Unit<Trivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().xyz(),
-            rhs.as_inner().s() * self.as_inner().xyt(),
-            rhs.as_inner().s() * self.as_inner().xzt(),
-            rhs.as_inner().s() * self.as_inner().yzt(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Trivector`] with [`Trivector`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -22139,12 +20672,7 @@ impl<T: Float> WeightContract<Trivector<T>> for Unit<Trivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Trivector<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.xyz() * self.as_inner().xyz())
-                + rhs.xyt() * self.as_inner().xyt()
-                + rhs.xzt() * self.as_inner().xzt()
-                + rhs.yzt() * self.as_inner().yzt(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -22152,12 +20680,7 @@ impl<T: Float> WeightContract<Unit<Trivector<T>>> for Trivector<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Trivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().xyz() * self.xyz())
-                + rhs.as_inner().xyt() * self.xyt()
-                + rhs.as_inner().xzt() * self.xzt()
-                + rhs.as_inner().yzt() * self.yzt(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -22165,12 +20688,7 @@ impl<T: Float> WeightContract<Unit<Trivector<T>>> for Unit<Trivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Trivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().xyz() * self.as_inner().xyz())
-                + rhs.as_inner().xyt() * self.as_inner().xyt()
-                + rhs.as_inner().xzt() * self.as_inner().xzt()
-                + rhs.as_inner().yzt() * self.as_inner().yzt(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Trivector`] with [`Vector`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -22193,14 +20711,7 @@ impl<T: Float> WeightContract<Vector<T>> for Unit<Trivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Vector<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.z() * self.as_inner().xyz()) + rhs.t() * self.as_inner().xyt(),
-            rhs.t() * self.as_inner().xzt() + rhs.y() * self.as_inner().xyz(),
-            rhs.y() * self.as_inner().xyt() + rhs.z() * self.as_inner().xzt(),
-            -(rhs.x() * self.as_inner().xyz()) + rhs.t() * self.as_inner().yzt(),
-            -(rhs.x() * self.as_inner().xyt()) + rhs.z() * self.as_inner().yzt(),
-            -(rhs.x() * self.as_inner().xzt()) + -(rhs.y() * self.as_inner().yzt()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -22208,14 +20719,7 @@ impl<T: Float> WeightContract<Unit<Vector<T>>> for Trivector<T> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Vector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().z() * self.xyz()) + rhs.as_inner().t() * self.xyt(),
-            rhs.as_inner().t() * self.xzt() + rhs.as_inner().y() * self.xyz(),
-            rhs.as_inner().y() * self.xyt() + rhs.as_inner().z() * self.xzt(),
-            -(rhs.as_inner().x() * self.xyz()) + rhs.as_inner().t() * self.yzt(),
-            -(rhs.as_inner().x() * self.xyt()) + rhs.as_inner().z() * self.yzt(),
-            -(rhs.as_inner().x() * self.xzt()) + -(rhs.as_inner().y() * self.yzt()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -22223,18 +20727,7 @@ impl<T: Float> WeightContract<Unit<Vector<T>>> for Unit<Trivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Vector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().z() * self.as_inner().xyz())
-                + rhs.as_inner().t() * self.as_inner().xyt(),
-            rhs.as_inner().t() * self.as_inner().xzt() + rhs.as_inner().y() * self.as_inner().xyz(),
-            rhs.as_inner().y() * self.as_inner().xyt() + rhs.as_inner().z() * self.as_inner().xzt(),
-            -(rhs.as_inner().x() * self.as_inner().xyz())
-                + rhs.as_inner().t() * self.as_inner().yzt(),
-            -(rhs.as_inner().x() * self.as_inner().xyt())
-                + rhs.as_inner().z() * self.as_inner().yzt(),
-            -(rhs.as_inner().x() * self.as_inner().xzt())
-                + -(rhs.as_inner().y() * self.as_inner().yzt()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Vector`] with [`Scalar`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -22255,12 +20748,7 @@ impl<T: Float> WeightContract<Scalar<T>> for Unit<Vector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Scalar<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.s() * self.as_inner().x(),
-            rhs.s() * self.as_inner().y(),
-            rhs.s() * self.as_inner().z(),
-            rhs.s() * self.as_inner().t(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -22268,12 +20756,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Vector<T> {
     type Output = Vector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.as_inner().s() * self.x(),
-            rhs.as_inner().s() * self.y(),
-            rhs.as_inner().s() * self.z(),
-            rhs.as_inner().s() * self.t(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -22281,12 +20764,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Unit<Vector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().x(),
-            rhs.as_inner().s() * self.as_inner().y(),
-            rhs.as_inner().s() * self.as_inner().z(),
-            rhs.as_inner().s() * self.as_inner().t(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Vector`] with [`Vector`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -22307,12 +20785,7 @@ impl<T: Float> WeightContract<Vector<T>> for Unit<Vector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Vector<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.x() * self.as_inner().x())
-                + -(rhs.y() * self.as_inner().y())
-                + -(rhs.z() * self.as_inner().z())
-                + rhs.t() * self.as_inner().t(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -22320,12 +20793,7 @@ impl<T: Float> WeightContract<Unit<Vector<T>>> for Vector<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Vector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().x() * self.x())
-                + -(rhs.as_inner().y() * self.y())
-                + -(rhs.as_inner().z() * self.z())
-                + rhs.as_inner().t() * self.t(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -22333,12 +20801,7 @@ impl<T: Float> WeightContract<Unit<Vector<T>>> for Unit<Vector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Vector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().x() * self.as_inner().x())
-                + -(rhs.as_inner().y() * self.as_inner().y())
-                + -(rhs.as_inner().z() * self.as_inner().z())
-                + rhs.as_inner().t() * self.as_inner().t(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Bivector`] with [`Bivector`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -22361,14 +20824,7 @@ impl<T: Float> BulkExpand<Bivector<T>> for Unit<Bivector<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Bivector<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.xt() * self.as_inner().xt())
-                + -(rhs.yt() * self.as_inner().yt())
-                + -(rhs.zt() * self.as_inner().zt())
-                + rhs.xy() * self.as_inner().xy()
-                + rhs.xz() * self.as_inner().xz()
-                + rhs.yz() * self.as_inner().yz(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -22376,14 +20832,7 @@ impl<T: Float> BulkExpand<Unit<Bivector<T>>> for Bivector<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Bivector<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().xt() * self.xt())
-                + -(rhs.as_inner().yt() * self.yt())
-                + -(rhs.as_inner().zt() * self.zt())
-                + rhs.as_inner().xy() * self.xy()
-                + rhs.as_inner().xz() * self.xz()
-                + rhs.as_inner().yz() * self.yz(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -22391,14 +20840,7 @@ impl<T: Float> BulkExpand<Unit<Bivector<T>>> for Unit<Bivector<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Bivector<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().xt() * self.as_inner().xt())
-                + -(rhs.as_inner().yt() * self.as_inner().yt())
-                + -(rhs.as_inner().zt() * self.as_inner().zt())
-                + rhs.as_inner().xy() * self.as_inner().xy()
-                + rhs.as_inner().xz() * self.as_inner().xz()
-                + rhs.as_inner().yz() * self.as_inner().yz(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Bivector`] with [`Pseudoscalar`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -22421,14 +20863,7 @@ impl<T: Float> BulkExpand<Pseudoscalar<T>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Pseudoscalar<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.xyzt() * self.as_inner().xy()),
-            -(rhs.xyzt() * self.as_inner().xz()),
-            -(rhs.xyzt() * self.as_inner().xt()),
-            -(rhs.xyzt() * self.as_inner().yz()),
-            -(rhs.xyzt() * self.as_inner().yt()),
-            -(rhs.xyzt() * self.as_inner().zt()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -22436,14 +20871,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Bivector<T> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().xyzt() * self.xy()),
-            -(rhs.as_inner().xyzt() * self.xz()),
-            -(rhs.as_inner().xyzt() * self.xt()),
-            -(rhs.as_inner().xyzt() * self.yz()),
-            -(rhs.as_inner().xyzt() * self.yt()),
-            -(rhs.as_inner().xyzt() * self.zt()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -22451,14 +20879,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().xyzt() * self.as_inner().xy()),
-            -(rhs.as_inner().xyzt() * self.as_inner().xz()),
-            -(rhs.as_inner().xyzt() * self.as_inner().xt()),
-            -(rhs.as_inner().xyzt() * self.as_inner().yz()),
-            -(rhs.as_inner().xyzt() * self.as_inner().yt()),
-            -(rhs.as_inner().xyzt() * self.as_inner().zt()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Bivector`] with [`Trivector`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -22479,20 +20900,7 @@ impl<T: Float> BulkExpand<Trivector<T>> for Unit<Bivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Trivector<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.xyt() * self.as_inner().xy()
-                + rhs.xzt() * self.as_inner().xz()
-                + rhs.yzt() * self.as_inner().yz(),
-            rhs.xyz() * self.as_inner().xy()
-                + rhs.xzt() * self.as_inner().xt()
-                + rhs.yzt() * self.as_inner().yt(),
-            -(rhs.xyt() * self.as_inner().xt())
-                + rhs.xyz() * self.as_inner().xz()
-                + rhs.yzt() * self.as_inner().zt(),
-            -(rhs.xyt() * self.as_inner().yt())
-                + -(rhs.xzt() * self.as_inner().zt())
-                + rhs.xyz() * self.as_inner().yz(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -22500,20 +20908,7 @@ impl<T: Float> BulkExpand<Unit<Trivector<T>>> for Bivector<T> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Trivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().xyt() * self.xy()
-                + rhs.as_inner().xzt() * self.xz()
-                + rhs.as_inner().yzt() * self.yz(),
-            rhs.as_inner().xyz() * self.xy()
-                + rhs.as_inner().xzt() * self.xt()
-                + rhs.as_inner().yzt() * self.yt(),
-            -(rhs.as_inner().xyt() * self.xt())
-                + rhs.as_inner().xyz() * self.xz()
-                + rhs.as_inner().yzt() * self.zt(),
-            -(rhs.as_inner().xyt() * self.yt())
-                + -(rhs.as_inner().xzt() * self.zt())
-                + rhs.as_inner().xyz() * self.yz(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -22521,20 +20916,7 @@ impl<T: Float> BulkExpand<Unit<Trivector<T>>> for Unit<Bivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Trivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().xyt() * self.as_inner().xy()
-                + rhs.as_inner().xzt() * self.as_inner().xz()
-                + rhs.as_inner().yzt() * self.as_inner().yz(),
-            rhs.as_inner().xyz() * self.as_inner().xy()
-                + rhs.as_inner().xzt() * self.as_inner().xt()
-                + rhs.as_inner().yzt() * self.as_inner().yt(),
-            -(rhs.as_inner().xyt() * self.as_inner().xt())
-                + rhs.as_inner().xyz() * self.as_inner().xz()
-                + rhs.as_inner().yzt() * self.as_inner().zt(),
-            -(rhs.as_inner().xyt() * self.as_inner().yt())
-                + -(rhs.as_inner().xzt() * self.as_inner().zt())
-                + rhs.as_inner().xyz() * self.as_inner().yz(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Pseudoscalar`] with [`Pseudoscalar`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -22550,7 +20932,7 @@ impl<T: Float> BulkExpand<Pseudoscalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Pseudoscalar<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(-(rhs.xyzt() * self.as_inner().xyzt()))
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -22558,7 +20940,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Pseudoscalar<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(-(rhs.as_inner().xyzt() * self.xyzt()))
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -22566,7 +20948,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(-(rhs.as_inner().xyzt() * self.as_inner().xyzt()))
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Scalar`] with [`Bivector`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -22589,14 +20971,7 @@ impl<T: Float> BulkExpand<Bivector<T>> for Unit<Scalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Bivector<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.zt() * self.as_inner().s()),
-            rhs.yt() * self.as_inner().s(),
-            rhs.yz() * self.as_inner().s(),
-            -(rhs.xt() * self.as_inner().s()),
-            -(rhs.xz() * self.as_inner().s()),
-            rhs.xy() * self.as_inner().s(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -22604,14 +20979,7 @@ impl<T: Float> BulkExpand<Unit<Bivector<T>>> for Scalar<T> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().zt() * self.s()),
-            rhs.as_inner().yt() * self.s(),
-            rhs.as_inner().yz() * self.s(),
-            -(rhs.as_inner().xt() * self.s()),
-            -(rhs.as_inner().xz() * self.s()),
-            rhs.as_inner().xy() * self.s(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -22619,14 +20987,7 @@ impl<T: Float> BulkExpand<Unit<Bivector<T>>> for Unit<Scalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().zt() * self.as_inner().s()),
-            rhs.as_inner().yt() * self.as_inner().s(),
-            rhs.as_inner().yz() * self.as_inner().s(),
-            -(rhs.as_inner().xt() * self.as_inner().s()),
-            -(rhs.as_inner().xz() * self.as_inner().s()),
-            rhs.as_inner().xy() * self.as_inner().s(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Scalar`] with [`Pseudoscalar`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -22642,7 +21003,7 @@ impl<T: Float> BulkExpand<Pseudoscalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Pseudoscalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.xyzt() * self.as_inner().s()))
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -22650,7 +21011,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().xyzt() * self.s()))
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -22658,7 +21019,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().xyzt() * self.as_inner().s()))
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Scalar`] with [`Scalar`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -22674,7 +21035,7 @@ impl<T: Float> BulkExpand<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Scalar<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.s() * self.as_inner().s())
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -22682,7 +21043,7 @@ impl<T: Float> BulkExpand<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().s() * self.s())
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -22690,7 +21051,7 @@ impl<T: Float> BulkExpand<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().s() * self.as_inner().s())
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Scalar`] with [`Trivector`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -22711,12 +21072,7 @@ impl<T: Float> BulkExpand<Trivector<T>> for Unit<Scalar<T>> {
     type Output = Vector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Trivector<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.yzt() * self.as_inner().s(),
-            -(rhs.xzt() * self.as_inner().s()),
-            rhs.xyt() * self.as_inner().s(),
-            rhs.xyz() * self.as_inner().s(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -22724,12 +21080,7 @@ impl<T: Float> BulkExpand<Unit<Trivector<T>>> for Scalar<T> {
     type Output = Vector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Trivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.as_inner().yzt() * self.s(),
-            -(rhs.as_inner().xzt() * self.s()),
-            rhs.as_inner().xyt() * self.s(),
-            rhs.as_inner().xyz() * self.s(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -22737,12 +21088,7 @@ impl<T: Float> BulkExpand<Unit<Trivector<T>>> for Unit<Scalar<T>> {
     type Output = Vector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Trivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.as_inner().yzt() * self.as_inner().s(),
-            -(rhs.as_inner().xzt() * self.as_inner().s()),
-            rhs.as_inner().xyt() * self.as_inner().s(),
-            rhs.as_inner().xyz() * self.as_inner().s(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Scalar`] with [`Vector`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -22763,12 +21109,7 @@ impl<T: Float> BulkExpand<Vector<T>> for Unit<Scalar<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Vector<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.t() * self.as_inner().s(),
-            rhs.z() * self.as_inner().s(),
-            -(rhs.y() * self.as_inner().s()),
-            rhs.x() * self.as_inner().s(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -22776,12 +21117,7 @@ impl<T: Float> BulkExpand<Unit<Vector<T>>> for Scalar<T> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Vector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().t() * self.s(),
-            rhs.as_inner().z() * self.s(),
-            -(rhs.as_inner().y() * self.s()),
-            rhs.as_inner().x() * self.s(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -22789,12 +21125,7 @@ impl<T: Float> BulkExpand<Unit<Vector<T>>> for Unit<Scalar<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Vector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().t() * self.as_inner().s(),
-            rhs.as_inner().z() * self.as_inner().s(),
-            -(rhs.as_inner().y() * self.as_inner().s()),
-            rhs.as_inner().x() * self.as_inner().s(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Trivector`] with [`Pseudoscalar`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -22815,12 +21146,7 @@ impl<T: Float> BulkExpand<Pseudoscalar<T>> for Unit<Trivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Pseudoscalar<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.xyzt() * self.as_inner().xyz()),
-            -(rhs.xyzt() * self.as_inner().xyt()),
-            -(rhs.xyzt() * self.as_inner().xzt()),
-            -(rhs.xyzt() * self.as_inner().yzt()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -22828,12 +21154,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Trivector<T> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().xyzt() * self.xyz()),
-            -(rhs.as_inner().xyzt() * self.xyt()),
-            -(rhs.as_inner().xyzt() * self.xzt()),
-            -(rhs.as_inner().xyzt() * self.yzt()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -22841,12 +21162,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Unit<Trivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().xyzt() * self.as_inner().xyz()),
-            -(rhs.as_inner().xyzt() * self.as_inner().xyt()),
-            -(rhs.as_inner().xyzt() * self.as_inner().xzt()),
-            -(rhs.as_inner().xyzt() * self.as_inner().yzt()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Trivector`] with [`Trivector`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -22867,12 +21183,7 @@ impl<T: Float> BulkExpand<Trivector<T>> for Unit<Trivector<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Trivector<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.xyt() * self.as_inner().xyt())
-                + -(rhs.xzt() * self.as_inner().xzt())
-                + -(rhs.yzt() * self.as_inner().yzt())
-                + rhs.xyz() * self.as_inner().xyz(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -22880,12 +21191,7 @@ impl<T: Float> BulkExpand<Unit<Trivector<T>>> for Trivector<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Trivector<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().xyt() * self.xyt())
-                + -(rhs.as_inner().xzt() * self.xzt())
-                + -(rhs.as_inner().yzt() * self.yzt())
-                + rhs.as_inner().xyz() * self.xyz(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -22893,12 +21199,7 @@ impl<T: Float> BulkExpand<Unit<Trivector<T>>> for Unit<Trivector<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Trivector<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().xyt() * self.as_inner().xyt())
-                + -(rhs.as_inner().xzt() * self.as_inner().xzt())
-                + -(rhs.as_inner().yzt() * self.as_inner().yzt())
-                + rhs.as_inner().xyz() * self.as_inner().xyz(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Vector`] with [`Bivector`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -22919,20 +21220,7 @@ impl<T: Float> BulkExpand<Bivector<T>> for Unit<Vector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Bivector<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.xt() * self.as_inner().x())
-                + -(rhs.yt() * self.as_inner().y())
-                + -(rhs.zt() * self.as_inner().z()),
-            -(rhs.xz() * self.as_inner().x())
-                + -(rhs.yz() * self.as_inner().y())
-                + -(rhs.zt() * self.as_inner().t()),
-            -(rhs.yz() * self.as_inner().z())
-                + rhs.xy() * self.as_inner().x()
-                + rhs.yt() * self.as_inner().t(),
-            -(rhs.xt() * self.as_inner().t())
-                + rhs.xy() * self.as_inner().y()
-                + rhs.xz() * self.as_inner().z(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -22940,20 +21228,7 @@ impl<T: Float> BulkExpand<Unit<Bivector<T>>> for Vector<T> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Bivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().xt() * self.x())
-                + -(rhs.as_inner().yt() * self.y())
-                + -(rhs.as_inner().zt() * self.z()),
-            -(rhs.as_inner().xz() * self.x())
-                + -(rhs.as_inner().yz() * self.y())
-                + -(rhs.as_inner().zt() * self.t()),
-            -(rhs.as_inner().yz() * self.z())
-                + rhs.as_inner().xy() * self.x()
-                + rhs.as_inner().yt() * self.t(),
-            -(rhs.as_inner().xt() * self.t())
-                + rhs.as_inner().xy() * self.y()
-                + rhs.as_inner().xz() * self.z(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -22961,20 +21236,7 @@ impl<T: Float> BulkExpand<Unit<Bivector<T>>> for Unit<Vector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Bivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().xt() * self.as_inner().x())
-                + -(rhs.as_inner().yt() * self.as_inner().y())
-                + -(rhs.as_inner().zt() * self.as_inner().z()),
-            -(rhs.as_inner().xz() * self.as_inner().x())
-                + -(rhs.as_inner().yz() * self.as_inner().y())
-                + -(rhs.as_inner().zt() * self.as_inner().t()),
-            -(rhs.as_inner().yz() * self.as_inner().z())
-                + rhs.as_inner().xy() * self.as_inner().x()
-                + rhs.as_inner().yt() * self.as_inner().t(),
-            -(rhs.as_inner().xt() * self.as_inner().t())
-                + rhs.as_inner().xy() * self.as_inner().y()
-                + rhs.as_inner().xz() * self.as_inner().z(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Vector`] with [`Pseudoscalar`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -22995,12 +21257,7 @@ impl<T: Float> BulkExpand<Pseudoscalar<T>> for Unit<Vector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Pseudoscalar<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.xyzt() * self.as_inner().x()),
-            -(rhs.xyzt() * self.as_inner().y()),
-            -(rhs.xyzt() * self.as_inner().z()),
-            -(rhs.xyzt() * self.as_inner().t()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -23008,12 +21265,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Vector<T> {
     type Output = Vector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().xyzt() * self.x()),
-            -(rhs.as_inner().xyzt() * self.y()),
-            -(rhs.as_inner().xyzt() * self.z()),
-            -(rhs.as_inner().xyzt() * self.t()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -23021,12 +21273,7 @@ impl<T: Float> BulkExpand<Unit<Pseudoscalar<T>>> for Unit<Vector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().xyzt() * self.as_inner().x()),
-            -(rhs.as_inner().xyzt() * self.as_inner().y()),
-            -(rhs.as_inner().xyzt() * self.as_inner().z()),
-            -(rhs.as_inner().xyzt() * self.as_inner().t()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Vector`] with [`Trivector`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -23049,14 +21296,7 @@ impl<T: Float> BulkExpand<Trivector<T>> for Unit<Vector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Trivector<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.xzt() * self.as_inner().x()) + -(rhs.yzt() * self.as_inner().y()),
-            -(rhs.yzt() * self.as_inner().z()) + rhs.xyt() * self.as_inner().x(),
-            -(rhs.yzt() * self.as_inner().t()) + rhs.xyz() * self.as_inner().x(),
-            rhs.xyt() * self.as_inner().y() + rhs.xzt() * self.as_inner().z(),
-            rhs.xyz() * self.as_inner().y() + rhs.xzt() * self.as_inner().t(),
-            -(rhs.xyt() * self.as_inner().t()) + rhs.xyz() * self.as_inner().z(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -23064,14 +21304,7 @@ impl<T: Float> BulkExpand<Unit<Trivector<T>>> for Vector<T> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Trivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().xzt() * self.x()) + -(rhs.as_inner().yzt() * self.y()),
-            -(rhs.as_inner().yzt() * self.z()) + rhs.as_inner().xyt() * self.x(),
-            -(rhs.as_inner().yzt() * self.t()) + rhs.as_inner().xyz() * self.x(),
-            rhs.as_inner().xyt() * self.y() + rhs.as_inner().xzt() * self.z(),
-            rhs.as_inner().xyz() * self.y() + rhs.as_inner().xzt() * self.t(),
-            -(rhs.as_inner().xyt() * self.t()) + rhs.as_inner().xyz() * self.z(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -23079,18 +21312,7 @@ impl<T: Float> BulkExpand<Unit<Trivector<T>>> for Unit<Vector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Trivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().xzt() * self.as_inner().x())
-                + -(rhs.as_inner().yzt() * self.as_inner().y()),
-            -(rhs.as_inner().yzt() * self.as_inner().z())
-                + rhs.as_inner().xyt() * self.as_inner().x(),
-            -(rhs.as_inner().yzt() * self.as_inner().t())
-                + rhs.as_inner().xyz() * self.as_inner().x(),
-            rhs.as_inner().xyt() * self.as_inner().y() + rhs.as_inner().xzt() * self.as_inner().z(),
-            rhs.as_inner().xyz() * self.as_inner().y() + rhs.as_inner().xzt() * self.as_inner().t(),
-            -(rhs.as_inner().xyt() * self.as_inner().t())
-                + rhs.as_inner().xyz() * self.as_inner().z(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Vector`] with [`Vector`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -23108,12 +21330,7 @@ impl<T: Float> BulkExpand<Vector<T>> for Unit<Vector<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Vector<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.t() * self.as_inner().t())
-                + rhs.x() * self.as_inner().x()
-                + rhs.y() * self.as_inner().y()
-                + rhs.z() * self.as_inner().z(),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -23121,12 +21338,7 @@ impl<T: Float> BulkExpand<Unit<Vector<T>>> for Vector<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Vector<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().t() * self.t())
-                + rhs.as_inner().x() * self.x()
-                + rhs.as_inner().y() * self.y()
-                + rhs.as_inner().z() * self.z(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -23134,12 +21346,7 @@ impl<T: Float> BulkExpand<Unit<Vector<T>>> for Unit<Vector<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Vector<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().t() * self.as_inner().t())
-                + rhs.as_inner().x() * self.as_inner().x()
-                + rhs.as_inner().y() * self.as_inner().y()
-                + rhs.as_inner().z() * self.as_inner().z(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Bivector`] with [`Bivector`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -23162,14 +21369,7 @@ impl<T: Float> WeightExpand<Bivector<T>> for Unit<Bivector<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Bivector<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.xy() * self.as_inner().xy())
-                + -(rhs.xz() * self.as_inner().xz())
-                + -(rhs.yz() * self.as_inner().yz())
-                + rhs.xt() * self.as_inner().xt()
-                + rhs.yt() * self.as_inner().yt()
-                + rhs.zt() * self.as_inner().zt(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -23177,14 +21377,7 @@ impl<T: Float> WeightExpand<Unit<Bivector<T>>> for Bivector<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Bivector<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().xy() * self.xy())
-                + -(rhs.as_inner().xz() * self.xz())
-                + -(rhs.as_inner().yz() * self.yz())
-                + rhs.as_inner().xt() * self.xt()
-                + rhs.as_inner().yt() * self.yt()
-                + rhs.as_inner().zt() * self.zt(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -23192,14 +21385,7 @@ impl<T: Float> WeightExpand<Unit<Bivector<T>>> for Unit<Bivector<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Bivector<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().xy() * self.as_inner().xy())
-                + -(rhs.as_inner().xz() * self.as_inner().xz())
-                + -(rhs.as_inner().yz() * self.as_inner().yz())
-                + rhs.as_inner().xt() * self.as_inner().xt()
-                + rhs.as_inner().yt() * self.as_inner().yt()
-                + rhs.as_inner().zt() * self.as_inner().zt(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Bivector`] with [`Pseudoscalar`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -23222,14 +21408,7 @@ impl<T: Float> WeightExpand<Pseudoscalar<T>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Pseudoscalar<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.xyzt() * self.as_inner().xy(),
-            rhs.xyzt() * self.as_inner().xz(),
-            rhs.xyzt() * self.as_inner().xt(),
-            rhs.xyzt() * self.as_inner().yz(),
-            rhs.xyzt() * self.as_inner().yt(),
-            rhs.xyzt() * self.as_inner().zt(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -23237,14 +21416,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Bivector<T> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().xyzt() * self.xy(),
-            rhs.as_inner().xyzt() * self.xz(),
-            rhs.as_inner().xyzt() * self.xt(),
-            rhs.as_inner().xyzt() * self.yz(),
-            rhs.as_inner().xyzt() * self.yt(),
-            rhs.as_inner().xyzt() * self.zt(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -23252,14 +21424,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().xyzt() * self.as_inner().xy(),
-            rhs.as_inner().xyzt() * self.as_inner().xz(),
-            rhs.as_inner().xyzt() * self.as_inner().xt(),
-            rhs.as_inner().xyzt() * self.as_inner().yz(),
-            rhs.as_inner().xyzt() * self.as_inner().yt(),
-            rhs.as_inner().xyzt() * self.as_inner().zt(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Bivector`] with [`Trivector`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -23280,20 +21445,7 @@ impl<T: Float> WeightExpand<Trivector<T>> for Unit<Bivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Trivector<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.xyt() * self.as_inner().xy())
-                + -(rhs.xzt() * self.as_inner().xz())
-                + -(rhs.yzt() * self.as_inner().yz()),
-            -(rhs.xyz() * self.as_inner().xy())
-                + -(rhs.xzt() * self.as_inner().xt())
-                + -(rhs.yzt() * self.as_inner().yt()),
-            -(rhs.xyz() * self.as_inner().xz())
-                + -(rhs.yzt() * self.as_inner().zt())
-                + rhs.xyt() * self.as_inner().xt(),
-            -(rhs.xyz() * self.as_inner().yz())
-                + rhs.xyt() * self.as_inner().yt()
-                + rhs.xzt() * self.as_inner().zt(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -23301,20 +21453,7 @@ impl<T: Float> WeightExpand<Unit<Trivector<T>>> for Bivector<T> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Trivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().xyt() * self.xy())
-                + -(rhs.as_inner().xzt() * self.xz())
-                + -(rhs.as_inner().yzt() * self.yz()),
-            -(rhs.as_inner().xyz() * self.xy())
-                + -(rhs.as_inner().xzt() * self.xt())
-                + -(rhs.as_inner().yzt() * self.yt()),
-            -(rhs.as_inner().xyz() * self.xz())
-                + -(rhs.as_inner().yzt() * self.zt())
-                + rhs.as_inner().xyt() * self.xt(),
-            -(rhs.as_inner().xyz() * self.yz())
-                + rhs.as_inner().xyt() * self.yt()
-                + rhs.as_inner().xzt() * self.zt(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -23322,20 +21461,7 @@ impl<T: Float> WeightExpand<Unit<Trivector<T>>> for Unit<Bivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Trivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().xyt() * self.as_inner().xy())
-                + -(rhs.as_inner().xzt() * self.as_inner().xz())
-                + -(rhs.as_inner().yzt() * self.as_inner().yz()),
-            -(rhs.as_inner().xyz() * self.as_inner().xy())
-                + -(rhs.as_inner().xzt() * self.as_inner().xt())
-                + -(rhs.as_inner().yzt() * self.as_inner().yt()),
-            -(rhs.as_inner().xyz() * self.as_inner().xz())
-                + -(rhs.as_inner().yzt() * self.as_inner().zt())
-                + rhs.as_inner().xyt() * self.as_inner().xt(),
-            -(rhs.as_inner().xyz() * self.as_inner().yz())
-                + rhs.as_inner().xyt() * self.as_inner().yt()
-                + rhs.as_inner().xzt() * self.as_inner().zt(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Pseudoscalar`] with [`Pseudoscalar`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -23351,7 +21477,7 @@ impl<T: Float> WeightExpand<Pseudoscalar<T>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Pseudoscalar<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.xyzt() * self.as_inner().xyzt())
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -23359,7 +21485,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Pseudoscalar<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().xyzt() * self.xyzt())
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -23367,7 +21493,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Unit<Pseudoscalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(rhs.as_inner().xyzt() * self.as_inner().xyzt())
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Scalar`] with [`Bivector`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -23390,14 +21516,7 @@ impl<T: Float> WeightExpand<Bivector<T>> for Unit<Scalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Bivector<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.zt() * self.as_inner().s(),
-            -(rhs.yt() * self.as_inner().s()),
-            -(rhs.yz() * self.as_inner().s()),
-            rhs.xt() * self.as_inner().s(),
-            rhs.xz() * self.as_inner().s(),
-            -(rhs.xy() * self.as_inner().s()),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -23405,14 +21524,7 @@ impl<T: Float> WeightExpand<Unit<Bivector<T>>> for Scalar<T> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().zt() * self.s(),
-            -(rhs.as_inner().yt() * self.s()),
-            -(rhs.as_inner().yz() * self.s()),
-            rhs.as_inner().xt() * self.s(),
-            rhs.as_inner().xz() * self.s(),
-            -(rhs.as_inner().xy() * self.s()),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -23420,14 +21532,7 @@ impl<T: Float> WeightExpand<Unit<Bivector<T>>> for Unit<Scalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().zt() * self.as_inner().s(),
-            -(rhs.as_inner().yt() * self.as_inner().s()),
-            -(rhs.as_inner().yz() * self.as_inner().s()),
-            rhs.as_inner().xt() * self.as_inner().s(),
-            rhs.as_inner().xz() * self.as_inner().s(),
-            -(rhs.as_inner().xy() * self.as_inner().s()),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Scalar`] with [`Pseudoscalar`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -23443,7 +21548,7 @@ impl<T: Float> WeightExpand<Pseudoscalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Pseudoscalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.xyzt() * self.as_inner().s())
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -23451,7 +21556,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().xyzt() * self.s())
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -23459,7 +21564,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().xyzt() * self.as_inner().s())
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Scalar`] with [`Scalar`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -23475,7 +21580,7 @@ impl<T: Float> WeightExpand<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Scalar<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(-(rhs.s() * self.as_inner().s()))
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -23483,7 +21588,7 @@ impl<T: Float> WeightExpand<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(-(rhs.as_inner().s() * self.s()))
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -23491,7 +21596,7 @@ impl<T: Float> WeightExpand<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Scalar<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(-(rhs.as_inner().s() * self.as_inner().s()))
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Scalar`] with [`Trivector`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -23512,12 +21617,7 @@ impl<T: Float> WeightExpand<Trivector<T>> for Unit<Scalar<T>> {
     type Output = Vector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Trivector<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.yzt() * self.as_inner().s()),
-            rhs.xzt() * self.as_inner().s(),
-            -(rhs.xyt() * self.as_inner().s()),
-            -(rhs.xyz() * self.as_inner().s()),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -23525,12 +21625,7 @@ impl<T: Float> WeightExpand<Unit<Trivector<T>>> for Scalar<T> {
     type Output = Vector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Trivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().yzt() * self.s()),
-            rhs.as_inner().xzt() * self.s(),
-            -(rhs.as_inner().xyt() * self.s()),
-            -(rhs.as_inner().xyz() * self.s()),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -23538,12 +21633,7 @@ impl<T: Float> WeightExpand<Unit<Trivector<T>>> for Unit<Scalar<T>> {
     type Output = Vector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Trivector<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            -(rhs.as_inner().yzt() * self.as_inner().s()),
-            rhs.as_inner().xzt() * self.as_inner().s(),
-            -(rhs.as_inner().xyt() * self.as_inner().s()),
-            -(rhs.as_inner().xyz() * self.as_inner().s()),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Scalar`] with [`Vector`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -23564,12 +21654,7 @@ impl<T: Float> WeightExpand<Vector<T>> for Unit<Scalar<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Vector<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.t() * self.as_inner().s()),
-            -(rhs.z() * self.as_inner().s()),
-            rhs.y() * self.as_inner().s(),
-            -(rhs.x() * self.as_inner().s()),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -23577,12 +21662,7 @@ impl<T: Float> WeightExpand<Unit<Vector<T>>> for Scalar<T> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Vector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().t() * self.s()),
-            -(rhs.as_inner().z() * self.s()),
-            rhs.as_inner().y() * self.s(),
-            -(rhs.as_inner().x() * self.s()),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -23590,12 +21670,7 @@ impl<T: Float> WeightExpand<Unit<Vector<T>>> for Unit<Scalar<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Vector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().t() * self.as_inner().s()),
-            -(rhs.as_inner().z() * self.as_inner().s()),
-            rhs.as_inner().y() * self.as_inner().s(),
-            -(rhs.as_inner().x() * self.as_inner().s()),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Trivector`] with [`Pseudoscalar`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -23616,12 +21691,7 @@ impl<T: Float> WeightExpand<Pseudoscalar<T>> for Unit<Trivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Pseudoscalar<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.xyzt() * self.as_inner().xyz(),
-            rhs.xyzt() * self.as_inner().xyt(),
-            rhs.xyzt() * self.as_inner().xzt(),
-            rhs.xyzt() * self.as_inner().yzt(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -23629,12 +21699,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Trivector<T> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().xyzt() * self.xyz(),
-            rhs.as_inner().xyzt() * self.xyt(),
-            rhs.as_inner().xyzt() * self.xzt(),
-            rhs.as_inner().xyzt() * self.yzt(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -23642,12 +21707,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Unit<Trivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().xyzt() * self.as_inner().xyz(),
-            rhs.as_inner().xyzt() * self.as_inner().xyt(),
-            rhs.as_inner().xyzt() * self.as_inner().xzt(),
-            rhs.as_inner().xyzt() * self.as_inner().yzt(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Trivector`] with [`Trivector`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -23668,12 +21728,7 @@ impl<T: Float> WeightExpand<Trivector<T>> for Unit<Trivector<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Trivector<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.xyz() * self.as_inner().xyz())
-                + rhs.xyt() * self.as_inner().xyt()
-                + rhs.xzt() * self.as_inner().xzt()
-                + rhs.yzt() * self.as_inner().yzt(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -23681,12 +21736,7 @@ impl<T: Float> WeightExpand<Unit<Trivector<T>>> for Trivector<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Trivector<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().xyz() * self.xyz())
-                + rhs.as_inner().xyt() * self.xyt()
-                + rhs.as_inner().xzt() * self.xzt()
-                + rhs.as_inner().yzt() * self.yzt(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -23694,12 +21744,7 @@ impl<T: Float> WeightExpand<Unit<Trivector<T>>> for Unit<Trivector<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Trivector<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().xyz() * self.as_inner().xyz())
-                + rhs.as_inner().xyt() * self.as_inner().xyt()
-                + rhs.as_inner().xzt() * self.as_inner().xzt()
-                + rhs.as_inner().yzt() * self.as_inner().yzt(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Vector`] with [`Bivector`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -23720,20 +21765,7 @@ impl<T: Float> WeightExpand<Bivector<T>> for Unit<Vector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Bivector<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.xt() * self.as_inner().x()
-                + rhs.yt() * self.as_inner().y()
-                + rhs.zt() * self.as_inner().z(),
-            rhs.xz() * self.as_inner().x()
-                + rhs.yz() * self.as_inner().y()
-                + rhs.zt() * self.as_inner().t(),
-            -(rhs.xy() * self.as_inner().x())
-                + -(rhs.yt() * self.as_inner().t())
-                + rhs.yz() * self.as_inner().z(),
-            -(rhs.xy() * self.as_inner().y())
-                + -(rhs.xz() * self.as_inner().z())
-                + rhs.xt() * self.as_inner().t(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -23741,20 +21773,7 @@ impl<T: Float> WeightExpand<Unit<Bivector<T>>> for Vector<T> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Bivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().xt() * self.x()
-                + rhs.as_inner().yt() * self.y()
-                + rhs.as_inner().zt() * self.z(),
-            rhs.as_inner().xz() * self.x()
-                + rhs.as_inner().yz() * self.y()
-                + rhs.as_inner().zt() * self.t(),
-            -(rhs.as_inner().xy() * self.x())
-                + -(rhs.as_inner().yt() * self.t())
-                + rhs.as_inner().yz() * self.z(),
-            -(rhs.as_inner().xy() * self.y())
-                + -(rhs.as_inner().xz() * self.z())
-                + rhs.as_inner().xt() * self.t(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -23762,20 +21781,7 @@ impl<T: Float> WeightExpand<Unit<Bivector<T>>> for Unit<Vector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Bivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().xt() * self.as_inner().x()
-                + rhs.as_inner().yt() * self.as_inner().y()
-                + rhs.as_inner().zt() * self.as_inner().z(),
-            rhs.as_inner().xz() * self.as_inner().x()
-                + rhs.as_inner().yz() * self.as_inner().y()
-                + rhs.as_inner().zt() * self.as_inner().t(),
-            -(rhs.as_inner().xy() * self.as_inner().x())
-                + -(rhs.as_inner().yt() * self.as_inner().t())
-                + rhs.as_inner().yz() * self.as_inner().z(),
-            -(rhs.as_inner().xy() * self.as_inner().y())
-                + -(rhs.as_inner().xz() * self.as_inner().z())
-                + rhs.as_inner().xt() * self.as_inner().t(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Vector`] with [`Pseudoscalar`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -23796,12 +21802,7 @@ impl<T: Float> WeightExpand<Pseudoscalar<T>> for Unit<Vector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Pseudoscalar<T>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.xyzt() * self.as_inner().x(),
-            rhs.xyzt() * self.as_inner().y(),
-            rhs.xyzt() * self.as_inner().z(),
-            rhs.xyzt() * self.as_inner().t(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -23809,12 +21810,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Vector<T> {
     type Output = Vector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.as_inner().xyzt() * self.x(),
-            rhs.as_inner().xyzt() * self.y(),
-            rhs.as_inner().xyzt() * self.z(),
-            rhs.as_inner().xyzt() * self.t(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -23822,12 +21818,7 @@ impl<T: Float> WeightExpand<Unit<Pseudoscalar<T>>> for Unit<Vector<T>> {
     type Output = Vector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Pseudoscalar<T>>) -> Vector<T> {
-        Vector::new_unchecked(
-            rhs.as_inner().xyzt() * self.as_inner().x(),
-            rhs.as_inner().xyzt() * self.as_inner().y(),
-            rhs.as_inner().xyzt() * self.as_inner().z(),
-            rhs.as_inner().xyzt() * self.as_inner().t(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Vector`] with [`Trivector`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -23850,14 +21841,7 @@ impl<T: Float> WeightExpand<Trivector<T>> for Unit<Vector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Trivector<T>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.xzt() * self.as_inner().x() + rhs.yzt() * self.as_inner().y(),
-            -(rhs.xyt() * self.as_inner().x()) + rhs.yzt() * self.as_inner().z(),
-            -(rhs.xyz() * self.as_inner().x()) + rhs.yzt() * self.as_inner().t(),
-            -(rhs.xyt() * self.as_inner().y()) + -(rhs.xzt() * self.as_inner().z()),
-            -(rhs.xyz() * self.as_inner().y()) + -(rhs.xzt() * self.as_inner().t()),
-            -(rhs.xyz() * self.as_inner().z()) + rhs.xyt() * self.as_inner().t(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -23865,14 +21849,7 @@ impl<T: Float> WeightExpand<Unit<Trivector<T>>> for Vector<T> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Trivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().xzt() * self.x() + rhs.as_inner().yzt() * self.y(),
-            -(rhs.as_inner().xyt() * self.x()) + rhs.as_inner().yzt() * self.z(),
-            -(rhs.as_inner().xyz() * self.x()) + rhs.as_inner().yzt() * self.t(),
-            -(rhs.as_inner().xyt() * self.y()) + -(rhs.as_inner().xzt() * self.z()),
-            -(rhs.as_inner().xyz() * self.y()) + -(rhs.as_inner().xzt() * self.t()),
-            -(rhs.as_inner().xyz() * self.z()) + rhs.as_inner().xyt() * self.t(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -23880,19 +21857,7 @@ impl<T: Float> WeightExpand<Unit<Trivector<T>>> for Unit<Vector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Trivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().xzt() * self.as_inner().x() + rhs.as_inner().yzt() * self.as_inner().y(),
-            -(rhs.as_inner().xyt() * self.as_inner().x())
-                + rhs.as_inner().yzt() * self.as_inner().z(),
-            -(rhs.as_inner().xyz() * self.as_inner().x())
-                + rhs.as_inner().yzt() * self.as_inner().t(),
-            -(rhs.as_inner().xyt() * self.as_inner().y())
-                + -(rhs.as_inner().xzt() * self.as_inner().z()),
-            -(rhs.as_inner().xyz() * self.as_inner().y())
-                + -(rhs.as_inner().xzt() * self.as_inner().t()),
-            -(rhs.as_inner().xyz() * self.as_inner().z())
-                + rhs.as_inner().xyt() * self.as_inner().t(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Vector`] with [`Vector`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -23913,12 +21878,7 @@ impl<T: Float> WeightExpand<Vector<T>> for Unit<Vector<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Vector<T>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.x() * self.as_inner().x())
-                + -(rhs.y() * self.as_inner().y())
-                + -(rhs.z() * self.as_inner().z())
-                + rhs.t() * self.as_inner().t(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -23926,12 +21886,7 @@ impl<T: Float> WeightExpand<Unit<Vector<T>>> for Vector<T> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Vector<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().x() * self.x())
-                + -(rhs.as_inner().y() * self.y())
-                + -(rhs.as_inner().z() * self.z())
-                + rhs.as_inner().t() * self.t(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -23939,12 +21894,7 @@ impl<T: Float> WeightExpand<Unit<Vector<T>>> for Unit<Vector<T>> {
     type Output = Pseudoscalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Vector<T>>) -> Pseudoscalar<T> {
-        Pseudoscalar::new_unchecked(
-            -(rhs.as_inner().x() * self.as_inner().x())
-                + -(rhs.as_inner().y() * self.as_inner().y())
-                + -(rhs.as_inner().z() * self.as_inner().z())
-                + rhs.as_inner().t() * self.as_inner().t(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 impl<T: Float> Dot<Bivector<T>> for Bivector<T> {

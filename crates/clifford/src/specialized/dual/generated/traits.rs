@@ -213,7 +213,7 @@ impl<T: Float> Wedge<Scalar<T>> for Unitized<DualUnit<T>> {
     type Output = DualUnit<T>;
     #[inline]
     fn wedge(&self, rhs: &Scalar<T>) -> DualUnit<T> {
-        DualUnit::new_unchecked(rhs.s() * self.as_inner().eps())
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -253,7 +253,7 @@ impl<T: Float> Wedge<Unitized<DualUnit<T>>> for Scalar<T> {
     type Output = DualUnit<T>;
     #[inline]
     fn wedge(&self, rhs: &Unitized<DualUnit<T>>) -> DualUnit<T> {
-        DualUnit::new_unchecked(rhs.as_inner().eps() * self.s())
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -309,7 +309,7 @@ impl<T: Float> Antiwedge<DualUnit<T>> for Unitized<DualUnit<T>> {
     type Output = DualUnit<T>;
     #[inline]
     fn antiwedge(&self, rhs: &DualUnit<T>) -> DualUnit<T> {
-        DualUnit::new_unchecked(rhs.eps() * self.as_inner().eps())
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -317,7 +317,7 @@ impl<T: Float> Antiwedge<Unitized<DualUnit<T>>> for DualUnit<T> {
     type Output = DualUnit<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unitized<DualUnit<T>>) -> DualUnit<T> {
-        DualUnit::new_unchecked(rhs.as_inner().eps() * self.eps())
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -325,7 +325,7 @@ impl<T: Float> Antiwedge<Unitized<DualUnit<T>>> for Unitized<DualUnit<T>> {
     type Output = DualUnit<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unitized<DualUnit<T>>) -> DualUnit<T> {
-        DualUnit::new_unchecked(rhs.as_inner().eps() * self.as_inner().eps())
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`DualUnit`] and [`Scalar`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -341,7 +341,7 @@ impl<T: Float> Antiwedge<Scalar<T>> for Unitized<DualUnit<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.s() * self.as_inner().eps())
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -381,7 +381,7 @@ impl<T: Float> Antiwedge<Unitized<DualUnit<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unitized<DualUnit<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().eps() * self.s())
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -413,7 +413,7 @@ impl<T: Float> LeftContract<Unitized<DualUnit<T>>> for Scalar<T> {
     type Output = DualUnit<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unitized<DualUnit<T>>) -> DualUnit<T> {
-        DualUnit::new_unchecked(rhs.as_inner().eps() * self.s())
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -469,7 +469,7 @@ impl<T: Float> RightContract<Scalar<T>> for Unitized<DualUnit<T>> {
     type Output = DualUnit<T>;
     #[inline]
     fn right_contract(&self, rhs: &Scalar<T>) -> DualUnit<T> {
-        DualUnit::new_unchecked(rhs.s() * self.as_inner().eps())
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1340,7 +1340,7 @@ impl<T: Float> BulkContract<Scalar<T>> for Unitized<DualUnit<T>> {
     type Output = DualUnit<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Scalar<T>) -> DualUnit<T> {
-        DualUnit::new_unchecked(rhs.s() * self.as_inner().eps())
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1404,7 +1404,7 @@ impl<T: Float> WeightContract<DualUnit<T>> for Unitized<DualUnit<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &DualUnit<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.eps() * self.as_inner().eps())
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1412,7 +1412,7 @@ impl<T: Float> WeightContract<Unitized<DualUnit<T>>> for DualUnit<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unitized<DualUnit<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().eps() * self.eps())
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1420,7 +1420,7 @@ impl<T: Float> WeightContract<Unitized<DualUnit<T>>> for Unitized<DualUnit<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unitized<DualUnit<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().eps() * self.as_inner().eps())
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Scalar`] with [`Scalar`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -1468,7 +1468,7 @@ impl<T: Float> WeightExpand<DualUnit<T>> for Unitized<DualUnit<T>> {
     type Output = DualUnit<T>;
     #[inline]
     fn weight_expand(&self, rhs: &DualUnit<T>) -> DualUnit<T> {
-        DualUnit::new_unchecked(rhs.eps() * self.as_inner().eps())
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1476,7 +1476,7 @@ impl<T: Float> WeightExpand<Unitized<DualUnit<T>>> for DualUnit<T> {
     type Output = DualUnit<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unitized<DualUnit<T>>) -> DualUnit<T> {
-        DualUnit::new_unchecked(rhs.as_inner().eps() * self.eps())
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1484,7 +1484,7 @@ impl<T: Float> WeightExpand<Unitized<DualUnit<T>>> for Unitized<DualUnit<T>> {
     type Output = DualUnit<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unitized<DualUnit<T>>) -> DualUnit<T> {
-        DualUnit::new_unchecked(rhs.as_inner().eps() * self.as_inner().eps())
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Scalar`] with [`DualUnit`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -1508,7 +1508,7 @@ impl<T: Float> WeightExpand<Unitized<DualUnit<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unitized<DualUnit<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().eps() * self.s())
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]

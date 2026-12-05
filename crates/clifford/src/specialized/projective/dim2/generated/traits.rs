@@ -681,11 +681,7 @@ impl<T: Float> Wedge<Point<T>> for Unitized<Line<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Point<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.w() * self.as_inner().d()
-                + rhs.x() * self.as_inner().nx()
-                + rhs.y() * self.as_inner().ny(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -693,11 +689,7 @@ impl<T: Float> Wedge<Unitized<Point<T>>> for Line<T> {
     type Output = Trivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unitized<Point<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().w() * self.d()
-                + rhs.as_inner().x() * self.nx()
-                + rhs.as_inner().y() * self.ny(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -705,11 +697,7 @@ impl<T: Float> Wedge<Unitized<Point<T>>> for Unitized<Line<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unitized<Point<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().w() * self.as_inner().d()
-                + rhs.as_inner().x() * self.as_inner().nx()
-                + rhs.as_inner().y() * self.as_inner().ny(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Line`] and [`Scalar`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -725,11 +713,7 @@ impl<T: Float> Wedge<Scalar<T>> for Unitized<Line<T>> {
     type Output = Line<T>;
     #[inline]
     fn wedge(&self, rhs: &Scalar<T>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.s() * self.as_inner().d(),
-            rhs.s() * self.as_inner().nx(),
-            rhs.s() * self.as_inner().ny(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -761,11 +745,7 @@ impl<T: Float> Wedge<Line<T>> for Unitized<Point<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Line<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.d() * self.as_inner().w()
-                + rhs.nx() * self.as_inner().x()
-                + rhs.ny() * self.as_inner().y(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -773,11 +753,7 @@ impl<T: Float> Wedge<Unitized<Line<T>>> for Point<T> {
     type Output = Trivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unitized<Line<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().d() * self.w()
-                + rhs.as_inner().nx() * self.x()
-                + rhs.as_inner().ny() * self.y(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -785,11 +761,7 @@ impl<T: Float> Wedge<Unitized<Line<T>>> for Unitized<Point<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unitized<Line<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().d() * self.as_inner().w()
-                + rhs.as_inner().nx() * self.as_inner().x()
-                + rhs.as_inner().ny() * self.as_inner().y(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Point`] and [`Point`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -809,11 +781,7 @@ impl<T: Float> Wedge<Point<T>> for Unitized<Point<T>> {
     type Output = Line<T>;
     #[inline]
     fn wedge(&self, rhs: &Point<T>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.x() * self.as_inner().y()) + rhs.y() * self.as_inner().x(),
-            -(rhs.y() * self.as_inner().w()) + rhs.w() * self.as_inner().y(),
-            -(rhs.w() * self.as_inner().x()) + rhs.x() * self.as_inner().w(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -821,11 +789,7 @@ impl<T: Float> Wedge<Unitized<Point<T>>> for Point<T> {
     type Output = Line<T>;
     #[inline]
     fn wedge(&self, rhs: &Unitized<Point<T>>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.as_inner().x() * self.y()) + rhs.as_inner().y() * self.x(),
-            -(rhs.as_inner().y() * self.w()) + rhs.as_inner().w() * self.y(),
-            -(rhs.as_inner().w() * self.x()) + rhs.as_inner().x() * self.w(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -833,11 +797,7 @@ impl<T: Float> Wedge<Unitized<Point<T>>> for Unitized<Point<T>> {
     type Output = Line<T>;
     #[inline]
     fn wedge(&self, rhs: &Unitized<Point<T>>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.as_inner().x() * self.as_inner().y()) + rhs.as_inner().y() * self.as_inner().x(),
-            -(rhs.as_inner().y() * self.as_inner().w()) + rhs.as_inner().w() * self.as_inner().y(),
-            -(rhs.as_inner().w() * self.as_inner().x()) + rhs.as_inner().x() * self.as_inner().w(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Point`] and [`Scalar`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -853,11 +813,7 @@ impl<T: Float> Wedge<Scalar<T>> for Unitized<Point<T>> {
     type Output = Point<T>;
     #[inline]
     fn wedge(&self, rhs: &Scalar<T>) -> Point<T> {
-        Point::new_unchecked(
-            rhs.s() * self.as_inner().x(),
-            rhs.s() * self.as_inner().y(),
-            rhs.s() * self.as_inner().w(),
-        )
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -897,11 +853,7 @@ impl<T: Float> Wedge<Unitized<Line<T>>> for Scalar<T> {
     type Output = Line<T>;
     #[inline]
     fn wedge(&self, rhs: &Unitized<Line<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().d() * self.s(),
-            rhs.as_inner().nx() * self.s(),
-            rhs.as_inner().ny() * self.s(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -933,11 +885,7 @@ impl<T: Float> Wedge<Unitized<Point<T>>> for Scalar<T> {
     type Output = Point<T>;
     #[inline]
     fn wedge(&self, rhs: &Unitized<Point<T>>) -> Point<T> {
-        Point::new_unchecked(
-            rhs.as_inner().x() * self.s(),
-            rhs.as_inner().y() * self.s(),
-            rhs.as_inner().w() * self.s(),
-        )
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1001,7 +949,7 @@ impl<T: Float> Wedge<Unitized<Trivector<T>>> for Scalar<T> {
     type Output = Trivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unitized<Trivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(rhs.as_inner().ps() * self.s())
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1025,7 +973,7 @@ impl<T: Float> Wedge<Scalar<T>> for Unitized<Trivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Scalar<T>) -> Trivector<T> {
-        Trivector::new_unchecked(rhs.s() * self.as_inner().ps())
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1061,11 +1009,7 @@ impl<T: Float> Antiwedge<Line<T>> for Unitized<Line<T>> {
     type Output = Point<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Line<T>) -> Point<T> {
-        Point::new_unchecked(
-            -(rhs.ny() * self.as_inner().d()) + rhs.d() * self.as_inner().ny(),
-            -(rhs.d() * self.as_inner().nx()) + rhs.nx() * self.as_inner().d(),
-            -(rhs.nx() * self.as_inner().ny()) + rhs.ny() * self.as_inner().nx(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1073,11 +1017,7 @@ impl<T: Float> Antiwedge<Unitized<Line<T>>> for Line<T> {
     type Output = Point<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unitized<Line<T>>) -> Point<T> {
-        Point::new_unchecked(
-            -(rhs.as_inner().ny() * self.d()) + rhs.as_inner().d() * self.ny(),
-            -(rhs.as_inner().d() * self.nx()) + rhs.as_inner().nx() * self.d(),
-            -(rhs.as_inner().nx() * self.ny()) + rhs.as_inner().ny() * self.nx(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1085,14 +1025,7 @@ impl<T: Float> Antiwedge<Unitized<Line<T>>> for Unitized<Line<T>> {
     type Output = Point<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unitized<Line<T>>) -> Point<T> {
-        Point::new_unchecked(
-            -(rhs.as_inner().ny() * self.as_inner().d())
-                + rhs.as_inner().d() * self.as_inner().ny(),
-            -(rhs.as_inner().d() * self.as_inner().nx())
-                + rhs.as_inner().nx() * self.as_inner().d(),
-            -(rhs.as_inner().nx() * self.as_inner().ny())
-                + rhs.as_inner().ny() * self.as_inner().nx(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Line`] and [`Point`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -1108,11 +1041,7 @@ impl<T: Float> Antiwedge<Point<T>> for Unitized<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Point<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.w() * self.as_inner().d()
-                + rhs.x() * self.as_inner().nx()
-                + rhs.y() * self.as_inner().ny(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1120,11 +1049,7 @@ impl<T: Float> Antiwedge<Unitized<Point<T>>> for Line<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unitized<Point<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().w() * self.d()
-                + rhs.as_inner().x() * self.nx()
-                + rhs.as_inner().y() * self.ny(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1132,11 +1057,7 @@ impl<T: Float> Antiwedge<Unitized<Point<T>>> for Unitized<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unitized<Point<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().w() * self.as_inner().d()
-                + rhs.as_inner().x() * self.as_inner().nx()
-                + rhs.as_inner().y() * self.as_inner().ny(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Line`] and [`Trivector`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -1156,11 +1077,7 @@ impl<T: Float> Antiwedge<Trivector<T>> for Unitized<Line<T>> {
     type Output = Line<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Trivector<T>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.ps() * self.as_inner().d(),
-            rhs.ps() * self.as_inner().nx(),
-            rhs.ps() * self.as_inner().ny(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1168,11 +1085,7 @@ impl<T: Float> Antiwedge<Unitized<Trivector<T>>> for Line<T> {
     type Output = Line<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unitized<Trivector<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().ps() * self.d(),
-            rhs.as_inner().ps() * self.nx(),
-            rhs.as_inner().ps() * self.ny(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1180,11 +1093,7 @@ impl<T: Float> Antiwedge<Unitized<Trivector<T>>> for Unitized<Line<T>> {
     type Output = Line<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unitized<Trivector<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().ps() * self.as_inner().d(),
-            rhs.as_inner().ps() * self.as_inner().nx(),
-            rhs.as_inner().ps() * self.as_inner().ny(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Point`] and [`Line`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -1200,11 +1109,7 @@ impl<T: Float> Antiwedge<Line<T>> for Unitized<Point<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Line<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.d() * self.as_inner().w()
-                + rhs.nx() * self.as_inner().x()
-                + rhs.ny() * self.as_inner().y(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1212,11 +1117,7 @@ impl<T: Float> Antiwedge<Unitized<Line<T>>> for Point<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unitized<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().d() * self.w()
-                + rhs.as_inner().nx() * self.x()
-                + rhs.as_inner().ny() * self.y(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1224,11 +1125,7 @@ impl<T: Float> Antiwedge<Unitized<Line<T>>> for Unitized<Point<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unitized<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().d() * self.as_inner().w()
-                + rhs.as_inner().nx() * self.as_inner().x()
-                + rhs.as_inner().ny() * self.as_inner().y(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Point`] and [`Trivector`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -1248,11 +1145,7 @@ impl<T: Float> Antiwedge<Trivector<T>> for Unitized<Point<T>> {
     type Output = Point<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Trivector<T>) -> Point<T> {
-        Point::new_unchecked(
-            rhs.ps() * self.as_inner().x(),
-            rhs.ps() * self.as_inner().y(),
-            rhs.ps() * self.as_inner().w(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1260,11 +1153,7 @@ impl<T: Float> Antiwedge<Unitized<Trivector<T>>> for Point<T> {
     type Output = Point<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unitized<Trivector<T>>) -> Point<T> {
-        Point::new_unchecked(
-            rhs.as_inner().ps() * self.x(),
-            rhs.as_inner().ps() * self.y(),
-            rhs.as_inner().ps() * self.w(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1272,11 +1161,7 @@ impl<T: Float> Antiwedge<Unitized<Trivector<T>>> for Unitized<Point<T>> {
     type Output = Point<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unitized<Trivector<T>>) -> Point<T> {
-        Point::new_unchecked(
-            rhs.as_inner().ps() * self.as_inner().x(),
-            rhs.as_inner().ps() * self.as_inner().y(),
-            rhs.as_inner().ps() * self.as_inner().w(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Scalar`] and [`Trivector`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -1300,7 +1185,7 @@ impl<T: Float> Antiwedge<Unitized<Trivector<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unitized<Trivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().ps() * self.s())
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1328,11 +1213,7 @@ impl<T: Float> Antiwedge<Line<T>> for Unitized<Trivector<T>> {
     type Output = Line<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Line<T>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.d() * self.as_inner().ps(),
-            rhs.nx() * self.as_inner().ps(),
-            rhs.ny() * self.as_inner().ps(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1340,11 +1221,7 @@ impl<T: Float> Antiwedge<Unitized<Line<T>>> for Trivector<T> {
     type Output = Line<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unitized<Line<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().d() * self.ps(),
-            rhs.as_inner().nx() * self.ps(),
-            rhs.as_inner().ny() * self.ps(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1352,11 +1229,7 @@ impl<T: Float> Antiwedge<Unitized<Line<T>>> for Unitized<Trivector<T>> {
     type Output = Line<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unitized<Line<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().d() * self.as_inner().ps(),
-            rhs.as_inner().nx() * self.as_inner().ps(),
-            rhs.as_inner().ny() * self.as_inner().ps(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Trivector`] and [`Point`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -1376,11 +1249,7 @@ impl<T: Float> Antiwedge<Point<T>> for Unitized<Trivector<T>> {
     type Output = Point<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Point<T>) -> Point<T> {
-        Point::new_unchecked(
-            rhs.x() * self.as_inner().ps(),
-            rhs.y() * self.as_inner().ps(),
-            rhs.w() * self.as_inner().ps(),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1388,11 +1257,7 @@ impl<T: Float> Antiwedge<Unitized<Point<T>>> for Trivector<T> {
     type Output = Point<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unitized<Point<T>>) -> Point<T> {
-        Point::new_unchecked(
-            rhs.as_inner().x() * self.ps(),
-            rhs.as_inner().y() * self.ps(),
-            rhs.as_inner().w() * self.ps(),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1400,11 +1265,7 @@ impl<T: Float> Antiwedge<Unitized<Point<T>>> for Unitized<Trivector<T>> {
     type Output = Point<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unitized<Point<T>>) -> Point<T> {
-        Point::new_unchecked(
-            rhs.as_inner().x() * self.as_inner().ps(),
-            rhs.as_inner().y() * self.as_inner().ps(),
-            rhs.as_inner().w() * self.as_inner().ps(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Trivector`] and [`Scalar`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -1420,7 +1281,7 @@ impl<T: Float> Antiwedge<Scalar<T>> for Unitized<Trivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.s() * self.as_inner().ps())
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1452,7 +1313,7 @@ impl<T: Float> Antiwedge<Trivector<T>> for Unitized<Trivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Trivector<T>) -> Trivector<T> {
-        Trivector::new_unchecked(rhs.ps() * self.as_inner().ps())
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1460,7 +1321,7 @@ impl<T: Float> Antiwedge<Unitized<Trivector<T>>> for Trivector<T> {
     type Output = Trivector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unitized<Trivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(rhs.as_inner().ps() * self.ps())
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1468,7 +1329,7 @@ impl<T: Float> Antiwedge<Unitized<Trivector<T>>> for Unitized<Trivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unitized<Trivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(rhs.as_inner().ps() * self.as_inner().ps())
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Line`] into [`Line`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -1484,7 +1345,7 @@ impl<T: Float> LeftContract<Line<T>> for Unitized<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Line<T>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.d() * self.as_inner().d()))
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1492,7 +1353,7 @@ impl<T: Float> LeftContract<Unitized<Line<T>>> for Line<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unitized<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().d() * self.d()))
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1500,7 +1361,7 @@ impl<T: Float> LeftContract<Unitized<Line<T>>> for Unitized<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unitized<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().d() * self.as_inner().d()))
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Line`] into [`Trivector`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -1516,7 +1377,7 @@ impl<T: Float> LeftContract<Trivector<T>> for Unitized<Line<T>> {
     type Output = Point<T>;
     #[inline]
     fn left_contract(&self, rhs: &Trivector<T>) -> Point<T> {
-        Point::new_unchecked(T::zero(), T::zero(), -(rhs.ps() * self.as_inner().d()))
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1524,7 +1385,7 @@ impl<T: Float> LeftContract<Unitized<Trivector<T>>> for Line<T> {
     type Output = Point<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unitized<Trivector<T>>) -> Point<T> {
-        Point::new_unchecked(T::zero(), T::zero(), -(rhs.as_inner().ps() * self.d()))
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1532,11 +1393,7 @@ impl<T: Float> LeftContract<Unitized<Trivector<T>>> for Unitized<Line<T>> {
     type Output = Point<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unitized<Trivector<T>>) -> Point<T> {
-        Point::new_unchecked(
-            T::zero(),
-            T::zero(),
-            -(rhs.as_inner().ps() * self.as_inner().d()),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Point`] into [`Line`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -1556,11 +1413,7 @@ impl<T: Float> LeftContract<Line<T>> for Unitized<Point<T>> {
     type Output = Point<T>;
     #[inline]
     fn left_contract(&self, rhs: &Line<T>) -> Point<T> {
-        Point::new_unchecked(
-            -(rhs.d() * self.as_inner().y()),
-            rhs.d() * self.as_inner().x(),
-            -(rhs.ny() * self.as_inner().x()) + rhs.nx() * self.as_inner().y(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1568,11 +1421,7 @@ impl<T: Float> LeftContract<Unitized<Line<T>>> for Point<T> {
     type Output = Point<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unitized<Line<T>>) -> Point<T> {
-        Point::new_unchecked(
-            -(rhs.as_inner().d() * self.y()),
-            rhs.as_inner().d() * self.x(),
-            -(rhs.as_inner().ny() * self.x()) + rhs.as_inner().nx() * self.y(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1580,12 +1429,7 @@ impl<T: Float> LeftContract<Unitized<Line<T>>> for Unitized<Point<T>> {
     type Output = Point<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unitized<Line<T>>) -> Point<T> {
-        Point::new_unchecked(
-            -(rhs.as_inner().d() * self.as_inner().y()),
-            rhs.as_inner().d() * self.as_inner().x(),
-            -(rhs.as_inner().ny() * self.as_inner().x())
-                + rhs.as_inner().nx() * self.as_inner().y(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Point`] into [`Point`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -1601,7 +1445,7 @@ impl<T: Float> LeftContract<Point<T>> for Unitized<Point<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Point<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.x() * self.as_inner().x() + rhs.y() * self.as_inner().y())
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1609,7 +1453,7 @@ impl<T: Float> LeftContract<Unitized<Point<T>>> for Point<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unitized<Point<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().x() * self.x() + rhs.as_inner().y() * self.y())
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1617,9 +1461,7 @@ impl<T: Float> LeftContract<Unitized<Point<T>>> for Unitized<Point<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unitized<Point<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().x() * self.as_inner().x() + rhs.as_inner().y() * self.as_inner().y(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Point`] into [`Trivector`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -1635,11 +1477,7 @@ impl<T: Float> LeftContract<Trivector<T>> for Unitized<Point<T>> {
     type Output = Line<T>;
     #[inline]
     fn left_contract(&self, rhs: &Trivector<T>) -> Line<T> {
-        Line::new_unchecked(
-            T::zero(),
-            rhs.ps() * self.as_inner().x(),
-            rhs.ps() * self.as_inner().y(),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1647,11 +1485,7 @@ impl<T: Float> LeftContract<Unitized<Trivector<T>>> for Point<T> {
     type Output = Line<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unitized<Trivector<T>>) -> Line<T> {
-        Line::new_unchecked(
-            T::zero(),
-            rhs.as_inner().ps() * self.x(),
-            rhs.as_inner().ps() * self.y(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1659,11 +1493,7 @@ impl<T: Float> LeftContract<Unitized<Trivector<T>>> for Unitized<Point<T>> {
     type Output = Line<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unitized<Trivector<T>>) -> Line<T> {
-        Line::new_unchecked(
-            T::zero(),
-            rhs.as_inner().ps() * self.as_inner().x(),
-            rhs.as_inner().ps() * self.as_inner().y(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Scalar`] into [`Line`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -1687,11 +1517,7 @@ impl<T: Float> LeftContract<Unitized<Line<T>>> for Scalar<T> {
     type Output = Line<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unitized<Line<T>>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.as_inner().d() * self.s(),
-            rhs.as_inner().nx() * self.s(),
-            rhs.as_inner().ny() * self.s(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1723,11 +1549,7 @@ impl<T: Float> LeftContract<Unitized<Point<T>>> for Scalar<T> {
     type Output = Point<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unitized<Point<T>>) -> Point<T> {
-        Point::new_unchecked(
-            rhs.as_inner().x() * self.s(),
-            rhs.as_inner().y() * self.s(),
-            rhs.as_inner().w() * self.s(),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1791,7 +1613,7 @@ impl<T: Float> LeftContract<Unitized<Trivector<T>>> for Scalar<T> {
     type Output = Trivector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unitized<Trivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(rhs.as_inner().ps() * self.s())
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1815,7 +1637,7 @@ impl<T: Float> RightContract<Line<T>> for Unitized<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Line<T>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.d() * self.as_inner().d()))
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1823,7 +1645,7 @@ impl<T: Float> RightContract<Unitized<Line<T>>> for Line<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unitized<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().d() * self.d()))
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1831,7 +1653,7 @@ impl<T: Float> RightContract<Unitized<Line<T>>> for Unitized<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unitized<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().d() * self.as_inner().d()))
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Line`] by [`Point`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -1851,11 +1673,7 @@ impl<T: Float> RightContract<Point<T>> for Unitized<Line<T>> {
     type Output = Point<T>;
     #[inline]
     fn right_contract(&self, rhs: &Point<T>) -> Point<T> {
-        Point::new_unchecked(
-            rhs.y() * self.as_inner().d(),
-            -(rhs.x() * self.as_inner().d()),
-            -(rhs.y() * self.as_inner().nx()) + rhs.x() * self.as_inner().ny(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1863,11 +1681,7 @@ impl<T: Float> RightContract<Unitized<Point<T>>> for Line<T> {
     type Output = Point<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unitized<Point<T>>) -> Point<T> {
-        Point::new_unchecked(
-            rhs.as_inner().y() * self.d(),
-            -(rhs.as_inner().x() * self.d()),
-            -(rhs.as_inner().y() * self.nx()) + rhs.as_inner().x() * self.ny(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1875,12 +1689,7 @@ impl<T: Float> RightContract<Unitized<Point<T>>> for Unitized<Line<T>> {
     type Output = Point<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unitized<Point<T>>) -> Point<T> {
-        Point::new_unchecked(
-            rhs.as_inner().y() * self.as_inner().d(),
-            -(rhs.as_inner().x() * self.as_inner().d()),
-            -(rhs.as_inner().y() * self.as_inner().nx())
-                + rhs.as_inner().x() * self.as_inner().ny(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Line`] by [`Scalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -1896,11 +1705,7 @@ impl<T: Float> RightContract<Scalar<T>> for Unitized<Line<T>> {
     type Output = Line<T>;
     #[inline]
     fn right_contract(&self, rhs: &Scalar<T>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.s() * self.as_inner().d(),
-            rhs.s() * self.as_inner().nx(),
-            rhs.s() * self.as_inner().ny(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1932,7 +1737,7 @@ impl<T: Float> RightContract<Point<T>> for Unitized<Point<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Point<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.x() * self.as_inner().x() + rhs.y() * self.as_inner().y())
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1940,7 +1745,7 @@ impl<T: Float> RightContract<Unitized<Point<T>>> for Point<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unitized<Point<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().x() * self.x() + rhs.as_inner().y() * self.y())
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1948,9 +1753,7 @@ impl<T: Float> RightContract<Unitized<Point<T>>> for Unitized<Point<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unitized<Point<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().x() * self.as_inner().x() + rhs.as_inner().y() * self.as_inner().y(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Point`] by [`Scalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -1966,11 +1769,7 @@ impl<T: Float> RightContract<Scalar<T>> for Unitized<Point<T>> {
     type Output = Point<T>;
     #[inline]
     fn right_contract(&self, rhs: &Scalar<T>) -> Point<T> {
-        Point::new_unchecked(
-            rhs.s() * self.as_inner().x(),
-            rhs.s() * self.as_inner().y(),
-            rhs.s() * self.as_inner().w(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2034,7 +1833,7 @@ impl<T: Float> RightContract<Line<T>> for Unitized<Trivector<T>> {
     type Output = Point<T>;
     #[inline]
     fn right_contract(&self, rhs: &Line<T>) -> Point<T> {
-        Point::new_unchecked(T::zero(), T::zero(), -(rhs.d() * self.as_inner().ps()))
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2042,7 +1841,7 @@ impl<T: Float> RightContract<Unitized<Line<T>>> for Trivector<T> {
     type Output = Point<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unitized<Line<T>>) -> Point<T> {
-        Point::new_unchecked(T::zero(), T::zero(), -(rhs.as_inner().d() * self.ps()))
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2050,11 +1849,7 @@ impl<T: Float> RightContract<Unitized<Line<T>>> for Unitized<Trivector<T>> {
     type Output = Point<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unitized<Line<T>>) -> Point<T> {
-        Point::new_unchecked(
-            T::zero(),
-            T::zero(),
-            -(rhs.as_inner().d() * self.as_inner().ps()),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Trivector`] by [`Point`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -2070,11 +1865,7 @@ impl<T: Float> RightContract<Point<T>> for Unitized<Trivector<T>> {
     type Output = Line<T>;
     #[inline]
     fn right_contract(&self, rhs: &Point<T>) -> Line<T> {
-        Line::new_unchecked(
-            T::zero(),
-            rhs.x() * self.as_inner().ps(),
-            rhs.y() * self.as_inner().ps(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -2082,11 +1873,7 @@ impl<T: Float> RightContract<Unitized<Point<T>>> for Trivector<T> {
     type Output = Line<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unitized<Point<T>>) -> Line<T> {
-        Line::new_unchecked(
-            T::zero(),
-            rhs.as_inner().x() * self.ps(),
-            rhs.as_inner().y() * self.ps(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -2094,11 +1881,7 @@ impl<T: Float> RightContract<Unitized<Point<T>>> for Unitized<Trivector<T>> {
     type Output = Line<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unitized<Point<T>>) -> Line<T> {
-        Line::new_unchecked(
-            T::zero(),
-            rhs.as_inner().x() * self.as_inner().ps(),
-            rhs.as_inner().y() * self.as_inner().ps(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Trivector`] by [`Scalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -2114,7 +1897,7 @@ impl<T: Float> RightContract<Scalar<T>> for Unitized<Trivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Scalar<T>) -> Trivector<T> {
-        Trivector::new_unchecked(rhs.s() * self.as_inner().ps())
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -8916,7 +8699,7 @@ impl<T: Float> BulkContract<Line<T>> for Unitized<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Line<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.d() * self.as_inner().d())
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -8924,7 +8707,7 @@ impl<T: Float> BulkContract<Unitized<Line<T>>> for Line<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unitized<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().d() * self.d())
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -8932,7 +8715,7 @@ impl<T: Float> BulkContract<Unitized<Line<T>>> for Unitized<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unitized<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().d() * self.as_inner().d())
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Line`] with [`Point`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -8952,11 +8735,7 @@ impl<T: Float> BulkContract<Point<T>> for Unitized<Line<T>> {
     type Output = Point<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Point<T>) -> Point<T> {
-        Point::new_unchecked(
-            -(rhs.y() * self.as_inner().d()),
-            rhs.x() * self.as_inner().d(),
-            -(rhs.x() * self.as_inner().ny()) + rhs.y() * self.as_inner().nx(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -8964,11 +8743,7 @@ impl<T: Float> BulkContract<Unitized<Point<T>>> for Line<T> {
     type Output = Point<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unitized<Point<T>>) -> Point<T> {
-        Point::new_unchecked(
-            -(rhs.as_inner().y() * self.d()),
-            rhs.as_inner().x() * self.d(),
-            -(rhs.as_inner().x() * self.ny()) + rhs.as_inner().y() * self.nx(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -8976,12 +8751,7 @@ impl<T: Float> BulkContract<Unitized<Point<T>>> for Unitized<Line<T>> {
     type Output = Point<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unitized<Point<T>>) -> Point<T> {
-        Point::new_unchecked(
-            -(rhs.as_inner().y() * self.as_inner().d()),
-            rhs.as_inner().x() * self.as_inner().d(),
-            -(rhs.as_inner().x() * self.as_inner().ny())
-                + rhs.as_inner().y() * self.as_inner().nx(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Line`] with [`Scalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -8997,11 +8767,7 @@ impl<T: Float> BulkContract<Scalar<T>> for Unitized<Line<T>> {
     type Output = Line<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Scalar<T>) -> Line<T> {
-        Line::new_unchecked(
-            rhs.s() * self.as_inner().d(),
-            rhs.s() * self.as_inner().nx(),
-            rhs.s() * self.as_inner().ny(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9033,7 +8799,7 @@ impl<T: Float> BulkContract<Point<T>> for Unitized<Point<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Point<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.x() * self.as_inner().x() + rhs.y() * self.as_inner().y())
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9041,7 +8807,7 @@ impl<T: Float> BulkContract<Unitized<Point<T>>> for Point<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unitized<Point<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().x() * self.x() + rhs.as_inner().y() * self.y())
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9049,9 +8815,7 @@ impl<T: Float> BulkContract<Unitized<Point<T>>> for Unitized<Point<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unitized<Point<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().x() * self.as_inner().x() + rhs.as_inner().y() * self.as_inner().y(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Point`] with [`Scalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -9067,11 +8831,7 @@ impl<T: Float> BulkContract<Scalar<T>> for Unitized<Point<T>> {
     type Output = Point<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Scalar<T>) -> Point<T> {
-        Point::new_unchecked(
-            rhs.s() * self.as_inner().x(),
-            rhs.s() * self.as_inner().y(),
-            rhs.s() * self.as_inner().w(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9135,7 +8895,7 @@ impl<T: Float> BulkContract<Line<T>> for Unitized<Trivector<T>> {
     type Output = Point<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Line<T>) -> Point<T> {
-        Point::new_unchecked(T::zero(), T::zero(), rhs.d() * self.as_inner().ps())
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9143,7 +8903,7 @@ impl<T: Float> BulkContract<Unitized<Line<T>>> for Trivector<T> {
     type Output = Point<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unitized<Line<T>>) -> Point<T> {
-        Point::new_unchecked(T::zero(), T::zero(), rhs.as_inner().d() * self.ps())
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9151,11 +8911,7 @@ impl<T: Float> BulkContract<Unitized<Line<T>>> for Unitized<Trivector<T>> {
     type Output = Point<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unitized<Line<T>>) -> Point<T> {
-        Point::new_unchecked(
-            T::zero(),
-            T::zero(),
-            rhs.as_inner().d() * self.as_inner().ps(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Trivector`] with [`Point`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -9171,11 +8927,7 @@ impl<T: Float> BulkContract<Point<T>> for Unitized<Trivector<T>> {
     type Output = Line<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Point<T>) -> Line<T> {
-        Line::new_unchecked(
-            T::zero(),
-            rhs.x() * self.as_inner().ps(),
-            rhs.y() * self.as_inner().ps(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9183,11 +8935,7 @@ impl<T: Float> BulkContract<Unitized<Point<T>>> for Trivector<T> {
     type Output = Line<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unitized<Point<T>>) -> Line<T> {
-        Line::new_unchecked(
-            T::zero(),
-            rhs.as_inner().x() * self.ps(),
-            rhs.as_inner().y() * self.ps(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9195,11 +8943,7 @@ impl<T: Float> BulkContract<Unitized<Point<T>>> for Unitized<Trivector<T>> {
     type Output = Line<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unitized<Point<T>>) -> Line<T> {
-        Line::new_unchecked(
-            T::zero(),
-            rhs.as_inner().x() * self.as_inner().ps(),
-            rhs.as_inner().y() * self.as_inner().ps(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Trivector`] with [`Scalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -9215,7 +8959,7 @@ impl<T: Float> BulkContract<Scalar<T>> for Unitized<Trivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Scalar<T>) -> Trivector<T> {
-        Trivector::new_unchecked(rhs.s() * self.as_inner().ps())
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9247,9 +8991,7 @@ impl<T: Float> WeightContract<Line<T>> for Unitized<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Line<T>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.nx() * self.as_inner().nx()) + -(rhs.ny() * self.as_inner().ny()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9257,9 +8999,7 @@ impl<T: Float> WeightContract<Unitized<Line<T>>> for Line<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unitized<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().nx() * self.nx()) + -(rhs.as_inner().ny() * self.ny()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9267,10 +9007,7 @@ impl<T: Float> WeightContract<Unitized<Line<T>>> for Unitized<Line<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unitized<Line<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().nx() * self.as_inner().nx())
-                + -(rhs.as_inner().ny() * self.as_inner().ny()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Line`] with [`Point`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -9286,11 +9023,7 @@ impl<T: Float> WeightContract<Point<T>> for Unitized<Line<T>> {
     type Output = Point<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Point<T>) -> Point<T> {
-        Point::new_unchecked(
-            -(rhs.w() * self.as_inner().ny()),
-            rhs.w() * self.as_inner().nx(),
-            T::zero(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9298,11 +9031,7 @@ impl<T: Float> WeightContract<Unitized<Point<T>>> for Line<T> {
     type Output = Point<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unitized<Point<T>>) -> Point<T> {
-        Point::new_unchecked(
-            -(rhs.as_inner().w() * self.ny()),
-            rhs.as_inner().w() * self.nx(),
-            T::zero(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9310,11 +9039,7 @@ impl<T: Float> WeightContract<Unitized<Point<T>>> for Unitized<Line<T>> {
     type Output = Point<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unitized<Point<T>>) -> Point<T> {
-        Point::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().ny()),
-            rhs.as_inner().w() * self.as_inner().nx(),
-            T::zero(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Point`] with [`Point`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -9330,7 +9055,7 @@ impl<T: Float> WeightContract<Point<T>> for Unitized<Point<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Point<T>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.w() * self.as_inner().w()))
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9338,7 +9063,7 @@ impl<T: Float> WeightContract<Unitized<Point<T>>> for Point<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unitized<Point<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().w() * self.w()))
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9346,7 +9071,7 @@ impl<T: Float> WeightContract<Unitized<Point<T>>> for Unitized<Point<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unitized<Point<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().w() * self.as_inner().w()))
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Trivector`] with [`Line`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -9362,11 +9087,7 @@ impl<T: Float> WeightContract<Line<T>> for Unitized<Trivector<T>> {
     type Output = Point<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Line<T>) -> Point<T> {
-        Point::new_unchecked(
-            -(rhs.nx() * self.as_inner().ps()),
-            -(rhs.ny() * self.as_inner().ps()),
-            T::zero(),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9374,11 +9095,7 @@ impl<T: Float> WeightContract<Unitized<Line<T>>> for Trivector<T> {
     type Output = Point<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unitized<Line<T>>) -> Point<T> {
-        Point::new_unchecked(
-            -(rhs.as_inner().nx() * self.ps()),
-            -(rhs.as_inner().ny() * self.ps()),
-            T::zero(),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9386,11 +9103,7 @@ impl<T: Float> WeightContract<Unitized<Line<T>>> for Unitized<Trivector<T>> {
     type Output = Point<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unitized<Line<T>>) -> Point<T> {
-        Point::new_unchecked(
-            -(rhs.as_inner().nx() * self.as_inner().ps()),
-            -(rhs.as_inner().ny() * self.as_inner().ps()),
-            T::zero(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Trivector`] with [`Point`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -9406,7 +9119,7 @@ impl<T: Float> WeightContract<Point<T>> for Unitized<Trivector<T>> {
     type Output = Line<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Point<T>) -> Line<T> {
-        Line::new_unchecked(-(rhs.w() * self.as_inner().ps()), T::zero(), T::zero())
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9414,7 +9127,7 @@ impl<T: Float> WeightContract<Unitized<Point<T>>> for Trivector<T> {
     type Output = Line<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unitized<Point<T>>) -> Line<T> {
-        Line::new_unchecked(-(rhs.as_inner().w() * self.ps()), T::zero(), T::zero())
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9422,11 +9135,7 @@ impl<T: Float> WeightContract<Unitized<Point<T>>> for Unitized<Trivector<T>> {
     type Output = Line<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unitized<Point<T>>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.as_inner().w() * self.as_inner().ps()),
-            T::zero(),
-            T::zero(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Trivector`] with [`Trivector`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -9442,7 +9151,7 @@ impl<T: Float> WeightContract<Trivector<T>> for Unitized<Trivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Trivector<T>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.ps() * self.as_inner().ps()))
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9450,7 +9159,7 @@ impl<T: Float> WeightContract<Unitized<Trivector<T>>> for Trivector<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unitized<Trivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().ps() * self.ps()))
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9458,7 +9167,7 @@ impl<T: Float> WeightContract<Unitized<Trivector<T>>> for Unitized<Trivector<T>>
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unitized<Trivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().ps() * self.as_inner().ps()))
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Line`] with [`Line`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -9474,7 +9183,7 @@ impl<T: Float> BulkExpand<Line<T>> for Unitized<Line<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Line<T>) -> Trivector<T> {
-        Trivector::new_unchecked(rhs.d() * self.as_inner().d())
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9482,7 +9191,7 @@ impl<T: Float> BulkExpand<Unitized<Line<T>>> for Line<T> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unitized<Line<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(rhs.as_inner().d() * self.d())
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9490,7 +9199,7 @@ impl<T: Float> BulkExpand<Unitized<Line<T>>> for Unitized<Line<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unitized<Line<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(rhs.as_inner().d() * self.as_inner().d())
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Point`] with [`Line`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -9506,11 +9215,7 @@ impl<T: Float> BulkExpand<Line<T>> for Unitized<Point<T>> {
     type Output = Line<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Line<T>) -> Line<T> {
-        Line::new_unchecked(
-            T::zero(),
-            rhs.d() * self.as_inner().y(),
-            -(rhs.d() * self.as_inner().x()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9518,11 +9223,7 @@ impl<T: Float> BulkExpand<Unitized<Line<T>>> for Point<T> {
     type Output = Line<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unitized<Line<T>>) -> Line<T> {
-        Line::new_unchecked(
-            T::zero(),
-            rhs.as_inner().d() * self.y(),
-            -(rhs.as_inner().d() * self.x()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9530,11 +9231,7 @@ impl<T: Float> BulkExpand<Unitized<Line<T>>> for Unitized<Point<T>> {
     type Output = Line<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unitized<Line<T>>) -> Line<T> {
-        Line::new_unchecked(
-            T::zero(),
-            rhs.as_inner().d() * self.as_inner().y(),
-            -(rhs.as_inner().d() * self.as_inner().x()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Point`] with [`Point`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -9550,7 +9247,7 @@ impl<T: Float> BulkExpand<Point<T>> for Unitized<Point<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Point<T>) -> Trivector<T> {
-        Trivector::new_unchecked(rhs.x() * self.as_inner().x() + rhs.y() * self.as_inner().y())
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9558,7 +9255,7 @@ impl<T: Float> BulkExpand<Unitized<Point<T>>> for Point<T> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unitized<Point<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(rhs.as_inner().x() * self.x() + rhs.as_inner().y() * self.y())
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9566,9 +9263,7 @@ impl<T: Float> BulkExpand<Unitized<Point<T>>> for Unitized<Point<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unitized<Point<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            rhs.as_inner().x() * self.as_inner().x() + rhs.as_inner().y() * self.as_inner().y(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Scalar`] with [`Line`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -9592,7 +9287,7 @@ impl<T: Float> BulkExpand<Unitized<Line<T>>> for Scalar<T> {
     type Output = Point<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unitized<Line<T>>) -> Point<T> {
-        Point::new_unchecked(T::zero(), T::zero(), rhs.as_inner().d() * self.s())
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9624,11 +9319,7 @@ impl<T: Float> BulkExpand<Unitized<Point<T>>> for Scalar<T> {
     type Output = Line<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unitized<Point<T>>) -> Line<T> {
-        Line::new_unchecked(
-            T::zero(),
-            rhs.as_inner().x() * self.s(),
-            rhs.as_inner().y() * self.s(),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9684,9 +9375,7 @@ impl<T: Float> WeightExpand<Line<T>> for Unitized<Line<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Line<T>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.nx() * self.as_inner().nx()) + -(rhs.ny() * self.as_inner().ny()),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9694,9 +9383,7 @@ impl<T: Float> WeightExpand<Unitized<Line<T>>> for Line<T> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unitized<Line<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().nx() * self.nx()) + -(rhs.as_inner().ny() * self.ny()),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9704,10 +9391,7 @@ impl<T: Float> WeightExpand<Unitized<Line<T>>> for Unitized<Line<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unitized<Line<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(
-            -(rhs.as_inner().nx() * self.as_inner().nx())
-                + -(rhs.as_inner().ny() * self.as_inner().ny()),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Line`] with [`Trivector`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -9727,11 +9411,7 @@ impl<T: Float> WeightExpand<Trivector<T>> for Unitized<Line<T>> {
     type Output = Line<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Trivector<T>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.ps() * self.as_inner().d()),
-            -(rhs.ps() * self.as_inner().nx()),
-            -(rhs.ps() * self.as_inner().ny()),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9739,11 +9419,7 @@ impl<T: Float> WeightExpand<Unitized<Trivector<T>>> for Line<T> {
     type Output = Line<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unitized<Trivector<T>>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.as_inner().ps() * self.d()),
-            -(rhs.as_inner().ps() * self.nx()),
-            -(rhs.as_inner().ps() * self.ny()),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9751,11 +9427,7 @@ impl<T: Float> WeightExpand<Unitized<Trivector<T>>> for Unitized<Line<T>> {
     type Output = Line<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unitized<Trivector<T>>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.as_inner().ps() * self.as_inner().d()),
-            -(rhs.as_inner().ps() * self.as_inner().nx()),
-            -(rhs.as_inner().ps() * self.as_inner().ny()),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Point`] with [`Line`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -9775,11 +9447,7 @@ impl<T: Float> WeightExpand<Line<T>> for Unitized<Point<T>> {
     type Output = Line<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Line<T>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.ny() * self.as_inner().x()) + rhs.nx() * self.as_inner().y(),
-            rhs.ny() * self.as_inner().w(),
-            -(rhs.nx() * self.as_inner().w()),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9787,11 +9455,7 @@ impl<T: Float> WeightExpand<Unitized<Line<T>>> for Point<T> {
     type Output = Line<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unitized<Line<T>>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.as_inner().ny() * self.x()) + rhs.as_inner().nx() * self.y(),
-            rhs.as_inner().ny() * self.w(),
-            -(rhs.as_inner().nx() * self.w()),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9799,12 +9463,7 @@ impl<T: Float> WeightExpand<Unitized<Line<T>>> for Unitized<Point<T>> {
     type Output = Line<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unitized<Line<T>>) -> Line<T> {
-        Line::new_unchecked(
-            -(rhs.as_inner().ny() * self.as_inner().x())
-                + rhs.as_inner().nx() * self.as_inner().y(),
-            rhs.as_inner().ny() * self.as_inner().w(),
-            -(rhs.as_inner().nx() * self.as_inner().w()),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Point`] with [`Point`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -9820,7 +9479,7 @@ impl<T: Float> WeightExpand<Point<T>> for Unitized<Point<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Point<T>) -> Trivector<T> {
-        Trivector::new_unchecked(-(rhs.w() * self.as_inner().w()))
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9828,7 +9487,7 @@ impl<T: Float> WeightExpand<Unitized<Point<T>>> for Point<T> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unitized<Point<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(-(rhs.as_inner().w() * self.w()))
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9836,7 +9495,7 @@ impl<T: Float> WeightExpand<Unitized<Point<T>>> for Unitized<Point<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unitized<Point<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(-(rhs.as_inner().w() * self.as_inner().w()))
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Point`] with [`Trivector`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -9856,11 +9515,7 @@ impl<T: Float> WeightExpand<Trivector<T>> for Unitized<Point<T>> {
     type Output = Point<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Trivector<T>) -> Point<T> {
-        Point::new_unchecked(
-            -(rhs.ps() * self.as_inner().x()),
-            -(rhs.ps() * self.as_inner().y()),
-            -(rhs.ps() * self.as_inner().w()),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -9868,11 +9523,7 @@ impl<T: Float> WeightExpand<Unitized<Trivector<T>>> for Point<T> {
     type Output = Point<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unitized<Trivector<T>>) -> Point<T> {
-        Point::new_unchecked(
-            -(rhs.as_inner().ps() * self.x()),
-            -(rhs.as_inner().ps() * self.y()),
-            -(rhs.as_inner().ps() * self.w()),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9880,11 +9531,7 @@ impl<T: Float> WeightExpand<Unitized<Trivector<T>>> for Unitized<Point<T>> {
     type Output = Point<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unitized<Trivector<T>>) -> Point<T> {
-        Point::new_unchecked(
-            -(rhs.as_inner().ps() * self.as_inner().x()),
-            -(rhs.as_inner().ps() * self.as_inner().y()),
-            -(rhs.as_inner().ps() * self.as_inner().w()),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Scalar`] with [`Line`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -9908,11 +9555,7 @@ impl<T: Float> WeightExpand<Unitized<Line<T>>> for Scalar<T> {
     type Output = Point<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unitized<Line<T>>) -> Point<T> {
-        Point::new_unchecked(
-            -(rhs.as_inner().nx() * self.s()),
-            -(rhs.as_inner().ny() * self.s()),
-            T::zero(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9944,7 +9587,7 @@ impl<T: Float> WeightExpand<Unitized<Point<T>>> for Scalar<T> {
     type Output = Line<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unitized<Point<T>>) -> Line<T> {
-        Line::new_unchecked(-(rhs.as_inner().w() * self.s()), T::zero(), T::zero())
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -9976,7 +9619,7 @@ impl<T: Float> WeightExpand<Unitized<Trivector<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unitized<Trivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().ps() * self.s()))
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -10000,7 +9643,7 @@ impl<T: Float> WeightExpand<Trivector<T>> for Unitized<Trivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Trivector<T>) -> Trivector<T> {
-        Trivector::new_unchecked(-(rhs.ps() * self.as_inner().ps()))
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -10008,7 +9651,7 @@ impl<T: Float> WeightExpand<Unitized<Trivector<T>>> for Trivector<T> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unitized<Trivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(-(rhs.as_inner().ps() * self.ps()))
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -10016,7 +9659,7 @@ impl<T: Float> WeightExpand<Unitized<Trivector<T>>> for Unitized<Trivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unitized<Trivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(-(rhs.as_inner().ps() * self.as_inner().ps()))
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 impl<T: Float> Dot<Flector<T>> for Flector<T> {

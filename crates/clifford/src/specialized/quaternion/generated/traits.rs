@@ -349,7 +349,7 @@ impl<T: Float> Wedge<Scalar<T>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Scalar<T>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.s() * self.as_inner().k())
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -357,7 +357,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Bivector<T> {
     type Output = Bivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.as_inner().s() * self.k())
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -365,7 +365,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.as_inner().s() * self.as_inner().k())
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Imaginary`] and [`Imaginary`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -381,7 +381,7 @@ impl<T: Float> Wedge<Imaginary<T>> for Unit<Imaginary<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Imaginary<T>) -> Bivector<T> {
-        Bivector::new_unchecked(-(rhs.i() * self.as_inner().j()) + rhs.j() * self.as_inner().i())
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -389,7 +389,7 @@ impl<T: Float> Wedge<Unit<Imaginary<T>>> for Imaginary<T> {
     type Output = Bivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Imaginary<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(-(rhs.as_inner().i() * self.j()) + rhs.as_inner().j() * self.i())
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -397,9 +397,7 @@ impl<T: Float> Wedge<Unit<Imaginary<T>>> for Unit<Imaginary<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Imaginary<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().i() * self.as_inner().j()) + rhs.as_inner().j() * self.as_inner().i(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Imaginary`] and [`Scalar`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -415,7 +413,7 @@ impl<T: Float> Wedge<Scalar<T>> for Unit<Imaginary<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn wedge(&self, rhs: &Scalar<T>) -> Imaginary<T> {
-        Imaginary::new_unchecked(rhs.s() * self.as_inner().i(), rhs.s() * self.as_inner().j())
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -423,7 +421,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Imaginary<T> {
     type Output = Imaginary<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(rhs.as_inner().s() * self.i(), rhs.as_inner().s() * self.j())
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -431,10 +429,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Unit<Imaginary<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().i(),
-            rhs.as_inner().s() * self.as_inner().j(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Scalar`] and [`Bivector`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -450,7 +445,7 @@ impl<T: Float> Wedge<Bivector<T>> for Unit<Scalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Bivector<T>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.k() * self.as_inner().s())
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -458,7 +453,7 @@ impl<T: Float> Wedge<Unit<Bivector<T>>> for Scalar<T> {
     type Output = Bivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.as_inner().k() * self.s())
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -466,7 +461,7 @@ impl<T: Float> Wedge<Unit<Bivector<T>>> for Unit<Scalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.as_inner().k() * self.as_inner().s())
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Scalar`] and [`Imaginary`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -482,7 +477,7 @@ impl<T: Float> Wedge<Imaginary<T>> for Unit<Scalar<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn wedge(&self, rhs: &Imaginary<T>) -> Imaginary<T> {
-        Imaginary::new_unchecked(rhs.i() * self.as_inner().s(), rhs.j() * self.as_inner().s())
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -490,7 +485,7 @@ impl<T: Float> Wedge<Unit<Imaginary<T>>> for Scalar<T> {
     type Output = Imaginary<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Imaginary<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(rhs.as_inner().i() * self.s(), rhs.as_inner().j() * self.s())
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -498,10 +493,7 @@ impl<T: Float> Wedge<Unit<Imaginary<T>>> for Unit<Scalar<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Imaginary<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            rhs.as_inner().i() * self.as_inner().s(),
-            rhs.as_inner().j() * self.as_inner().s(),
-        )
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Wedge (exterior/outer) product of [`Scalar`] and [`Scalar`].\n\nThe wedge product `a ^ b` computes the outer product, which represents\nthe oriented subspace spanned by both operands. The result grade is the\nsum of the input grades (or zero if they share common factors)."]
@@ -517,7 +509,7 @@ impl<T: Float> Wedge<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.s() * self.as_inner().s())
+        self.as_inner().wedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -525,7 +517,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.s())
+        self.wedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -533,7 +525,7 @@ impl<T: Float> Wedge<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn wedge(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.as_inner().s())
+        self.as_inner().wedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Bivector`] and [`Bivector`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -549,7 +541,7 @@ impl<T: Float> Antiwedge<Bivector<T>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Bivector<T>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.k() * self.as_inner().k())
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -557,7 +549,7 @@ impl<T: Float> Antiwedge<Unit<Bivector<T>>> for Bivector<T> {
     type Output = Bivector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.as_inner().k() * self.k())
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -565,7 +557,7 @@ impl<T: Float> Antiwedge<Unit<Bivector<T>>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.as_inner().k() * self.as_inner().k())
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Bivector`] and [`Imaginary`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -581,10 +573,7 @@ impl<T: Float> Antiwedge<Imaginary<T>> for Unit<Bivector<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Imaginary<T>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            -(rhs.i() * self.as_inner().k()),
-            -(rhs.j() * self.as_inner().k()),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -592,10 +581,7 @@ impl<T: Float> Antiwedge<Unit<Imaginary<T>>> for Bivector<T> {
     type Output = Imaginary<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Imaginary<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            -(rhs.as_inner().i() * self.k()),
-            -(rhs.as_inner().j() * self.k()),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -603,10 +589,7 @@ impl<T: Float> Antiwedge<Unit<Imaginary<T>>> for Unit<Bivector<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Imaginary<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            -(rhs.as_inner().i() * self.as_inner().k()),
-            -(rhs.as_inner().j() * self.as_inner().k()),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Bivector`] and [`Scalar`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -622,7 +605,7 @@ impl<T: Float> Antiwedge<Scalar<T>> for Unit<Bivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.s() * self.as_inner().k())
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -630,7 +613,7 @@ impl<T: Float> Antiwedge<Unit<Scalar<T>>> for Bivector<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.k())
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -638,7 +621,7 @@ impl<T: Float> Antiwedge<Unit<Scalar<T>>> for Unit<Bivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.as_inner().k())
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Imaginary`] and [`Bivector`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -654,10 +637,7 @@ impl<T: Float> Antiwedge<Bivector<T>> for Unit<Imaginary<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Bivector<T>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            -(rhs.k() * self.as_inner().i()),
-            -(rhs.k() * self.as_inner().j()),
-        )
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -665,10 +645,7 @@ impl<T: Float> Antiwedge<Unit<Bivector<T>>> for Imaginary<T> {
     type Output = Imaginary<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Bivector<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            -(rhs.as_inner().k() * self.i()),
-            -(rhs.as_inner().k() * self.j()),
-        )
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -676,10 +653,7 @@ impl<T: Float> Antiwedge<Unit<Bivector<T>>> for Unit<Imaginary<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Bivector<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            -(rhs.as_inner().k() * self.as_inner().i()),
-            -(rhs.as_inner().k() * self.as_inner().j()),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Imaginary`] and [`Imaginary`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -695,7 +669,7 @@ impl<T: Float> Antiwedge<Imaginary<T>> for Unit<Imaginary<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Imaginary<T>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.i() * self.as_inner().j()) + rhs.j() * self.as_inner().i())
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -703,7 +677,7 @@ impl<T: Float> Antiwedge<Unit<Imaginary<T>>> for Imaginary<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Imaginary<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().i() * self.j()) + rhs.as_inner().j() * self.i())
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -711,9 +685,7 @@ impl<T: Float> Antiwedge<Unit<Imaginary<T>>> for Unit<Imaginary<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Imaginary<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().i() * self.as_inner().j()) + rhs.as_inner().j() * self.as_inner().i(),
-        )
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Antiwedge (regressive/meet) product of [`Scalar`] and [`Bivector`].\n\nThe antiwedge product `a v b` computes the meet of two subspaces,\nreturning the largest subspace contained in both. In projective geometry,\nthis finds intersections (e.g., where two planes meet to form a line)."]
@@ -729,7 +701,7 @@ impl<T: Float> Antiwedge<Bivector<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Bivector<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.k() * self.as_inner().s())
+        self.as_inner().antiwedge(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -737,7 +709,7 @@ impl<T: Float> Antiwedge<Unit<Bivector<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().k() * self.s())
+        self.antiwedge(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -745,7 +717,7 @@ impl<T: Float> Antiwedge<Unit<Bivector<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antiwedge(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().k() * self.as_inner().s())
+        self.as_inner().antiwedge(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Bivector`] into [`Bivector`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -761,7 +733,7 @@ impl<T: Float> LeftContract<Bivector<T>> for Unit<Bivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Bivector<T>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.k() * self.as_inner().k()))
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -769,7 +741,7 @@ impl<T: Float> LeftContract<Unit<Bivector<T>>> for Bivector<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().k() * self.k()))
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -777,7 +749,7 @@ impl<T: Float> LeftContract<Unit<Bivector<T>>> for Unit<Bivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().k() * self.as_inner().k()))
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Imaginary`] into [`Bivector`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -793,10 +765,7 @@ impl<T: Float> LeftContract<Bivector<T>> for Unit<Imaginary<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn left_contract(&self, rhs: &Bivector<T>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            rhs.k() * self.as_inner().j(),
-            -(rhs.k() * self.as_inner().i()),
-        )
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -804,10 +773,7 @@ impl<T: Float> LeftContract<Unit<Bivector<T>>> for Imaginary<T> {
     type Output = Imaginary<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Bivector<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            rhs.as_inner().k() * self.j(),
-            -(rhs.as_inner().k() * self.i()),
-        )
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -815,10 +781,7 @@ impl<T: Float> LeftContract<Unit<Bivector<T>>> for Unit<Imaginary<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Bivector<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            rhs.as_inner().k() * self.as_inner().j(),
-            -(rhs.as_inner().k() * self.as_inner().i()),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Imaginary`] into [`Imaginary`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -834,7 +797,7 @@ impl<T: Float> LeftContract<Imaginary<T>> for Unit<Imaginary<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Imaginary<T>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.i() * self.as_inner().i()) + -(rhs.j() * self.as_inner().j()))
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -842,7 +805,7 @@ impl<T: Float> LeftContract<Unit<Imaginary<T>>> for Imaginary<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Imaginary<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().i() * self.i()) + -(rhs.as_inner().j() * self.j()))
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -850,10 +813,7 @@ impl<T: Float> LeftContract<Unit<Imaginary<T>>> for Unit<Imaginary<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Imaginary<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().i() * self.as_inner().i())
-                + -(rhs.as_inner().j() * self.as_inner().j()),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Scalar`] into [`Bivector`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -869,7 +829,7 @@ impl<T: Float> LeftContract<Bivector<T>> for Unit<Scalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Bivector<T>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.k() * self.as_inner().s())
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -877,7 +837,7 @@ impl<T: Float> LeftContract<Unit<Bivector<T>>> for Scalar<T> {
     type Output = Bivector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.as_inner().k() * self.s())
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -885,7 +845,7 @@ impl<T: Float> LeftContract<Unit<Bivector<T>>> for Unit<Scalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.as_inner().k() * self.as_inner().s())
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Scalar`] into [`Imaginary`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -901,7 +861,7 @@ impl<T: Float> LeftContract<Imaginary<T>> for Unit<Scalar<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn left_contract(&self, rhs: &Imaginary<T>) -> Imaginary<T> {
-        Imaginary::new_unchecked(rhs.i() * self.as_inner().s(), rhs.j() * self.as_inner().s())
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -909,7 +869,7 @@ impl<T: Float> LeftContract<Unit<Imaginary<T>>> for Scalar<T> {
     type Output = Imaginary<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Imaginary<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(rhs.as_inner().i() * self.s(), rhs.as_inner().j() * self.s())
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -917,10 +877,7 @@ impl<T: Float> LeftContract<Unit<Imaginary<T>>> for Unit<Scalar<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Imaginary<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            rhs.as_inner().i() * self.as_inner().s(),
-            rhs.as_inner().j() * self.as_inner().s(),
-        )
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Left contraction of [`Scalar`] into [`Scalar`].\n\nThe left contraction `a _| b` projects `a` onto `b`, returning the\ncomponent of `b` orthogonal to `a`. The result grade is grade(b) - grade(a)\n(or zero if grade(a) > grade(b))."]
@@ -936,7 +893,7 @@ impl<T: Float> LeftContract<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.s() * self.as_inner().s())
+        self.as_inner().left_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -944,7 +901,7 @@ impl<T: Float> LeftContract<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.s())
+        self.left_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -952,7 +909,7 @@ impl<T: Float> LeftContract<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn left_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.as_inner().s())
+        self.as_inner().left_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Bivector`] by [`Bivector`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -968,7 +925,7 @@ impl<T: Float> RightContract<Bivector<T>> for Unit<Bivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Bivector<T>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.k() * self.as_inner().k()))
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -976,7 +933,7 @@ impl<T: Float> RightContract<Unit<Bivector<T>>> for Bivector<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().k() * self.k()))
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -984,7 +941,7 @@ impl<T: Float> RightContract<Unit<Bivector<T>>> for Unit<Bivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().k() * self.as_inner().k()))
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Bivector`] by [`Imaginary`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -1000,10 +957,7 @@ impl<T: Float> RightContract<Imaginary<T>> for Unit<Bivector<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn right_contract(&self, rhs: &Imaginary<T>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            -(rhs.j() * self.as_inner().k()),
-            rhs.i() * self.as_inner().k(),
-        )
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1011,10 +965,7 @@ impl<T: Float> RightContract<Unit<Imaginary<T>>> for Bivector<T> {
     type Output = Imaginary<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Imaginary<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            -(rhs.as_inner().j() * self.k()),
-            rhs.as_inner().i() * self.k(),
-        )
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1022,10 +973,7 @@ impl<T: Float> RightContract<Unit<Imaginary<T>>> for Unit<Bivector<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Imaginary<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            -(rhs.as_inner().j() * self.as_inner().k()),
-            rhs.as_inner().i() * self.as_inner().k(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Bivector`] by [`Scalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -1041,7 +989,7 @@ impl<T: Float> RightContract<Scalar<T>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Scalar<T>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.s() * self.as_inner().k())
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1049,7 +997,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Bivector<T> {
     type Output = Bivector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.as_inner().s() * self.k())
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1057,7 +1005,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.as_inner().s() * self.as_inner().k())
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Imaginary`] by [`Imaginary`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -1073,7 +1021,7 @@ impl<T: Float> RightContract<Imaginary<T>> for Unit<Imaginary<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Imaginary<T>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.i() * self.as_inner().i()) + -(rhs.j() * self.as_inner().j()))
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1081,7 +1029,7 @@ impl<T: Float> RightContract<Unit<Imaginary<T>>> for Imaginary<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Imaginary<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().i() * self.i()) + -(rhs.as_inner().j() * self.j()))
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1089,10 +1037,7 @@ impl<T: Float> RightContract<Unit<Imaginary<T>>> for Unit<Imaginary<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Imaginary<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().i() * self.as_inner().i())
-                + -(rhs.as_inner().j() * self.as_inner().j()),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Imaginary`] by [`Scalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -1108,7 +1053,7 @@ impl<T: Float> RightContract<Scalar<T>> for Unit<Imaginary<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn right_contract(&self, rhs: &Scalar<T>) -> Imaginary<T> {
-        Imaginary::new_unchecked(rhs.s() * self.as_inner().i(), rhs.s() * self.as_inner().j())
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1116,7 +1061,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Imaginary<T> {
     type Output = Imaginary<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(rhs.as_inner().s() * self.i(), rhs.as_inner().s() * self.j())
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1124,10 +1069,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Unit<Imaginary<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().i(),
-            rhs.as_inner().s() * self.as_inner().j(),
-        )
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Right contraction of [`Scalar`] by [`Scalar`].\n\nThe right contraction `a |_ b` projects `b` onto `a`, returning the\ncomponent of `a` orthogonal to `b`. The result grade is grade(a) - grade(b)\n(or zero if grade(b) > grade(a))."]
@@ -1143,7 +1085,7 @@ impl<T: Float> RightContract<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.s() * self.as_inner().s())
+        self.as_inner().right_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -1151,7 +1093,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.s())
+        self.right_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -1159,7 +1101,7 @@ impl<T: Float> RightContract<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn right_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.as_inner().s())
+        self.as_inner().right_contract(rhs.as_inner())
     }
 }
 #[doc = "Sandwich product: [`Bivector`] x [`Bivector`] x rev([`Bivector`]).\n\nThe sandwich product `v x a x rev(v)` applies the transformation\nrepresented by the versor `v` to the operand `a`. For rotors, this\nperforms rotation; for motors, it performs rigid body transformation."]
@@ -3096,7 +3038,7 @@ impl<T: Float> BulkContract<Bivector<T>> for Unit<Bivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Bivector<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.k() * self.as_inner().k())
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3104,7 +3046,7 @@ impl<T: Float> BulkContract<Unit<Bivector<T>>> for Bivector<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().k() * self.k())
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3112,7 +3054,7 @@ impl<T: Float> BulkContract<Unit<Bivector<T>>> for Unit<Bivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().k() * self.as_inner().k())
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Bivector`] with [`Imaginary`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -3128,10 +3070,7 @@ impl<T: Float> BulkContract<Imaginary<T>> for Unit<Bivector<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Imaginary<T>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            -(rhs.j() * self.as_inner().k()),
-            rhs.i() * self.as_inner().k(),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3139,10 +3078,7 @@ impl<T: Float> BulkContract<Unit<Imaginary<T>>> for Bivector<T> {
     type Output = Imaginary<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Imaginary<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            -(rhs.as_inner().j() * self.k()),
-            rhs.as_inner().i() * self.k(),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3150,10 +3086,7 @@ impl<T: Float> BulkContract<Unit<Imaginary<T>>> for Unit<Bivector<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Imaginary<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            -(rhs.as_inner().j() * self.as_inner().k()),
-            rhs.as_inner().i() * self.as_inner().k(),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Bivector`] with [`Scalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -3169,7 +3102,7 @@ impl<T: Float> BulkContract<Scalar<T>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Scalar<T>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.s() * self.as_inner().k())
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3177,7 +3110,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Bivector<T> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.as_inner().s() * self.k())
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3185,7 +3118,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.as_inner().s() * self.as_inner().k())
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Imaginary`] with [`Imaginary`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -3201,7 +3134,7 @@ impl<T: Float> BulkContract<Imaginary<T>> for Unit<Imaginary<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Imaginary<T>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.i() * self.as_inner().i()) + -(rhs.j() * self.as_inner().j()))
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3209,7 +3142,7 @@ impl<T: Float> BulkContract<Unit<Imaginary<T>>> for Imaginary<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Imaginary<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().i() * self.i()) + -(rhs.as_inner().j() * self.j()))
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3217,10 +3150,7 @@ impl<T: Float> BulkContract<Unit<Imaginary<T>>> for Unit<Imaginary<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Imaginary<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            -(rhs.as_inner().i() * self.as_inner().i())
-                + -(rhs.as_inner().j() * self.as_inner().j()),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Imaginary`] with [`Scalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -3236,10 +3166,7 @@ impl<T: Float> BulkContract<Scalar<T>> for Unit<Imaginary<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Scalar<T>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            -(rhs.s() * self.as_inner().i()),
-            -(rhs.s() * self.as_inner().j()),
-        )
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3247,10 +3174,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Imaginary<T> {
     type Output = Imaginary<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            -(rhs.as_inner().s() * self.i()),
-            -(rhs.as_inner().s() * self.j()),
-        )
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3258,10 +3182,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Unit<Imaginary<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            -(rhs.as_inner().s() * self.as_inner().i()),
-            -(rhs.as_inner().s() * self.as_inner().j()),
-        )
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk contraction of [`Scalar`] with [`Scalar`].\n\nThe bulk contraction extracts the Euclidean (non-degenerate) component\nof the interior product. In PGA, this isolates the finite/spatial part."]
@@ -3277,7 +3198,7 @@ impl<T: Float> BulkContract<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.s() * self.as_inner().s())
+        self.as_inner().bulk_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3285,7 +3206,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.s())
+        self.bulk_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3293,7 +3214,7 @@ impl<T: Float> BulkContract<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().s() * self.as_inner().s())
+        self.as_inner().bulk_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Bivector`] with [`Bivector`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -3309,7 +3230,7 @@ impl<T: Float> WeightContract<Bivector<T>> for Unit<Bivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Bivector<T>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.k() * self.as_inner().k()))
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3317,7 +3238,7 @@ impl<T: Float> WeightContract<Unit<Bivector<T>>> for Bivector<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().k() * self.k()))
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3325,7 +3246,7 @@ impl<T: Float> WeightContract<Unit<Bivector<T>>> for Unit<Bivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().k() * self.as_inner().k()))
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Bivector`] with [`Imaginary`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -3341,10 +3262,7 @@ impl<T: Float> WeightContract<Imaginary<T>> for Unit<Bivector<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Imaginary<T>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            rhs.j() * self.as_inner().k(),
-            -(rhs.i() * self.as_inner().k()),
-        )
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3352,10 +3270,7 @@ impl<T: Float> WeightContract<Unit<Imaginary<T>>> for Bivector<T> {
     type Output = Imaginary<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Imaginary<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            rhs.as_inner().j() * self.k(),
-            -(rhs.as_inner().i() * self.k()),
-        )
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3363,10 +3278,7 @@ impl<T: Float> WeightContract<Unit<Imaginary<T>>> for Unit<Bivector<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Imaginary<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            rhs.as_inner().j() * self.as_inner().k(),
-            -(rhs.as_inner().i() * self.as_inner().k()),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Bivector`] with [`Scalar`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -3382,7 +3294,7 @@ impl<T: Float> WeightContract<Scalar<T>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Scalar<T>) -> Bivector<T> {
-        Bivector::new_unchecked(-(rhs.s() * self.as_inner().k()))
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3390,7 +3302,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Bivector<T> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(-(rhs.as_inner().s() * self.k()))
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3398,7 +3310,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(-(rhs.as_inner().s() * self.as_inner().k()))
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Imaginary`] with [`Imaginary`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -3414,7 +3326,7 @@ impl<T: Float> WeightContract<Imaginary<T>> for Unit<Imaginary<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Imaginary<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.i() * self.as_inner().i() + rhs.j() * self.as_inner().j())
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3422,7 +3334,7 @@ impl<T: Float> WeightContract<Unit<Imaginary<T>>> for Imaginary<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Imaginary<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().i() * self.i() + rhs.as_inner().j() * self.j())
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3430,9 +3342,7 @@ impl<T: Float> WeightContract<Unit<Imaginary<T>>> for Unit<Imaginary<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Imaginary<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(
-            rhs.as_inner().i() * self.as_inner().i() + rhs.as_inner().j() * self.as_inner().j(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Imaginary`] with [`Scalar`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -3448,7 +3358,7 @@ impl<T: Float> WeightContract<Scalar<T>> for Unit<Imaginary<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Scalar<T>) -> Imaginary<T> {
-        Imaginary::new_unchecked(rhs.s() * self.as_inner().i(), rhs.s() * self.as_inner().j())
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3456,7 +3366,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Imaginary<T> {
     type Output = Imaginary<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(rhs.as_inner().s() * self.i(), rhs.as_inner().s() * self.j())
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3464,10 +3374,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Unit<Imaginary<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            rhs.as_inner().s() * self.as_inner().i(),
-            rhs.as_inner().s() * self.as_inner().j(),
-        )
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Weight contraction of [`Scalar`] with [`Scalar`].\n\nThe weight contraction extracts the degenerate/ideal component of the\ninterior product. In PGA, this measures the 'weight' or projective part."]
@@ -3483,7 +3390,7 @@ impl<T: Float> WeightContract<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.s() * self.as_inner().s()))
+        self.as_inner().weight_contract(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3491,7 +3398,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().s() * self.s()))
+        self.weight_contract(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3499,7 +3406,7 @@ impl<T: Float> WeightContract<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_contract(&self, rhs: &Unit<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().s() * self.as_inner().s()))
+        self.as_inner().weight_contract(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Bivector`] with [`Bivector`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -3515,7 +3422,7 @@ impl<T: Float> BulkExpand<Bivector<T>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Bivector<T>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.k() * self.as_inner().k())
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3523,7 +3430,7 @@ impl<T: Float> BulkExpand<Unit<Bivector<T>>> for Bivector<T> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.as_inner().k() * self.k())
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3531,7 +3438,7 @@ impl<T: Float> BulkExpand<Unit<Bivector<T>>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.as_inner().k() * self.as_inner().k())
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Imaginary`] with [`Bivector`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -3547,7 +3454,7 @@ impl<T: Float> BulkExpand<Bivector<T>> for Unit<Imaginary<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Bivector<T>) -> Imaginary<T> {
-        Imaginary::new_unchecked(rhs.k() * self.as_inner().i(), rhs.k() * self.as_inner().j())
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3555,7 +3462,7 @@ impl<T: Float> BulkExpand<Unit<Bivector<T>>> for Imaginary<T> {
     type Output = Imaginary<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Bivector<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(rhs.as_inner().k() * self.i(), rhs.as_inner().k() * self.j())
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3563,10 +3470,7 @@ impl<T: Float> BulkExpand<Unit<Bivector<T>>> for Unit<Imaginary<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Bivector<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            rhs.as_inner().k() * self.as_inner().i(),
-            rhs.as_inner().k() * self.as_inner().j(),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Imaginary`] with [`Imaginary`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -3582,7 +3486,7 @@ impl<T: Float> BulkExpand<Imaginary<T>> for Unit<Imaginary<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Imaginary<T>) -> Bivector<T> {
-        Bivector::new_unchecked(-(rhs.i() * self.as_inner().i()) + -(rhs.j() * self.as_inner().j()))
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3590,7 +3494,7 @@ impl<T: Float> BulkExpand<Unit<Imaginary<T>>> for Imaginary<T> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Imaginary<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(-(rhs.as_inner().i() * self.i()) + -(rhs.as_inner().j() * self.j()))
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3598,10 +3502,7 @@ impl<T: Float> BulkExpand<Unit<Imaginary<T>>> for Unit<Imaginary<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Imaginary<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            -(rhs.as_inner().i() * self.as_inner().i())
-                + -(rhs.as_inner().j() * self.as_inner().j()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Scalar`] with [`Bivector`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -3617,7 +3518,7 @@ impl<T: Float> BulkExpand<Bivector<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Bivector<T>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.k() * self.as_inner().s())
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3625,7 +3526,7 @@ impl<T: Float> BulkExpand<Unit<Bivector<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().k() * self.s())
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3633,7 +3534,7 @@ impl<T: Float> BulkExpand<Unit<Bivector<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(rhs.as_inner().k() * self.as_inner().s())
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Scalar`] with [`Imaginary`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -3649,10 +3550,7 @@ impl<T: Float> BulkExpand<Imaginary<T>> for Unit<Scalar<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Imaginary<T>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            rhs.j() * self.as_inner().s(),
-            -(rhs.i() * self.as_inner().s()),
-        )
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3660,10 +3558,7 @@ impl<T: Float> BulkExpand<Unit<Imaginary<T>>> for Scalar<T> {
     type Output = Imaginary<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Imaginary<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            rhs.as_inner().j() * self.s(),
-            -(rhs.as_inner().i() * self.s()),
-        )
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3671,10 +3566,7 @@ impl<T: Float> BulkExpand<Unit<Imaginary<T>>> for Unit<Scalar<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Imaginary<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            rhs.as_inner().j() * self.as_inner().s(),
-            -(rhs.as_inner().i() * self.as_inner().s()),
-        )
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Bulk expansion of [`Scalar`] with [`Scalar`].\n\nThe bulk expansion is the dual of bulk contraction, extracting the\nEuclidean component of the exterior product complement."]
@@ -3690,7 +3582,7 @@ impl<T: Float> BulkExpand<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Scalar<T>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.s() * self.as_inner().s())
+        self.as_inner().bulk_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3698,7 +3590,7 @@ impl<T: Float> BulkExpand<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Scalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.as_inner().s() * self.s())
+        self.bulk_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3706,7 +3598,7 @@ impl<T: Float> BulkExpand<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn bulk_expand(&self, rhs: &Unit<Scalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.as_inner().s() * self.as_inner().s())
+        self.as_inner().bulk_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Bivector`] with [`Bivector`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -3722,7 +3614,7 @@ impl<T: Float> WeightExpand<Bivector<T>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Bivector<T>) -> Bivector<T> {
-        Bivector::new_unchecked(-(rhs.k() * self.as_inner().k()))
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3730,7 +3622,7 @@ impl<T: Float> WeightExpand<Unit<Bivector<T>>> for Bivector<T> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(-(rhs.as_inner().k() * self.k()))
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3738,7 +3630,7 @@ impl<T: Float> WeightExpand<Unit<Bivector<T>>> for Unit<Bivector<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Bivector<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(-(rhs.as_inner().k() * self.as_inner().k()))
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Imaginary`] with [`Bivector`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -3754,10 +3646,7 @@ impl<T: Float> WeightExpand<Bivector<T>> for Unit<Imaginary<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Bivector<T>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            -(rhs.k() * self.as_inner().i()),
-            -(rhs.k() * self.as_inner().j()),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3765,10 +3654,7 @@ impl<T: Float> WeightExpand<Unit<Bivector<T>>> for Imaginary<T> {
     type Output = Imaginary<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Bivector<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            -(rhs.as_inner().k() * self.i()),
-            -(rhs.as_inner().k() * self.j()),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3776,10 +3662,7 @@ impl<T: Float> WeightExpand<Unit<Bivector<T>>> for Unit<Imaginary<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Bivector<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            -(rhs.as_inner().k() * self.as_inner().i()),
-            -(rhs.as_inner().k() * self.as_inner().j()),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Imaginary`] with [`Imaginary`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -3795,7 +3678,7 @@ impl<T: Float> WeightExpand<Imaginary<T>> for Unit<Imaginary<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Imaginary<T>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.i() * self.as_inner().i() + rhs.j() * self.as_inner().j())
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3803,7 +3686,7 @@ impl<T: Float> WeightExpand<Unit<Imaginary<T>>> for Imaginary<T> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Imaginary<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(rhs.as_inner().i() * self.i() + rhs.as_inner().j() * self.j())
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3811,9 +3694,7 @@ impl<T: Float> WeightExpand<Unit<Imaginary<T>>> for Unit<Imaginary<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Imaginary<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(
-            rhs.as_inner().i() * self.as_inner().i() + rhs.as_inner().j() * self.as_inner().j(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Scalar`] with [`Bivector`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -3829,7 +3710,7 @@ impl<T: Float> WeightExpand<Bivector<T>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Bivector<T>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.k() * self.as_inner().s()))
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3837,7 +3718,7 @@ impl<T: Float> WeightExpand<Unit<Bivector<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().k() * self.s()))
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3845,7 +3726,7 @@ impl<T: Float> WeightExpand<Unit<Bivector<T>>> for Unit<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Bivector<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(-(rhs.as_inner().k() * self.as_inner().s()))
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Scalar`] with [`Imaginary`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -3861,10 +3742,7 @@ impl<T: Float> WeightExpand<Imaginary<T>> for Unit<Scalar<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Imaginary<T>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            -(rhs.j() * self.as_inner().s()),
-            rhs.i() * self.as_inner().s(),
-        )
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3872,10 +3750,7 @@ impl<T: Float> WeightExpand<Unit<Imaginary<T>>> for Scalar<T> {
     type Output = Imaginary<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Imaginary<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            -(rhs.as_inner().j() * self.s()),
-            rhs.as_inner().i() * self.s(),
-        )
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3883,10 +3758,7 @@ impl<T: Float> WeightExpand<Unit<Imaginary<T>>> for Unit<Scalar<T>> {
     type Output = Imaginary<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Imaginary<T>>) -> Imaginary<T> {
-        Imaginary::new_unchecked(
-            -(rhs.as_inner().j() * self.as_inner().s()),
-            rhs.as_inner().i() * self.as_inner().s(),
-        )
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 #[doc = "Weight expansion of [`Scalar`] with [`Scalar`].\n\nThe weight expansion is the dual of weight contraction, extracting the\ndegenerate/ideal component of the exterior product complement."]
@@ -3902,7 +3774,7 @@ impl<T: Float> WeightExpand<Scalar<T>> for Unit<Scalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Scalar<T>) -> Bivector<T> {
-        Bivector::new_unchecked(-(rhs.s() * self.as_inner().s()))
+        self.as_inner().weight_expand(rhs)
     }
 }
 #[allow(unused_variables)]
@@ -3910,7 +3782,7 @@ impl<T: Float> WeightExpand<Unit<Scalar<T>>> for Scalar<T> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Scalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(-(rhs.as_inner().s() * self.s()))
+        self.weight_expand(rhs.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3918,7 +3790,7 @@ impl<T: Float> WeightExpand<Unit<Scalar<T>>> for Unit<Scalar<T>> {
     type Output = Bivector<T>;
     #[inline]
     fn weight_expand(&self, rhs: &Unit<Scalar<T>>) -> Bivector<T> {
-        Bivector::new_unchecked(-(rhs.as_inner().s() * self.as_inner().s()))
+        self.as_inner().weight_expand(rhs.as_inner())
     }
 }
 impl<T: Float> Dot<Bivector<T>> for Bivector<T> {
