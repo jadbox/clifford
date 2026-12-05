@@ -59,10 +59,9 @@ pub use products::{
 };
 pub use template::generate_toml_template;
 
-use crate::algebra::{
-    Algebra, ProductTable, binomial, blades_of_grades, grade, reverse_sign,
-    satisfies_all_constraints,
-};
+use crate::algebra::{Algebra, ProductTable, binomial, satisfies_all_constraints};
+#[cfg(test)]
+use crate::algebra::{blades_of_grades, grade, reverse_sign};
 
 /// Represents a conflict between two grades in the geometric constraint.
 ///
@@ -106,62 +105,29 @@ pub struct GradeConflict {
 /// assert!(!conflicts.is_empty());
 /// ```
 pub fn analyze_constraints(grades: &[usize], algebra: &Algebra) -> Vec<GradeConflict> {
-    // A nondegenerate signature has a grade-level classification: the
-    // cancellation of a grade pair depends on the achievable overlap parity,
-    // not on the blades. A null basis vector can zero a shared block, so a
-    // degenerate algebra keeps the product table.
-    if algebra.is_nondegenerate() {
-        let dim = algebra.dim();
-        let mut conflicts = Vec::new();
-        for (i, &ga) in grades.iter().enumerate() {
-            for &gb in &grades[i..] {
-                let cancel = if ga == gb {
-                    formula_same(ga, dim)
-                } else {
-                    formula_cross(ga, gb, dim)
-                };
-                if !cancel {
-                    conflicts.push(GradeConflict {
-                        grade_a: ga,
-                        grade_b: gb,
-                        reason: if ga == gb {
-                            format!("Grade {} blades produce non-scalar self-products", ga)
-                        } else {
-                            format!("Grades {} and {} produce non-canceling cross-terms", ga, gb)
-                        },
-                    });
-                }
-            }
-        }
-        return conflicts;
-    }
-    let table = ProductTable::new(algebra);
+    // The cancellation of a grade pair depends on the achievable non-null
+    // overlap parity, not on the blades. A null basis vector zeroes a shared
+    // block, so the non-null overlap is bounded by the nondegenerate dimension.
+    let dim = algebra.dim();
+    let nondegenerate = algebra.nondegenerate_dim();
     let mut conflicts = Vec::new();
-
-    // Check each pair of grades
     for (i, &ga) in grades.iter().enumerate() {
         for &gb in &grades[i..] {
-            if ga == gb {
-                // Same grade - check if self-products are scalar
-                if !same_grade_satisfies(ga, algebra, &table) {
-                    conflicts.push(GradeConflict {
-                        grade_a: ga,
-                        grade_b: gb,
-                        reason: format!("Grade {} blades produce non-scalar self-products", ga),
-                    });
-                }
+            let cancel = if ga == gb {
+                formula_same(ga, dim, nondegenerate)
             } else {
-                // Different grades - check if cross-terms cancel
-                if !cross_grades_cancel(ga, gb, algebra, &table) {
-                    conflicts.push(GradeConflict {
-                        grade_a: ga,
-                        grade_b: gb,
-                        reason: format!(
-                            "Grades {} and {} produce non-canceling cross-terms",
-                            ga, gb
-                        ),
-                    });
-                }
+                formula_cross(ga, gb, dim, nondegenerate)
+            };
+            if !cancel {
+                conflicts.push(GradeConflict {
+                    grade_a: ga,
+                    grade_b: gb,
+                    reason: if ga == gb {
+                        format!("Grade {} blades produce non-scalar self-products", ga)
+                    } else {
+                        format!("Grades {} and {} produce non-canceling cross-terms", ga, gb)
+                    },
+                });
             }
         }
     }
@@ -169,16 +135,16 @@ pub fn analyze_constraints(grades: &[usize], algebra: &Algebra) -> Vec<GradeConf
     conflicts
 }
 
-/// The self-product classification for a nondegenerate signature: two
-/// distinct grade-g blades have an achievable overlap in
-/// `max(0, 2g-n)..=g-1`. The pair cancels iff the overlap parity matches the
-/// reverse-sign parity; a range with both parities contains a conflict.
-fn formula_same(g: usize, n: usize) -> bool {
-    if binomial(n, g) <= 1 {
+/// The self-product classification: two distinct grade-g blades have an
+/// achievable non-null overlap in `max(0, 2g-n)..=min(g-1, m)`. The pair
+/// cancels iff the overlap parity matches the reverse-sign parity; a range with
+/// both parities contains a conflict. A null shared index zeroes the pair.
+fn formula_same(g: usize, n: usize, m: usize) -> bool {
+    if m == 0 || binomial(n, g) <= 1 {
         return true;
     }
     let lo = (2 * g).saturating_sub(n);
-    let hi = g.saturating_sub(1);
+    let hi = g.saturating_sub(1).min(m);
     if hi < lo {
         return true;
     }
@@ -189,13 +155,15 @@ fn formula_same(g: usize, n: usize) -> bool {
     (lo % 2 == 1) == zero_if_odd
 }
 
-/// The cross-grade classification for a nondegenerate signature. The
-/// achievable overlap is `max(0, ga+gb-n)..=min(ga,gb)`; the pair cancels iff
-/// the overlap parity matches the reverse/koszul parity. A range with both
-/// parities contains a conflict.
-fn formula_cross(ga: usize, gb: usize, n: usize) -> bool {
+/// The cross-grade classification: the achievable non-null overlap is
+/// `max(0, ga+gb-n)..=min(ga, gb, m)`; a range with both parities contains a
+/// conflict, a null shared index zeroes the pair.
+fn formula_cross(ga: usize, gb: usize, n: usize, m: usize) -> bool {
+    if m == 0 {
+        return true;
+    }
     let lo = (ga + gb).saturating_sub(n);
-    let hi = ga.min(gb);
+    let hi = ga.min(gb).min(m);
     if hi < lo {
         return true;
     }
@@ -214,6 +182,7 @@ fn formula_cross(ga: usize, gb: usize, n: usize) -> bool {
 }
 
 /// Checks if blades of the same grade produce only scalar self-products.
+#[cfg(test)]
 fn same_grade_satisfies(g: usize, algebra: &Algebra, table: &ProductTable) -> bool {
     let blades = blades_of_grades(algebra.dim(), &[g]);
     let rev_g = reverse_sign(g);
@@ -244,6 +213,7 @@ fn same_grade_satisfies(g: usize, algebra: &Algebra, table: &ProductTable) -> bo
 }
 
 /// Checks if cross-terms between two different grades cancel.
+#[cfg(test)]
 fn cross_grades_cancel(ga: usize, gb: usize, algebra: &Algebra, table: &ProductTable) -> bool {
     let blades_a = blades_of_grades(algebra.dim(), &[ga]);
     let blades_b = blades_of_grades(algebra.dim(), &[gb]);
@@ -591,18 +561,22 @@ mod tests {
             Algebra::minkowski(3),
             Algebra::minkowski(4),
             Algebra::minkowski(6),
+            Algebra::pga(3),
+            Algebra::cga(3),
+            Algebra::from_metrics(vec![0, 0, 1, 1]),
         ] {
             let n = algebra.dim();
+            let m = algebra.nondegenerate_dim();
             let table = ProductTable::new(&algebra);
             for ga in 0..=n {
                 for gb in ga..=n {
                     if ga == gb {
                         let want = same_grade_satisfies(ga, &algebra, &table);
-                        assert_eq!(formula_same(ga, n), want, "same grade {ga}, dim {n}");
+                        assert_eq!(formula_same(ga, n, m), want, "same grade {ga}, dim {n}");
                     } else {
                         let want = cross_grades_cancel(ga, gb, &algebra, &table);
                         assert_eq!(
-                            formula_cross(ga, gb, n),
+                            formula_cross(ga, gb, n, m),
                             want,
                             "cross grades {ga},{gb}, dim {n}"
                         );

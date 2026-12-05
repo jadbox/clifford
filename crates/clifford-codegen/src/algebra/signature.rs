@@ -231,6 +231,12 @@ impl Algebra {
         self.metrics.iter().all(|&metric| metric != 0)
     }
 
+    /// The number of basis vectors with a nonzero square. A null basis vector
+    /// zeroes any product that shares it, so it bounds the non-null overlap.
+    pub fn nondegenerate_dim(&self) -> usize {
+        self.metrics.iter().filter(|&&metric| metric != 0).count()
+    }
+
     /// Returns the signature (p, q, r) by counting metric values.
     ///
     /// Note: This counts the actual metrics, so it works correctly even
