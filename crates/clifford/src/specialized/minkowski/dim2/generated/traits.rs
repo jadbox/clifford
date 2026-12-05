@@ -1528,14 +1528,8 @@ impl<T: Float> Sandwich<Eventor<T>> for Eventor<T> {
     #[inline]
     fn sandwich(&self, operand: &Eventor<T>) -> Eventor<T> {
         Eventor::new_unchecked(
-            self.s() * operand.s() * self.s()
-                - self.s() * operand.xt() * self.xt()
-                - self.xt() * operand.s() * self.xt()
-                + self.xt() * operand.xt() * self.s(),
-            -(self.s() * operand.s() * self.xt())
-                + self.s() * operand.xt() * self.s()
-                + self.xt() * operand.s() * self.s()
-                - self.xt() * operand.xt() * self.xt(),
+            self.s() * operand.s() * self.s() - self.xt() * operand.s() * self.xt(),
+            self.s() * operand.xt() * self.s() - self.xt() * operand.xt() * self.xt(),
         )
     }
 }
@@ -1613,20 +1607,13 @@ impl<T: Float> Sandwich<Spacetime<T>> for Eventor<T> {
     #[inline]
     fn sandwich(&self, operand: &Spacetime<T>) -> Spacetime<T> {
         Spacetime::new_unchecked(
-            self.s() * operand.s() * self.s()
-                - self.s() * operand.xt() * self.xt()
-                - self.xt() * operand.s() * self.xt()
-                + self.xt() * operand.xt() * self.s(),
-            -(self.s() * operand.t() * self.xt()) + self.s() * operand.x() * self.s()
-                - self.xt() * operand.t() * self.s()
+            self.s() * operand.s() * self.s() - self.xt() * operand.s() * self.xt(),
+            -(T::TWO * self.s() * operand.t() * self.xt())
+                + self.s() * operand.x() * self.s()
                 + self.xt() * operand.x() * self.xt(),
-            self.s() * operand.t() * self.s() - self.s() * operand.x() * self.xt()
-                + self.xt() * operand.t() * self.xt()
-                - self.xt() * operand.x() * self.s(),
-            -(self.s() * operand.s() * self.xt())
-                + self.s() * operand.xt() * self.s()
-                + self.xt() * operand.s() * self.s()
-                - self.xt() * operand.xt() * self.xt(),
+            self.s() * operand.t() * self.s() - T::TWO * self.s() * operand.x() * self.xt()
+                + self.xt() * operand.t() * self.xt(),
+            self.s() * operand.xt() * self.s() - self.xt() * operand.xt() * self.xt(),
         )
     }
 }
@@ -1637,12 +1624,12 @@ impl<T: Float> Sandwich<Spacetime<T>> for Unit<Eventor<T>> {
     fn sandwich(&self, operand: &Spacetime<T>) -> Spacetime<T> {
         Spacetime::new_unchecked(
             operand.s(),
-            -T::TWO * operand.t() * self.as_inner().s() * self.as_inner().xt()
-                + T::TWO * operand.x() * self.as_inner().xt() * self.as_inner().xt()
-                + operand.x(),
-            -T::TWO * operand.x() * self.as_inner().s() * self.as_inner().xt()
-                + T::TWO * operand.t() * self.as_inner().xt() * self.as_inner().xt()
-                + operand.t(),
+            -(operand.x())
+                + -T::TWO * operand.t() * self.as_inner().s() * self.as_inner().xt()
+                + T::TWO * operand.x() * self.as_inner().s() * self.as_inner().s(),
+            -(operand.t())
+                + -T::TWO * operand.x() * self.as_inner().s() * self.as_inner().xt()
+                + T::TWO * operand.t() * self.as_inner().s() * self.as_inner().s(),
             operand.xt(),
         )
     }
@@ -1673,12 +1660,12 @@ impl<T: Float> Sandwich<Unit<Spacetime<T>>> for Unit<Eventor<T>> {
     fn sandwich(&self, operand: &Unit<Spacetime<T>>) -> Spacetime<T> {
         Spacetime::new_unchecked(
             operand.as_inner().s(),
-            -T::TWO * operand.as_inner().t() * self.as_inner().s() * self.as_inner().xt()
-                + T::TWO * operand.as_inner().x() * self.as_inner().xt() * self.as_inner().xt()
-                + operand.as_inner().x(),
-            -T::TWO * operand.as_inner().x() * self.as_inner().s() * self.as_inner().xt()
-                + T::TWO * operand.as_inner().t() * self.as_inner().xt() * self.as_inner().xt()
-                + operand.as_inner().t(),
+            -(operand.as_inner().x())
+                + -T::TWO * operand.as_inner().t() * self.as_inner().s() * self.as_inner().xt()
+                + T::TWO * operand.as_inner().x() * self.as_inner().s() * self.as_inner().s(),
+            -(operand.as_inner().t())
+                + -T::TWO * operand.as_inner().x() * self.as_inner().s() * self.as_inner().xt()
+                + T::TWO * operand.as_inner().t() * self.as_inner().s() * self.as_inner().s(),
             operand.as_inner().xt(),
         )
     }
@@ -1690,12 +1677,11 @@ impl<T: Float> Sandwich<Vector<T>> for Eventor<T> {
     #[inline]
     fn sandwich(&self, operand: &Vector<T>) -> Vector<T> {
         Vector::new_unchecked(
-            -(self.s() * operand.t() * self.xt()) + self.s() * operand.x() * self.s()
-                - self.xt() * operand.t() * self.s()
+            -(T::TWO * self.s() * operand.t() * self.xt())
+                + self.s() * operand.x() * self.s()
                 + self.xt() * operand.x() * self.xt(),
-            self.s() * operand.t() * self.s() - self.s() * operand.x() * self.xt()
-                + self.xt() * operand.t() * self.xt()
-                - self.xt() * operand.x() * self.s(),
+            self.s() * operand.t() * self.s() - T::TWO * self.s() * operand.x() * self.xt()
+                + self.xt() * operand.t() * self.xt(),
         )
     }
 }
@@ -1705,12 +1691,12 @@ impl<T: Float> Sandwich<Vector<T>> for Unit<Eventor<T>> {
     #[inline]
     fn sandwich(&self, operand: &Vector<T>) -> Vector<T> {
         Vector::new_unchecked(
-            -T::TWO * operand.t() * self.as_inner().s() * self.as_inner().xt()
-                + T::TWO * operand.x() * self.as_inner().xt() * self.as_inner().xt()
-                + operand.x(),
-            -T::TWO * operand.x() * self.as_inner().s() * self.as_inner().xt()
-                + T::TWO * operand.t() * self.as_inner().xt() * self.as_inner().xt()
-                + operand.t(),
+            -(operand.x())
+                + -T::TWO * operand.t() * self.as_inner().s() * self.as_inner().xt()
+                + T::TWO * operand.x() * self.as_inner().s() * self.as_inner().s(),
+            -(operand.t())
+                + -T::TWO * operand.x() * self.as_inner().s() * self.as_inner().xt()
+                + T::TWO * operand.t() * self.as_inner().s() * self.as_inner().s(),
         )
     }
 }
@@ -1735,12 +1721,12 @@ impl<T: Float> Sandwich<Unit<Vector<T>>> for Unit<Eventor<T>> {
     #[inline]
     fn sandwich(&self, operand: &Unit<Vector<T>>) -> Vector<T> {
         Vector::new_unchecked(
-            -T::TWO * operand.as_inner().t() * self.as_inner().s() * self.as_inner().xt()
-                + T::TWO * operand.as_inner().x() * self.as_inner().xt() * self.as_inner().xt()
-                + operand.as_inner().x(),
-            -T::TWO * operand.as_inner().x() * self.as_inner().s() * self.as_inner().xt()
-                + T::TWO * operand.as_inner().t() * self.as_inner().xt() * self.as_inner().xt()
-                + operand.as_inner().t(),
+            -(operand.as_inner().x())
+                + -T::TWO * operand.as_inner().t() * self.as_inner().s() * self.as_inner().xt()
+                + T::TWO * operand.as_inner().x() * self.as_inner().s() * self.as_inner().s(),
+            -(operand.as_inner().t())
+                + -T::TWO * operand.as_inner().x() * self.as_inner().s() * self.as_inner().xt()
+                + T::TWO * operand.as_inner().t() * self.as_inner().s() * self.as_inner().s(),
         )
     }
 }
@@ -1981,14 +1967,8 @@ impl<T: Float> Sandwich<Eventor<T>> for Vector<T> {
     #[inline]
     fn sandwich(&self, operand: &Eventor<T>) -> Eventor<T> {
         Eventor::new_unchecked(
-            -(self.t() * operand.s() * self.t())
-                + self.t() * operand.xt() * self.x()
-                + self.x() * operand.s() * self.x()
-                - self.x() * operand.xt() * self.t(),
-            -(self.t() * operand.s() * self.x())
-                + self.t() * operand.xt() * self.t()
-                + self.x() * operand.s() * self.t()
-                - self.x() * operand.xt() * self.x(),
+            -(self.t() * operand.s() * self.t()) + self.x() * operand.s() * self.x(),
+            self.t() * operand.xt() * self.t() - self.x() * operand.xt() * self.x(),
         )
     }
 }
@@ -2066,20 +2046,13 @@ impl<T: Float> Sandwich<Spacetime<T>> for Vector<T> {
     #[inline]
     fn sandwich(&self, operand: &Spacetime<T>) -> Spacetime<T> {
         Spacetime::new_unchecked(
-            -(self.t() * operand.s() * self.t())
-                + self.t() * operand.xt() * self.x()
-                + self.x() * operand.s() * self.x()
-                - self.x() * operand.xt() * self.t(),
-            -(self.t() * operand.t() * self.x()) + self.t() * operand.x() * self.t()
-                - self.x() * operand.t() * self.t()
+            -(self.t() * operand.s() * self.t()) + self.x() * operand.s() * self.x(),
+            -(T::TWO * self.t() * operand.t() * self.x())
+                + self.t() * operand.x() * self.t()
                 + self.x() * operand.x() * self.x(),
-            -(self.t() * operand.t() * self.t()) + self.t() * operand.x() * self.x()
-                - self.x() * operand.t() * self.x()
-                + self.x() * operand.x() * self.t(),
-            -(self.t() * operand.s() * self.x())
-                + self.t() * operand.xt() * self.t()
-                + self.x() * operand.s() * self.t()
-                - self.x() * operand.xt() * self.x(),
+            -(self.t() * operand.t() * self.t()) + T::TWO * self.t() * operand.x() * self.x()
+                - self.x() * operand.t() * self.x(),
+            self.t() * operand.xt() * self.t() - self.x() * operand.xt() * self.x(),
         )
     }
 }
@@ -2143,12 +2116,11 @@ impl<T: Float> Sandwich<Vector<T>> for Vector<T> {
     #[inline]
     fn sandwich(&self, operand: &Vector<T>) -> Vector<T> {
         Vector::new_unchecked(
-            -(self.t() * operand.t() * self.x()) + self.t() * operand.x() * self.t()
-                - self.x() * operand.t() * self.t()
+            -(T::TWO * self.t() * operand.t() * self.x())
+                + self.t() * operand.x() * self.t()
                 + self.x() * operand.x() * self.x(),
-            -(self.t() * operand.t() * self.t()) + self.t() * operand.x() * self.x()
-                - self.x() * operand.t() * self.x()
-                + self.x() * operand.x() * self.t(),
+            -(self.t() * operand.t() * self.t()) + T::TWO * self.t() * operand.x() * self.x()
+                - self.x() * operand.t() * self.x(),
         )
     }
 }
@@ -2439,14 +2411,8 @@ impl<T: Float> Antisandwich<Eventor<T>> for Eventor<T> {
     #[inline]
     fn antisandwich(&self, operand: &Eventor<T>) -> Eventor<T> {
         Eventor::new_unchecked(
-            -(self.s() * operand.s() * self.s())
-                + self.s() * operand.xt() * self.xt()
-                + self.xt() * operand.s() * self.xt()
-                - self.xt() * operand.xt() * self.s(),
-            self.s() * operand.s() * self.xt()
-                - self.s() * operand.xt() * self.s()
-                - self.xt() * operand.s() * self.s()
-                + self.xt() * operand.xt() * self.xt(),
+            -(self.s() * operand.s() * self.s()) + self.xt() * operand.s() * self.xt(),
+            -(self.s() * operand.xt() * self.s()) + self.xt() * operand.xt() * self.xt(),
         )
     }
 }
@@ -2524,22 +2490,14 @@ impl<T: Float> Antisandwich<Spacetime<T>> for Eventor<T> {
     #[inline]
     fn antisandwich(&self, operand: &Spacetime<T>) -> Spacetime<T> {
         Spacetime::new_unchecked(
-            -(self.s() * operand.s() * self.s())
-                + self.s() * operand.xt() * self.xt()
-                + self.xt() * operand.s() * self.xt()
-                - self.xt() * operand.xt() * self.s(),
-            self.s() * operand.t() * self.xt()
+            -(self.s() * operand.s() * self.s()) + self.xt() * operand.s() * self.xt(),
+            T::TWO * self.s() * operand.t() * self.xt()
                 + self.s() * operand.x() * self.s()
-                + self.xt() * operand.t() * self.s()
                 + self.xt() * operand.x() * self.xt(),
             self.s() * operand.t() * self.s()
-                + self.s() * operand.x() * self.xt()
-                + self.xt() * operand.t() * self.xt()
-                + self.xt() * operand.x() * self.s(),
-            self.s() * operand.s() * self.xt()
-                - self.s() * operand.xt() * self.s()
-                - self.xt() * operand.s() * self.s()
-                + self.xt() * operand.xt() * self.xt(),
+                + T::TWO * self.s() * operand.x() * self.xt()
+                + self.xt() * operand.t() * self.xt(),
+            -(self.s() * operand.xt() * self.s()) + self.xt() * operand.xt() * self.xt(),
         )
     }
 }
@@ -2550,12 +2508,12 @@ impl<T: Float> Antisandwich<Spacetime<T>> for Unit<Eventor<T>> {
     fn antisandwich(&self, operand: &Spacetime<T>) -> Spacetime<T> {
         Spacetime::new_unchecked(
             -(operand.s()),
-            T::TWO * operand.t() * self.as_inner().s() * self.as_inner().xt()
-                + T::TWO * operand.x() * self.as_inner().xt() * self.as_inner().xt()
-                + operand.x(),
-            T::TWO * operand.t() * self.as_inner().xt() * self.as_inner().xt()
-                + T::TWO * operand.x() * self.as_inner().s() * self.as_inner().xt()
-                + operand.t(),
+            -(operand.x())
+                + T::TWO * operand.t() * self.as_inner().s() * self.as_inner().xt()
+                + T::TWO * operand.x() * self.as_inner().s() * self.as_inner().s(),
+            -(operand.t())
+                + T::TWO * operand.t() * self.as_inner().s() * self.as_inner().s()
+                + T::TWO * operand.x() * self.as_inner().s() * self.as_inner().xt(),
             -(operand.xt()),
         )
     }
@@ -2586,12 +2544,12 @@ impl<T: Float> Antisandwich<Unit<Spacetime<T>>> for Unit<Eventor<T>> {
     fn antisandwich(&self, operand: &Unit<Spacetime<T>>) -> Spacetime<T> {
         Spacetime::new_unchecked(
             -(operand.as_inner().s()),
-            T::TWO * operand.as_inner().t() * self.as_inner().s() * self.as_inner().xt()
-                + T::TWO * operand.as_inner().x() * self.as_inner().xt() * self.as_inner().xt()
-                + operand.as_inner().x(),
-            T::TWO * operand.as_inner().t() * self.as_inner().xt() * self.as_inner().xt()
-                + T::TWO * operand.as_inner().x() * self.as_inner().s() * self.as_inner().xt()
-                + operand.as_inner().t(),
+            -(operand.as_inner().x())
+                + T::TWO * operand.as_inner().t() * self.as_inner().s() * self.as_inner().xt()
+                + T::TWO * operand.as_inner().x() * self.as_inner().s() * self.as_inner().s(),
+            -(operand.as_inner().t())
+                + T::TWO * operand.as_inner().t() * self.as_inner().s() * self.as_inner().s()
+                + T::TWO * operand.as_inner().x() * self.as_inner().s() * self.as_inner().xt(),
             -(operand.as_inner().xt()),
         )
     }
@@ -2603,14 +2561,12 @@ impl<T: Float> Antisandwich<Vector<T>> for Eventor<T> {
     #[inline]
     fn antisandwich(&self, operand: &Vector<T>) -> Vector<T> {
         Vector::new_unchecked(
-            self.s() * operand.t() * self.xt()
+            T::TWO * self.s() * operand.t() * self.xt()
                 + self.s() * operand.x() * self.s()
-                + self.xt() * operand.t() * self.s()
                 + self.xt() * operand.x() * self.xt(),
             self.s() * operand.t() * self.s()
-                + self.s() * operand.x() * self.xt()
-                + self.xt() * operand.t() * self.xt()
-                + self.xt() * operand.x() * self.s(),
+                + T::TWO * self.s() * operand.x() * self.xt()
+                + self.xt() * operand.t() * self.xt(),
         )
     }
 }
@@ -2620,12 +2576,12 @@ impl<T: Float> Antisandwich<Vector<T>> for Unit<Eventor<T>> {
     #[inline]
     fn antisandwich(&self, operand: &Vector<T>) -> Vector<T> {
         Vector::new_unchecked(
-            T::TWO * operand.t() * self.as_inner().s() * self.as_inner().xt()
-                + T::TWO * operand.x() * self.as_inner().xt() * self.as_inner().xt()
-                + operand.x(),
-            T::TWO * operand.t() * self.as_inner().xt() * self.as_inner().xt()
-                + T::TWO * operand.x() * self.as_inner().s() * self.as_inner().xt()
-                + operand.t(),
+            -(operand.x())
+                + T::TWO * operand.t() * self.as_inner().s() * self.as_inner().xt()
+                + T::TWO * operand.x() * self.as_inner().s() * self.as_inner().s(),
+            -(operand.t())
+                + T::TWO * operand.t() * self.as_inner().s() * self.as_inner().s()
+                + T::TWO * operand.x() * self.as_inner().s() * self.as_inner().xt(),
         )
     }
 }
@@ -2650,12 +2606,12 @@ impl<T: Float> Antisandwich<Unit<Vector<T>>> for Unit<Eventor<T>> {
     #[inline]
     fn antisandwich(&self, operand: &Unit<Vector<T>>) -> Vector<T> {
         Vector::new_unchecked(
-            T::TWO * operand.as_inner().t() * self.as_inner().s() * self.as_inner().xt()
-                + T::TWO * operand.as_inner().x() * self.as_inner().xt() * self.as_inner().xt()
-                + operand.as_inner().x(),
-            T::TWO * operand.as_inner().t() * self.as_inner().xt() * self.as_inner().xt()
-                + T::TWO * operand.as_inner().x() * self.as_inner().s() * self.as_inner().xt()
-                + operand.as_inner().t(),
+            -(operand.as_inner().x())
+                + T::TWO * operand.as_inner().t() * self.as_inner().s() * self.as_inner().xt()
+                + T::TWO * operand.as_inner().x() * self.as_inner().s() * self.as_inner().s(),
+            -(operand.as_inner().t())
+                + T::TWO * operand.as_inner().t() * self.as_inner().s() * self.as_inner().s()
+                + T::TWO * operand.as_inner().x() * self.as_inner().s() * self.as_inner().xt(),
         )
     }
 }
@@ -2896,12 +2852,8 @@ impl<T: Float> Antisandwich<Eventor<T>> for Vector<T> {
     #[inline]
     fn antisandwich(&self, operand: &Eventor<T>) -> Eventor<T> {
         Eventor::new_unchecked(
-            self.t() * operand.s() * self.t() + self.t() * operand.xt() * self.x()
-                - self.x() * operand.s() * self.x()
-                - self.x() * operand.xt() * self.t(),
-            -(self.t() * operand.s() * self.x()) - self.t() * operand.xt() * self.t()
-                + self.x() * operand.s() * self.t()
-                + self.x() * operand.xt() * self.x(),
+            self.t() * operand.s() * self.t() - self.x() * operand.s() * self.x(),
+            -(self.t() * operand.xt() * self.t()) + self.x() * operand.xt() * self.x(),
         )
     }
 }
@@ -2977,18 +2929,13 @@ impl<T: Float> Antisandwich<Spacetime<T>> for Vector<T> {
     #[inline]
     fn antisandwich(&self, operand: &Spacetime<T>) -> Spacetime<T> {
         Spacetime::new_unchecked(
-            self.t() * operand.s() * self.t() + self.t() * operand.xt() * self.x()
-                - self.x() * operand.s() * self.x()
-                - self.x() * operand.xt() * self.t(),
-            -(self.t() * operand.t() * self.x()) + self.t() * operand.x() * self.t()
-                - self.x() * operand.t() * self.t()
+            self.t() * operand.s() * self.t() - self.x() * operand.s() * self.x(),
+            -(T::TWO * self.t() * operand.t() * self.x())
+                + self.t() * operand.x() * self.t()
                 + self.x() * operand.x() * self.x(),
-            -(self.t() * operand.t() * self.t()) + self.t() * operand.x() * self.x()
-                - self.x() * operand.t() * self.x()
-                + self.x() * operand.x() * self.t(),
-            -(self.t() * operand.s() * self.x()) - self.t() * operand.xt() * self.t()
-                + self.x() * operand.s() * self.t()
-                + self.x() * operand.xt() * self.x(),
+            -(self.t() * operand.t() * self.t()) + T::TWO * self.t() * operand.x() * self.x()
+                - self.x() * operand.t() * self.x(),
+            -(self.t() * operand.xt() * self.t()) + self.x() * operand.xt() * self.x(),
         )
     }
 }
@@ -3052,12 +2999,11 @@ impl<T: Float> Antisandwich<Vector<T>> for Vector<T> {
     #[inline]
     fn antisandwich(&self, operand: &Vector<T>) -> Vector<T> {
         Vector::new_unchecked(
-            -(self.t() * operand.t() * self.x()) + self.t() * operand.x() * self.t()
-                - self.x() * operand.t() * self.t()
+            -(T::TWO * self.t() * operand.t() * self.x())
+                + self.t() * operand.x() * self.t()
                 + self.x() * operand.x() * self.x(),
-            -(self.t() * operand.t() * self.t()) + self.t() * operand.x() * self.x()
-                - self.x() * operand.t() * self.x()
-                + self.x() * operand.x() * self.t(),
+            -(self.t() * operand.t() * self.t()) + T::TWO * self.t() * operand.x() * self.x()
+                - self.x() * operand.t() * self.x(),
         )
     }
 }
@@ -3793,15 +3739,8 @@ impl<T: Float> InverseSandwich<Eventor<T>> for Eventor<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Eventor::new_unchecked(
-            (self.s() * operand.s() * self.s()
-                - self.s() * operand.xt() * self.xt()
-                - self.xt() * operand.s() * self.xt()
-                + self.xt() * operand.xt() * self.s())
-                * inv_norm_sq,
-            (-(self.s() * operand.s() * self.xt())
-                + self.s() * operand.xt() * self.s()
-                + self.xt() * operand.s() * self.s()
-                - self.xt() * operand.xt() * self.xt())
+            (self.s() * operand.s() * self.s() - self.xt() * operand.s() * self.xt()) * inv_norm_sq,
+            (self.s() * operand.xt() * self.s() - self.xt() * operand.xt() * self.xt())
                 * inv_norm_sq,
         ))
     }
@@ -3832,23 +3771,15 @@ impl<T: Float> InverseSandwich<Spacetime<T>> for Eventor<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Spacetime::new_unchecked(
-            (self.s() * operand.s() * self.s()
-                - self.s() * operand.xt() * self.xt()
-                - self.xt() * operand.s() * self.xt()
-                + self.xt() * operand.xt() * self.s())
-                * inv_norm_sq,
-            (-(self.s() * operand.t() * self.xt()) + self.s() * operand.x() * self.s()
-                - self.xt() * operand.t() * self.s()
+            (self.s() * operand.s() * self.s() - self.xt() * operand.s() * self.xt()) * inv_norm_sq,
+            (-(T::TWO * self.s() * operand.t() * self.xt())
+                + self.s() * operand.x() * self.s()
                 + self.xt() * operand.x() * self.xt())
                 * inv_norm_sq,
-            (self.s() * operand.t() * self.s() - self.s() * operand.x() * self.xt()
-                + self.xt() * operand.t() * self.xt()
-                - self.xt() * operand.x() * self.s())
+            (self.s() * operand.t() * self.s() - T::TWO * self.s() * operand.x() * self.xt()
+                + self.xt() * operand.t() * self.xt())
                 * inv_norm_sq,
-            (-(self.s() * operand.s() * self.xt())
-                + self.s() * operand.xt() * self.s()
-                + self.xt() * operand.s() * self.s()
-                - self.xt() * operand.xt() * self.xt())
+            (self.s() * operand.xt() * self.s() - self.xt() * operand.xt() * self.xt())
                 * inv_norm_sq,
         ))
     }
@@ -3864,13 +3795,12 @@ impl<T: Float> InverseSandwich<Vector<T>> for Eventor<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Vector::new_unchecked(
-            (-(self.s() * operand.t() * self.xt()) + self.s() * operand.x() * self.s()
-                - self.xt() * operand.t() * self.s()
+            (-(T::TWO * self.s() * operand.t() * self.xt())
+                + self.s() * operand.x() * self.s()
                 + self.xt() * operand.x() * self.xt())
                 * inv_norm_sq,
-            (self.s() * operand.t() * self.s() - self.s() * operand.x() * self.xt()
-                + self.xt() * operand.t() * self.xt()
-                - self.xt() * operand.x() * self.s())
+            (self.s() * operand.t() * self.s() - T::TWO * self.s() * operand.x() * self.xt()
+                + self.xt() * operand.t() * self.xt())
                 * inv_norm_sq,
         ))
     }
@@ -3981,16 +3911,9 @@ impl<T: Float> InverseSandwich<Eventor<T>> for Vector<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Eventor::new_unchecked(
-            (-(self.t() * operand.s() * self.t())
-                + self.t() * operand.xt() * self.x()
-                + self.x() * operand.s() * self.x()
-                - self.x() * operand.xt() * self.t())
+            (-(self.t() * operand.s() * self.t()) + self.x() * operand.s() * self.x())
                 * inv_norm_sq,
-            (-(self.t() * operand.s() * self.x())
-                + self.t() * operand.xt() * self.t()
-                + self.x() * operand.s() * self.t()
-                - self.x() * operand.xt() * self.x())
-                * inv_norm_sq,
+            (self.t() * operand.xt() * self.t() - self.x() * operand.xt() * self.x()) * inv_norm_sq,
         ))
     }
 }
@@ -4021,24 +3944,16 @@ impl<T: Float> InverseSandwich<Spacetime<T>> for Vector<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Spacetime::new_unchecked(
-            (-(self.t() * operand.s() * self.t())
-                + self.t() * operand.xt() * self.x()
-                + self.x() * operand.s() * self.x()
-                - self.x() * operand.xt() * self.t())
+            (-(self.t() * operand.s() * self.t()) + self.x() * operand.s() * self.x())
                 * inv_norm_sq,
-            (-(self.t() * operand.t() * self.x()) + self.t() * operand.x() * self.t()
-                - self.x() * operand.t() * self.t()
+            (-(T::TWO * self.t() * operand.t() * self.x())
+                + self.t() * operand.x() * self.t()
                 + self.x() * operand.x() * self.x())
                 * inv_norm_sq,
-            (-(self.t() * operand.t() * self.t()) + self.t() * operand.x() * self.x()
-                - self.x() * operand.t() * self.x()
-                + self.x() * operand.x() * self.t())
+            (-(self.t() * operand.t() * self.t()) + T::TWO * self.t() * operand.x() * self.x()
+                - self.x() * operand.t() * self.x())
                 * inv_norm_sq,
-            (-(self.t() * operand.s() * self.x())
-                + self.t() * operand.xt() * self.t()
-                + self.x() * operand.s() * self.t()
-                - self.x() * operand.xt() * self.x())
-                * inv_norm_sq,
+            (self.t() * operand.xt() * self.t() - self.x() * operand.xt() * self.x()) * inv_norm_sq,
         ))
     }
 }
@@ -4053,13 +3968,12 @@ impl<T: Float> InverseSandwich<Vector<T>> for Vector<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Vector::new_unchecked(
-            (-(self.t() * operand.t() * self.x()) + self.t() * operand.x() * self.t()
-                - self.x() * operand.t() * self.t()
+            (-(T::TWO * self.t() * operand.t() * self.x())
+                + self.t() * operand.x() * self.t()
                 + self.x() * operand.x() * self.x())
                 * inv_norm_sq,
-            (-(self.t() * operand.t() * self.t()) + self.t() * operand.x() * self.x()
-                - self.x() * operand.t() * self.x()
-                + self.x() * operand.x() * self.t())
+            (-(self.t() * operand.t() * self.t()) + T::TWO * self.t() * operand.x() * self.x()
+                - self.x() * operand.t() * self.x())
                 * inv_norm_sq,
         ))
     }
@@ -4171,15 +4085,9 @@ impl<T: Float> InverseAntisandwich<Eventor<T>> for Eventor<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Eventor::new_unchecked(
-            (-(self.s() * operand.s() * self.s())
-                + self.s() * operand.xt() * self.xt()
-                + self.xt() * operand.s() * self.xt()
-                - self.xt() * operand.xt() * self.s())
+            (-(self.s() * operand.s() * self.s()) + self.xt() * operand.s() * self.xt())
                 * inv_norm_sq,
-            (self.s() * operand.s() * self.xt()
-                - self.s() * operand.xt() * self.s()
-                - self.xt() * operand.s() * self.s()
-                + self.xt() * operand.xt() * self.xt())
+            (-(self.s() * operand.xt() * self.s()) + self.xt() * operand.xt() * self.xt())
                 * inv_norm_sq,
         ))
     }
@@ -4211,25 +4119,17 @@ impl<T: Float> InverseAntisandwich<Spacetime<T>> for Eventor<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Spacetime::new_unchecked(
-            (-(self.s() * operand.s() * self.s())
-                + self.s() * operand.xt() * self.xt()
-                + self.xt() * operand.s() * self.xt()
-                - self.xt() * operand.xt() * self.s())
+            (-(self.s() * operand.s() * self.s()) + self.xt() * operand.s() * self.xt())
                 * inv_norm_sq,
-            (self.s() * operand.t() * self.xt()
+            (T::TWO * self.s() * operand.t() * self.xt()
                 + self.s() * operand.x() * self.s()
-                + self.xt() * operand.t() * self.s()
                 + self.xt() * operand.x() * self.xt())
                 * inv_norm_sq,
             (self.s() * operand.t() * self.s()
-                + self.s() * operand.x() * self.xt()
-                + self.xt() * operand.t() * self.xt()
-                + self.xt() * operand.x() * self.s())
+                + T::TWO * self.s() * operand.x() * self.xt()
+                + self.xt() * operand.t() * self.xt())
                 * inv_norm_sq,
-            (self.s() * operand.s() * self.xt()
-                - self.s() * operand.xt() * self.s()
-                - self.xt() * operand.s() * self.s()
-                + self.xt() * operand.xt() * self.xt())
+            (-(self.s() * operand.xt() * self.s()) + self.xt() * operand.xt() * self.xt())
                 * inv_norm_sq,
         ))
     }
@@ -4245,15 +4145,13 @@ impl<T: Float> InverseAntisandwich<Vector<T>> for Eventor<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Vector::new_unchecked(
-            (self.s() * operand.t() * self.xt()
+            (T::TWO * self.s() * operand.t() * self.xt()
                 + self.s() * operand.x() * self.s()
-                + self.xt() * operand.t() * self.s()
                 + self.xt() * operand.x() * self.xt())
                 * inv_norm_sq,
             (self.s() * operand.t() * self.s()
-                + self.s() * operand.x() * self.xt()
-                + self.xt() * operand.t() * self.xt()
-                + self.xt() * operand.x() * self.s())
+                + T::TWO * self.s() * operand.x() * self.xt()
+                + self.xt() * operand.t() * self.xt())
                 * inv_norm_sq,
         ))
     }
@@ -4365,13 +4263,8 @@ impl<T: Float> InverseAntisandwich<Eventor<T>> for Vector<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Eventor::new_unchecked(
-            (self.t() * operand.s() * self.t() + self.t() * operand.xt() * self.x()
-                - self.x() * operand.s() * self.x()
-                - self.x() * operand.xt() * self.t())
-                * inv_norm_sq,
-            (-(self.t() * operand.s() * self.x()) - self.t() * operand.xt() * self.t()
-                + self.x() * operand.s() * self.t()
-                + self.x() * operand.xt() * self.x())
+            (self.t() * operand.s() * self.t() - self.x() * operand.s() * self.x()) * inv_norm_sq,
+            (-(self.t() * operand.xt() * self.t()) + self.x() * operand.xt() * self.x())
                 * inv_norm_sq,
         ))
     }
@@ -4402,21 +4295,15 @@ impl<T: Float> InverseAntisandwich<Spacetime<T>> for Vector<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Spacetime::new_unchecked(
-            (self.t() * operand.s() * self.t() + self.t() * operand.xt() * self.x()
-                - self.x() * operand.s() * self.x()
-                - self.x() * operand.xt() * self.t())
-                * inv_norm_sq,
-            (-(self.t() * operand.t() * self.x()) + self.t() * operand.x() * self.t()
-                - self.x() * operand.t() * self.t()
+            (self.t() * operand.s() * self.t() - self.x() * operand.s() * self.x()) * inv_norm_sq,
+            (-(T::TWO * self.t() * operand.t() * self.x())
+                + self.t() * operand.x() * self.t()
                 + self.x() * operand.x() * self.x())
                 * inv_norm_sq,
-            (-(self.t() * operand.t() * self.t()) + self.t() * operand.x() * self.x()
-                - self.x() * operand.t() * self.x()
-                + self.x() * operand.x() * self.t())
+            (-(self.t() * operand.t() * self.t()) + T::TWO * self.t() * operand.x() * self.x()
+                - self.x() * operand.t() * self.x())
                 * inv_norm_sq,
-            (-(self.t() * operand.s() * self.x()) - self.t() * operand.xt() * self.t()
-                + self.x() * operand.s() * self.t()
-                + self.x() * operand.xt() * self.x())
+            (-(self.t() * operand.xt() * self.t()) + self.x() * operand.xt() * self.x())
                 * inv_norm_sq,
         ))
     }
@@ -4432,13 +4319,12 @@ impl<T: Float> InverseAntisandwich<Vector<T>> for Vector<T> {
         }
         let inv_norm_sq = T::one() / norm_sq;
         Some(Vector::new_unchecked(
-            (-(self.t() * operand.t() * self.x()) + self.t() * operand.x() * self.t()
-                - self.x() * operand.t() * self.t()
+            (-(T::TWO * self.t() * operand.t() * self.x())
+                + self.t() * operand.x() * self.t()
                 + self.x() * operand.x() * self.x())
                 * inv_norm_sq,
-            (-(self.t() * operand.t() * self.t()) + self.t() * operand.x() * self.x()
-                - self.x() * operand.t() * self.x()
-                + self.x() * operand.x() * self.t())
+            (-(self.t() * operand.t() * self.t()) + T::TWO * self.t() * operand.x() * self.x()
+                - self.x() * operand.t() * self.x())
                 * inv_norm_sq,
         ))
     }
@@ -6823,7 +6709,7 @@ impl<T: Float> crate::norm::Normed for Spacetime<T> {
     type Scalar = T;
     #[inline]
     fn norm_squared(&self) -> T {
-        self.s() * self.s() + -self.x() * self.x() + self.t() * self.t() + -self.xt() * self.xt()
+        self.s() * self.s() + self.x() * self.x() + -self.t() * self.t() + -self.xt() * self.xt()
     }
     fn try_normalize(&self) -> Option<Self> {
         let n = self.norm();
@@ -6847,7 +6733,7 @@ impl<T: Float> crate::norm::Normed for Vector<T> {
     type Scalar = T;
     #[inline]
     fn norm_squared(&self) -> T {
-        -self.x() * self.x() + self.t() * self.t()
+        self.x() * self.x() + -self.t() * self.t()
     }
     fn try_normalize(&self) -> Option<Self> {
         let n = self.norm();
@@ -7096,11 +6982,11 @@ mod arbitrary_impls {
 mod verification_tests {
     use super::*;
     use crate::algebra::Multivector;
-    #[allow(unused_imports)]
-    use crate::norm::{DegenerateNormed, Normed};
     use crate::signature::Cl1_1_0;
     #[allow(unused_imports)]
-    use crate::wrappers::Unit;
+    use crate::wrappers::{Unit};
+    #[allow(unused_imports)]
+    use crate::norm::{Normed, DegenerateNormed};
     use approx::relative_eq;
     use proptest::prelude::*;
 

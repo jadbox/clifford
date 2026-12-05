@@ -1,13 +1,12 @@
 # Minkowski Plane
 # Cl(1,1,0) - 2D spacetime algebra
 #
-# Uses physics (timelike-positive) convention:
-#   e1 (space) squares to -1
-#   e2 (time) squares to +1
-# So v² = t² - x², giving:
-#   - Timelike vectors: v² > 0 (inside light cone)
-#   - Spacelike vectors: v² < 0 (outside light cone)
-#   - Lightlike vectors: v² = 0 (on light cone)
+# Uses the mathematical Cl(1,1,0) convention (`Minkowski2 = Cl1_1_0`):
+#   e1 (space) squares to +1
+#   e2 (time) squares to -1
+# So v² = x² - t²; the timelike vector has the negative square.
+# The physics (timelike-positive) convention is deferred: the runtime
+# `Minkowski2` is `Cl1_1_0`, and the bulk/weight expansions follow it.
 
 [algebra]
 complete = false
@@ -16,18 +15,17 @@ module_path = "minkowski::dim2"
 description = "Minkowski plane Cl(1,1,0)"
 
 [signature]
-positive = ["e2"]
-negative = ["e1"]
+positive = ["e1"]
+negative = ["e2"]
 zero = []
 
 [norm]
 # Minkowski plane uses reverse for norm squared computation.
-# For vectors, v * reverse(v) = v² gives the spacetime interval.
-# With e1² = -1 (space) and e2² = +1 (time), this gives t² - x²,
-# which is the physics (timelike-positive) convention:
-#   - Timelike vectors: v² > 0 (inside light cone)
-#   - Spacelike vectors: v² < 0 (outside light cone)
-#   - Lightlike vectors: v² = 0 (on light cone)
+# For vectors, v * reverse(v) = v² gives the interval.
+# With e1² = +1 (space) and e2² = -1 (time), this gives x² - t²:
+#   - Spacelike vectors: v² > 0
+#   - Timelike vectors: v² < 0
+#   - Lightlike vectors: v² = 0
 primary_involution = "reverse"
 
 # ============================================================
