@@ -230,9 +230,20 @@ impl Algebra {
     /// positive/negative/zero bases may be interleaved.
     #[inline]
     pub fn signature(&self) -> (usize, usize, usize) {
-        let p = self.metrics.iter().filter(|&&m| m == 1).count();
-        let q = self.metrics.iter().filter(|&&m| m == -1).count();
-        let r = self.metrics.iter().filter(|&&m| m == 0).count();
+        let mut p = 0usize;
+        let mut q = 0usize;
+        let mut r = 0usize;
+        for &m in self.metrics.iter() {
+            if m == 1 {
+                p += 1;
+            }
+            if m == -1 {
+                q += 1;
+            }
+            if m == 0 {
+                r += 1;
+            }
+        }
         (p, q, r)
     }
 
