@@ -165,12 +165,13 @@ impl EntityBladeSet {
             return false;
         }
 
+        let mut by_grade = std::collections::BTreeMap::new();
+        for &b in blades.iter() {
+            *by_grade.entry(b.count_ones() as usize).or_insert(0usize) += 1;
+        }
         for &grade in grades {
             let expected_count = binomial(dim.max(1), grade);
-            let actual_count = blades
-                .iter()
-                .filter(|b| b.count_ones() as usize == grade)
-                .count();
+            let actual_count = by_grade.get(&grade).copied().unwrap_or(0);
             if actual_count != expected_count {
                 return false;
             }
