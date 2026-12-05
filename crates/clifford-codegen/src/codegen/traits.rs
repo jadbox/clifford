@@ -2395,17 +2395,7 @@ impl<'a> TraitsGenerator<'a> {
         // The comparison normalizes the accessor, so an identical term set is
         // the same operation, not a second implementation.
         let inner_exprs = self.compute_product_expressions(a, b, output, kind);
-        let normalize = |tokens: &proc_macro2::TokenStream| {
-            tokens
-                .to_string()
-                .replace(' ', "")
-                .replace(".as_inner()", "")
-        };
-        let delegates = inner_exprs.len() == field_exprs.len()
-            && inner_exprs
-                .iter()
-                .zip(&field_exprs)
-                .all(|(inner, wrapped)| normalize(inner) == normalize(wrapped));
+        let delegates = Self::expressions_equal(&inner_exprs, &field_exprs);
         let call = if delegates {
             match wrapper_pos {
                 WrapperPosition::Lhs => quote! { self.as_inner().#trait_method(rhs) },
@@ -2555,6 +2545,23 @@ impl<'a> TraitsGenerator<'a> {
     }
 
     /// Returns the Rust identifier for a wrapper type.
+    /// Two expression lists are the same operation iff their tokens match after
+    /// removing whitespace and the wrapper accessor: a non-specializing wrapper
+    /// delegates instead of re-emitting the body.
+    fn expressions_equal(left: &[TokenStream], right: &[TokenStream]) -> bool {
+        let normalize = |tokens: &TokenStream| {
+            tokens
+                .to_string()
+                .replace(' ', "")
+                .replace(".as_inner()", "")
+        };
+        left.len() == right.len()
+            && left
+                .iter()
+                .zip(right)
+                .all(|(a, b)| normalize(a) == normalize(b))
+    }
+
     fn wrapper_type_name(wrapper: WrapperKind) -> proc_macro2::Ident {
         let name = match wrapper {
             WrapperKind::Unit => "Unit",
@@ -2911,7 +2918,21 @@ impl<'a> TraitsGenerator<'a> {
             false, // sandwich uses geometric product
         );
 
-        let constructor_call = quote! { #operand_name::new_unchecked(#(#field_exprs),*) };
+        // A non-specializing wrapper delegates instead of re-emitting the body.
+        let constructor_call = {
+            let inner_exprs = self.compute_sandwich_expressions(versor, operand);
+            if Self::expressions_equal(&inner_exprs, &field_exprs) {
+                match wrapper_pos {
+                    WrapperPosition::Lhs => quote! { self.as_inner().sandwich(operand) },
+                    WrapperPosition::Rhs => quote! { self.sandwich(operand.as_inner()) },
+                    WrapperPosition::Both => {
+                        quote! { self.as_inner().sandwich(operand.as_inner()) }
+                    }
+                }
+            } else {
+                quote! { #operand_name::new_unchecked(#(#field_exprs),*) }
+            }
+        };
 
         match wrapper_pos {
             WrapperPosition::Lhs => {
@@ -2987,7 +3008,21 @@ impl<'a> TraitsGenerator<'a> {
             true, // antisandwich uses antiproduct
         );
 
-        let constructor_call = quote! { #operand_name::new_unchecked(#(#field_exprs),*) };
+        // A non-specializing wrapper delegates instead of re-emitting the body.
+        let constructor_call = {
+            let inner_exprs = self.compute_antisandwich_expressions(versor, operand);
+            if Self::expressions_equal(&inner_exprs, &field_exprs) {
+                match wrapper_pos {
+                    WrapperPosition::Lhs => quote! { self.as_inner().antisandwich(operand) },
+                    WrapperPosition::Rhs => quote! { self.antisandwich(operand.as_inner()) },
+                    WrapperPosition::Both => {
+                        quote! { self.as_inner().antisandwich(operand.as_inner()) }
+                    }
+                }
+            } else {
+                quote! { #operand_name::new_unchecked(#(#field_exprs),*) }
+            }
+        };
 
         match wrapper_pos {
             WrapperPosition::Lhs => {

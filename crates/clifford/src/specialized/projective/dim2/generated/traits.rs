@@ -3784,7 +3784,7 @@ impl<T: Float> Sandwich<Motor<T>> for Unitized<Trivector<T>> {
     type Output = Motor<T>;
     #[inline]
     fn sandwich(&self, operand: &Motor<T>) -> Motor<T> {
-        Motor::new_unchecked(T::zero(), T::zero(), T::zero(), T::zero())
+        self.as_inner().sandwich(operand)
     }
 }
 #[allow(unused_variables)]
@@ -3792,7 +3792,7 @@ impl<T: Float> Sandwich<Unitized<Motor<T>>> for Trivector<T> {
     type Output = Motor<T>;
     #[inline]
     fn sandwich(&self, operand: &Unitized<Motor<T>>) -> Motor<T> {
-        Motor::new_unchecked(T::zero(), T::zero(), T::zero(), T::zero())
+        self.sandwich(operand.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3800,7 +3800,7 @@ impl<T: Float> Sandwich<Unitized<Motor<T>>> for Unitized<Trivector<T>> {
     type Output = Motor<T>;
     #[inline]
     fn sandwich(&self, operand: &Unitized<Motor<T>>) -> Motor<T> {
-        Motor::new_unchecked(T::zero(), T::zero(), T::zero(), T::zero())
+        self.as_inner().sandwich(operand.as_inner())
     }
 }
 #[doc = "Sandwich product: [`Trivector`] x [`Point`] x rev([`Trivector`]).\n\nThe sandwich product `v x a x rev(v)` applies the transformation\nrepresented by the versor `v` to the operand `a`. For rotors, this\nperforms rotation; for motors, it performs rigid body transformation."]
@@ -3817,7 +3817,7 @@ impl<T: Float> Sandwich<Point<T>> for Unitized<Trivector<T>> {
     type Output = Point<T>;
     #[inline]
     fn sandwich(&self, operand: &Point<T>) -> Point<T> {
-        Point::new_unchecked(T::zero(), T::zero(), T::zero())
+        self.as_inner().sandwich(operand)
     }
 }
 #[allow(unused_variables)]
@@ -3825,7 +3825,7 @@ impl<T: Float> Sandwich<Unitized<Point<T>>> for Trivector<T> {
     type Output = Point<T>;
     #[inline]
     fn sandwich(&self, operand: &Unitized<Point<T>>) -> Point<T> {
-        Point::new_unchecked(T::zero(), T::zero(), T::zero())
+        self.sandwich(operand.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3833,7 +3833,7 @@ impl<T: Float> Sandwich<Unitized<Point<T>>> for Unitized<Trivector<T>> {
     type Output = Point<T>;
     #[inline]
     fn sandwich(&self, operand: &Unitized<Point<T>>) -> Point<T> {
-        Point::new_unchecked(T::zero(), T::zero(), T::zero())
+        self.as_inner().sandwich(operand.as_inner())
     }
 }
 #[doc = "Sandwich product: [`Trivector`] x [`Scalar`] x rev([`Trivector`]).\n\nThe sandwich product `v x a x rev(v)` applies the transformation\nrepresented by the versor `v` to the operand `a`. For rotors, this\nperforms rotation; for motors, it performs rigid body transformation."]
@@ -3850,7 +3850,7 @@ impl<T: Float> Sandwich<Scalar<T>> for Unitized<Trivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn sandwich(&self, operand: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(T::zero())
+        self.as_inner().sandwich(operand)
     }
 }
 #[allow(unused_variables)]
@@ -3858,7 +3858,7 @@ impl<T: Float> Sandwich<Unitized<Scalar<T>>> for Trivector<T> {
     type Output = Scalar<T>;
     #[inline]
     fn sandwich(&self, operand: &Unitized<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(T::zero())
+        self.sandwich(operand.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3866,7 +3866,7 @@ impl<T: Float> Sandwich<Unitized<Scalar<T>>> for Unitized<Trivector<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn sandwich(&self, operand: &Unitized<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(T::zero())
+        self.as_inner().sandwich(operand.as_inner())
     }
 }
 #[doc = "Sandwich product: [`Trivector`] x [`Trivector`] x rev([`Trivector`]).\n\nThe sandwich product `v x a x rev(v)` applies the transformation\nrepresented by the versor `v` to the operand `a`. For rotors, this\nperforms rotation; for motors, it performs rigid body transformation."]
@@ -3883,7 +3883,7 @@ impl<T: Float> Sandwich<Trivector<T>> for Unitized<Trivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn sandwich(&self, operand: &Trivector<T>) -> Trivector<T> {
-        Trivector::new_unchecked(T::zero())
+        self.as_inner().sandwich(operand)
     }
 }
 #[allow(unused_variables)]
@@ -3891,7 +3891,7 @@ impl<T: Float> Sandwich<Unitized<Trivector<T>>> for Trivector<T> {
     type Output = Trivector<T>;
     #[inline]
     fn sandwich(&self, operand: &Unitized<Trivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(T::zero())
+        self.sandwich(operand.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -3899,7 +3899,7 @@ impl<T: Float> Sandwich<Unitized<Trivector<T>>> for Unitized<Trivector<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn sandwich(&self, operand: &Unitized<Trivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(T::zero())
+        self.as_inner().sandwich(operand.as_inner())
     }
 }
 #[doc = "Antisandwich product: [`Flector`] x [`Flector`] x antirev([`Flector`]).\n\nThe antisandwich product `v x a x antirev(v)` is the dual of the\nsandwich product, used in Projective GA for transforming dual objects\n(planes, ideal points). Motors use antisandwich for plane transforms."]
@@ -5471,7 +5471,7 @@ impl<T: Float> Antisandwich<Motor<T>> for Unitized<Scalar<T>> {
     type Output = Motor<T>;
     #[inline]
     fn antisandwich(&self, operand: &Motor<T>) -> Motor<T> {
-        Motor::new_unchecked(T::zero(), T::zero(), T::zero(), T::zero())
+        self.as_inner().antisandwich(operand)
     }
 }
 #[allow(unused_variables)]
@@ -5479,7 +5479,7 @@ impl<T: Float> Antisandwich<Unitized<Motor<T>>> for Scalar<T> {
     type Output = Motor<T>;
     #[inline]
     fn antisandwich(&self, operand: &Unitized<Motor<T>>) -> Motor<T> {
-        Motor::new_unchecked(T::zero(), T::zero(), T::zero(), T::zero())
+        self.antisandwich(operand.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -5487,7 +5487,7 @@ impl<T: Float> Antisandwich<Unitized<Motor<T>>> for Unitized<Scalar<T>> {
     type Output = Motor<T>;
     #[inline]
     fn antisandwich(&self, operand: &Unitized<Motor<T>>) -> Motor<T> {
-        Motor::new_unchecked(T::zero(), T::zero(), T::zero(), T::zero())
+        self.as_inner().antisandwich(operand.as_inner())
     }
 }
 #[doc = "Antisandwich product: [`Scalar`] x [`Point`] x antirev([`Scalar`]).\n\nThe antisandwich product `v x a x antirev(v)` is the dual of the\nsandwich product, used in Projective GA for transforming dual objects\n(planes, ideal points). Motors use antisandwich for plane transforms."]
@@ -5504,7 +5504,7 @@ impl<T: Float> Antisandwich<Point<T>> for Unitized<Scalar<T>> {
     type Output = Point<T>;
     #[inline]
     fn antisandwich(&self, operand: &Point<T>) -> Point<T> {
-        Point::new_unchecked(T::zero(), T::zero(), T::zero())
+        self.as_inner().antisandwich(operand)
     }
 }
 #[allow(unused_variables)]
@@ -5512,7 +5512,7 @@ impl<T: Float> Antisandwich<Unitized<Point<T>>> for Scalar<T> {
     type Output = Point<T>;
     #[inline]
     fn antisandwich(&self, operand: &Unitized<Point<T>>) -> Point<T> {
-        Point::new_unchecked(T::zero(), T::zero(), T::zero())
+        self.antisandwich(operand.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -5520,7 +5520,7 @@ impl<T: Float> Antisandwich<Unitized<Point<T>>> for Unitized<Scalar<T>> {
     type Output = Point<T>;
     #[inline]
     fn antisandwich(&self, operand: &Unitized<Point<T>>) -> Point<T> {
-        Point::new_unchecked(T::zero(), T::zero(), T::zero())
+        self.as_inner().antisandwich(operand.as_inner())
     }
 }
 #[doc = "Antisandwich product: [`Scalar`] x [`Scalar`] x antirev([`Scalar`]).\n\nThe antisandwich product `v x a x antirev(v)` is the dual of the\nsandwich product, used in Projective GA for transforming dual objects\n(planes, ideal points). Motors use antisandwich for plane transforms."]
@@ -5537,7 +5537,7 @@ impl<T: Float> Antisandwich<Scalar<T>> for Unitized<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antisandwich(&self, operand: &Scalar<T>) -> Scalar<T> {
-        Scalar::new_unchecked(T::zero())
+        self.as_inner().antisandwich(operand)
     }
 }
 #[allow(unused_variables)]
@@ -5545,7 +5545,7 @@ impl<T: Float> Antisandwich<Unitized<Scalar<T>>> for Scalar<T> {
     type Output = Scalar<T>;
     #[inline]
     fn antisandwich(&self, operand: &Unitized<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(T::zero())
+        self.antisandwich(operand.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -5553,7 +5553,7 @@ impl<T: Float> Antisandwich<Unitized<Scalar<T>>> for Unitized<Scalar<T>> {
     type Output = Scalar<T>;
     #[inline]
     fn antisandwich(&self, operand: &Unitized<Scalar<T>>) -> Scalar<T> {
-        Scalar::new_unchecked(T::zero())
+        self.as_inner().antisandwich(operand.as_inner())
     }
 }
 #[doc = "Antisandwich product: [`Scalar`] x [`Trivector`] x antirev([`Scalar`]).\n\nThe antisandwich product `v x a x antirev(v)` is the dual of the\nsandwich product, used in Projective GA for transforming dual objects\n(planes, ideal points). Motors use antisandwich for plane transforms."]
@@ -5570,7 +5570,7 @@ impl<T: Float> Antisandwich<Trivector<T>> for Unitized<Scalar<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn antisandwich(&self, operand: &Trivector<T>) -> Trivector<T> {
-        Trivector::new_unchecked(T::zero())
+        self.as_inner().antisandwich(operand)
     }
 }
 #[allow(unused_variables)]
@@ -5578,7 +5578,7 @@ impl<T: Float> Antisandwich<Unitized<Trivector<T>>> for Scalar<T> {
     type Output = Trivector<T>;
     #[inline]
     fn antisandwich(&self, operand: &Unitized<Trivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(T::zero())
+        self.antisandwich(operand.as_inner())
     }
 }
 #[allow(unused_variables)]
@@ -5586,7 +5586,7 @@ impl<T: Float> Antisandwich<Unitized<Trivector<T>>> for Unitized<Scalar<T>> {
     type Output = Trivector<T>;
     #[inline]
     fn antisandwich(&self, operand: &Unitized<Trivector<T>>) -> Trivector<T> {
-        Trivector::new_unchecked(T::zero())
+        self.as_inner().antisandwich(operand.as_inner())
     }
 }
 #[doc = "Antisandwich product: [`Trivector`] x [`Flector`] x antirev([`Trivector`]).\n\nThe antisandwich product `v x a x antirev(v)` is the dual of the\nsandwich product, used in Projective GA for transforming dual objects\n(planes, ideal points). Motors use antisandwich for plane transforms."]
