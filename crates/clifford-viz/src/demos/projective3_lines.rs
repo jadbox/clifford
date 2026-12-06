@@ -11,6 +11,7 @@
 //! - Interactive point manipulation
 
 use crate::common::prelude::*;
+use crate::common::transform::line_transform;
 use clifford::ops::{Antiwedge, Wedge};
 use clifford::specialized::projective::dim3::{Line, Plane, Point};
 use three_d::*;
@@ -164,43 +165,6 @@ impl Projective3LinesDemo {
         }
     }
 
-    /// Build a cylinder mesh transformation for a line segment.
-    fn line_transform(p1: Vec3, p2: Vec3, radius: f32) -> Mat4 {
-        let dir = p2 - p1;
-        let length = dir.magnitude();
-        if length < 1e-6 {
-            return Mat4::identity();
-        }
-        let dir_normalized = dir / length;
-
-        // Scale: length in X (cylinder along X), radius in Y/Z
-        let scale = Mat4::from_nonuniform_scale(length, radius, radius);
-
-        // Rotate from X-axis to target direction
-        let x_axis = vec3(1.0, 0.0, 0.0);
-        let dot = x_axis.dot(dir_normalized);
-
-        let rotation = if dot > 0.9999 {
-            Mat4::identity()
-        } else if dot < -0.9999 {
-            Mat4::from_angle_y(Rad(std::f32::consts::PI))
-        } else {
-            let rot_axis = x_axis.cross(dir_normalized);
-            let rot_axis_len = rot_axis.magnitude();
-            if rot_axis_len < 1e-6 {
-                Mat4::identity()
-            } else {
-                let rot_axis_normalized = rot_axis / rot_axis_len;
-                let angle = dot.clamp(-1.0, 1.0).acos();
-                Mat4::from_axis_angle(rot_axis_normalized, Rad(angle))
-            }
-        };
-
-        // Translate to start point (cylinder goes from 0 to length along X after scale)
-        let translation = Mat4::from_translation(p1);
-
-        translation * rotation * scale
-    }
 }
 
 impl VisualizationApp for Projective3LinesDemo {
@@ -595,7 +559,7 @@ impl VisualizationApp3D for Projective3LinesDemo {
         let line1_end = p_b + dir1 * 3.0;
 
         if let Some(mesh) = &mut self.line1_mesh {
-            mesh.set_transformation(Self::line_transform(line1_start, line1_end, 0.02));
+            mesh.set_transformation(line_transform(line1_start, line1_end, 0.02));
         }
 
         // Update point meshes for line 1
@@ -616,7 +580,7 @@ impl VisualizationApp3D for Projective3LinesDemo {
         let line2_end = p_d + dir2 * 3.0;
 
         if let Some(mesh) = &mut self.line2_mesh {
-            mesh.set_transformation(Self::line_transform(line2_start, line2_end, 0.02));
+            mesh.set_transformation(line_transform(line2_start, line2_end, 0.02));
         }
 
         // Update point meshes for line 2

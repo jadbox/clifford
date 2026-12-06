@@ -8,6 +8,7 @@
 //! geometric constructions.
 
 use crate::common::prelude::*;
+use crate::common::transform::line_transform;
 use clifford::ops::{Antiwedge, Wedge};
 use clifford::specialized::projective::dim3::{Line, Plane, Point};
 use three_d::*;
@@ -157,39 +158,6 @@ impl Projective3GeometryDemo {
         )
     }
 
-    /// Build cylinder transformation for a line.
-    fn line_transform(p1: Vec3, p2: Vec3, radius: f32) -> Mat4 {
-        let dir = p2 - p1;
-        let length = dir.magnitude();
-        if length < 1e-6 {
-            return Mat4::identity();
-        }
-        let dir_normalized = dir / length;
-
-        let scale = Mat4::from_nonuniform_scale(length, radius, radius);
-
-        let x_axis = vec3(1.0, 0.0, 0.0);
-        let dot = x_axis.dot(dir_normalized);
-
-        let rotation = if dot > 0.9999 {
-            Mat4::identity()
-        } else if dot < -0.9999 {
-            Mat4::from_angle_y(Rad(std::f32::consts::PI))
-        } else {
-            let rot_axis = x_axis.cross(dir_normalized);
-            let rot_axis_len = rot_axis.magnitude();
-            if rot_axis_len < 1e-6 {
-                Mat4::identity()
-            } else {
-                let rot_axis_normalized = rot_axis / rot_axis_len;
-                let angle = dot.clamp(-1.0, 1.0).acos();
-                Mat4::from_axis_angle(rot_axis_normalized, Rad(angle))
-            }
-        };
-
-        let translation = Mat4::from_translation(p1);
-        translation * rotation * scale
-    }
 
     /// Build plane transformation.
     fn plane_transform(normal: Vec3, distance: f32, size: f32) -> Mat4 {
@@ -775,7 +743,7 @@ impl VisualizationApp3D for Projective3GeometryDemo {
                 let line_end = p2 + dir * 3.0;
 
                 if let Some(m) = &mut self.result_line_mesh {
-                    m.set_transformation(Self::line_transform(line_start, line_end, line_radius));
+                    m.set_transformation(line_transform(line_start, line_end, line_radius));
                 }
             }
 
@@ -800,7 +768,7 @@ impl VisualizationApp3D for Projective3GeometryDemo {
                 let line_start = lp - ld_norm * 3.0;
                 let line_end = lp + ld_norm * 3.0;
                 if let Some(m) = &mut self.line_mesh {
-                    m.set_transformation(Self::line_transform(line_start, line_end, line_radius));
+                    m.set_transformation(line_transform(line_start, line_end, line_radius));
                 }
 
                 // Show resulting plane (use precomputed value)
@@ -838,7 +806,7 @@ impl VisualizationApp3D for Projective3GeometryDemo {
                     let line_end = lp + ld_norm * 5.0;
 
                     if let Some(m) = &mut self.result_line_mesh {
-                        m.set_transformation(Self::line_transform(
+                        m.set_transformation(line_transform(
                             line_start,
                             line_end,
                             line_radius,
@@ -866,7 +834,7 @@ impl VisualizationApp3D for Projective3GeometryDemo {
                 let line_start = lp - ld_norm * 3.0;
                 let line_end = lp + ld_norm * 3.0;
                 if let Some(m) = &mut self.line_mesh {
-                    m.set_transformation(Self::line_transform(line_start, line_end, line_radius));
+                    m.set_transformation(line_transform(line_start, line_end, line_radius));
                 }
 
                 // Show input plane

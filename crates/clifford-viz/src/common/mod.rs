@@ -65,6 +65,8 @@ pub mod colors;
 pub mod grid;
 pub mod shapes;
 pub mod shapes3d;
+#[cfg(feature = "three-d")]
+pub(crate) mod transform;
 pub mod widgets;
 
 /// Prelude for convenient imports.
