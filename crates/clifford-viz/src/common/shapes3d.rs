@@ -182,7 +182,11 @@ pub fn point_3d(camera: &Camera3D, position: [f32; 3], radius: f32, color: Color
         })
         .collect();
 
-    vec![Line::new(PlotPoints::new(points)).color(color).width(2.0_f32)]
+    vec![
+        Line::new(PlotPoints::new(points))
+            .color(color)
+            .width(2.0_f32),
+    ]
 }
 
 // =============================================================================
@@ -332,7 +336,11 @@ pub fn wireframe_sphere(
             .collect();
 
         if points.len() >= 2 {
-            lines.push(Line::new(PlotPoints::new(points)).color(color).width(1.0_f32));
+            lines.push(
+                Line::new(PlotPoints::new(points))
+                    .color(color)
+                    .width(1.0_f32),
+            );
         }
     }
 
@@ -354,7 +362,11 @@ pub fn wireframe_sphere(
             .collect();
 
         if points.len() >= 2 {
-            lines.push(Line::new(PlotPoints::new(points)).color(color).width(1.0_f32));
+            lines.push(
+                Line::new(PlotPoints::new(points))
+                    .color(color)
+                    .width(1.0_f32),
+            );
         }
     }
 
@@ -395,7 +407,9 @@ pub fn circle_3d(
         })
         .collect();
 
-    Line::new(PlotPoints::new(points)).color(color).width(1.5_f32)
+    Line::new(PlotPoints::new(points))
+        .color(color)
+        .width(1.5_f32)
 }
 
 /// Draw a plane (as a bounded quad with optional grid).

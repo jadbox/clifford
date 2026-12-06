@@ -158,7 +158,6 @@ impl Projective3GeometryDemo {
         )
     }
 
-
     /// Build plane transformation.
     fn plane_transform(normal: Vec3, distance: f32, size: f32) -> Mat4 {
         let n_len = normal.magnitude();
@@ -806,11 +805,7 @@ impl VisualizationApp3D for Projective3GeometryDemo {
                     let line_end = lp + ld_norm * 5.0;
 
                     if let Some(m) = &mut self.result_line_mesh {
-                        m.set_transformation(line_transform(
-                            line_start,
-                            line_end,
-                            line_radius,
-                        ));
+                        m.set_transformation(line_transform(line_start, line_end, line_radius));
                     }
                 }
             }

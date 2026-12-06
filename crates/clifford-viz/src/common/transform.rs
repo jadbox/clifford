@@ -75,8 +75,7 @@ mod tests {
         );
         assert_eq!(
             line_transform(vec3(5.0, 0.0, 0.0), vec3(6.0, 0.0, 0.0), r),
-            Mat4::from_translation(vec3(5.0, 0.0, 0.0))
-                * Mat4::from_nonuniform_scale(1.0, r, r)
+            Mat4::from_translation(vec3(5.0, 0.0, 0.0)) * Mat4::from_nonuniform_scale(1.0, r, r)
         );
         assert!(close(
             line_transform(vec3(0.0, 0.0, 0.0), vec3(0.0, 1.0, 0.0), r),

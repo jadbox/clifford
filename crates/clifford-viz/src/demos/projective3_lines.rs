@@ -164,7 +164,6 @@ impl Projective3LinesDemo {
             None // Line parallel to plane
         }
     }
-
 }
 
 impl VisualizationApp for Projective3LinesDemo {

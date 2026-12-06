@@ -125,12 +125,14 @@ impl RobotArmDemo {
     ) {
         // Link 1: Base to Elbow (thicker, primary color)
         plot_ui.line(
-            labeled_line_segment(base.0, base.1, elbow.0, elbow.1, line(ctx), "Link 1").width(4.0_f32),
+            labeled_line_segment(base.0, base.1, elbow.0, elbow.1, line(ctx), "Link 1")
+                .width(4.0_f32),
         );
 
         // Link 2: Elbow to End Effector (slightly thinner, secondary color)
         plot_ui.line(
-            labeled_line_segment(elbow.0, elbow.1, end.0, end.1, motor(ctx), "Link 2").width(3.5_f32),
+            labeled_line_segment(elbow.0, elbow.1, end.0, end.1, motor(ctx), "Link 2")
+                .width(3.5_f32),
         );
     }
 
