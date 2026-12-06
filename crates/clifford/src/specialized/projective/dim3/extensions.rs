@@ -7,6 +7,17 @@ use super::generated::types::{Flector, Line, Motor, Plane, Point};
 use crate::scalar::Float;
 use crate::specialized::euclidean::dim3::Vector as EuclideanVector;
 
+/// The geometric norm: `bulk / weight`, or zero for an ideal element
+/// (vanishing weight). One law for the PGA trivector types.
+#[inline]
+fn geometric_norm_of<T: Float>(weight: T, bulk: T) -> T {
+    if weight < T::epsilon() {
+        T::zero()
+    } else {
+        bulk / weight
+    }
+}
+
 // ============================================================================
 // Point extensions
 // ============================================================================
@@ -163,12 +174,7 @@ impl<T: Float> Point<T> {
     /// For a unitized point (w = ±1), this equals the distance from the origin.
     #[inline]
     pub fn geometric_norm(&self) -> T {
-        let weight = self.weight_norm();
-        if weight < T::epsilon() {
-            T::zero()
-        } else {
-            self.bulk_norm() / weight
-        }
+        geometric_norm_of(self.weight_norm(), self.bulk_norm())
     }
 
     /// Euclidean distance to another finite point.
@@ -381,12 +387,7 @@ impl<T: Float> Line<T> {
     /// Geometric norm.
     #[inline]
     pub fn geometric_norm(&self) -> T {
-        let weight = self.weight_norm();
-        if weight < T::epsilon() {
-            T::zero()
-        } else {
-            self.bulk_norm() / weight
-        }
+        geometric_norm_of(self.weight_norm(), self.bulk_norm())
     }
 
     /// Angle between two lines (in radians).
@@ -617,12 +618,7 @@ impl<T: Float> Plane<T> {
     /// Geometric norm.
     #[inline]
     pub fn geometric_norm(&self) -> T {
-        let weight = self.weight_norm();
-        if weight < T::epsilon() {
-            T::zero()
-        } else {
-            self.bulk_norm() / weight
-        }
+        geometric_norm_of(self.weight_norm(), self.bulk_norm())
     }
 
     /// Angle between two planes (in radians).
@@ -1054,6 +1050,33 @@ mod tests {
     use crate::ops::Transform;
     use crate::test_utils::RELATIVE_EQ_EPS;
     use approx::relative_eq;
+
+    /// `geometric_norm` is one law on three types: bulk / weight, and zero
+    /// when the weight vanishes (an ideal element), never a NaN or infinity.
+    #[test]
+    fn geometric_norm_is_the_normalized_bulk_norm() {
+        // Point: bulk = |(3, 4, 0)| = 5, weight = |w| = 1.
+        let point = Point::<f64>::from_cartesian(3.0, 4.0, 0.0);
+        assert!((point.geometric_norm() - 5.0).abs() < 1e-12);
+
+        // Ideal point (w = 0): the guard returns zero, not NaN/inf.
+        let ideal = Point::<f64>::ideal(1.0, 2.0, 0.0);
+        assert_eq!(ideal.geometric_norm(), 0.0);
+
+        // Line: direction norm 2, moment norm 3 -> 3/2.
+        let line = Line::<f64>::from_plucker(
+            &EuclideanVector::new(2.0, 0.0, 0.0),
+            &EuclideanVector::new(0.0, 3.0, 0.0),
+        );
+        assert!((line.geometric_norm() - 1.5).abs() < 1e-12);
+
+        // Plane through the origin: bulk = 0 -> 0.
+        assert_eq!(Plane::<f64>::xy().geometric_norm(), 0.0);
+
+        // Plane at distance 5 with a unit normal -> 5.
+        let plane = Plane::<f64>::from_normal_and_distance(1.0, 0.0, 0.0, 5.0);
+        assert!((plane.geometric_norm() - 5.0).abs() < 1e-12);
+    }
 
     #[test]
     fn motor_identity_preserves_point() {
