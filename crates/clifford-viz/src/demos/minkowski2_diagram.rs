@@ -287,25 +287,25 @@ impl Minkowski2DiagramDemo {
         plot_ui.line(
             Line::new(future_right)
                 .color(light_color)
-                .width(2.0)
+                .width(2.0_f32)
                 .name("Future light cone"),
         );
         plot_ui.line(
             Line::new(future_left)
                 .color(light_color)
-                .width(2.0)
+                .width(2.0_f32)
                 .name("Future light cone"),
         );
         plot_ui.line(
             Line::new(past_right)
                 .color(light_color)
-                .width(2.0)
+                .width(2.0_f32)
                 .name("Past light cone"),
         );
         plot_ui.line(
             Line::new(past_left)
                 .color(light_color)
-                .width(2.0)
+                .width(2.0_f32)
                 .name("Past light cone"),
         );
 
@@ -318,7 +318,7 @@ impl Minkowski2DiagramDemo {
         plot_ui.line(
             Line::new(future_fill)
                 .color(with_alpha(light_color, 20))
-                .fill(0.0),
+                .fill(0.0_f32),
         );
     }
 
@@ -362,14 +362,14 @@ impl Minkowski2DiagramDemo {
         plot_ui.line(
             Line::new(t_prime_axis)
                 .color(axis_color)
-                .width(1.5)
+                .width(1.5_f32)
                 .style(egui_plot::LineStyle::Dashed { length: 8.0 })
                 .name("t' axis"),
         );
         plot_ui.line(
             Line::new(x_prime_axis)
                 .color(axis_color)
-                .width(1.5)
+                .width(1.5_f32)
                 .style(egui_plot::LineStyle::Dashed { length: 8.0 })
                 .name("x' axis"),
         );
@@ -416,7 +416,7 @@ impl VisualizationApp for Minkowski2DiagramDemo {
                     plot_ui.line(
                         Line::new(x_axis_line)
                             .color(x_axis(&ctx))
-                            .width(2.0)
+                            .width(2.0_f32)
                             .name("x (space)"),
                     );
                     // t-axis (time)
@@ -425,7 +425,7 @@ impl VisualizationApp for Minkowski2DiagramDemo {
                     plot_ui.line(
                         Line::new(t_axis_line)
                             .color(t_axis(&ctx))
-                            .width(2.0)
+                            .width(2.0_f32)
                             .name("t (time)"),
                     );
                 }
@@ -452,7 +452,7 @@ impl VisualizationApp for Minkowski2DiagramDemo {
                         [worldline.end.x(), worldline.end.t()],
                     ]
                     .into();
-                    plot_ui.line(Line::new(points).color(worldline.color).width(2.0));
+                    plot_ui.line(Line::new(points).color(worldline.color).width(2.0_f32));
                 }
 
                 // Draw interval between selected events
@@ -473,7 +473,7 @@ impl VisualizationApp for Minkowski2DiagramDemo {
                         plot_ui.line(
                             Line::new(points)
                                 .color(interval_color)
-                                .width(2.5)
+                                .width(2.5_f32)
                                 .style(egui_plot::LineStyle::Dashed { length: 6.0 })
                                 .name("Interval"),
                         );
@@ -489,7 +489,7 @@ impl VisualizationApp for Minkowski2DiagramDemo {
                     } else {
                         point(&ctx)
                     };
-                    let radius = if is_selected { 8.0 } else { 6.0 };
+                    let radius = if is_selected { 8.0 } else { 6.0_f32 };
 
                     plot_ui.points(
                         Points::new(vec![[event.x(), event.t()]])

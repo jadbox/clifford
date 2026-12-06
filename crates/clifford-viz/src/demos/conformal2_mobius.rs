@@ -473,7 +473,7 @@ impl VisualizationApp for Conformal2MobiusDemo {
                             plot_ui.points(
                                 Points::new(vec![[cx, cy]])
                                     .color(with_alpha(motor(&ctx), 150))
-                                    .radius(4.0)
+                                    .radius(4.0_f32)
                                     .filled(true),
                             );
                         }
@@ -489,7 +489,7 @@ impl VisualizationApp for Conformal2MobiusDemo {
                         .collect();
                     let original_line = egui_plot::Line::new(pts)
                         .color(with_alpha(point(&ctx), 100))
-                        .width(1.5)
+                        .width(1.5_f32)
                         .name("Original");
                     plot_ui.line(original_line);
                 }
@@ -507,7 +507,7 @@ impl VisualizationApp for Conformal2MobiusDemo {
                             let alpha = 50 + (idx * 30).min(100);
                             let line = egui_plot::Line::new(pts)
                                 .color(with_alpha(active(&ctx), alpha as u8))
-                                .width(1.0)
+                                .width(1.0_f32)
                                 .name(format!("After {}", idx + 1));
                             plot_ui.line(line);
                         }
@@ -523,7 +523,7 @@ impl VisualizationApp for Conformal2MobiusDemo {
                         .collect();
                     let transformed_line = egui_plot::Line::new(pts)
                         .color(active(&ctx))
-                        .width(2.5)
+                        .width(2.5_f32)
                         .name("Transformed");
                     plot_ui.line(transformed_line);
                 }
@@ -532,7 +532,7 @@ impl VisualizationApp for Conformal2MobiusDemo {
                 plot_ui.points(
                     Points::new(vec![[0.0, 0.0]])
                         .color(with_alpha(grid(&ctx), 200))
-                        .radius(3.0)
+                        .radius(3.0_f32)
                         .filled(true)
                         .name("Origin"),
                 );

@@ -176,7 +176,7 @@ pub fn filled_circle(cx: f64, cy: f64, radius: f64, color: Color32, segments: us
     Line::new(PlotPoints::new(points))
         .color(color)
         .width(line_weights::THIN)
-        .fill(0.0) // Fill to y=0 baseline - this is a limitation of egui_plot
+        .fill(0.0_f32) // Fill to y=0 baseline - this is a limitation of egui_plot
 }
 
 /// Draw a line segment between two points.

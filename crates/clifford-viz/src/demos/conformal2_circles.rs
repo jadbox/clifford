@@ -213,7 +213,7 @@ impl VisualizationApp for Conformal2CirclesDemo {
                         plot_ui.points(
                             Points::new(vec![[cx, cy]])
                                 .color(with_alpha(circle(&ctx), 150))
-                                .radius(4.0)
+                                .radius(4.0_f32)
                                 .filled(false)
                                 .name("Center"),
                         );
@@ -236,7 +236,7 @@ impl VisualizationApp for Conformal2CirclesDemo {
                         plot_ui.points(
                             Points::new(vec![[x, y]])
                                 .color(point(&ctx))
-                                .radius(7.0)
+                                .radius(7.0_f32)
                                 .filled(true)
                                 .name(&pt.name),
                         );

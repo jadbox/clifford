@@ -268,7 +268,7 @@ impl VisualizationApp for Conformal2IntersectionDemo {
                 plot_ui.points(
                     Points::new(vec![[self.circle_a.cx, self.circle_a.cy]])
                         .color(circle(&ctx))
-                        .radius(5.0)
+                        .radius(5.0_f32)
                         .filled(true)
                         .name("Center A"),
                 );
@@ -288,7 +288,7 @@ impl VisualizationApp for Conformal2IntersectionDemo {
                 plot_ui.points(
                     Points::new(vec![[self.circle_b.cx, self.circle_b.cy]])
                         .color(active(&ctx))
-                        .radius(5.0)
+                        .radius(5.0_f32)
                         .filled(true)
                         .name("Center B"),
                 );
@@ -302,7 +302,7 @@ impl VisualizationApp for Conformal2IntersectionDemo {
                                 plot_ui.points(
                                     Points::new(vec![[p1x, p1y], [p2x, p2y]])
                                         .color(selected(&ctx))
-                                        .radius(8.0)
+                                        .radius(8.0_f32)
                                         .filled(true)
                                         .name("Intersection"),
                                 );
@@ -312,7 +312,7 @@ impl VisualizationApp for Conformal2IntersectionDemo {
                                 plot_ui.points(
                                     Points::new(vec![[p1x, p1y]])
                                         .color(selected(&ctx))
-                                        .radius(8.0)
+                                        .radius(8.0_f32)
                                         .filled(true)
                                         .name("Tangent Point"),
                                 );

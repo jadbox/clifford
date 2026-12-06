@@ -235,7 +235,7 @@ impl ComplexFractalDemo {
                     plot_ui.points(
                         Points::new(vec![[self.julia_c.0, self.julia_c.1]])
                             .color(Color32::WHITE)
-                            .radius(5.0)
+                            .radius(5.0_f32)
                             .filled(true)
                             .name("c parameter"),
                     );

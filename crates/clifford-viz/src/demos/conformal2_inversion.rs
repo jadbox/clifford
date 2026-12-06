@@ -324,7 +324,7 @@ impl VisualizationApp for Conformal2InversionDemo {
                     plot_ui.points(
                         Points::new(vec![[self.inversion_cx, self.inversion_cy]])
                             .color(motor(&ctx))
-                            .radius(6.0)
+                            .radius(6.0_f32)
                             .filled(true)
                             .name("Inversion Center"),
                     );
@@ -337,7 +337,7 @@ impl VisualizationApp for Conformal2InversionDemo {
                             plot_ui.points(
                                 Points::new(vec![[x, y]])
                                     .color(point(&ctx))
-                                    .radius(7.0)
+                                    .radius(7.0_f32)
                                     .filled(true)
                                     .name(&pt.name),
                             );
@@ -356,7 +356,7 @@ impl VisualizationApp for Conformal2InversionDemo {
                                     plot_ui.points(
                                         Points::new(vec![[inv_x, inv_y]])
                                             .color(active(&ctx))
-                                            .radius(7.0)
+                                            .radius(7.0_f32)
                                             .filled(true)
                                             .name(format!("{}'", self.points[idx].name)),
                                     );

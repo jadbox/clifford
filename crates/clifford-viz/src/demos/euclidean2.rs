@@ -221,14 +221,14 @@ impl VisualizationApp for Euclidean2Demo {
                     plot_ui.points(
                         Points::new(vec![[input.x(), input.y()]])
                             .color(point(&ctx))
-                            .radius(6.0)
+                            .radius(6.0_f32)
                             .filled(true)
                             .name("Input v"),
                     );
                     plot_ui.points(
                         Points::new(vec![[output.x(), output.y()]])
                             .color(plane(&ctx))
-                            .radius(6.0)
+                            .radius(6.0_f32)
                             .filled(true)
                             .name("Rotated Rv"),
                     );

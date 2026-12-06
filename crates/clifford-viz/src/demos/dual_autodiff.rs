@@ -251,7 +251,7 @@ impl VisualizationApp for DualAutodiffDemo {
                 plot_ui.line(
                     Line::new(PlotPoints::new(curve_points))
                         .color(point(&ctx))
-                        .width(2.0)
+                        .width(2.0_f32)
                         .name(format!("f(x) = {}", self.function.name())),
                 );
 
@@ -261,7 +261,7 @@ impl VisualizationApp for DualAutodiffDemo {
                     plot_ui.line(
                         Line::new(PlotPoints::new(tangent_points))
                             .color(plane(&ctx))
-                            .width(1.5)
+                            .width(1.5_f32)
                             .name("Tangent (exact)"),
                     );
                 }
@@ -273,7 +273,7 @@ impl VisualizationApp for DualAutodiffDemo {
                     plot_ui.line(
                         Line::new(PlotPoints::new(secant_points))
                             .color(with_alpha(line(&ctx), 150))
-                            .width(1.5)
+                            .width(1.5_f32)
                             .name(format!("Secant (h = {:.2})", h)),
                     );
 
@@ -283,7 +283,7 @@ impl VisualizationApp for DualAutodiffDemo {
                         plot_ui.points(
                             Points::new(vec![[x + h, f_xh]])
                                 .color(line(&ctx))
-                                .radius(4.0)
+                                .radius(4.0_f32)
                                 .filled(true)
                                 .name("(x+h, f(x+h))"),
                         );
@@ -295,7 +295,7 @@ impl VisualizationApp for DualAutodiffDemo {
                     plot_ui.points(
                         Points::new(vec![[x, f_x]])
                             .color(motor(&ctx))
-                            .radius(6.0)
+                            .radius(6.0_f32)
                             .filled(true)
                             .name("(x, f(x))"),
                     );

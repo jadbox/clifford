@@ -186,8 +186,8 @@ impl Minkowski2DilationDemo {
             })
             .collect();
 
-        plot_ui.line(Line::new(future_right).color(light_color).width(1.5));
-        plot_ui.line(Line::new(future_left).color(light_color).width(1.5));
+        plot_ui.line(Line::new(future_right).color(light_color).width(1.5_f32));
+        plot_ui.line(Line::new(future_left).color(light_color).width(1.5_f32));
     }
 
     /// Draw lines of simultaneity from the traveler's perspective.
@@ -232,7 +232,7 @@ impl Minkowski2DilationDemo {
             plot_ui.line(
                 Line::new(points)
                     .color(sim_color)
-                    .width(1.0)
+                    .width(1.0_f32)
                     .style(egui_plot::LineStyle::Dashed { length: 4.0 }),
             );
         }
@@ -281,7 +281,7 @@ impl Minkowski2DilationDemo {
                 let tick_points: PlotPoints =
                     vec![[x + nx + offset_x, t + nt], [x - nx + offset_x, t - nt]].into();
 
-                plot_ui.line(Line::new(tick_points).color(color).width(2.0));
+                plot_ui.line(Line::new(tick_points).color(color).width(2.0_f32));
 
                 current_tick += tick_interval;
             }
@@ -327,14 +327,14 @@ impl VisualizationApp for Minkowski2DilationDemo {
                     plot_ui.line(
                         Line::new(x_axis_line)
                             .color(x_axis(&ctx))
-                            .width(2.0)
+                            .width(2.0_f32)
                             .name("x (space)"),
                     );
                     let t_axis_line: PlotPoints = vec![[0.0, -1.0], [0.0, VIEWPORT_BOUNDS]].into();
                     plot_ui.line(
                         Line::new(t_axis_line)
                             .color(t_axis(&ctx))
-                            .width(2.0)
+                            .width(2.0_f32)
                             .name("t (time)"),
                     );
                 }
@@ -355,7 +355,7 @@ impl VisualizationApp for Minkowski2DilationDemo {
                 plot_ui.line(
                     Line::new(stationary_plot)
                         .color(point(&ctx))
-                        .width(3.0)
+                        .width(3.0_f32)
                         .name("Stay-at-home"),
                 );
 
@@ -365,7 +365,7 @@ impl VisualizationApp for Minkowski2DilationDemo {
                 plot_ui.line(
                     Line::new(traveler_plot)
                         .color(plane(&ctx))
-                        .width(3.0)
+                        .width(3.0_f32)
                         .name("Traveler"),
                 );
 
@@ -380,7 +380,7 @@ impl VisualizationApp for Minkowski2DilationDemo {
                 plot_ui.points(
                     Points::new(vec![[0.0, 0.0]])
                         .color(active(&ctx))
-                        .radius(8.0)
+                        .radius(8.0_f32)
                         .filled(true)
                         .name("Departure"),
                 );
@@ -397,7 +397,7 @@ impl VisualizationApp for Minkowski2DilationDemo {
                     plot_ui.points(
                         Points::new(vec![[x_turn, t_turn]])
                             .color(circle(&ctx))
-                            .radius(8.0)
+                            .radius(8.0_f32)
                             .filled(true)
                             .name("Turnaround"),
                     );
@@ -416,7 +416,7 @@ impl VisualizationApp for Minkowski2DilationDemo {
                     plot_ui.points(
                         Points::new(vec![[0.0, t_total]])
                             .color(active(&ctx))
-                            .radius(8.0)
+                            .radius(8.0_f32)
                             .filled(true)
                             .name("Reunion"),
                     );

@@ -379,7 +379,7 @@ impl VisualizationApp for Projective2Demo {
                         plot_ui.points(
                             Points::new(vec![[x, y]])
                                 .color(plane(&ctx))
-                                .radius(8.0)
+                                .radius(8.0_f32)
                                 .filled(true)
                                 .name("Intersection"),
                         );
@@ -394,7 +394,7 @@ impl VisualizationApp for Projective2Demo {
                             plot_ui.points(
                                 Points::new(vec![[dx * scale, dy * scale]])
                                     .color(with_alpha(plane(&ctx), 100))
-                                    .radius(6.0)
+                                    .radius(6.0_f32)
                                     .filled(false)
                                     .name("Ideal point (inf)"),
                             );
@@ -411,7 +411,7 @@ impl VisualizationApp for Projective2Demo {
                         } else {
                             point(&ctx)
                         };
-                        let radius = if point_data.selected { 8.0 } else { 6.0 };
+                        let radius = if point_data.selected { 8.0 } else { 6.0_f32 };
 
                         plot_ui.points(
                             Points::new(vec![[x, y]])
