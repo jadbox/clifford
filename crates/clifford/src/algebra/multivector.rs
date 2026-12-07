@@ -777,8 +777,7 @@ impl<T: Float, S: Signature> Multivector<T, S> {
     /// assert!((ps_sq.scalar_part() - (-1.0)).abs() < 1e-10);
     /// ```
     pub fn pseudoscalar() -> Self {
-        let ps_index = (1 << S::DIM) - 1;
-        Self::from_blade(Blade::from_index(ps_index))
+        Self::from_blade(Blade::from_index((1 << S::DIM) - 1))
     }
 }
 
@@ -860,8 +859,7 @@ impl<T: Float, S: Signature> Multivector<T, S> {
 
                 let (sign, result_blade) = blade_i.product(&blade_j, S::metric);
                 if sign != 0 && keep(blade_i, blade_j, result_blade) {
-                    let coeff = T::from_i8(sign) * self.coeffs[i] * other.coeffs[j];
-                    result.coeffs[result_blade.index()] += coeff;
+                    result.coeffs[result_blade.index()] += T::from_i8(sign) * self.coeffs[i] * other.coeffs[j];
                 }
             }
         }
@@ -1894,8 +1892,7 @@ fn exterior_sign(a: usize, b: usize) -> i8 {
         let b_pos = lowest_b.trailing_zeros();
 
         // Count bits in a that are above this position (need to swap past)
-        let a_above = a >> (b_pos + 1);
-        transpositions += a_above.count_ones();
+        transpositions += (a >> (b_pos + 1)).count_ones();
 
         b_remaining &= !lowest_b;
     }
